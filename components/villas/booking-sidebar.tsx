@@ -14,6 +14,7 @@ import {
   trackEvent,
 } from "@/lib/analytics"
 import { addDays, nightsBetween, type DateRange } from "@/lib/funnel/availability"
+import { stayTotalIdr } from "@/lib/pricing/stay-rates"
 import { buildWhatsAppUrl, stayWhatsAppMessage } from "@/lib/funnel/whatsapp"
 import { formatDateFor } from "@/lib/i18n/funnel/core"
 import { submitLead } from "@/lib/funnel/client"
@@ -53,7 +54,18 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
   // Calculate nights & fees (IDR primary) from the selected dates
   const nights = Math.max(0, nightsBetween(checkIn, checkOut))
   const hasValidDates = nights >= 1
-  const baseTotal = villa.price.idr * nights
+  // Villas with a room-configuration price list use the seasonal, guest-based total;
+  // others keep the flat nightly rate.
+  const hasStayPricing = Boolean(villa.stayConfigurations?.length)
+  const baseTotal = hasStayPricing
+    ? stayTotalIdr(
+        checkIn,
+        checkOut,
+        Number(guestCount),
+        villa.stayConfigurations!,
+        villa.peakSeasonRanges ?? []
+      ).baseTotalIdr
+    : villa.price.idr * nights
   const cleaningFee = villa.price.cleaningFeeIdr
   const serviceFee = Math.round(baseTotal * (villa.price.serviceFeePercent / 100))
   const estimatedTotal = baseTotal + cleaningFee + serviceFee
@@ -424,7 +436,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
       <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2.5 text-xs text-[#717171]">
         <div className="flex justify-between">
           <span className="underline decoration-dotted">
-            {formatPrice(villa.price.idr)} × {nightsLabel}
+            {hasStayPricing ? nightsLabel : `${formatPrice(villa.price.idr)} × ${nightsLabel}`}
           </span>
           <span className="text-[#222222] font-medium">{formatPrice(baseTotal)}</span>
         </div>

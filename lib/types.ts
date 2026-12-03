@@ -28,6 +28,11 @@ export interface RoomStayConfiguration {
   extraGuestPriceIdr: number
 }
 
+export interface PeakSeasonRange {
+  from: string // "MM-DD", inclusive
+  to: string // "MM-DD", inclusive; may be earlier than `from` to wrap the year
+}
+
 export interface Villa {
   id: string
   name: string
@@ -55,6 +60,8 @@ export interface Villa {
     serviceFeePercent: number
   }
   stayConfigurations?: RoomStayConfiguration[]
+  /** Recurring yearly peak-season windows ("MM-DD"); nights inside them use peakSeasonPriceIdr. */
+  peakSeasonRanges?: PeakSeasonRange[]
   capacity: {
     guests: number
     bedrooms: number
