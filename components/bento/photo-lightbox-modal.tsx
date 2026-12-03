@@ -4,6 +4,17 @@ import { useEffect, useState, useCallback } from "react"
 import Image from "next/image"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
 
+/**
+ * Frame that matches a photo's aspect ratio. Capped by the viewport height (75vh)
+ * and the 64rem (max-w-5xl) column, so tall photos shrink in width, not get cropped.
+ */
+function frameStyle(ratio: number): React.CSSProperties {
+  return {
+    width: `min(100%, 64rem, calc(75vh * ${ratio}))`,
+    aspectRatio: String(ratio),
+  }
+}
+
 interface PhotoLightboxModalProps {
   isOpen: boolean
   onClose: () => void
@@ -25,6 +36,9 @@ export function PhotoLightboxModal({
 }: PhotoLightboxModalProps) {
   const [currentIndex, setCurrentIndex] = useState(initialIndex)
   const [lastInitialIndex, setLastInitialIndex] = useState(initialIndex)
+  // Natural width/height per photo, learned on load. The frame takes each photo's
+  // own shape so it fills completely: no black bars, no cropping.
+  const [ratios, setRatios] = useState<Record<string, number>>({})
 
   // Reset to the requested photo when the modal is reopened at a new index.
   // Adjusting state during render (React's recommended pattern) avoids a
@@ -106,14 +120,23 @@ export function PhotoLightboxModal({
         </button>
 
         {/* Hero Photo Display */}
-        <div className="relative max-h-[75vh] w-full max-w-5xl aspect-[16/10] overflow-hidden rounded-lg shadow-sm border border-[#EBEBEB] bg-black">
+        <div
+          className="relative overflow-hidden rounded-lg shadow-sm border border-[#EBEBEB] bg-black"
+          style={frameStyle(ratios[current.url] ?? 1.6)}
+        >
           <Image
             src={current.url}
             alt={current.caption || `${propertyName} photo ${currentIndex + 1}`}
             fill
             sizes="100vw"
-            className="object-contain"
+            className="object-cover"
             loading="eager"
+            onLoad={(e) => {
+              const { naturalWidth, naturalHeight } = e.currentTarget
+              if (!naturalWidth || !naturalHeight) return
+              const ratio = naturalWidth / naturalHeight
+              setRatios((prev) => (prev[current.url] === ratio ? prev : { ...prev, [current.url]: ratio }))
+            }}
           />
         </div>
       </div>
