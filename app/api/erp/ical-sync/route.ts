@@ -90,7 +90,7 @@ export async function GET(request: NextRequest) {
       propertySlug: v.slug,
       propertyName: v.name,
       outboundIcalUrl: `/api/ical/${v.slug}`,
-      airbnbListingId: v.airbnbUrl.split("/rooms/")[1] || null,
+      airbnbListingId: v.airbnbUrl?.split("/rooms/")[1] || null,
       hasAirbnbIcalConfigured: !!v.airbnbIcalUrl,
       hasAgodaIcalConfigured: !!v.agodaIcalUrl,
     })),

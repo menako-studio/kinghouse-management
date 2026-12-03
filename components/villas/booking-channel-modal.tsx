@@ -34,7 +34,9 @@ interface BookingChannelModalProps {
 type AirportTransferOption = "none" | "pickup" | "dropoff" | "roundtrip"
 
 export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelModalProps) {
-  const { formatPrice } = useLocalization()
+  const { formatPrice, tc } = useLocalization()
+  // Airport transfers run from the Jakarta airports (CGK/HLP); the Bandung villas do not offer them.
+  const offersAirportTransfer = villa.areaSlug !== "bandung"
   const [selectedTransfer, setSelectedTransfer] = useState<AirportTransferOption>("none")
 
   // Lock body scroll when modal is open
@@ -94,7 +96,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
       transferNote = ` + Roundtrip VIP Airport Transfer (${formatPrice(600000)})`
     }
 
-    const message = `Hello Kinghouse! I would like to book "${villa.name}" (${villa.area}).\n\nRate: ${formatPrice(villa.price.idr)}/night\nUpselling Add-on:${transferNote ? transferNote : " None (Stay Only)"}\n\nPlease share available dates and direct booking perks!`
+    const message = `Hello Kinghouse! I would like to book "${villa.name}" (${villa.area}).\n\n${villa.priceOnRequest ? "Please share your rates.\n" : `Rate: ${formatPrice(villa.price.idr)}/night\n`}Upselling Add-on:${transferNote ? transferNote : " None (Stay Only)"}\n\nPlease share available dates and direct booking perks!`
     return `${whatsappBase("STAY")}?text=${encodeURIComponent(message)}`
   }
 
@@ -144,10 +146,16 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
               <p className="text-xs text-[#717171]">{villa.location}</p>
             </div>
             <div className="text-right">
-              <span className="text-sm font-bold text-[#222222]">
-                {formatPrice(villa.price.idr)}
-              </span>
-              <span className="text-xs text-[#717171] block">/ malam</span>
+              {villa.priceOnRequest ? (
+                <span className="text-sm font-bold text-[#222222]">{tc("Contact for price")}</span>
+              ) : (
+                <>
+                  <span className="text-sm font-bold text-[#222222]">
+                    {formatPrice(villa.price.idr)}
+                  </span>
+                  <span className="text-xs text-[#717171] block">/ malam</span>
+                </>
+              )}
             </div>
           </div>
 
@@ -179,7 +187,8 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
               </div>
             </div>
 
-            {/* Perk 3 */}
+            {/* Perk 3 (Jakarta airport pick-up: not offered for Bandung villas) */}
+            {offersAirportTransfer && (
             <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
               <div className="rounded-lg bg-[#FAF6EE] p-2 text-[#776B4E] shrink-0">
                 <Car className="h-4 w-4" />
@@ -191,6 +200,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
                 </p>
               </div>
             </div>
+            )}
 
             {/* Perk 4 */}
             <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
@@ -207,6 +217,8 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
           </div>
 
           {/* Upselling Section: Airport Transfer Options */}
+          {offersAirportTransfer && (
+          <div>
           <div className="rounded-xl border border-[#E8DFC8] bg-[#FDFCF9] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-1.5">
@@ -256,6 +268,9 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
             </div>
           </div>
 
+          </div>
+          )}
+
           {/* Primary Action Button: Book Direct WhatsApp */}
           <div className="space-y-2 pt-1">
             <a
@@ -280,13 +295,15 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
               <span>Book Direct with Perks via WhatsApp →</span>
             </a>
 
-            {/* Other Channel Options */}
+            {/* Other Channel Options (villas sold directly have none) */}
+            {(villa.airbnbUrl || villa.agodaUrl) && (
             <div className="pt-2">
               <p className="text-center text-xs uppercase tracking-wider text-[#736A5E] font-medium mb-2">
                 — Or Book Via Travel Partner Channels —
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {/* Airbnb Button */}
+                {villa.airbnbUrl && (
                 <a
                   href={villa.airbnbUrl}
                   target="_blank"
@@ -299,7 +316,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
                     })
                     trackAirbnbClick({
                       propertyName: villa.name,
-                      airbnbUrl: villa.airbnbUrl,
+                      airbnbUrl: villa.airbnbUrl ?? "",
                       nightlyPrice: villa.price.idr,
                       source: "booking_channel_modal",
                     })
@@ -309,6 +326,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
                   <span>Book on Airbnb</span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
+                )}
 
                 {/* Agoda Button */}
                 {villa.agodaUrl ? (
@@ -346,6 +364,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
                 )}
               </div>
             </div>
+            )}
           </div>
 
         </div>

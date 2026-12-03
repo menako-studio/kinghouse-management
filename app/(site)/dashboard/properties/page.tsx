@@ -82,7 +82,7 @@ export default function DashboardPropertiesPage() {
                   <div>
                     <p className="text-[11px] text-white/75 uppercase tracking-wider font-semibold">Tarif Dasar / Malam</p>
                     <p className="text-2xl font-bold text-white tracking-tight">
-                      {formatCurrency(villa.price.idr, "IDR")}
+                      {villa.priceOnRequest ? "Belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
                     </p>
                   </div>
                   {villa.rating > 0 ? (
@@ -197,15 +197,17 @@ export default function DashboardPropertiesPage() {
                 <Search className="h-3.5 w-3.5 text-[#B8934C]" />
                 <span>Kelola SEO & Kata Kunci</span>
               </Link>
-              <a
-                href={villa.airbnbUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-1.5 border border-[#E8E4DC] text-[#222225] px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#FAF8F5] hover:border-[#DAD5CC] transition-all shadow-xs"
-              >
-                <span>Lihat di Airbnb</span>
-                <ExternalLink className="h-3.5 w-3.5 text-[#717171]" />
-              </a>
+              {villa.airbnbUrl && (
+                <a
+                  href={villa.airbnbUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center space-x-1.5 border border-[#E8E4DC] text-[#222225] px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#FAF8F5] hover:border-[#DAD5CC] transition-all shadow-xs"
+                >
+                  <span>Lihat di Airbnb</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#717171]" />
+                </a>
+              )}
             </div>
           </div>
         ))}

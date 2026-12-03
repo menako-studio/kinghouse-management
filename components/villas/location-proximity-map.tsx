@@ -7,6 +7,8 @@ interface LocationProximityMapProps {
   location: string
   area: string
   nearbySpots: NearbySpot[]
+  /** True for villas with no Airbnb listing: the address goes out after a direct booking. */
+  directBooking?: boolean
 }
 
 const SPOT_ICONS: Record<string, React.ElementType> = {
@@ -17,7 +19,7 @@ const SPOT_ICONS: Record<string, React.ElementType> = {
   landmark: Compass,
 }
 
-export function LocationProximityMap({ location, area, nearbySpots, locale }: LocationProximityMapProps & { locale: SiteLocale }) {
+export function LocationProximityMap({ location, area, nearbySpots, directBooking, locale }: LocationProximityMapProps & { locale: SiteLocale }) {
   const tc = contentTranslator(locale)
   return (
     <div className="py-8 border-t border-[#EBEBEB] space-y-6">
@@ -26,7 +28,9 @@ export function LocationProximityMap({ location, area, nearbySpots, locale }: Lo
           {tc("Location & Proximity")}
         </h3>
         <p className="text-sm text-[#717171]">
-          {tc("Situated in {location}. Exact address provided immediately upon confirmed Airbnb booking for guest privacy.", { location: tc(location) })}
+          {directBooking
+            ? tc("Situated in {location}. Exact address provided immediately upon confirmed booking for guest privacy.", { location: tc(location) })
+            : tc("Situated in {location}. Exact address provided immediately upon confirmed Airbnb booking for guest privacy.", { location: tc(location) })}
         </p>
       </div>
 
@@ -60,6 +64,7 @@ export function LocationProximityMap({ location, area, nearbySpots, locale }: Lo
       </div>
 
       {/* Proximity Distance Cards Grid */}
+      {nearbySpots.length > 0 && (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
         {nearbySpots.map((spot, idx) => {
           const SpotIcon = SPOT_ICONS[spot.category] || Navigation
@@ -87,6 +92,7 @@ export function LocationProximityMap({ location, area, nearbySpots, locale }: Lo
           )
         })}
       </div>
+      )}
     </div>
   )
 }

@@ -42,7 +42,8 @@ export interface Villa {
   areaSlug: string
   location: string
   propertyType: "entire-home" | "private-room" | "entire-apartment" | "villa"
-  airbnbUrl: string
+  /** Absent for villas sold directly (WhatsApp) with no Airbnb listing. */
+  airbnbUrl?: string
   airbnbIcalUrl?: string
   airbnbEventUrl?: string
   airbnbEventIcalUrl?: string
@@ -59,6 +60,8 @@ export interface Villa {
     cleaningFeeIdr: number
     serviceFeePercent: number
   }
+  /** No published rate yet: show "contact for price" and book through WhatsApp. `price.idr` is 0. */
+  priceOnRequest?: boolean
   stayConfigurations?: RoomStayConfiguration[]
   /** Recurring yearly peak-season windows ("MM-DD"); nights inside them use peakSeasonPriceIdr. */
   peakSeasonRanges?: PeakSeasonRange[]
@@ -82,6 +85,9 @@ export interface Villa {
   amenities: VillaAmenity[]
   nearbySpots: NearbySpot[]
   houseRules?: string[]
+  /** "HH:MM"; structured data defaults to 15:00 / 12:00 when absent. */
+  checkInTime?: string
+  checkOutTime?: string
   featured: boolean
   architecturalStyle: string
   seoMeta?: SeoMeta
@@ -99,6 +105,7 @@ export type VillaCardData = Pick<
   | "location"
   | "airbnbUrl"
   | "agodaUrl"
+  | "priceOnRequest"
   | "architecturalStyle"
   | "capacity"
   | "guestFavorite"
@@ -108,8 +115,8 @@ export type VillaCardData = Pick<
 >
 
 export function toVillaCardData(villa: Villa): VillaCardData {
-  const { id, name, tagline, slug, area, areaSlug, location, airbnbUrl, agodaUrl, architecturalStyle, capacity, guestFavorite, heroImage, price, rating } = villa
-  return { id, name, tagline, slug, area, areaSlug, location, airbnbUrl, agodaUrl, architecturalStyle, capacity, guestFavorite, heroImage, price, rating }
+  const { id, name, tagline, slug, area, areaSlug, location, airbnbUrl, agodaUrl, priceOnRequest, architecturalStyle, capacity, guestFavorite, heroImage, price, rating } = villa
+  return { id, name, tagline, slug, area, areaSlug, location, airbnbUrl, agodaUrl, priceOnRequest, architecturalStyle, capacity, guestFavorite, heroImage, price, rating }
 }
 
 export interface PartnerLogo {

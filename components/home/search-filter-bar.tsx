@@ -53,6 +53,7 @@ export function SearchFilterBar() {
               <option value="tangerang">{tc("Tangerang (Banten)")}</option>
               <option value="palmerah">{tc("Palmerah (West Jakarta)")}</option>
               <option value="cikarang">{tc("Cikarang (East Jakarta Corridor)")}</option>
+              <option value="bandung">{tc("Bandung (West Java)")}</option>
             </Select>
           </div>
         </div>

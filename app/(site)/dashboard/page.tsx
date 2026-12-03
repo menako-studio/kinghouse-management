@@ -275,7 +275,7 @@ export default async function DashboardOverviewPage() {
 
                   {/* Price */}
                   <td className="py-4 px-6 font-semibold text-[#222225]">
-                    {formatCurrency(villa.price.idr, "IDR")}
+                    {villa.priceOnRequest ? "Belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
                   </td>
 
                   {/* Capacity */}
@@ -307,15 +307,17 @@ export default async function DashboardOverviewPage() {
                       >
                         SEO
                       </Link>
-                      <a
-                        href={villa.airbnbUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-1.5 rounded-xl text-[#6B6862] hover:text-[#222225] hover:bg-[#FAF8F5] transition-colors"
-                        title="Lihat di Airbnb"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
+                      {villa.airbnbUrl && (
+                        <a
+                          href={villa.airbnbUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-1.5 rounded-xl text-[#6B6862] hover:text-[#222225] hover:bg-[#FAF8F5] transition-colors"
+                          title="Lihat di Airbnb"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                     </div>
                   </td>
                 </tr>

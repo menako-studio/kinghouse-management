@@ -35,7 +35,9 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
 
   // Specs & pills computation
   const isEventCapable = villa.id === "villa-1" || villa.capacity.bedrooms >= 4
-  const areaSqm = villa.id === "villa-1" ? 500 : villa.id === "villa-4" ? 65 : villa.id === "villa-3" ? 48 : 38
+  // Floor/land area is only known for the Jabodetabek properties; the Bandung villas show none.
+  const areaSqm: number | null =
+    villa.id === "villa-1" ? 500 : villa.id === "villa-4" ? 65 : villa.id === "villa-3" ? 48 : villa.id === "villa-2" ? 38 : null
 
   const pillTags = useMemo(() => {
     const tags = []
@@ -45,8 +47,12 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
       tags.push("IKEA 5min", "High-Speed WiFi", "Work Desk", "Daily Cleaning")
     } else if (villa.id === "villa-3") {
       tags.push("Central Jakarta", "Modern Kitchen", "City Skyline", "Self Check-in")
-    } else {
+    } else if (villa.id === "villa-4") {
       tags.push("Executive Suite", "Gym & Pool Access", "Japanese Mall 2min", "Smart Lock")
+    } else if (villa.id === "villa-5") {
+      tags.push("Pool", "Breakfast for 7", "2 Gazebos", "Free BBQ Gear")
+    } else if (villa.id === "villa-6") {
+      tags.push("Karaoke", "Billiards", "Shared Pool", "15+ Guests")
     }
     return tags
   }, [villa.id])
@@ -72,15 +78,23 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
 
           {/* Bottom Left: Start From IDR Price Overlay */}
           <div className="absolute bottom-3.5 left-4 text-white">
-            <span className="text-xs uppercase font-medium tracking-wider text-white/80 block">
-              {t("startFrom")}
-            </span>
-            <div className="flex items-baseline space-x-1.5">
+            {villa.priceOnRequest ? (
               <span className="font-semibold text-base sm:text-lg tracking-tight text-white">
-                {formatPrice(villa.price.idr)}
+                {tc("Contact for price")}
               </span>
-              <span className="text-xs text-white/80 font-light"> {t("perNight")}</span>
-            </div>
+            ) : (
+              <>
+                <span className="text-xs uppercase font-medium tracking-wider text-white/80 block">
+                  {t("startFrom")}
+                </span>
+                <div className="flex items-baseline space-x-1.5">
+                  <span className="font-semibold text-base sm:text-lg tracking-tight text-white">
+                    {formatPrice(villa.price.idr)}
+                  </span>
+                  <span className="text-xs text-white/80 font-light"> {t("perNight")}</span>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Bottom Right: Circular Arrow Action Button */}
@@ -95,13 +109,15 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6B6862]">
             <span className="font-medium text-[#222225]">{tc(villa.location)}</span>
             <span>&bull;</span>
-            <div className="flex items-center space-x-1">
-              <Star className="h-3.5 w-3.5 fill-[#B8934C] text-[#B8934C]" />
-              <span className="font-semibold text-[#222225]">
-                {villa.rating > 0 ? villa.rating.toFixed(1) : "5.0"}
-              </span>
-              <span className="text-[#6B6862]">({tc("{count} Reviews", { count: villa.reviewsCount || 10 })})</span>
-            </div>
+            {villa.rating > 0 ? (
+              <div className="flex items-center space-x-1">
+                <Star className="h-3.5 w-3.5 fill-[#B8934C] text-[#B8934C]" />
+                <span className="font-semibold text-[#222225]">{villa.rating.toFixed(1)}</span>
+                <span className="text-[#6B6862]">({tc("{count} Reviews", { count: villa.reviewsCount })})</span>
+              </div>
+            ) : (
+              <span className="font-medium text-[#776B4E]">{tc("New Listing")}</span>
+            )}
           </div>
 
           {/* Villa Name */}
@@ -125,10 +141,12 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
               <Bath className="h-3.5 w-3.5 text-[#776B4E]" />
               <span>{villa.capacity.bathrooms} {tc(villa.capacity.bathrooms > 1 ? "Bathrooms" : "Bathroom")}</span>
             </span>
-            <span className="flex items-center space-x-1.5">
-              <Maximize2 className="h-3.5 w-3.5 text-[#776B4E]" />
-              <span>{areaSqm} m²</span>
-            </span>
+            {areaSqm !== null && (
+              <span className="flex items-center space-x-1.5">
+                <Maximize2 className="h-3.5 w-3.5 text-[#776B4E]" />
+                <span>{areaSqm} m²</span>
+              </span>
+            )}
           </div>
 
           {/* Suitable for Event Flag */}
@@ -275,8 +293,10 @@ function VillasCatalogContent() {
 
       return true
     }).sort((a, b) => {
-      if (sortBy === "price-asc") return a.price.idr - b.price.idr
-      if (sortBy === "price-desc") return b.price.idr - a.price.idr
+      // Villas without a published rate sort last in both directions.
+      const rate = (v: Villa, missing: number) => (v.priceOnRequest ? missing : v.price.idr)
+      if (sortBy === "price-asc") return rate(a, Infinity) - rate(b, Infinity) || 0
+      if (sortBy === "price-desc") return rate(b, -Infinity) - rate(a, -Infinity) || 0
       if (sortBy === "rating") return b.rating - a.rating
       return 0
     })

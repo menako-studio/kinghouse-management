@@ -232,4 +232,85 @@ export const villaDetail: Record<string, string> = {
   "No parties or unauthorized external guests.": "Tidak boleh pesta atau membawa tamu luar tanpa izin.",
   "Keep kitchen clean & dispose garbage in shaft room.": "Jaga dapur tetap bersih & buang sampah di ruang shaft.",
   "Quiet hours: Please keep noise down after 10:00 PM (WIB).": "Jam tenang: Harap menjaga ketenangan setelah pukul 22.00 WIB.",
+
+  // Bandung villas: sidebar & FAQ
+  "Rates for this villa are quoted on request. Message us on WhatsApp with your dates and group size.":
+    "Tarif villa ini diberikan sesuai permintaan. Kirim pesan WhatsApp dengan tanggal dan jumlah rombongan Anda.",
+  "Best Price Guarantee • 24/7 Concierge": "Jaminan Harga Terbaik • Concierge 24/7",
+  "Best Price Guarantee": "Jaminan Harga Terbaik",
+  "This property is booked directly through the Kinghouse WhatsApp concierge. Share your dates and group size and we will confirm availability and rates.":
+    "Properti ini dipesan langsung lewat concierge WhatsApp Kinghouse. Kirim tanggal dan jumlah rombongan, kami konfirmasi ketersediaan dan tarif.",
+
+  // Santorini Private Pool
+  "Whitewashed Mediterranean villa with a mosaic pool, 3 bedrooms and breakfast for 7 included":
+    "Villa bergaya Mediterania serba putih dengan kolam mosaik, 3 kamar tidur, dan sarapan untuk 7 orang",
+  "Whitewashed villa with blue domes and arches facing a curved mosaic-tile swimming pool":
+    "Villa serba putih dengan kubah biru dan lengkungan, menghadap kolam renang mosaik yang berkelok",
+  "Bedroom with an arched headboard, white linens and blue curtains in Santorini style":
+    "Kamar tidur ala Santorini dengan sandaran kepala melengkung, linen putih, dan tirai biru",
+  "Spacious bedroom with a double bed, white linens and warm recessed ceiling lights":
+    "Kamar tidur lapang dengan tempat tidur double, linen putih, dan lampu plafon yang hangat",
+  "Guest pantry corner with drinking water dispenser, microwave and tableware":
+    "Pojok pantry dengan dispenser air minum, microwave, dan perlengkapan makan",
+  "A Mediterranean-style private villa where every wall is whitewashed and every accent is Aegean blue. Three bedrooms, two TV lounges with beanbags, two gazebos and a mosaic pool make it a ready-made base for a family or friends' getaway of up to 7 guests.":
+    "Villa pribadi bergaya Mediterania dengan dinding serba putih dan aksen biru Aegea. Tiga kamar tidur, dua ruang TV dengan beanbag, dua gazebo, dan kolam mosaik menjadikannya tempat yang pas untuk liburan keluarga atau teman hingga 7 tamu.",
+  "The architecture borrows from Santorini: white arched windows and doorways, blue domes and minarets against the sky, and thatched-roof gazebos beside a curved swimming pool lined with blue mosaic tile. Inside, arched alcoves and blue doors keep the same palette.":
+    "Arsitekturnya terinspirasi Santorini: jendela dan pintu lengkung putih, kubah dan menara biru, serta gazebo beratap jerami di samping kolam renang berkelok berlapis mosaik biru. Di dalam, ceruk lengkung dan pintu biru menjaga palet warna yang sama.",
+  "Three bedrooms and three bathrooms, all with water heater and shower. Two TV lounges (two smart TVs, beanbags) give the group room to spread out, and a full kitchen covers self-catering. Breakfast and amenities for 7, drinking water, free parking and free BBQ equipment are all part of the rate.":
+    "Tiga kamar tidur dan tiga kamar mandi, semuanya dengan water heater dan shower. Dua ruang TV (dua smart TV, beanbag) memberi ruang bagi rombongan, dan dapur lengkap untuk masak sendiri. Sarapan dan amenities untuk 7 orang, air minum, parkir gratis, dan alat BBQ gratis sudah termasuk dalam tarif.",
+  "Sharing Pool / Private Pool": "Kolam Renang Bersama / Pribadi",
+  "2 Gazebos": "2 Gazebo",
+  "Free BBQ Equipment": "Alat BBQ Gratis",
+  "3 Bathrooms with Water Heater & Shower": "3 Kamar Mandi dengan Water Heater & Shower",
+  "2 TV Lounges (2 Smart TVs & Beanbags)": "2 Ruang TV (2 Smart TV & Beanbag)",
+  Kitchen: "Dapur",
+  WiFi: "WiFi",
+  "Free Parking": "Parkir Gratis",
+  "Breakfast for 7 Guests": "Sarapan untuk 7 Tamu",
+  "Amenities for 7 Guests": "Amenities untuk 7 Tamu",
+  "Mineral Water Included": "Termasuk Air Mineral",
+  "Santorini-Style Mediterranean": "Mediterania Gaya Santorini",
+
+  // Villa Nature Ciwidey
+  "Group villa in Ciwidey with karaoke, billiards and a shared pool for 15 guests or more":
+    "Villa rombongan di Ciwidey dengan karaoke, billiard, dan kolam renang bersama untuk 15 tamu atau lebih",
+  "Single-storey villa glowing at dusk behind a paved parking court in Ciwidey":
+    "Villa satu lantai yang bercahaya di senja hari di balik halaman parkir berpaving di Ciwidey",
+  "Warm-lit front porch with a decorative breeze-block facade and garden trees":
+    "Teras depan berlampu hangat dengan fasad roster dekoratif dan pepohonan taman",
+  "Double-height living room with sofa seating, TV wall and an open staircase to the upper floor":
+    "Ruang keluarga berplafon tinggi dengan sofa, dinding TV, dan tangga terbuka ke lantai atas",
+  "Lounge corner with marble feature wall, TV and cove lighting": "Sudut santai dengan dinding marmer, TV, dan lampu plafon tersembunyi",
+  "Dining table and chairs beneath the open staircase, steps from the kitchen":
+    "Meja makan dan kursi di bawah tangga terbuka, dekat dapur",
+  "Stone-clad kitchen with counter, sink and refrigerator for group cooking":
+    "Dapur berdinding batu dengan meja, wastafel, dan kulkas untuk memasak bersama",
+  "Open upper-floor sleeping hall with room for mattresses": "Kamar tidur los di lantai atas yang muat banyak kasur",
+  "Bedroom with a double bed and a bathroom just inside the room": "Kamar tidur dengan tempat tidur double dan kamar mandi di dalam ruangan",
+  "Billiard table in the glass-walled games room": "Meja billiard di ruang permainan berdinding kaca",
+  "Covered terrace with long solid-wood bench and table for group meals":
+    "Teras beratap dengan bangku dan meja kayu panjang untuk makan bersama",
+  "Wood-floored balcony walkway looking out over the courtyard and surrounding hills":
+    "Balkon berlantai kayu menghadap halaman dan perbukitan sekitar",
+  "Lit courtyard with palm trees and an illuminated sculpture after dark":
+    "Halaman berlampu dengan pohon palem dan patung bercahaya saat malam",
+  "Heart-shaped neon landmark in the courtyard, lit up after dark": "Ikon neon berbentuk hati di halaman, menyala saat malam",
+  "A roomy group villa in Ciwidey, built for large gatherings. It sleeps 15 guests, and more on request, with 2 bedrooms, 4 bathrooms and a full open sleeping floor upstairs, so a family reunion or office retreat can stay under one roof.":
+    "Villa rombongan yang lega di Ciwidey, cocok untuk acara besar. Menampung 15 tamu, bisa lebih sesuai permintaan, dengan 2 kamar tidur, 4 kamar mandi, dan satu lantai atas yang terbuka untuk tidur bersama, sehingga reuni keluarga atau gathering kantor bisa menginap dalam satu atap.",
+  "A double-height living room with cove lighting and an open staircase anchors the house. Outside, a paved courtyard, covered terrace and wood-floored balcony look over the Ciwidey hills, and the courtyard is lit after dark with a heart-shaped neon landmark.":
+    "Ruang keluarga berplafon tinggi dengan lampu tersembunyi dan tangga terbuka menjadi pusat rumah. Di luar, halaman berpaving, teras beratap, dan balkon berlantai kayu menghadap perbukitan Ciwidey, dan halaman menyala malam hari dengan ikon neon berbentuk hati.",
+  "Two bedrooms plus an open upper-floor sleeping hall, four bathrooms, a fully equipped kitchen and a dining area under the stairs. For entertainment there is karaoke, a billiard table, a TV and a shared swimming pool, and free WiFi. Check-in is at 14:00 and check-out at 12:00.":
+    "Dua kamar tidur ditambah kamar tidur los di lantai atas, empat kamar mandi, dapur lengkap, dan area makan di bawah tangga. Untuk hiburan ada karaoke, meja billiard, TV, kolam renang bersama, dan WiFi gratis. Check-in pukul 14.00 dan check-out pukul 12.00.",
+  "Shared Swimming Pool": "Kolam Renang Bersama",
+  "Billiard Table": "Meja Billiard",
+  "4 Bathrooms": "4 Kamar Mandi",
+  "Open Upper-Floor Sleeping Hall": "Kamar Tidur Los di Lantai Atas",
+  "Free WiFi": "WiFi Gratis",
+  TV: "TV",
+  "Check-in: 2:00 PM • Check-out: 12:00 PM.": "Check-in: 14.00 • Check-out: 12.00.",
+  "Highland Group Villa": "Villa Rombongan Dataran Tinggi",
+  "Ciwidey, Bandung": "Ciwidey, Bandung",
+  "Bandung, Jawa Barat": "Bandung, Jawa Barat",
+  "Situated in {location}. Exact address provided immediately upon confirmed booking for guest privacy.":
+    "Berada di {location}. Alamat lengkap diberikan segera setelah booking terkonfirmasi, demi privasi tamu.",
 }

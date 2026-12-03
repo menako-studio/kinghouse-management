@@ -318,7 +318,7 @@ export default function DynamicPricingPage() {
                   {villa.name}
                 </h4>
                 <p className="text-xs font-mono text-[#717171] mt-0.5">
-                  Base: {formatCurrency(villa.price.idr, "IDR")}
+                  Base: {villa.priceOnRequest ? "belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
                 </p>
               </div>
             </button>

@@ -113,6 +113,14 @@ export const MANAGED_AREAS = [
       "Indonesia's premier industrial zone. High demand from expat professionals and business travelers at Orange County.",
     highlight: "Premium apartments for expat executives",
   },
+  {
+    name: "Bandung",
+    slug: "bandung",
+    region: "Jawa Barat",
+    description:
+      "Cool highland weekend escape from Jakarta, from Ciwidey's tea country to Bandung's hills. Group villas with shared pools for family gatherings and getaways.",
+    highlight: "Group villas with pools in the highlands",
+  },
 ] as const
 
 export type AreaSlug = (typeof MANAGED_AREAS)[number]["slug"]
