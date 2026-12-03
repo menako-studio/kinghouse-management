@@ -74,6 +74,7 @@ export const CURATED_VILLAS: Villa[] = [
         extraGuestPriceIdr: 300000,
       },
     ],
+    peakSeasonRanges: [{ from: "12-27", to: "01-03" }],
     capacity: {
       guests: 12,
       bedrooms: 5,
