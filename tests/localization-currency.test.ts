@@ -50,9 +50,11 @@ describe("Localization and Multi-Currency System", () => {
   })
 
   it("ensures all curated villas have valid IDs and IDR rates", () => {
-    expect(CURATED_VILLAS.length).toBe(4)
+    expect(CURATED_VILLAS.length).toBe(6)
     CURATED_VILLAS.forEach((villa) => {
-      expect(villa.price.idr).toBeGreaterThan(0)
+      // Villas with no published rate carry price 0 and the priceOnRequest flag.
+      if (villa.priceOnRequest) expect(villa.price.idr).toBe(0)
+      else expect(villa.price.idr).toBeGreaterThan(0)
       expect(villa.name).toBeTruthy()
       expect(villa.areaSlug).toBeTruthy()
     })

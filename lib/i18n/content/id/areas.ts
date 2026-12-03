@@ -75,4 +75,18 @@ export const areas: Record<string, string> = {
   "Do you offer daily rentals in Cikarang for expats and executives?": "Apakah apartemen di Cikarang melayani sewa harian untuk ekspatriat dan eksekutif?",
   "Yes. We offer daily to monthly stays for industrial executives at Jababeka, EJIP and MM2100, with premium cleaning standards and a 24-hour WhatsApp concierge.":
     "Ya, kami melayani sewa harian hingga bulanan untuk eksekutif industri di Jababeka, EJIP, dan MM2100 dengan standar kebersihan premium dan WhatsApp concierge 24 jam.",
+
+  // Bandung area
+  "Cool highland weekend escape from Jakarta, from Ciwidey's tea country to Bandung's hills. Group villas with shared pools for family gatherings and getaways.":
+    "Pelarian akhir pekan yang sejuk dari Jakarta, dari kawasan teh Ciwidey hingga perbukitan Bandung. Villa rombongan dengan kolam renang untuk kumpul keluarga dan liburan bersama.",
+  "Group villas with pools in the highlands": "Villa rombongan dengan kolam renang di dataran tinggi",
+  "What does the Santorini Private Pool villa include?": "Apa saja yang termasuk dalam sewa villa Santorini Private Pool?",
+  "The rate is all in at Rp 3,700,000: 3 bedrooms, 3 bathrooms with water heater and shower, breakfast and amenities for 7 guests, mineral water, a pool, 2 gazebos, a kitchen, WiFi, free parking and free BBQ equipment.":
+    "Tarif sudah all in Rp 3.700.000: 3 kamar tidur, 3 kamar mandi dengan water heater dan shower, sarapan dan amenities untuk 7 orang, air mineral, kolam renang, 2 gazebo, dapur, WiFi, parkir gratis, dan alat BBQ gratis.",
+  "How many guests can Villa Nature Ciwidey host?": "Berapa kapasitas Villa Nature Ciwidey?",
+  "The villa is set for 15 guests, and more on request, with 2 bedrooms, 4 bathrooms, an open upper-floor sleeping hall, karaoke, a billiard table and a shared pool. Check-in is at 14:00 and check-out at 12:00.":
+    "Villa ini untuk 15 tamu, bisa lebih sesuai permintaan, dengan 2 kamar tidur, 4 kamar mandi, kamar tidur los di lantai atas, karaoke, meja billiard, dan kolam renang bersama. Check-in pukul 14.00 dan check-out pukul 12.00.",
+  "How do I book and get rates for the Bandung villas?": "Bagaimana cara memesan dan menanyakan tarif villa di Bandung?",
+  "Message the Kinghouse WhatsApp concierge with your dates and group size. We confirm availability and rates directly, and Villa Nature Ciwidey is quoted on request.":
+    "Hubungi concierge WhatsApp Kinghouse dengan tanggal dan jumlah rombongan Anda. Kami konfirmasi ketersediaan dan tarif langsung; tarif Villa Nature Ciwidey diberikan sesuai permintaan.",
 }

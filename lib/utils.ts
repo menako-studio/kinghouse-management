@@ -9,6 +9,7 @@ const AREA_GEO: Record<string, { lat: number; lng: number; region: string }> = {
   tangerang: { lat: -6.1783, lng: 106.6319, region: "Tangerang, Banten" },
   palmerah: { lat: -6.2002, lng: 106.7977, region: "Jakarta Barat" },
   cikarang: { lat: -6.3577, lng: 107.1483, region: "Bekasi, Jawa Barat" },
+  bandung: { lat: -7.1, lng: 107.5, region: "Bandung, Jawa Barat" },
 }
 
 export function cn(...inputs: ClassValue[]) {
@@ -53,8 +54,8 @@ export function generateVacationRentalSchema(villa: Villa, baseUrl = SITE_CONFIG
       "latitude": geo.lat,
       "longitude": geo.lng,
     },
-    "checkinTime": "15:00",
-    "checkoutTime": "12:00",
+    "checkinTime": villa.checkInTime ?? "15:00",
+    "checkoutTime": villa.checkOutTime ?? "12:00",
     "petsAllowed": false,
     "numberOfRooms": villa.capacity.bedrooms,
     "occupancy": {
@@ -67,12 +68,16 @@ export function generateVacationRentalSchema(villa: Villa, baseUrl = SITE_CONFIG
       "name": a.name,
       "value": true,
     })),
-    "offers": {
+  }
+
+  // Villas with no published rate carry no Offer: a price of 0 would be misleading structured data.
+  if (!villa.priceOnRequest) {
+    schema["offers"] = {
       "@type": "Offer",
       "price": villa.price.idr,
       "priceCurrency": "IDR",
       "availability": "https://schema.org/InStock",
-      "url": villa.airbnbUrl,
+      "url": villa.airbnbUrl ?? `${baseUrl}/locations/${villa.areaSlug}/villas/${villa.slug}`,
       "validFrom": "2026-01-01",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
@@ -80,7 +85,7 @@ export function generateVacationRentalSchema(villa: Villa, baseUrl = SITE_CONFIG
         "priceCurrency": "IDR",
         "unitText": "DAY",
       },
-    },
+    }
   }
 
   if (villa.rating > 0) {

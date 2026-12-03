@@ -34,6 +34,16 @@ const ID_SEO: Record<string, { title: string; description: string }> = {
     description:
       "Apartemen eksekutif dengan pemandangan kota di Orange County, Cikarang. Dekat Jababeka & EJIP, kolam onsen, gym. Sewa harian hingga bulanan.",
   },
+  "santorini-private-pool-bandung": {
+    title: "Villa Private Pool Bandung Gaya Santorini, 3 Kamar | Kinghouse",
+    description:
+      "Villa bergaya Santorini di Bandung dengan kolam mosaik, 3 kamar tidur, 2 gazebo, sarapan untuk 7 orang, dan alat BBQ gratis. All in Rp 3.700.000. Pesan langsung via WhatsApp.",
+  },
+  "villa-nature-ciwidey": {
+    title: "Villa Ciwidey Kapasitas 15 Orang, Karaoke & Billiard | Kinghouse",
+    description:
+      "Villa rombongan di Ciwidey untuk 15+ tamu: 2 kamar tidur, 4 kamar mandi, karaoke, billiard, kolam renang bersama, dan dapur lengkap. Tanya tarif via WhatsApp.",
+  },
   "bright-airy-apartment-palmerah": {
     title: "Sewa Apartemen Harian Palmerah, Jakarta Barat | Kinghouse",
     description:
@@ -118,7 +128,9 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
         name: tx("How do I reserve this property?"),
         acceptedAnswer: {
           "@type": "Answer",
-          text: tx("This property is available for instant booking via Airbnb at {url}. You can also connect with the Kinghouse WhatsApp concierge for direct assistance.", { url: villa.airbnbUrl }),
+          text: villa.airbnbUrl
+            ? tx("This property is available for instant booking via Airbnb at {url}. You can also connect with the Kinghouse WhatsApp concierge for direct assistance.", { url: villa.airbnbUrl })
+            : tx("This property is booked directly through the Kinghouse WhatsApp concierge. Share your dates and group size and we will confirm availability and rates."),
         },
       },
       {
@@ -400,6 +412,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
               location={villa.location}
               area={villa.area}
               nearbySpots={villa.nearbySpots}
+              directBooking={!villa.airbnbUrl}
               locale={locale}
             />
           </div>

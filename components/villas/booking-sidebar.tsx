@@ -143,13 +143,19 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
       {/* Price Header */}
       <div className="flex items-baseline justify-between pb-6 border-b border-[#F0ECE1]">
         <div>
-          <div className="flex items-baseline space-x-1">
-            <span className="font-serif text-3xl font-normal text-[#222222]">
-              {formatPrice(villa.price.idr)}
+          {villa.priceOnRequest ? (
+            <span className="font-serif text-2xl font-normal text-[#222222]">
+              {tc("Contact for price")}
             </span>
-            <span className="text-sm text-[#717171]"> {t("perNight")}</span>
-          </div>
-          {currency !== "IDR" && (
+          ) : (
+            <div className="flex items-baseline space-x-1">
+              <span className="font-serif text-3xl font-normal text-[#222222]">
+                {formatPrice(villa.price.idr)}
+              </span>
+              <span className="text-sm text-[#717171]"> {t("perNight")}</span>
+            </div>
+          )}
+          {!villa.priceOnRequest && currency !== "IDR" && (
             <span className="text-xs text-[#776B4E] block">
               ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
             </span>
@@ -157,12 +163,14 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
         </div>
 
         <div className="text-right">
-          <div className="flex items-center space-x-1 text-xs font-semibold text-[#222222]">
-            <span>★ {villa.rating.toFixed(2)}</span>
-            <span className="text-[#717171] font-normal">({tc("{count} reviews", { count: villa.reviewsCount })})</span>
-          </div>
+          {villa.reviewsCount > 0 && (
+            <div className="flex items-center space-x-1 text-xs font-semibold text-[#222222]">
+              <span>★ {villa.rating.toFixed(2)}</span>
+              <span className="text-[#717171] font-normal">({tc("{count} reviews", { count: villa.reviewsCount })})</span>
+            </div>
+          )}
           <span className="text-xs uppercase tracking-wider text-[#776B4E] font-semibold block">
-            Airbnb Superhost
+            {villa.airbnbUrl ? "Airbnb Superhost" : tc("Managed by Kinghouse")}
           </span>
         </div>
       </div>
@@ -242,7 +250,9 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               }`}
             >
               <p className="font-semibold">{t(availability.verified ? "f.stay.available" : "f.stay.likely")}</p>
-              <p>{t("f.stay.summary", { dates: dateRange, nights: nightsLabel, total: formatPrice(estimatedTotal) })}</p>
+              {!villa.priceOnRequest && (
+                <p>{t("f.stay.summary", { dates: dateRange, nights: nightsLabel, total: formatPrice(estimatedTotal) })}</p>
+              )}
               {/* No live OTA calendar for this check: don't promise the dates */}
               <p>{t(availability.verified ? "f.stay.continue" : "f.stay.unverified")}</p>
             </div>
@@ -341,7 +351,8 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
             <ArrowUpRight className="h-4 w-4 ml-1 text-[#D8B486]" />
           </Button>
 
-          <div className="grid grid-cols-2 gap-2 pt-1">
+          <div className={`grid gap-2 pt-1 ${villa.airbnbUrl ? "grid-cols-2" : "grid-cols-1"}`}>
+            {villa.airbnbUrl && (
             <a
               href={villa.airbnbUrl}
               target="_blank"
@@ -349,7 +360,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               onClick={() => {
                 trackAirbnbClick({
                   propertyName: villa.name,
-                  airbnbUrl: villa.airbnbUrl,
+                  airbnbUrl: villa.airbnbUrl ?? "",
                   nightlyPrice: villa.price.idr,
                   source: "booking_sidebar",
                 })
@@ -359,6 +370,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               <span>Airbnb</span>
               <ArrowUpRight className="h-3 w-3" />
             </a>
+            )}
 
             {villa.agodaUrl ? (
               <a
@@ -402,7 +414,9 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
 
         <p className="mt-3 text-center text-xs text-[#717171]">
-          {tc("Best Price Guarantee • Verified Airbnb Superhost • 24/7 Concierge")}
+          {villa.airbnbUrl
+            ? tc("Best Price Guarantee • Verified Airbnb Superhost • 24/7 Concierge")
+            : tc("Best Price Guarantee • 24/7 Concierge")}
         </p>
 
         {/* Help channel — WhatsApp is a fallback, not the booking path */}
@@ -433,6 +447,11 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
         />
 
       {/* Pricing Breakdown */}
+      {villa.priceOnRequest ? (
+        <p className="mt-6 pt-6 border-t border-[#F0ECE1] text-xs text-[#717171]">
+          {tc("Rates for this villa are quoted on request. Message us on WhatsApp with your dates and group size.")}
+        </p>
+      ) : (
       <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2.5 text-xs text-[#717171]">
         <div className="flex justify-between">
           <span className="underline decoration-dotted">
@@ -440,26 +459,31 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
           </span>
           <span className="text-[#222222] font-medium">{formatPrice(baseTotal)}</span>
         </div>
-        <div className="flex justify-between">
-          <span className="underline decoration-dotted">{tc("Cleaning & Linen Preparation")}</span>
-          <span className="text-[#222222] font-medium">{formatPrice(cleaningFee)}</span>
-        </div>
-        <div className="flex justify-between">
-          <span className="underline decoration-dotted">{tc("Airbnb Service Fee (est.)")}</span>
-          <span className="text-[#222222] font-medium">{formatPrice(serviceFee)}</span>
-        </div>
+        {cleaningFee > 0 && (
+          <div className="flex justify-between">
+            <span className="underline decoration-dotted">{tc("Cleaning & Linen Preparation")}</span>
+            <span className="text-[#222222] font-medium">{formatPrice(cleaningFee)}</span>
+          </div>
+        )}
+        {serviceFee > 0 && (
+          <div className="flex justify-between">
+            <span className="underline decoration-dotted">{tc("Airbnb Service Fee (est.)")}</span>
+            <span className="text-[#222222] font-medium">{formatPrice(serviceFee)}</span>
+          </div>
+        )}
 
         <div className="flex justify-between pt-3 border-t border-[#F0ECE1] text-sm font-semibold text-[#222222]">
           <span>{tc("Estimated Total")} ({currency})</span>
           <span className="text-[#776B4E] font-bold">{formatPrice(estimatedTotal)}</span>
         </div>
       </div>
+      )}
 
       {/* Trust Badges */}
       <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2 text-xs text-[#717171]">
         <div className="flex items-center space-x-2">
           <ShieldCheck className="h-4 w-4 text-[#776B4E]" />
-          <span>{tc("Best Price Guarantee & Verified Airbnb Superhost")}</span>
+          <span>{villa.airbnbUrl ? tc("Best Price Guarantee & Verified Airbnb Superhost") : tc("Best Price Guarantee")}</span>
         </div>
         <div className="flex items-center space-x-2">
           <Sparkles className="h-4 w-4 text-[#B8934C]" />

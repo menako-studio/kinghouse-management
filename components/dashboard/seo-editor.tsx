@@ -320,17 +320,19 @@ export function SeoEditor() {
             <p className="text-xs text-[#717171] leading-relaxed">
               Listing properti dengan foto menarik dan judul deskriptif yang rapi terbukti membantu menaikkan impresi pencarian dan meningkatkan konversi booking hingga 3x lipat.
             </p>
-            <div className="pt-2">
-              <a
-                href={currentVilla.airbnbUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#222222] hover:underline"
-              >
-                <span>Buka Listing di Airbnb</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
+            {currentVilla.airbnbUrl && (
+              <div className="pt-2">
+                <a
+                  href={currentVilla.airbnbUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#222222] hover:underline"
+                >
+                  <span>Buka Listing di Airbnb</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </div>

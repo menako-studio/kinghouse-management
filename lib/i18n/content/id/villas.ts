@@ -72,4 +72,14 @@ export const villas: Record<string, string> = {
   "What should you consider before booking a standalone villa?": "Apa yang perlu diperhatikan sebelum memesan villa?",
   "Check your required guest headcount, parking accessibility, and whether you require event hosting permissions. Our WhatsApp concierge is available 24/7 to assist with date verification and personalized requests.":
     "Pastikan jumlah tamu, ketersediaan parkir, dan apakah Anda perlu izin mengadakan acara. Concierge WhatsApp kami siap 24/7 untuk cek tanggal dan permintaan khusus.",
+
+  // Card tags: Bandung villas
+  Pool: "Kolam Renang",
+  "Breakfast for 7": "Sarapan untuk 7 Orang",
+  "2 Gazebos": "2 Gazebo",
+  "Free BBQ Gear": "Alat BBQ Gratis",
+  Karaoke: "Karaoke",
+  Billiards: "Billiard",
+  "Shared Pool": "Kolam Renang Bersama",
+  "15+ Guests": "15+ Tamu",
 }

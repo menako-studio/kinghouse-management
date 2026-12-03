@@ -96,6 +96,20 @@ const AREA_FAQS: Record<string, Array<{ question: string; answer: string }>> = {
       answer: "Yes. We offer daily to monthly stays for industrial executives at Jababeka, EJIP and MM2100, with premium cleaning standards and a 24-hour WhatsApp concierge.",
     },
   ],
+  bandung: [
+    {
+      question: "What does the Santorini Private Pool villa include?",
+      answer: "The rate is all in at Rp 3,700,000: 3 bedrooms, 3 bathrooms with water heater and shower, breakfast and amenities for 7 guests, mineral water, a pool, 2 gazebos, a kitchen, WiFi, free parking and free BBQ equipment.",
+    },
+    {
+      question: "How many guests can Villa Nature Ciwidey host?",
+      answer: "The villa is set for 15 guests, and more on request, with 2 bedrooms, 4 bathrooms, an open upper-floor sleeping hall, karaoke, a billiard table and a shared pool. Check-in is at 14:00 and check-out at 12:00.",
+    },
+    {
+      question: "How do I book and get rates for the Bandung villas?",
+      answer: "Message the Kinghouse WhatsApp concierge with your dates and group size. We confirm availability and rates directly, and Villa Nature Ciwidey is quoted on request.",
+    },
+  ],
 }
 
 /** /locations/[area] and /id/locations/[area] share this view. */
