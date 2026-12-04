@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { notFound } from "next/navigation"
 import Link from "@/components/ui/localized-link"
 import type { Metadata } from "next"
@@ -147,6 +148,52 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
     "villa": "Private Villa",
   }
 
+  // Rating row: only the items this villa has, with a separator between neighbours (never a dangling one).
+  const metaItems: { key: string; node: ReactNode }[] = [
+    villa.rating > 0
+      ? {
+          key: "rating",
+          node: (
+            <div className="flex items-center space-x-1 font-semibold">
+              <Star className="h-4 w-4 fill-[#222222] text-[#222222]" />
+              <span>{villa.rating.toFixed(2)}</span>
+              <span className="text-[#717171] font-normal">({tx("{count} reviews", { count: villa.reviewsCount })})</span>
+            </div>
+          ),
+        }
+      : {
+          key: "rating",
+          node: (
+            <div className="flex items-center space-x-1 text-[#6F6659]">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span className="text-xs">{tx("New Listing")}</span>
+            </div>
+          ),
+        },
+    ...(villa.superhost
+      ? [
+          {
+            key: "superhost",
+            node: (
+              <div className="flex items-center space-x-1.5 font-medium">
+                <Sparkles className="h-3.5 w-3.5 text-[#6F6659]" />
+                <span>Airbnb Superhost</span>
+              </div>
+            ),
+          },
+        ]
+      : []),
+    {
+      key: "location",
+      node: (
+        <div className="flex items-center space-x-1 text-[#717171]">
+          <MapPin className="h-3.5 w-3.5" />
+          <span>{tx(villa.location)}</span>
+        </div>
+      ),
+    },
+  ]
+
   return (
     <main className="min-h-screen bg-white pb-24">
       {/* GA4 View Item Tracker */}
@@ -191,40 +238,18 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
             </Badge>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-[#222222]">
-            {/* Rating & Reviews */}
-            {villa.rating > 0 && (
-              <div className="flex items-center space-x-1 font-semibold">
-                <Star className="h-4 w-4 fill-[#222222] text-[#222222]" />
-                <span>{villa.rating.toFixed(2)}</span>
-                <span className="text-[#717171] font-normal">({tx("{count} reviews", { count: villa.reviewsCount })})</span>
-              </div>
-            )}
-            {villa.rating === 0 && (
-              <div className="flex items-center space-x-1 text-[#A69C8E]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span className="text-xs">{tx("New Listing")}</span>
-              </div>
-            )}
-
-            <span>&bull;</span>
-
-            {/* Superhost Badge */}
-            {villa.superhost && (
-              <div className="flex items-center space-x-1.5 font-medium">
-                <Sparkles className="h-3.5 w-3.5 text-[#A69C8E]" />
-                <span>Airbnb Superhost</span>
-              </div>
-            )}
-
-            <span>&bull;</span>
-
-            {/* Micro Location */}
-            <div className="flex items-center space-x-1 text-[#717171]">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>{tx(villa.location)}</span>
-            </div>
-          </div>
+          <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#222222]">
+            {metaItems.map((item, index) => (
+              <li key={item.key} className="flex items-center gap-2">
+                {index > 0 && (
+                  <span aria-hidden="true" className="text-[#717171]">
+                    &bull;
+                  </span>
+                )}
+                {item.node}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* 1. Bento-Box Image Gallery (Airbnb style 1 + 4 Grid) */}
