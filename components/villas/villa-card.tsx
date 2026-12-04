@@ -130,7 +130,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
               className="inline-flex items-center space-x-1 min-h-11 text-xs font-semibold px-4 py-1.5 rounded-full bg-[#FAF6EE] text-[#6B4B2A] border border-[#E8DFC8] hover:bg-[#6B4B2A] hover:text-white transition-all cursor-pointer shadow-2xs active:scale-95"
             >
               <Sparkles className="h-3 w-3" />
-              <span>{tc("Book Options")}</span>
+              <span>{tc("Choose where to book")}</span>
               <ArrowUpRight className="h-3 w-3 ml-0.5" />
             </button>
           </div>

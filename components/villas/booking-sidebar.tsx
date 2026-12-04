@@ -396,7 +396,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
 
         <p className="mt-3 text-center text-xs text-[#717171]">
-          {tc("Best Price Guarantee • Verified Airbnb Superhost • 24/7 Concierge")}
+          {tc("Best Price Guarantee • Verified Airbnb Superhost • 24/7 concierge for in-house guests")}
         </p>
 
         {/* Help channel — WhatsApp is a fallback, not the booking path */}

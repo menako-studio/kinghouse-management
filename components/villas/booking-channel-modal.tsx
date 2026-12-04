@@ -200,7 +200,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
               <div className="flex-1">
                 <h4 className="text-xs font-semibold text-[#222222]">Kinghouse Member Perks</h4>
                 <p className="text-xs text-[#717171]">
-                  Priority early check-in / late check-out (subject to availability) & 24/7 butler line.
+                  Priority early check-in / late check-out (subject to availability) & a 24/7 butler line for in-house guests.
                 </p>
               </div>
             </div>

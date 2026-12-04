@@ -67,8 +67,6 @@ export function TrustSocialProof() {
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span className="font-medium text-white">{t("superhostActiveHost")}</span>
                 </div>
-                <span>&bull;</span>
-                <span>Airbnb Host ID: 1470743715397835749</span>
               </div>
             </div>
 

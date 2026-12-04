@@ -1,7 +1,6 @@
 // Villa catalog (/id/villas).
 export const villas: Record<string, string> = {
   "Suitable for Event": "Bisa untuk Acara",
-  "View Multi-Channel Booking Options": "Lihat Pilihan Booking",
   "LARGE PRIVATE VILLAS": "VILLA PRIBADI BESAR",
   "WITH OVER 5 BEDROOMS": "DENGAN LEBIH DARI 5 KAMAR",
   HOME: "BERANDA",

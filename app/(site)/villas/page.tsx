@@ -158,7 +158,7 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
               onClick={() => setIsModalOpen(true)}
               className="text-xs text-[#75694B] hover:text-[#222225] font-semibold flex min-h-11 items-center space-x-1 cursor-pointer transition-colors"
             >
-              <span>{tc("View Multi-Channel Booking Options")}</span>
+              <span>{tc("Choose where to book")}</span>
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>

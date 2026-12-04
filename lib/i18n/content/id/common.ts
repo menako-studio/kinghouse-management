@@ -19,7 +19,7 @@ export const common: Record<string, string> = {
 
   // Cards & listings
   New: "Baru",
-  "Book Options": "Pilihan Booking",
+  "Choose where to book": "Pilih cara booking",
   "{count} Reviews": "{count} Ulasan",
   Bedroom: "Kamar",
   Bathroom: "Kamar Mandi",
@@ -67,7 +67,7 @@ export const common: Record<string, string> = {
   // Villa detail extras
   "View primary photo": "Lihat foto utama",
   "View photo {n}": "Lihat foto {n}",
-  "Best Price Guarantee • Verified Airbnb Superhost • 24/7 Concierge": "Jaminan Harga Terbaik • Airbnb Superhost Terverifikasi • Concierge 24/7",
+  "Best Price Guarantee • Verified Airbnb Superhost • 24/7 concierge for in-house guests": "Jaminan Harga Terbaik • Airbnb Superhost Terverifikasi • Concierge 24/7 untuk tamu yang menginap",
   "Estimated Total": "Perkiraan Total",
   "Cinere Mall": "Cinere Mall",
   "Lotte Mart Depok": "Lotte Mart Depok",
