@@ -69,6 +69,7 @@ for in-house guests". Not changed: the footer line `ftConcierge` and the villa-p
 | "Managed Host 2026" / "Verified Business" partner badges (`partnerBadgeManagedHost`, `partnerBadgeVerifiedBusiness`) | Not changed. Vague: no visitor can check them. Options: link each to something checkable (Airbnb host profile, Google Business profile, company registration number); or remove them. **Recommendation:** link the Airbnb one to the host profile (it already exists), show the Google rating only if you share the profile URL, and drop "Verified Business" unless you can say who verified it. |
 | Visible "Airbnb Host ID: 1470743715397835749" | Removed (the profile link stays). |
 | Hero "★ 4.5 · 10 Reviews" vs villa page "4.90 (68 reviews)" | Not changed. I believe the first is the host profile and the second one listing; please confirm. If so label them "Host rating" and "This stay" (or "Peringkat host" / "Penginapan ini"). Showing 4.5 beside 4.90 unlabelled looks like a contradiction. |
+| Superhost claim vs listing data | Every villa in `lib/data.ts` has `superhost: false`, yet the hero badge, the footer, the booking card ("Airbnb Superhost") and the home trust block say Superhost. The villa-page rating row correctly hides it (item 1.2). Please confirm whether the host account is a Superhost; if only some listings are, set `superhost` per listing and have the booking card read the flag instead of printing the text. |
 
 ## 5. Items I did not do
 
