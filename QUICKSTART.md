@@ -250,6 +250,23 @@ kinghouse-mockup/
 - **Styling broken?** Clear `.next` folder and rebuild
 - **Type errors?** Check `lib/types.ts` for correct types
 
+## ⏱ Performance budget check
+
+`npm run perf:check` runs Lighthouse (mobile profile, 4x CPU, slow 4G) against a running production build: one cold run
+is discarded, then it takes the median of 3 warm runs on `/` and the villa detail page, and exits with code 1 if
+LCP is above 2.5 s or TBT is above 300 ms.
+
+```bash
+npm run build && npm start        # terminal 1 (needs the usual env vars, see below)
+PERF_BASE_URL=http://localhost:3000 npm run perf:check   # terminal 2
+```
+
+- `next build` fetches Google Fonts. If your network blocks `fonts.googleapis.com`, build in a throwaway copy of the
+  repo with the `next/font/google` calls in `components/layout/root-document.tsx` replaced by stubs
+  (`{ variable: "x" }`) and never commit that change.
+- Not part of CI on purpose: CI would need the font workaround above. Ask the owner before adding it.
+- Set `CHROME_PATH` if Lighthouse cannot find Chrome; `PERF_RUNS` changes the number of warm runs.
+
 ## ✅ Checklist for Launch
 
 - [ ] Replace all mock data with real content
