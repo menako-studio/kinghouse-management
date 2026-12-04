@@ -270,7 +270,7 @@ export function HeroSlider() {
             {/* Play / Pause Toggle Button */}
             <button
               onClick={togglePlayPause}
-              className="flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-full border border-white/25 bg-black/40 hover:bg-white/20 text-white backdrop-blur-md transition-all duration-200"
+              className="flex items-center justify-center h-11 w-11 rounded-full border border-white/25 bg-black/40 hover:bg-white/20 text-white backdrop-blur-md transition-all duration-200"
               aria-label={tc(isPlaying ? "Pause background video" : "Play background video")}
               title={tc(isPlaying ? "Pause video" : "Play video")}
             >
@@ -282,10 +282,10 @@ export function HeroSlider() {
             </button>
 
             {/* Scene Selector Pill: Lifestyle vs Architecture */}
-            <div className="inline-flex rounded-full border border-white/20 bg-black/50 p-1 backdrop-blur-md">
+            <div className="inline-flex rounded-full border border-white/20 bg-black/50 p-0.5 backdrop-blur-md">
               <button
                 onClick={() => changeScene("lifestyle")}
-                className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${
+                className={`flex min-h-11 items-center gap-1.5 px-3.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${
                   scene === "lifestyle"
                     ? "bg-[#8F6F2E] text-white shadow-sm font-semibold"
                     : "text-white/90 hover:text-white"
@@ -297,7 +297,7 @@ export function HeroSlider() {
 
               <button
                 onClick={() => changeScene("architecture")}
-                className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${
+                className={`flex min-h-11 items-center gap-1.5 px-3.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${
                   scene === "architecture"
                     ? "bg-[#8F6F2E] text-white shadow-sm font-semibold"
                     : "text-white/90 hover:text-white"
