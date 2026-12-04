@@ -160,7 +160,7 @@ export function HeroSlider() {
   }, [videoSrc])
 
   return (
-    <section className="relative h-[660px] sm:h-[84vh] md:h-screen w-full overflow-hidden bg-black select-none">
+    <section className="relative w-full overflow-hidden bg-black select-none">
       {/* 1. Optimized hero image (LCP element) — always server-rendered */}
       <div
         className={`absolute inset-0 z-0 transition-opacity duration-1000 ${
@@ -209,7 +209,9 @@ export function HeroSlider() {
       <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,_transparent_35%,_rgba(0,0,0,0.55)_100%)] pointer-events-none" />
 
       {/* 4. Luxury Content Container */}
-      <div className="relative z-20 mx-auto flex h-full min-h-[660px] sm:min-h-screen max-w-7xl flex-col justify-between px-5 pt-20 pb-8 sm:px-10 sm:pt-28 sm:pb-12 lg:px-12 lg:pt-32 lg:pb-12">
+      <div // svh keeps the hero inside the visible viewport on phones (the URL bar no longer pushes it off-screen);
+        // the content sets the height, so a tall headline grows the hero instead of being clipped.
+        className="relative z-20 mx-auto flex min-h-[max(34rem,100svh)] max-w-7xl flex-col justify-between px-5 pt-20 pb-8 sm:min-h-[84svh] sm:px-10 sm:pt-28 sm:pb-16 md:min-h-[100svh] lg:px-12 lg:pt-32 lg:pb-20">
         {/* Single trust signal: verified Superhost */}
         <div>
           <a
@@ -227,28 +229,28 @@ export function HeroSlider() {
         </div>
 
         {/* Center Main Headline & Dual Conversion Call-to-Action */}
-        <div className="my-auto max-w-4xl space-y-5 pt-6 sm:space-y-7">
-          <h1 className="font-serif text-[2.6rem] font-normal leading-[1.05] tracking-tight text-white drop-shadow-md sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+        <div className="my-auto max-w-4xl space-y-4 pt-4 sm:space-y-7 sm:pt-6">
+          <h1 className="font-serif text-[2.15rem] font-normal leading-[1.08] tracking-tight text-white drop-shadow-md sm:text-6xl md:text-7xl lg:text-[5.25rem]">
             {t("curatedVillasTitle")} <br />
             <span className="italic font-light text-[#EFEBE4]">{t("managedToPerfection")}</span>
           </h1>
 
-          <p className="max-w-xl text-lg leading-relaxed text-white/90 drop-shadow sm:text-xl">
+          <p className="max-w-xl text-base leading-relaxed text-white/90 drop-shadow sm:text-xl">
             {t("heroDescription")}
           </p>
 
           {/* Two clear paths: guest or property owner */}
-          <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4 sm:pt-2">
+          <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center sm:gap-4 sm:pt-2">
             <Link
               href="/villas"
-              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-8 text-base font-semibold text-[#19191B] shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition-colors hover:bg-[#FAF8F5]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full sm:min-h-14 bg-white px-8 text-base font-semibold text-[#19191B] shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition-colors hover:bg-[#FAF8F5]"
             >
               <Compass className="h-5 w-5 text-[#8C7F5F]" aria-hidden="true" />
               {t("exploreVillasB2C")}
             </Link>
             <Link
               href="/owner-services"
-              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/40 bg-black/35 px-8 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/15"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full sm:min-h-14 border border-white/40 bg-black/35 px-8 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/15"
             >
               <Building2 className="h-5 w-5 text-[#DFC58E]" aria-hidden="true" />
               {t("partnerWithUsB2B")}
@@ -309,7 +311,7 @@ export function HeroSlider() {
           </div>
 
           {/* Right: Featured Villa Information & Link */}
-          <div className="flex items-center justify-between w-full md:w-auto gap-4">
+          <div className="hidden w-full items-center justify-between gap-4 sm:flex md:w-auto">
             <div className="flex flex-col text-left md:text-right">
               <Link
                 href="/locations/jagakarsa/villas/versatile-house-jagakarsa"
