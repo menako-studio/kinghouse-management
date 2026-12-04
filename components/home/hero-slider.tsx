@@ -14,6 +14,7 @@ import {
   Film,
 } from "lucide-react"
 import { useLocalization } from "@/lib/context/localization-context"
+import { CURATED_VILLAS } from "@/lib/data"
 
 type SceneMode = "lifestyle" | "architecture"
 
@@ -46,6 +47,10 @@ const SCENE_DATA: Record<SceneMode, VideoSource> = {
     description: "500m² private botanical grounds, double-height living halls, and uncompromised privacy in South Jakarta.",
   },
 }
+
+// The featured villa behind the hero image: its name and URL come from the listing data so they cannot drift.
+const FEATURED_VILLA = CURATED_VILLAS.find((v) => v.slug === "versatile-house-jagakarsa") ?? CURATED_VILLAS[0]
+const FEATURED_VILLA_HREF = `/locations/${FEATURED_VILLA.areaSlug}/villas/${FEATURED_VILLA.slug}`
 
 const POSTER_IMAGE = "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.webp"
 const MOBILE_QUERY = "(max-width: 767px)"
@@ -314,10 +319,10 @@ export function HeroSlider() {
           <div className="hidden w-full items-center justify-between gap-4 sm:flex md:w-auto">
             <div className="flex flex-col text-left md:text-right">
               <Link
-                href="/locations/jagakarsa/villas/versatile-house-jagakarsa"
+                href={FEATURED_VILLA_HREF}
                 className="group flex items-center gap-1.5 font-serif text-sm text-white hover:text-[#DFC58E] transition-colors"
               >
-                <span>Versatile House With Garden</span>
+                <span>{FEATURED_VILLA.name}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-70 group-hover:opacity-100 transition-opacity" />
               </Link>
               <span className="text-xs sm:text-xs text-white/70 uppercase tracking-wider font-light">

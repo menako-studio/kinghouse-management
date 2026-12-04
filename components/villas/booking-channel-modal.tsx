@@ -34,7 +34,7 @@ interface BookingChannelModalProps {
 type AirportTransferOption = "none" | "pickup" | "dropoff" | "roundtrip"
 
 export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelModalProps) {
-  const { formatPrice } = useLocalization()
+  const { formatPrice, t } = useLocalization()
   const [selectedTransfer, setSelectedTransfer] = useState<AirportTransferOption>("none")
 
   // Lock body scroll when modal is open
@@ -147,7 +147,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
               <span className="text-sm font-bold text-[#222222]">
                 {formatPrice(villa.price.idr)}
               </span>
-              <span className="text-xs text-[#717171] block">/ malam</span>
+              <span className="text-xs text-[#717171] block">{t("perNight")}</span>
             </div>
           </div>
 

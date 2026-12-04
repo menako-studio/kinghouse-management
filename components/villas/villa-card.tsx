@@ -110,7 +110,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
               <span className="text-xs text-[#717171]"> {t("perNight")}</span>
               {currency !== "IDR" && (
                 <span className="block text-xs text-[#8C7F5F]">
-                  ≈ {formatPrice(villa.price.idr, "IDR")} / malam
+                  ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
                 </span>
               )}
             </div>
