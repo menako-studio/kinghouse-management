@@ -925,7 +925,12 @@ export default function EventsPage() {
           )}
 
           {/* Pricing Table Matrix */}
-          <div className="overflow-x-auto rounded-2xl border border-[#E8E4DC] bg-white">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label={`${t("weekdayRateHeader")} / ${t("weekendRateHeader")}`}
+            className="overflow-x-auto rounded-2xl border border-[#E8E4DC] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75694B]"
+          >
             <table className="w-full text-left text-xs">
               <thead className="bg-[#FAF8F5] text-[#222225] font-serif uppercase tracking-wider text-xs border-b border-[#E8E4DC]">
                 <tr>
@@ -1127,7 +1132,12 @@ export default function EventsPage() {
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-[#E8E4DC] bg-white">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label={t("roomConfigurationHeader")}
+              className="overflow-x-auto rounded-2xl border border-[#E8E4DC] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75694B]"
+            >
               <table className="w-full text-left text-xs">
                 <thead className="bg-[#FAF8F5] text-[#222225] font-serif uppercase tracking-wider text-xs border-b border-[#E8E4DC]">
                   <tr>

@@ -91,7 +91,7 @@ export default function ThanksPage() {
                 onClick={() =>
                   trackWhatsAppClick({ source: "thank_you_page", funnel: FUNNEL_OF[lead.target], context: payload.leadId })
                 }
-                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-base font-bold text-white shadow-md transition-opacity hover:opacity-90"
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-base font-bold text-[#0B2E18] shadow-md transition-opacity hover:opacity-90"
               >
                 <MessageCircle className="h-5 w-5 fill-white" /> {t("f.thanks.sendWhatsapp")}
               </a>

@@ -110,7 +110,7 @@ export default function ContactPage() {
                     <span className="h-2 w-2 rounded-full bg-[#FF385C]" />
                     <span className="font-semibold text-[#222222]">{tc("Official Airbnb Superhost Profile")}</span>
                   </div>
-                  <span className="text-xs text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  <span className="text-xs text-emerald-800 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                     {tc("Verified")}
                   </span>
                 </div>

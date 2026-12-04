@@ -287,7 +287,7 @@ export function HeroSlider() {
                 onClick={() => changeScene("lifestyle")}
                 className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${
                   scene === "lifestyle"
-                    ? "bg-[#B8934C] text-white shadow-sm font-semibold"
+                    ? "bg-[#8F6F2E] text-white shadow-sm font-semibold"
                     : "text-white/90 hover:text-white"
                 }`}
               >
@@ -299,7 +299,7 @@ export function HeroSlider() {
                 onClick={() => changeScene("architecture")}
                 className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${
                   scene === "architecture"
-                    ? "bg-[#B8934C] text-white shadow-sm font-semibold"
+                    ? "bg-[#8F6F2E] text-white shadow-sm font-semibold"
                     : "text-white/90 hover:text-white"
                 }`}
               >

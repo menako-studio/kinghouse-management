@@ -23,7 +23,8 @@ export function FloatingWhatsApp() {
   const whatsappUrl = buildWhatsAppUrl(target, message)
 
   return (
-    <div
+    <aside
+      aria-label={t("waChooserTitle")}
       className="fixed bottom-6 right-6 z-50 flex items-center flex-col sm:flex-row-reverse gap-3 select-none print:hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -81,6 +82,6 @@ export function FloatingWhatsApp() {
           </button>
         </div>
       )}
-    </div>
+    </aside>
   )
 }
