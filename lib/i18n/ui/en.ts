@@ -30,11 +30,11 @@ export const en: Record<string, string> = {
   partnerBadgeComingSoon: "Coming Soon",
 
   // Hero Section
-  curatedVillasTitle: "Curated Villas,",
-  managedToPerfection: "Managed to Perfection.",
-  heroDescription: "Private villas and apartments in Greater Jakarta — plus hands-off Airbnb management for property owners.",
-  exploreVillasB2C: "Find a Stay",
-  partnerWithUsB2B: "I Own a Property",
+  curatedVillasTitle: "Private villas in Jakarta,",
+  managedToPerfection: "ready to book.",
+  heroDescription: "Villas and apartments across Greater Jakarta. Own a property? We run it for you on Airbnb.",
+  exploreVillasB2C: "Find a stay",
+  partnerWithUsB2B: "Manage my property",
   lifestyle: "Lifestyle",
   architecture: "Architecture",
   scrollToDiscover: "Scroll to Discover",

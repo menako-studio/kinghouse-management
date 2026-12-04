@@ -23,7 +23,7 @@ export const id: FunnelDictionary = {
   "f.field.email": "Email",
 
   "f.gate.eyebrow": "Mulai di sini",
-  "f.gate.title": "Apa yang Anda cari?",
+  "f.gate.title": "Menginap, adakan acara, atau percayakan properti Anda pada kami",
   "f.gate.ownerBadge": "Saya pemilik properti",
   "f.gate.ownerTitle": "Housekeeping, co-hosting, atau full management",
   "f.gate.ownerText": "Ceritakan properti Anda — kami balas dalam 1 jam kerja.",

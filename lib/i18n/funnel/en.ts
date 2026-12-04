@@ -27,7 +27,7 @@ export const en = {
 
   // Homepage entry
   "f.gate.eyebrow": "Start here",
-  "f.gate.title": "What are you looking for?",
+  "f.gate.title": "Stay, host an event, or let us manage your property",
   "f.gate.ownerBadge": "I own a property",
   "f.gate.ownerTitle": "Housekeeping, co-hosting or full management",
   "f.gate.ownerText": "Tell us about your property — we reply within 1 business hour.",

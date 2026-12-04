@@ -35,8 +35,7 @@ export function FunnelEntryGate() {
     <section id="mulai" aria-labelledby="funnel-gate-heading" className="bg-[#FAF7F1] py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mb-10 max-w-2xl">
-          <span className="text-sm font-semibold uppercase tracking-[0.15em] text-[#75694B]">{t("f.gate.eyebrow")}</span>
-          <h2 id="funnel-gate-heading" className="mt-1 font-serif text-3xl text-[#222222] sm:text-4xl">
+          <h2 id="funnel-gate-heading" className="font-serif text-3xl text-[#222222] sm:text-4xl">
             {t("f.gate.title")}
           </h2>
         </div>

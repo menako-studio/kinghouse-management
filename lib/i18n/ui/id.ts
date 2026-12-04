@@ -28,11 +28,11 @@ export const id: Record<string, string> = {
   partnerBadgeComingSoon: "Segera Hadir",
 
   // Hero Section
-  curatedVillasTitle: "Villa Terkurasi,",
-  managedToPerfection: "Dikelola dengan Sempurna.",
-  heroDescription: "Villa & apartemen privat di Jabodetabek — plus jasa kelola Airbnb tanpa repot untuk pemilik properti.",
-  exploreVillasB2C: "Cari Penginapan",
-  partnerWithUsB2B: "Saya Pemilik Properti",
+  curatedVillasTitle: "Villa privat di Jakarta,",
+  managedToPerfection: "siap dipesan.",
+  heroDescription: "Villa dan apartemen di Jabodetabek. Punya properti? Kami kelola di Airbnb untuk Anda.",
+  exploreVillasB2C: "Cari penginapan",
+  partnerWithUsB2B: "Kelola properti saya",
   lifestyle: "Gaya Hidup",
   architecture: "Arsitektur",
   scrollToDiscover: "Gulir untuk Menjelajah",
