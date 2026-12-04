@@ -136,7 +136,12 @@ describe("Live OTA calendar for availability", () => {
     "END:VCALENDAR",
   ].join("\r\n")
 
-  afterEach(() => vi.unstubAllGlobals())
+  // The fixture dates are in November 2026; pin "today" before them so the suggested alternatives are stable.
+  beforeEach(() => vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-01T00:00:00Z") }))
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
 
   it("reads booked ranges from the villa's iCal feed", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(ics, { status: 200 })))
