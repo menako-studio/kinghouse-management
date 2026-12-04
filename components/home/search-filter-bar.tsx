@@ -79,7 +79,7 @@ export function SearchFilterBar() {
                 className="bg-transparent text-sm text-[#222222]"
                 aria-label={tc("Check-in Date")}
               />
-              <span className="text-[#A69C8E]">&rarr;</span>
+              <span className="text-[#6F6659]">&rarr;</span>
               <DatePicker
                 hideIcon
                 value={checkOut}

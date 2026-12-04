@@ -83,7 +83,7 @@ export default function FaqPage() {
                       {tc(item.question)}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 text-[#8C7F5F] shrink-0 transition-transform duration-200 ${
+                      className={`h-4 w-4 text-[#75694B] shrink-0 transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -114,7 +114,7 @@ export default function FaqPage() {
               <button
                 type="button"
                 onClick={() => openChooser({ source: "contact_page", context: "faq" })}
-                className="inline-flex items-center space-x-2 rounded-full bg-white text-[#8C7F5F] px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#FAF8F5] transition-all shadow-sm"
+                className="inline-flex items-center space-x-2 rounded-full bg-white text-[#75694B] px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#FAF8F5] transition-all shadow-sm"
               >
                 <MessageCircle className="h-4 w-4 text-[#25D366]" />
                 <span>{tc("Chat on WhatsApp")}</span>

@@ -303,7 +303,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
             {/* In-House Hospitality Commitment Badge */}
             <div className="rounded-2xl border border-[#EBEBEB] bg-[#FAFAFA] p-6 flex items-start space-x-4">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#222222] text-white">
-                <ShieldCheck className="h-5 w-5 text-[#A69C8E]" />
+                <ShieldCheck className="h-5 w-5 text-[#6F6659]" />
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-semibold text-[#222222]">{tx("Kinghouse Superhost Standard")}</h4>

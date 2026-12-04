@@ -21,7 +21,7 @@ export function Field({ label, htmlFor, required, hint, className, children }: F
   const text = (
     <>
       {label}
-      {required && <span className="text-[#8C7F5F]"> *</span>}
+      {required && <span className="text-[#75694B]"> *</span>}
     </>
   )
   const labelClass = "block text-sm font-semibold text-[#222222]"

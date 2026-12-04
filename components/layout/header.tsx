@@ -140,14 +140,14 @@ export function Header() {
               onMouseEnter={() => setPropertiesMenuOpen(true)}
               className={`flex items-center space-x-1 text-xs font-medium uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap transition-colors py-2 cursor-pointer ${
                 propertiesMenuOpen || pathname.startsWith("/villas") || pathname.startsWith("/locations")
-                  ? "text-[#8C7F5F] font-semibold"
+                  ? "text-[#75694B] font-semibold"
                   : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
               }`}
             >
               <span>{t("ourProperties")}</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  propertiesMenuOpen ? "rotate-180 text-[#8C7F5F]" : "text-[#888888]"
+                  propertiesMenuOpen ? "rotate-180 text-[#75694B]" : "text-[#888888]"
                 }`}
               />
             </button>
@@ -156,7 +156,7 @@ export function Header() {
           <Link
             href={localizeHref("/villas")}
             className={`text-xs font-medium uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap transition-colors py-2 ${
-              pathname === "/offers" ? "text-[#8C7F5F] font-semibold" : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
+              pathname === "/offers" ? "text-[#75694B] font-semibold" : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
             }`}
           >
             {t("monthlyOffers")}
@@ -165,7 +165,7 @@ export function Header() {
           <Link
             href={localizeHref("/events")}
             className={`text-xs font-medium uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap transition-colors py-2 ${
-              pathname === "/events" ? "text-[#8C7F5F] font-semibold" : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
+              pathname === "/events" ? "text-[#75694B] font-semibold" : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
             }`}
           >
             {t("events")}
@@ -175,7 +175,7 @@ export function Header() {
           <Link
             href={localizeHref("/owner-services")}
             className={`text-xs font-medium uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap transition-colors py-2 ${
-              pathname === "/owner-services" ? "text-[#8C7F5F] font-semibold" : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
+              pathname === "/owner-services" ? "text-[#75694B] font-semibold" : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
             }`}
           >
             {t("navOwnerServices")}
@@ -184,7 +184,7 @@ export function Header() {
           {/* ENQUIRE underlined (Exact Nakula styling) */}
           <Link
             href={localizeHref("/contact")}
-            className="text-xs font-semibold uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap text-[#8C7F5F] underline underline-offset-6 decoration-1 hover:text-[#776B4E] transition-colors py-2"
+            className="text-xs font-semibold uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap text-[#75694B] underline underline-offset-6 decoration-1 hover:text-[#776B4E] transition-colors py-2"
           >
             {t("enquire")}
           </Link>
@@ -210,14 +210,14 @@ export function Header() {
               <span className="font-semibold text-xs">{currentCurrencyConfig.short}</span>
               <ChevronDown
                 className={`h-3 w-3 text-[#5C5347] transition-transform duration-200 ${
-                  currencyDropdownOpen ? "rotate-180 text-[#8C7F5F]" : ""
+                  currencyDropdownOpen ? "rotate-180 text-[#75694B]" : ""
                 }`}
               />
             </button>
 
             {currencyDropdownOpen && (
               <div className="absolute right-0 mt-2 w-48 rounded-lg bg-white py-1.5 shadow-2xl border border-[#E8E4DC] ring-1 ring-black/5 z-50">
-                <div className="px-3 py-1 text-xs uppercase font-semibold text-[#8C7F5F] tracking-wider border-b border-[#F0ECE1]">
+                <div className="px-3 py-1 text-xs uppercase font-semibold text-[#75694B] tracking-wider border-b border-[#F0ECE1]">
                   Select Currency
                 </div>
                 <div className="max-h-64 overflow-y-auto py-1">
@@ -231,17 +231,17 @@ export function Header() {
                       }}
                       className={`w-full flex items-center justify-between px-3.5 py-2 text-left text-xs transition-colors ${
                         currency === curr.code
-                          ? "bg-[#FAF8F3] text-[#8C7F5F] font-semibold"
+                          ? "bg-[#FAF8F3] text-[#75694B] font-semibold"
                           : "text-[#444444] hover:bg-[#F7F5F0] hover:text-[#222222]"
                       }`}
                     >
                       <div className="flex items-center space-x-2">
-                        <span className="w-6 font-semibold text-center text-[#8C7F5F]">
+                        <span className="w-6 font-semibold text-center text-[#75694B]">
                           {curr.symbol}
                         </span>
                         <span>{curr.label}</span>
                       </div>
-                      {currency === curr.code && <Check className="h-3.5 w-3.5 text-[#8C7F5F]" />}
+                      {currency === curr.code && <Check className="h-3.5 w-3.5 text-[#75694B]" />}
                     </button>
                   ))}
                 </div>
@@ -264,14 +264,14 @@ export function Header() {
               <span className="font-semibold text-xs">{currentLanguageConfig.code}</span>
               <ChevronDown
                 className={`h-3 w-3 text-[#5C5347] transition-transform duration-200 ${
-                  languageDropdownOpen ? "rotate-180 text-[#8C7F5F]" : ""
+                  languageDropdownOpen ? "rotate-180 text-[#75694B]" : ""
                 }`}
               />
             </button>
 
             {languageDropdownOpen && (
               <div className="absolute right-0 mt-2 w-52 rounded-lg bg-white py-1.5 shadow-2xl border border-[#E8E4DC] ring-1 ring-black/5 z-50">
-                <div className="px-3 py-1 text-xs uppercase font-semibold text-[#8C7F5F] tracking-wider border-b border-[#F0ECE1]">
+                <div className="px-3 py-1 text-xs uppercase font-semibold text-[#75694B] tracking-wider border-b border-[#F0ECE1]">
                   Select Language
                 </div>
                 <div className="max-h-72 overflow-y-auto py-1">
@@ -285,17 +285,17 @@ export function Header() {
                       }}
                       className={`w-full flex items-center justify-between px-3.5 py-2 text-left text-xs transition-colors ${
                         language === lang.code
-                          ? "bg-[#FAF8F3] text-[#8C7F5F] font-semibold"
+                          ? "bg-[#FAF8F3] text-[#75694B] font-semibold"
                           : "text-[#444444] hover:bg-[#F7F5F0] hover:text-[#222222]"
                       }`}
                     >
                       <div className="flex items-center space-x-2.5">
-                        <span className="w-9 font-mono text-xs font-semibold text-[#8C7F5F]">
+                        <span className="w-9 font-mono text-xs font-semibold text-[#75694B]">
                           {lang.code}
                         </span>
                         <span>{lang.nativeName}</span>
                       </div>
-                      {language === lang.code && <Check className="h-3.5 w-3.5 text-[#8C7F5F]" />}
+                      {language === lang.code && <Check className="h-3.5 w-3.5 text-[#75694B]" />}
                     </button>
                   ))}
                 </div>
@@ -452,7 +452,7 @@ export function Header() {
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
                   aria-label="Select Currency"
-                  className="rounded border border-[#E8E4DC] bg-[#FAF8F3] px-2.5 py-1 text-xs font-semibold text-[#8C7F5F]"
+                  className="rounded border border-[#E8E4DC] bg-[#FAF8F3] px-2.5 py-1 text-xs font-semibold text-[#75694B]"
                 >
                   {SUPPORTED_CURRENCIES.map((curr) => (
                     <option key={curr.code} value={curr.code}>
@@ -468,7 +468,7 @@ export function Header() {
                   value={language}
                   onChange={(e) => setLanguage(e.target.value as LanguageCode)}
                   aria-label="Select Language"
-                  className="rounded border border-[#E8E4DC] bg-[#FAF8F3] px-2.5 py-1 text-xs font-semibold text-[#8C7F5F]"
+                  className="rounded border border-[#E8E4DC] bg-[#FAF8F3] px-2.5 py-1 text-xs font-semibold text-[#75694B]"
                 >
                   {SUPPORTED_LANGUAGES.map((lang) => (
                     <option key={lang.code} value={lang.code}>
@@ -504,7 +504,7 @@ export function Header() {
               </Link>
               <Link
                 href={localizeHref("/contact")}
-                className="font-serif text-xl text-[#8C7F5F] py-1 border-b border-[#F5F3EF]"
+                className="font-serif text-xl text-[#75694B] py-1 border-b border-[#F5F3EF]"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t("enquire")}
@@ -522,7 +522,7 @@ export function Header() {
               </Link>
               <Link
                 href={localizeHref("/contact")}
-                className="w-full flex items-center justify-center rounded-lg border border-[#8C7F5F] py-3 text-xs font-semibold uppercase tracking-wider text-[#8C7F5F] hover:bg-[#FAF8F3] transition-colors"
+                className="w-full flex items-center justify-center rounded-lg border border-[#8C7F5F] py-3 text-xs font-semibold uppercase tracking-wider text-[#75694B] hover:bg-[#FAF8F3] transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t("enquire")}

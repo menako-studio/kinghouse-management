@@ -242,21 +242,21 @@ function NakulaEventCard({ event }: { event: VillaEvent }) {
         {/* Specs Row with Seating, Standing, Area */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#6B6862] pt-0.5">
           <span className="flex items-center space-x-1.5">
-            <Users className="h-3.5 w-3.5 text-[#8C7F5F]" />
+            <Users className="h-3.5 w-3.5 text-[#75694B]" />
             <span>{seatingPax} {tc("Seating")}</span>
           </span>
           <span className="flex items-center space-x-1.5">
-            <Users className="h-3.5 w-3.5 text-[#8C7F5F]" />
+            <Users className="h-3.5 w-3.5 text-[#75694B]" />
             <span>{standingPax} {tc("Standing")}</span>
           </span>
           <span className="flex items-center space-x-1.5">
-            <Maximize2 className="h-3.5 w-3.5 text-[#8C7F5F]" />
+            <Maximize2 className="h-3.5 w-3.5 text-[#75694B]" />
             <span>{areaSqm} {tc("m² Garden")}</span>
           </span>
         </div>
 
         {/* Suitable for Event / Features Flag */}
-        <div className="flex items-center space-x-1.5 text-xs font-semibold text-[#8C7F5F]">
+        <div className="flex items-center space-x-1.5 text-xs font-semibold text-[#75694B]">
           <Sparkles className="h-3.5 w-3.5" />
           <span>{tc("Suitable for Private Event & Ceremonies")}</span>
         </div>
@@ -406,7 +406,7 @@ export default function EventsPage() {
               {tc("HOME")}
             </Link>
             <span>/</span>
-            <span className="text-[#8C7F5F] font-semibold">{tc("EVENTS & VENUES")}</span>
+            <span className="text-[#75694B] font-semibold">{tc("EVENTS & VENUES")}</span>
           </nav>
           <p className="text-xs sm:text-sm text-[#6B6862] max-w-3xl mx-auto font-light leading-relaxed">
             {tc("At Kinghouse, we've curated a collection of private villa venues across Greater Jakarta — each one a beautiful, intimate setting where your celebration can unfold with total privacy, zero vendor markup, and dedicated staff.")}
@@ -427,7 +427,7 @@ export default function EventsPage() {
             className="w-full py-3 px-4 rounded-xl border border-[#E8E4DC] bg-[#FAF8F5] flex items-center justify-between text-xs font-semibold text-[#222225] shadow-xs cursor-pointer"
           >
             <div className="flex items-center space-x-2">
-              <SlidersHorizontal className="h-4 w-4 text-[#8C7F5F]" />
+              <SlidersHorizontal className="h-4 w-4 text-[#75694B]" />
               <span>{tc(showMobileFilters ? "Hide Filter Options" : "Show Filter Options")}</span>
             </div>
             {isFilterActive && (
@@ -476,7 +476,7 @@ export default function EventsPage() {
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleEventType(item.id)}
-                        className="h-4 w-4 rounded border-[#D5CFC3] text-[#8C7F5F] focus:ring-0 focus:ring-offset-0 accent-[#8C7F5F]"
+                        className="h-4 w-4 rounded border-[#D5CFC3] text-[#75694B] focus:ring-0 focus:ring-offset-0 accent-[#8C7F5F]"
                       />
                       <span>{tc(item.label)}</span>
                     </label>
@@ -656,7 +656,7 @@ export default function EventsPage() {
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#8C7F5F]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#75694B]">
                 <Camera className="h-3.5 w-3.5" />
                 <span>{tc("REAL OCCASIONS & VENUE INSPIRATION")}</span>
               </div>
@@ -743,7 +743,7 @@ export default function EventsPage() {
                   <p className="text-xs text-[#6B6862] leading-relaxed line-clamp-2">
                     {tc(photo.caption)}
                   </p>
-                  <div className="flex items-center justify-between pt-1 text-xs font-semibold text-[#8C7F5F]">
+                  <div className="flex items-center justify-between pt-1 text-xs font-semibold text-[#75694B]">
                     <span>{tc("View Setup Details")}</span>
                     <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
@@ -755,7 +755,7 @@ export default function EventsPage() {
           {/* Quick Value Props Banner matching Nakula Standard */}
           <div className="mt-12 rounded-2xl border border-[#E8E4DC] bg-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xs">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-left">
-              <div className="h-12 w-12 rounded-full bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center shrink-0 text-[#8C7F5F]">
+              <div className="h-12 w-12 rounded-full bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center shrink-0 text-[#75694B]">
                 <Sparkles className="h-6 w-6" />
               </div>
               <div className="space-y-1">
@@ -816,14 +816,14 @@ export default function EventsPage() {
             <div className="p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F0ECE1] pb-3">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#8C7F5F]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#75694B]">
                     {tc(lightboxPhoto.categoryLabel)} &bull; {tc(lightboxPhoto.area)}
                   </span>
                   <h3 className="font-serif text-xl sm:text-2xl text-[#222225] font-normal">
                     {tc(lightboxPhoto.title)}
                   </h3>
                 </div>
-                <span className="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF8F5] text-[#8C7F5F] border border-[#E8E4DC] self-start sm:self-auto">
+                <span className="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF8F5] text-[#75694B] border border-[#E8E4DC] self-start sm:self-auto">
                   {tc(lightboxPhoto.capacity)}
                 </span>
               </div>
@@ -855,7 +855,7 @@ export default function EventsPage() {
       <section id="pricelist" className="mx-auto max-w-7xl px-6 lg:px-12 pt-16 pb-12 border-t border-[#E8E4DC]">
         <div className="rounded-3xl border border-[#E8E4DC] bg-[#FAF8F5] p-6 sm:p-10 shadow-xs">
           <div className="max-w-3xl mb-8">
-            <span className="text-xs uppercase tracking-widest font-bold text-[#8C7F5F]">
+            <span className="text-xs uppercase tracking-widest font-bold text-[#75694B]">
               {tc("OFFICIAL PRICE MATRIX 2026")}
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#222225] mt-1 font-normal">
@@ -892,7 +892,7 @@ export default function EventsPage() {
               <p className="text-xs sm:text-sm text-[#222225] max-w-xl">
                 {tc(currentPricelistTier.description)}
                 {currentPricelistTier.overnightStayMax && (
-                  <strong className="block text-[#8C7F5F] mt-1">
+                  <strong className="block text-[#75694B] mt-1">
                     * Includes overnight stay for up to {currentPricelistTier.overnightStayMax} guests in 5–6 bedrooms.
                   </strong>
                 )}
@@ -946,7 +946,7 @@ export default function EventsPage() {
                     <tr key={tier.name} className="hover:bg-[#FAF8F5] transition-colors">
                       <td className="px-5 py-4 font-semibold text-[#222225]">{tc(tier.name)}</td>
                       <td className="px-5 py-4 text-[#6B6862]">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FAF8F5] text-[#8C7F5F] border border-[#E8E4DC]">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FAF8F5] text-[#75694B] border border-[#E8E4DC]">
                           {tier.pax} Pax
                         </span>
                       </td>
@@ -1116,7 +1116,7 @@ export default function EventsPage() {
         <section className="mx-auto max-w-7xl px-6 lg:px-12 pb-20">
           <div className="rounded-3xl border border-[#E8E4DC] bg-[#FAF8F5] p-6 sm:p-10 shadow-xs">
             <div className="max-w-3xl mb-8">
-              <span className="text-xs uppercase tracking-widest font-bold text-[#8C7F5F]">
+              <span className="text-xs uppercase tracking-widest font-bold text-[#75694B]">
                 {t("overnightStayHeader")}
               </span>
               <h2 className="font-serif text-3xl text-[#222225] mt-1 font-normal">
@@ -1153,7 +1153,7 @@ export default function EventsPage() {
                       <td className="px-5 py-4 text-[#6B6862]">
                         {formatPrice(stay.peakSeasonPriceIdr)}
                       </td>
-                      <td className="px-5 py-4 text-[#8C7F5F]">
+                      <td className="px-5 py-4 text-[#75694B]">
                         {formatPrice(stay.extraGuestPriceIdr)}{tc("/pax")}
                       </td>
                     </tr>
@@ -1170,7 +1170,7 @@ export default function EventsPage() {
                 href={`${whatsappBase("EVENT")}?text=${encodeURIComponent("Hello Kinghouse! I would like to inquire about room stay configurations at Versatile House Jagakarsa.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-1 text-[#8C7F5F] hover:text-[#222225] font-semibold"
+                className="inline-flex items-center space-x-1 text-[#75694B] hover:text-[#222225] font-semibold"
               >
                 <span>{tc("Inquire Custom Stay via WhatsApp")}</span>
                 <ChevronRight className="h-3.5 w-3.5" />

@@ -55,7 +55,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
                   <span>{villa.rating.toFixed(2)}</span>
                 </>
               ) : (
-                <span className="text-xs text-[#8C7F5F]">{tc("New")}</span>
+                <span className="text-xs text-[#75694B]">{tc("New")}</span>
               )}
             </div>
           </div>
@@ -86,17 +86,17 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
           {/* Spec Icons */}
           <div className="flex items-center space-x-3 text-xs text-[#717171] pt-0.5">
             <span className="flex items-center space-x-1">
-              <Users className="h-3.5 w-3.5 text-[#8C7F5F]" />
+              <Users className="h-3.5 w-3.5 text-[#75694B]" />
               <span>{villa.capacity.guests} {t("guests")}</span>
             </span>
             <span>&bull;</span>
             <span className="flex items-center space-x-1">
-              <Bed className="h-3.5 w-3.5 text-[#8C7F5F]" />
+              <Bed className="h-3.5 w-3.5 text-[#75694B]" />
               <span>{villa.capacity.bedrooms} {t("bedrooms")}</span>
             </span>
             <span>&bull;</span>
             <span className="flex items-center space-x-1">
-              <Bath className="h-3.5 w-3.5 text-[#8C7F5F]" />
+              <Bath className="h-3.5 w-3.5 text-[#75694B]" />
               <span>{villa.capacity.bathrooms} {t("baths")}</span>
             </span>
           </div>
@@ -109,7 +109,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
               </span>
               <span className="text-xs text-[#717171]"> {t("perNight")}</span>
               {currency !== "IDR" && (
-                <span className="block text-xs text-[#8C7F5F]">
+                <span className="block text-xs text-[#75694B]">
                   ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
                 </span>
               )}

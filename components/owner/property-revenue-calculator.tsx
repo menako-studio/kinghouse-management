@@ -482,7 +482,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                     <span className="text-sm sm:text-base font-semibold text-white block">
                       {formatPrice(calculations.kinghouseGrossAnnual)}
                     </span>
-                    <span className="text-xs text-white/40 line-through">
+                    <span className="text-xs text-white/70 line-through">
                       {formatPrice(calculations.selfGrossAnnual)} ({isId ? "Mandiri" : "Self"})
                     </span>
                   </div>

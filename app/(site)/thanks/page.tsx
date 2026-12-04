@@ -12,7 +12,7 @@ import { CURATED_VILLAS } from "@/lib/data"
 
 const FUNNEL_OF: Record<LeadTarget, FunnelName> = { OWNER: "owner", EVENT: "event", STAY: "stay" }
 
-const linkClass = "inline-flex items-center gap-1.5 text-base font-semibold text-[#8C7F5F] hover:underline"
+const linkClass = "inline-flex items-center gap-1.5 text-base font-semibold text-[#75694B] hover:underline"
 
 /** Next step per funnel: price list for events, the property for stays, the income simulator for owners. */
 function NextStep({ payload }: { payload: ThanksPayload }) {

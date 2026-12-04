@@ -250,7 +250,7 @@ export function HeroSlider() {
               href="/villas"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full sm:min-h-14 bg-white px-8 text-base font-semibold text-[#19191B] shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition-colors hover:bg-[#FAF8F5]"
             >
-              <Compass className="h-5 w-5 text-[#8C7F5F]" aria-hidden="true" />
+              <Compass className="h-5 w-5 text-[#75694B]" aria-hidden="true" />
               {t("exploreVillasB2C")}
             </Link>
             <Link
