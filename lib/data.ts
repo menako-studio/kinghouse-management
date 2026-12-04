@@ -80,8 +80,9 @@ export const CURATED_VILLAS: Villa[] = [
       beds: 9,
       bathrooms: 3,
     },
+    // Same WebP as the home hero (not the .jpg) so the browser and the image optimizer cache one source file.
     heroImage:
-      "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg",
+      "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.webp",
     gallery: [
       {
         url: "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg",
