@@ -15,4 +15,6 @@ export const metadata = idPageMetadata({
   ],
 })
 
-export default HomePage
+export default function IndonesianHomePage() {
+  return <HomePage locale="id" />
+}
