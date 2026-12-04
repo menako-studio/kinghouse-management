@@ -45,7 +45,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
           {/* Top Badges */}
           <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between pointer-events-none">
             {villa.guestFavorite ? (
-              <Badge variant="superhost" className="text-xs font-medium tracking-tight bg-[#8C7F5F] text-white">
+              <Badge variant="superhost" className="text-xs font-medium tracking-tight bg-[#776B4E] text-white">
                 {t("guestFavorite")}
               </Badge>
             ) : (
@@ -81,7 +81,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
             <div>
               <Link
                 href={`/locations/${villa.areaSlug}/villas/${villa.slug}`}
-                className="text-base font-semibold tracking-tight text-[#222222] hover:text-[#8C7F5F] line-clamp-1 transition-colors"
+                className="py-2.5 -my-2.5 text-base font-semibold tracking-tight text-[#222222] hover:text-[#75694B] line-clamp-1 transition-colors"
               >
                 {villa.name}
               </Link>
@@ -127,7 +127,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
                 setHasOpenedModal(true)
                 setIsModalOpen(true)
               }}
-              className="inline-flex items-center space-x-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#FAF6EE] text-[#6B4B2A] border border-[#E8DFC8] hover:bg-[#6B4B2A] hover:text-white transition-all cursor-pointer shadow-2xs active:scale-95"
+              className="inline-flex items-center space-x-1 min-h-11 text-xs font-semibold px-4 py-1.5 rounded-full bg-[#FAF6EE] text-[#6B4B2A] border border-[#E8DFC8] hover:bg-[#6B4B2A] hover:text-white transition-all cursor-pointer shadow-2xs active:scale-95"
             >
               <Sparkles className="h-3 w-3" />
               <span>{tc("Book Options")}</span>

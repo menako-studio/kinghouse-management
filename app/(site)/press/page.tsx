@@ -105,7 +105,7 @@ export default function PressPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#press-releases"
-              className="inline-flex items-center space-x-2 rounded-full bg-[#8C7F5F] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#776B4E] transition-all"
+              className="inline-flex items-center space-x-2 rounded-full bg-[#776B4E] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#665B41] transition-all"
             >
               <span>View Releases</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -207,7 +207,7 @@ export default function PressPage() {
       {/* 4. Brand Assets & Media Kit */}
       <section id="media-kit" className="border-t border-[#E8E4DC] bg-white py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="rounded-3xl bg-[#8C7F5F] text-white p-8 sm:p-12 lg:p-16">
+          <div className="rounded-3xl bg-[#776B4E] text-white p-8 sm:p-12 lg:p-16">
             <div className="max-w-3xl">
               <div className="inline-flex items-center space-x-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-wider mb-4">
                 <Award className="h-3.5 w-3.5" />

@@ -46,7 +46,7 @@ export default function ManagementInquiryPage() {
                   href="https://www.airbnb.com/users/profile/1470743715397835749?previous_page_name=PdpHomeMarketplace"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1.5 rounded-full bg-[#DFC58E]/20 hover:bg-[#DFC58E]/30 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#DFC58E] border border-[#DFC58E]/50 transition-all"
+                  className="inline-flex min-h-11 items-center space-x-1.5 rounded-full bg-[#DFC58E]/20 hover:bg-[#DFC58E]/30 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#DFC58E] border border-[#DFC58E]/50 transition-all"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{tc("Official Airbnb Superhost ↗")}</span>
@@ -87,7 +87,7 @@ export default function ManagementInquiryPage() {
             {/* Quick WhatsApp fast-track badge */}
             <div className="w-full lg:w-auto shrink-0 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 text-center max-w-sm">
               <Sparkles className="h-6 w-6 text-[#DFC58E] mx-auto mb-2" />
-              <h3 className="font-serif text-lg text-white font-normal">{tc("Need an Instant Feasibility Audit?")}</h3>
+              <h2 className="font-serif text-lg text-white font-normal">{tc("Need an Instant Feasibility Audit?")}</h2>
               <p className="text-xs text-[#E0DACB] font-light mt-1 mb-4">
                 {tc("Send property photos and location to our WhatsApp for a 24-hour yield estimate.")}
               </p>

@@ -370,7 +370,7 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
                   key={idx}
                   className="p-6 rounded-xl bg-[#FAF7F1] border border-[#E8E4DC] hover:border-[#8C7F5F] hover:shadow-subtle transition-all duration-300 space-y-3"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#8C7F5F] text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#776B4E] text-white">
                     <Icon className="h-5 w-5 text-[#FAF7F1]" />
                   </div>
                   <h3 className="font-serif text-lg text-[#231F1A] font-semibold">
@@ -420,7 +420,7 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
                   href="https://www.kinghousecleaning.id/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 px-5 py-3 rounded-full bg-[#8C7F5F] hover:bg-[#776B4E] text-white text-xs font-semibold transition-colors shadow-xs"
+                  className="inline-flex items-center space-x-2 px-5 py-3 rounded-full bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold transition-colors shadow-xs"
                 >
                   <span>{content.heritageBtn}</span>
                   <ArrowRight className="h-3.5 w-3.5" />

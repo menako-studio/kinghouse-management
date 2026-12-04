@@ -50,9 +50,9 @@ export default function FaqPage() {
                     setActiveCategory(cat.id)
                     setOpenItem(`${cat.id}-0`)
                   }}
-                  className={`flex items-center space-x-2 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
+                  className={`flex items-center space-x-2 min-h-11 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
                     isActive
-                      ? "bg-[#8C7F5F] text-white shadow-md scale-102"
+                      ? "bg-[#776B4E] text-white shadow-md scale-102"
                       : "bg-white text-[#666666] border border-[#E8E4DC] hover:border-[#8C7F5F] hover:text-[#222222]"
                   }`}
                 >
@@ -100,7 +100,7 @@ export default function FaqPage() {
           </div>
 
           {/* Still Have Questions CTA */}
-          <div className="mt-14 rounded-3xl bg-[#8C7F5F] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg">
+          <div className="mt-14 rounded-3xl bg-[#776B4E] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg">
             <div className="space-y-2 text-center sm:text-left">
               <h3 className="font-serif text-2xl uppercase tracking-wider font-normal">
                 {tc("Have a specific question?")}

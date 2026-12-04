@@ -106,7 +106,7 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
 
           {/* Villa Name */}
           <Link href={`/locations/${villa.areaSlug}/villas/${villa.slug}`}>
-            <h2 className="font-serif text-xl sm:text-2xl text-[#222225] font-normal leading-snug group-hover:text-[#8C7F5F] transition-colors line-clamp-1">
+            <h2 className="font-serif text-xl sm:text-2xl text-[#222225] font-normal leading-snug group-hover:text-[#75694B] transition-colors line-clamp-1 py-2.5 -my-2.5">
               {villa.name}
             </h2>
           </Link>
@@ -156,7 +156,7 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="text-xs text-[#75694B] hover:text-[#222225] font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
+              className="text-xs text-[#75694B] hover:text-[#222225] font-semibold flex min-h-11 items-center space-x-1 cursor-pointer transition-colors"
             >
               <span>{tc("View Multi-Channel Booking Options")}</span>
               <ChevronRight className="h-3.5 w-3.5" />
@@ -335,11 +335,11 @@ function VillasCatalogContent() {
       <section className="border-b border-[#E8E4DC] bg-[#FAF8F5] py-6 text-center">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-2.5">
           <nav className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs uppercase tracking-widest text-[#6B6862]">
-            <Link href="/" className="hover:text-[#222225] transition-colors">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-[#222225] transition-colors">
               {tc("HOME")}
             </Link>
             <span>/</span>
-            <Link href="/villas" className="text-[#75694B] font-semibold">
+            <Link href="/villas" className="inline-flex min-h-11 items-center text-[#75694B] font-semibold">
               {tc("PROPERTIES")}
             </Link>
             <span>/</span>
@@ -367,7 +367,7 @@ function VillasCatalogContent() {
               <span>{tc(showMobileFilters ? "Hide Filter Options" : "Show Filter Options")}</span>
             </div>
             {isFilterActive && (
-              <span className="bg-[#8C7F5F] text-white px-2 py-0.5 rounded-full text-xs">
+              <span className="bg-[#776B4E] text-white px-2 py-0.5 rounded-full text-xs">
                 {tc("Active Filters")}
               </span>
             )}
@@ -507,7 +507,7 @@ function VillasCatalogContent() {
               <button
                 type="button"
                 onClick={() => setShowMobileFilters(false)}
-                className="w-full py-2.5 px-3 bg-[#8C7F5F] hover:bg-[#776B4E] text-white text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer shadow-xs"
+                className="w-full py-2.5 px-3 bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer shadow-xs"
               >
                 {t("applyButton")}
               </button>
@@ -537,7 +537,7 @@ function VillasCatalogContent() {
                     placeholder={t("propertyNamePlaceholder")}
                     value={gridSearchQuery}
                     onChange={(e) => setGridSearchQuery(e.target.value)}
-                    className="w-36 sm:w-44 pl-3 pr-7 py-1.5 text-xs font-medium uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] placeholder-[#6B6862] focus:outline-none focus:border-[#8C7F5F]"
+                    className="min-h-11 w-36 sm:w-44 pl-3 pr-7 py-1.5 text-xs font-medium uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] placeholder-[#6B6862] focus:outline-none focus:border-[#8C7F5F]"
                   />
                   <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-[#6B6862]" />
                 </div>
@@ -571,7 +571,7 @@ function VillasCatalogContent() {
                 <p className="font-serif text-2xl text-[#222225]">{t("noVillasFoundMessage")}</p>
                 <button
                   onClick={handleClear}
-                  className="px-5 py-2 bg-[#8C7F5F] text-white text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#776B4E] transition-colors cursor-pointer"
+                  className="px-5 py-2 bg-[#776B4E] text-white text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#665B41] transition-colors cursor-pointer"
                 >
                   {t("resetFiltersButton")}
                 </button>
@@ -583,7 +583,7 @@ function VillasCatalogContent() {
               <button
                 type="button"
                 onClick={handleClear}
-                className="inline-flex items-center px-8 py-3 bg-[#8C7F5F] hover:bg-[#776B4E] text-white text-xs font-bold uppercase tracking-widest rounded-md transition-colors shadow-sm cursor-pointer"
+                className="inline-flex items-center px-8 py-3 bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-bold uppercase tracking-widest rounded-md transition-colors shadow-sm cursor-pointer"
               >
                 {tc("VIEW ALL PROPERTIES")}
               </button>
@@ -610,7 +610,7 @@ function VillasCatalogContent() {
               <div className="pt-2">
                 <Link
                   href="/about"
-                  className="text-xs uppercase font-bold tracking-widest text-[#222225] border-b border-[#222225] pb-0.5 hover:text-[#8C7F5F] hover:border-[#8C7F5F] transition-colors"
+                  className="inline-flex min-h-11 items-center text-xs uppercase font-bold tracking-widest text-[#222225] border-b border-[#222225] pb-0.5 hover:text-[#8C7F5F] hover:border-[#8C7F5F] transition-colors"
                 >
                   {tc("READ MORE")}
                 </Link>
@@ -728,7 +728,7 @@ function VillasCatalogContent() {
             <h3 className="font-serif text-2xl sm:text-3xl text-[#222225] uppercase tracking-wide font-normal">
               {tc("WHY STAY IN STANDALONE VILLAS 5BR PLUS?")}
             </h3>
-            <div className="w-12 h-0.5 bg-[#8C7F5F] mx-auto" />
+            <div className="w-12 h-0.5 bg-[#776B4E] mx-auto" />
           </div>
 
           <div className="divide-y divide-[#E8E4DC] border-y border-[#E8E4DC]">

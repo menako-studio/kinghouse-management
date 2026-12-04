@@ -80,7 +80,7 @@ export function BentoGallery({ images, propertyName }: BentoGalleryProps) {
         {/* "View all photos" button overlay */}
         <button
           onClick={() => openLightbox(0)}
-          className="absolute bottom-4 right-4 z-10 flex items-center space-x-2 rounded-lg border border-[#222222] bg-white/95 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#222222] shadow-md backdrop-blur-sm transition-all hover:bg-white hover:scale-105 active:scale-95"
+          className="absolute bottom-4 right-4 z-10 flex min-h-11 items-center space-x-2 rounded-lg border border-[#222222] bg-white/95 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#222222] shadow-md backdrop-blur-sm transition-all hover:bg-white hover:scale-105 active:scale-95"
         >
           <Grid className="h-3.5 w-3.5" />
           <span>{tc("Show all {count} photos", { count: images.length })}</span>

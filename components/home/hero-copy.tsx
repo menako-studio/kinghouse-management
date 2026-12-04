@@ -15,7 +15,7 @@ export function HeroCopy() {
           href="https://www.airbnb.com/users/profile/1470743715397835749"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DFC58E]/50 bg-black/45 px-4 text-sm font-semibold text-[#DFC58E] backdrop-blur-md transition-colors hover:bg-black/70"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#DFC58E]/50 bg-black/45 px-4 text-sm font-semibold text-[#DFC58E] backdrop-blur-md transition-colors hover:bg-black/70"
         >
           <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
           {tc("Official Airbnb Superhost")}

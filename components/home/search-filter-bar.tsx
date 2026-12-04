@@ -46,7 +46,7 @@ export function SearchFilterBar() {
               aria-label={tc("Filter by destination in Greater Jakarta")}
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
-              className="w-full bg-transparent text-xs sm:text-sm font-normal text-[#717171] focus:outline-none focus:text-[#222222] cursor-pointer"
+              className="-my-3 w-full bg-transparent py-3 text-xs sm:text-sm font-normal text-[#717171] focus:outline-none focus:text-[#222222] cursor-pointer"
             >
               <option value="">{t("allGreaterJakarta")}</option>
               <option value="jagakarsa">{tc("Jagakarsa (South Jakarta)")}</option>
@@ -76,7 +76,7 @@ export function SearchFilterBar() {
                   setCheckIn(e.target.value)
                   if (checkOut && e.target.value >= checkOut) setCheckOut("")
                 }}
-                className="bg-transparent text-sm text-[#222222]"
+                className="-my-3 bg-transparent py-3 text-sm text-[#222222]"
                 aria-label={tc("Check-in Date")}
               />
               <span className="text-[#6F6659]">&rarr;</span>
@@ -86,7 +86,7 @@ export function SearchFilterBar() {
                 min={checkIn || todayIso()}
                 placeholder="Check-out"
                 onChange={(e) => setCheckOut(e.target.value)}
-                className="bg-transparent text-sm text-[#222222]"
+                className="-my-3 bg-transparent py-3 text-sm text-[#222222]"
                 aria-label={tc("Check-out Date")}
               />
             </div>
@@ -107,7 +107,7 @@ export function SearchFilterBar() {
               aria-label={tc("Filter by number of guests")}
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
-              className="w-full bg-transparent text-xs sm:text-sm font-normal text-[#717171] focus:outline-none focus:text-[#222222] cursor-pointer"
+              className="-my-3 w-full bg-transparent py-3 text-xs sm:text-sm font-normal text-[#717171] focus:outline-none focus:text-[#222222] cursor-pointer"
             >
               <option value="1">{tc("1 Guest")}</option>
               <option value="2">{tc("2 Guests")}</option>

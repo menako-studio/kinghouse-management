@@ -71,7 +71,7 @@ export function OwnerServiceCards() {
                 {SERVICE_PAGES[s.id] && (
                   <Link
                     href={SERVICE_PAGES[s.id]!}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#75694B] hover:underline"
+                    className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#75694B] hover:underline"
                   >
                     {t("f.svc.learnMore")} <ArrowRight className="h-4 w-4" />
                   </Link>

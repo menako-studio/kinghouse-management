@@ -329,7 +329,7 @@ export function Header() {
       {/* Mega Menu Dropdown for "OUR PROPERTIES" (Exact Nakula Khaki Theme) */}
       {propertiesMenuOpen && (
         <div
-          className="w-full bg-[#8C7F5F] text-white shadow-2xl border-t border-[#7A6E50] animate-kh-fade"
+          className="w-full bg-[#776B4E] text-white shadow-2xl border-t border-[#7A6E50] animate-kh-fade"
           onMouseLeave={() => setPropertiesMenuOpen(false)}
         >
           <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12">
@@ -515,7 +515,7 @@ export function Header() {
             <div className="pt-4 space-y-2.5">
               <Link
                 href={localizeHref("/villas")}
-                className="w-full flex items-center justify-center rounded-lg bg-[#8C7F5F] py-3 text-xs font-semibold uppercase tracking-wider text-white"
+                className="w-full flex items-center justify-center rounded-lg bg-[#776B4E] py-3 text-xs font-semibold uppercase tracking-wider text-white"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t("exploreProperties")}

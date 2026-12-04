@@ -220,9 +220,9 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
       <div className="mx-auto max-w-7xl px-6 lg:px-12 pt-6">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center space-x-2 text-xs text-[#717171] mb-6">
-          <Link href="/" className="hover:text-[#222222] transition-colors">{tx("Home")}</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-[#222222] transition-colors">{tx("Home")}</Link>
           <ChevronRight className="h-3 w-3" />
-          <Link href="/villas" className="hover:text-[#222222] transition-colors">{tx("Properties")}</Link>
+          <Link href="/villas" className="inline-flex min-h-11 items-center hover:text-[#222222] transition-colors">{tx("Properties")}</Link>
           <ChevronRight className="h-3 w-3" />
           <span className="text-[#222222] font-medium">{villa.name}</span>
         </nav>
@@ -267,7 +267,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                 <h2 className="font-serif text-2xl text-[#222222]">
                   {tx(PROPERTY_TYPE_LABELS[villa.propertyType] ?? "Property")} — {tx("Managed by Kinghouse")}
                 </h2>
-                <div className="flex items-center space-x-4 text-xs sm:text-sm text-[#717171]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#717171]">
                   <span>{villa.capacity.guests} {tx("Guests")}</span>
                   <span>&bull;</span>
                   <span>{villa.capacity.bedrooms} {tx("Bedrooms")}</span>
@@ -371,7 +371,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                       href={`${whatsappBase("EVENT")}?text=Halo%20Kinghouse!%20Saya%20tertarik%20untuk%20menanyakan%20event%20/%20wedding%20di%20Versatile%20House%20Jagakarsa.`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center p-2.5 rounded-xl bg-[#25D366] text-white hover:bg-[#20ba59] transition-colors"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#25D366] text-white hover:bg-[#20ba59] transition-colors"
                       title={tx("Wedding consultation via WhatsApp")}
                     >
                       <MessageCircle className="h-4 w-4" />
@@ -396,7 +396,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                   </div>
                   <Link
                     href={`/stay/${villa.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#806428] hover:text-[#75694B] transition-colors self-start sm:self-auto"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#806428] hover:text-[#75694B] transition-colors self-start sm:self-auto"
                   >
                     <span>{tx("Open the Digital Stay Guide")}</span>
                     <ChevronRight className="h-3.5 w-3.5" />

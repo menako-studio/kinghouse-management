@@ -276,7 +276,7 @@ export function Select({
         onClick={() => (open ? closeMenu() : openMenu())}
         onKeyDown={onKeyDown}
         className={cn(
-          "relative flex w-full items-center justify-between gap-2 text-left cursor-pointer",
+          "relative flex min-h-11 w-full items-center justify-between gap-2 text-left cursor-pointer",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7F5F]/40",
           "disabled:cursor-not-allowed disabled:opacity-60",
           className,

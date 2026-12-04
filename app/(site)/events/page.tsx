@@ -225,7 +225,7 @@ function NakulaEventCard({ event }: { event: VillaEvent }) {
                 value: startingPriceIdr,
               })
             }}
-            className="inline-flex items-center space-x-1 px-3 py-1 bg-[#8C7F5F] hover:bg-[#776B4E] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors shadow-2xs shrink-0 cursor-pointer"
+            className="inline-flex min-h-11 items-center space-x-1 px-3 py-1 bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors shadow-2xs shrink-0 cursor-pointer"
           >
             <Download className="h-2.5 w-2.5" />
             <span>{tc("DOWNLOAD BROCHURE")}</span>
@@ -234,7 +234,7 @@ function NakulaEventCard({ event }: { event: VillaEvent }) {
 
         {/* Venue / Event Title */}
         <Link href={`/events/${event.slug}`}>
-          <h2 className="font-serif text-xl sm:text-2xl text-[#222225] font-normal leading-snug group-hover:text-[#8C7F5F] transition-colors line-clamp-1">
+          <h2 className="font-serif text-xl sm:text-2xl text-[#222225] font-normal leading-snug group-hover:text-[#75694B] transition-colors line-clamp-1 py-2.5 -my-2.5">
             {tc(event.title)}
           </h2>
         </Link>
@@ -402,7 +402,7 @@ export default function EventsPage() {
       <section className="border-b border-[#E8E4DC] bg-[#FAF8F5] py-6 text-center">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-2.5">
           <nav className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs uppercase tracking-widest text-[#6B6862]">
-            <Link href="/" className="hover:text-[#222225] transition-colors">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-[#222225] transition-colors">
               {tc("HOME")}
             </Link>
             <span>/</span>
@@ -431,7 +431,7 @@ export default function EventsPage() {
               <span>{tc(showMobileFilters ? "Hide Filter Options" : "Show Filter Options")}</span>
             </div>
             {isFilterActive && (
-              <span className="bg-[#8C7F5F] text-white px-2 py-0.5 rounded-full text-xs">
+              <span className="bg-[#776B4E] text-white px-2 py-0.5 rounded-full text-xs">
                 {tc("Active Filters")}
               </span>
             )}
@@ -573,7 +573,7 @@ export default function EventsPage() {
               <button
                 type="button"
                 onClick={() => setShowMobileFilters(false)}
-                className="w-full py-2.5 px-3 bg-[#8C7F5F] hover:bg-[#776B4E] text-white text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer shadow-xs"
+                className="w-full py-2.5 px-3 bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer shadow-xs"
               >
                 {tc("APPLY")}
               </button>
@@ -603,7 +603,7 @@ export default function EventsPage() {
                     placeholder={tc("PROPERTY NAME")}
                     value={gridSearchQuery}
                     onChange={(e) => setGridSearchQuery(e.target.value)}
-                    className="w-36 sm:w-44 pl-3 pr-7 py-1.5 text-xs font-medium uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] placeholder-[#6B6862] focus:outline-none focus:border-[#8C7F5F]"
+                    className="min-h-11 w-36 sm:w-44 pl-3 pr-7 py-1.5 text-xs font-medium uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] placeholder-[#6B6862] focus:outline-none focus:border-[#8C7F5F]"
                   />
                   <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-[#6B6862]" />
                 </div>
@@ -640,7 +640,7 @@ export default function EventsPage() {
                 </p>
                 <button
                   onClick={handleClear}
-                  className="px-5 py-2 bg-[#8C7F5F] text-white text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#776B4E] transition-colors cursor-pointer"
+                  className="px-5 py-2 bg-[#776B4E] text-white text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#665B41] transition-colors cursor-pointer"
                 >
                   {tc("Clear All Filters")}
                 </button>
@@ -682,9 +682,9 @@ export default function EventsPage() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveGalleryFilter(tab.id)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all cursor-pointer ${
+                    className={`min-h-11 px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all cursor-pointer ${
                       isActive
-                        ? "bg-[#8C7F5F] text-white shadow-xs"
+                        ? "bg-[#776B4E] text-white shadow-xs"
                         : "bg-white text-[#6B6862] hover:text-[#222225] hover:bg-[#F3EFE6] border border-[#E8E4DC]"
                     }`}
                   >
@@ -772,7 +772,7 @@ export default function EventsPage() {
               href={`${whatsappBase("EVENT")}?text=${encodeURIComponent("Hello Kinghouse Concierge! I am interested in viewing more wedding & event venue photos and checking date availability.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full bg-[#8C7F5F] hover:bg-[#776B4E] text-white text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors shadow-sm cursor-pointer shrink-0"
+              className="px-6 py-3 rounded-full bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors shadow-sm cursor-pointer shrink-0"
             >
               {tc("Request Venue Tour")}
             </a>
@@ -840,7 +840,7 @@ export default function EventsPage() {
                   href={`${whatsappBase("EVENT")}?text=${encodeURIComponent(`Hello Kinghouse! I saw the "${lightboxPhoto.title}" setup in your events gallery and would like to inquire about date availability and package rates.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-xl bg-[#8C7F5F] hover:bg-[#776B4E] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-xl bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>{tc("Inquire This Setup on WhatsApp")}</span>
@@ -874,7 +874,7 @@ export default function EventsPage() {
                 <button
                   key={tab.category}
                   onClick={() => setActivePriceTab(tab.category)}
-                  className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`min-h-11 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                     isActive
                       ? "bg-[#222225] text-white shadow-sm"
                       : "bg-white text-[#6B6862] hover:bg-[#F3EFE6] hover:text-[#222225] border border-[#E8E4DC]"
@@ -902,7 +902,7 @@ export default function EventsPage() {
               <div className="inline-flex rounded-xl bg-white p-1 border border-[#E8E4DC] self-start md:self-auto">
                 <button
                   onClick={() => setActiveRateType("weekday")}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  className={`min-h-11 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     activeRateType === "weekday"
                       ? "bg-[#222225] text-white shadow-xs"
                       : "text-[#6B6862] hover:text-[#222225]"
@@ -912,7 +912,7 @@ export default function EventsPage() {
                 </button>
                 <button
                   onClick={() => setActiveRateType("weekend")}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  className={`min-h-11 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     activeRateType === "weekend"
                       ? "bg-[#222225] text-white shadow-xs"
                       : "text-[#6B6862] hover:text-[#222225]"
@@ -967,7 +967,7 @@ export default function EventsPage() {
                           href={`${whatsappBase("EVENT")}?text=${message}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-md bg-[#8C7F5F] hover:bg-[#776B4E] text-white text-xs font-semibold transition-colors"
+                          className="inline-flex min-h-11 items-center space-x-1 px-3 py-1.5 rounded-md bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold transition-colors"
                         >
                           <MessageCircle className="h-3 w-3 text-white" />
                           <span>{t("reserveButton")}</span>
@@ -1014,7 +1014,7 @@ export default function EventsPage() {
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
               <div className="flex items-center space-x-2.5 text-[#DFC58E]">
                 <UtensilsCrossed className="h-5 w-5" />
-                <h4 className="font-semibold text-sm text-white">{tc("0% Vendor Corkage")}</h4>
+                <h3 className="font-semibold text-sm text-white">{tc("0% Vendor Corkage")}</h3>
               </div>
               <p className="text-xs text-white/70 leading-relaxed font-light">
                 {tc("Bring your preferred international wedding planner, private chef, local or western caterer, wine collection, and photographer with zero corkage fees or vendor penalties.")}
@@ -1024,7 +1024,7 @@ export default function EventsPage() {
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
               <div className="flex items-center space-x-2.5 text-[#DFC58E]">
                 <Plane className="h-5 w-5" />
-                <h4 className="font-semibold text-sm text-white">{tc("Airport & Hotel Proximity")}</h4>
+                <h3 className="font-semibold text-sm text-white">{tc("Airport & Hotel Proximity")}</h3>
               </div>
               <p className="text-xs text-white/70 leading-relaxed font-light">
                 {tc("Convenient 35–45 min direct highway connection from Soekarno-Hatta (CGK) via Desari toll. 4-star and 5-star partner hotels on TB Simatupang are just 10 mins away for overflow guests.")}
@@ -1034,7 +1034,7 @@ export default function EventsPage() {
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
               <div className="flex items-center space-x-2.5 text-[#DFC58E]">
                 <CloudSun className="h-5 w-5" />
-                <h4 className="font-semibold text-sm text-white">{tc("100% Weather Backup Plan")}</h4>
+                <h3 className="font-semibold text-sm text-white">{tc("100% Weather Backup Plan")}</h3>
               </div>
               <p className="text-xs text-white/70 leading-relaxed font-light">
                 {tc("Sudden tropical rain? Seamlessly transition from the 500m² lawn to our Grand Living Hall with 5-meter ceilings and sheltered garden terrace, comfortably seating up to 50 guests.")}
@@ -1044,7 +1044,7 @@ export default function EventsPage() {
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
               <div className="flex items-center space-x-2.5 text-[#DFC58E]">
                 <ShieldCheck className="h-5 w-5" />
-                <h4 className="font-semibold text-sm text-white">{tc("Any Ceremony Style Welcomed")}</h4>
+                <h3 className="font-semibold text-sm text-white">{tc("Any Ceremony Style Welcomed")}</h3>
               </div>
               <p className="text-xs text-white/70 leading-relaxed font-light">
                 {tc("From intimate Christian or secular vow exchanges to traditional Akad Nikah, tea ceremonies, or vow renewals, our private residence offers complete peace and sacred privacy.")}
@@ -1054,7 +1054,7 @@ export default function EventsPage() {
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
               <div className="flex items-center space-x-2.5 text-[#DFC58E]">
                 <Users className="h-5 w-5" />
-                <h4 className="font-semibold text-sm text-white">{tc("15 Pax Family Accommodation")}</h4>
+                <h3 className="font-semibold text-sm text-white">{tc("15 Pax Family Accommodation")}</h3>
               </div>
               <p className="text-xs text-white/70 leading-relaxed font-light">
                 {tc("The full 5-bedroom residence is exclusively yours. Close family members can stay together overnight with private pool access, hotel-grade linens, and daily housekeeping.")}
@@ -1064,7 +1064,7 @@ export default function EventsPage() {
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
               <div className="flex items-center space-x-2.5 text-[#DFC58E]">
                 <Globe className="h-5 w-5" />
-                <h4 className="font-semibold text-sm text-white">{tc("Multi-Currency & Virtual Tours")}</h4>
+                <h3 className="font-semibold text-sm text-white">{tc("Multi-Currency & Virtual Tours")}</h3>
               </div>
               <p className="text-xs text-white/70 leading-relaxed font-light">
                 {tc("Transparent quotes and contracts in USD, EUR, AUD, SGD, or IDR. We offer live WhatsApp or FaceTime video walkthroughs for overseas couples before signing.")}
@@ -1180,7 +1180,7 @@ export default function EventsPage() {
                 href={`${whatsappBase("EVENT")}?text=${encodeURIComponent("Hello Kinghouse! I would like to inquire about room stay configurations at Versatile House Jagakarsa.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center space-x-1 text-[#75694B] hover:text-[#222225] font-semibold"
+                className="inline-flex min-h-11 items-center space-x-1 text-[#75694B] hover:text-[#222225] font-semibold"
               >
                 <span>{tc("Inquire Custom Stay via WhatsApp")}</span>
                 <ChevronRight className="h-3.5 w-3.5" />

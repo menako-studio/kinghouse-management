@@ -159,7 +159,7 @@ export default function ContactPage() {
                     <a
                       href="mailto:info@kinghousemanagement.com"
                       onClick={() => trackEmailClick({ source: "contact_page", email: "info@kinghousemanagement.com" })}
-                      className="font-medium hover:underline"
+                      className="inline-flex min-h-11 items-center font-medium hover:underline"
                     >
                       info@kinghousemanagement.com
                     </a>
@@ -175,7 +175,7 @@ export default function ContactPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackWhatsAppClick({ source: "contact_page", funnel: "owner", context: "owner_desk" })}
-                      className="font-medium hover:underline"
+                      className="inline-flex min-h-11 items-center font-medium hover:underline"
                     >
                       +62 821-2393-3218
                     </a>
@@ -199,7 +199,7 @@ export default function ContactPage() {
                         href="https://maps.google.com/?q=18+Office+Park+Building+Jl.+TB+Simatupang+Kav.+18+Jakarta+Selatan+12520"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:underline inline-flex items-center space-x-1"
+                        className="hover:underline inline-flex min-h-11 items-center space-x-1"
                       >
                         <span>{tc("Open in Google Maps")}</span>
                         <ArrowUpRight className="h-3 w-3" />

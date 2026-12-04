@@ -149,7 +149,7 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
             ))}
           </dl>
           <p className="text-sm text-[#5C5347]">{t("f.rules.fullRules")}</p>
-          <a href="#pricelist" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#75694B] hover:underline">
+          <a href="#pricelist" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#75694B] hover:underline">
             {t("f.rules.priceList")} <ArrowRight className="h-4 w-4" />
           </a>
         </aside>
@@ -317,7 +317,7 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
               type="submit"
               size="lg"
               disabled={isSubmitting}
-              className="h-14 w-full bg-[#8C7F5F] text-base font-semibold text-white shadow-md hover:bg-[#776B4E]"
+              className="h-14 w-full bg-[#776B4E] text-base font-semibold text-white shadow-md hover:bg-[#665B41]"
             >
               {isSubmitting ? (
                 t("f.sending")

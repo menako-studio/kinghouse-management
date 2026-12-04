@@ -169,14 +169,14 @@ export function TrustSocialProof() {
               <div className="flex items-center space-x-2">
                 <button
                   onClick={prevTestimonial}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#EBEBEB] text-[#222222] hover:bg-[#FAFAFA] transition-colors"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#EBEBEB] text-[#222222] hover:bg-[#FAFAFA] transition-colors"
                   aria-label={tc("Previous review")}
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button
                   onClick={nextTestimonial}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#EBEBEB] text-[#222222] hover:bg-[#FAFAFA] transition-colors"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#EBEBEB] text-[#222222] hover:bg-[#FAFAFA] transition-colors"
                   aria-label={tc("Next review")}
                 >
                   <ChevronRight className="h-4 w-4" />

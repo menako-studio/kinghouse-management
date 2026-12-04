@@ -236,7 +236,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
                     }`}
                   >
                     {opt.badge && (
-                      <span className="absolute top-2 right-2 text-xs font-bold bg-[#8C7F5F] text-white px-1.5 py-0.5 rounded-sm">
+                      <span className="absolute top-2 right-2 text-xs font-bold bg-[#776B4E] text-white px-1.5 py-0.5 rounded-sm">
                         {opt.badge}
                       </span>
                     )}
@@ -304,7 +304,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
                       source: "booking_channel_modal",
                     })
                   }}
-                  className="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#E51D53]/30 bg-[#FFF5F7] text-[#E51D53] hover:bg-[#FFE8EE] text-xs font-semibold transition-colors"
+                  className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#E51D53]/30 bg-[#FFF5F7] text-[#B01040] hover:bg-[#FFE8EE] text-xs font-semibold transition-colors"
                 >
                   <span>Book on Airbnb</span>
                   <ExternalLink className="h-3 w-3" />
@@ -327,7 +327,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
                         agoda_url: villa.agodaUrl,
                       })
                     }}
-                    className="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#003580]/30 bg-[#F0F5FD] text-[#003580] hover:bg-[#E1ECFB] text-xs font-semibold transition-colors"
+                    className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#003580]/30 bg-[#F0F5FD] text-[#003580] hover:bg-[#E1ECFB] text-xs font-semibold transition-colors"
                   >
                     <span>Book on Agoda</span>
                     <ExternalLink className="h-3 w-3" />
@@ -338,7 +338,7 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackWhatsAppClick({ source: "booking_modal", propertyName: villa.name, context: "ota_inquiry" })}
-                    className="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#EBEBEB] bg-[#FAFAFA] text-[#717171] hover:bg-[#F2EFEB] text-xs font-medium transition-colors"
+                    className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#EBEBEB] bg-[#FAFAFA] text-[#717171] hover:bg-[#F2EFEB] text-xs font-medium transition-colors"
                   >
                     <span>Agoda Inquire</span>
                     <ExternalLink className="h-3 w-3" />
