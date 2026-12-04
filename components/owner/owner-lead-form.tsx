@@ -14,6 +14,7 @@ import {
 } from "@/lib/funnel/config"
 import { buildWhatsAppUrl, ownerWhatsAppMessage } from "@/lib/funnel/whatsapp"
 import { submitLead, type LeadErrorKey } from "@/lib/funnel/client"
+import { isValidWhatsAppNumber } from "@/lib/validations"
 import { trackWhatsAppClick } from "@/lib/analytics"
 import { useLocalization } from "@/lib/context/localization-context"
 import type { OwnerLeadInput } from "@/lib/validations"
@@ -43,6 +44,8 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorKey, setErrorKey] = useState<LeadErrorKey | null>(null)
+  const [phoneTouched, setPhoneTouched] = useState(false)
+  const phoneError = phoneTouched && !isValidWhatsAppNumber(form.whatsapp) ? t("whatsappInvalid") : undefined
 
   const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -50,6 +53,11 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorKey(null)
+    if (!isValidWhatsAppNumber(form.whatsapp)) {
+      setPhoneTouched(true)
+      document.getElementById("owner-wa")?.focus()
+      return
+    }
     setIsSubmitting(true)
 
     const result = await submitLead(
@@ -103,11 +111,15 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
                   onChange={(e) => update("name", e.target.value)}
                 />
               </Field>
-              <Field label={t("f.field.whatsapp")} htmlFor="owner-wa" required>
+              <Field label={t("f.field.whatsapp")} htmlFor="owner-wa" required error={phoneError}>
                 <Input
                   id="owner-wa"
                   type="tel"
+                  inputMode="tel"
                   required
+                  aria-invalid={phoneError ? true : undefined}
+                  aria-describedby={phoneError ? "owner-wa-error" : undefined}
+                  onBlur={() => form.whatsapp && setPhoneTouched(true)}
                   autoComplete="tel"
                   className="h-12 text-base"
                   placeholder={t("f.field.whatsappPlaceholder")}
@@ -200,7 +212,10 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
               </Select>
             </Field>
 
-            <FormError message={errorKey ? t(errorKey) : null} />
+            <FormError
+              message={errorKey ? t(errorKey) : null}
+              whatsapp={{ href: whatsappUrl, label: t("errorWhatsApp"), onClick: () => trackWhatsAppClick({ source, funnel: "owner", context: "form_error" }) }}
+            />
 
             <Button
               type="submit"

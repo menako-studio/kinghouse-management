@@ -13,6 +13,8 @@ export const id: Record<string, string> = {
   allLocations: "Semua Lokasi Jabodetabek",
   perNight: "/ malam",
   contactForPrice: "Hubungi kami untuk harga",
+  errorWhatsApp: "Atau kirim pesan lewat WhatsApp",
+  whatsappInvalid: "Masukkan nomor WhatsApp yang valid, misalnya 0812 3456 7890.",
   details: "Detail",
   guests: "Tamu",
   bedrooms: "Kamar Tidur",

@@ -15,6 +15,8 @@ export const en: Record<string, string> = {
   allLocations: "All Jabodetabek Locations",
   perNight: "/ night",
   contactForPrice: "Contact for price",
+  errorWhatsApp: "Or message us on WhatsApp",
+  whatsappInvalid: "Enter a valid WhatsApp number, for example 0812 3456 7890.",
   details: "Details",
   guests: "Guests",
   bedrooms: "Bedrooms",

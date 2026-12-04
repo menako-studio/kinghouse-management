@@ -17,6 +17,7 @@ import {
 import { buildWhatsAppUrl, eventWhatsAppMessage } from "@/lib/funnel/whatsapp"
 import { submitLead, type LeadErrorKey } from "@/lib/funnel/client"
 import { trackWhatsAppClick } from "@/lib/analytics"
+import { isValidWhatsAppNumber } from "@/lib/validations"
 import { useLocalization } from "@/lib/context/localization-context"
 import type { EventLeadInput } from "@/lib/validations"
 import { Select } from "@/components/ui/select"
@@ -59,6 +60,8 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorKey, setErrorKey] = useState<FormErrorKey | null>(null)
+  const [phoneTouched, setPhoneTouched] = useState(false)
+  const phoneError = phoneTouched && !isValidWhatsAppNumber(form.whatsapp) ? t("whatsappInvalid") : undefined
 
   const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -83,6 +86,11 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
       return
     }
     setErrorKey(null)
+    if (!isValidWhatsAppNumber(form.whatsapp)) {
+      setPhoneTouched(true)
+      document.getElementById("event-wa")?.focus()
+      return
+    }
     setIsSubmitting(true)
 
     const result = await submitLead(
@@ -183,11 +191,15 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
               <Field label={t("f.field.name")} htmlFor="event-name" required>
                 <Input id="event-name" required minLength={2} autoComplete="name" className={inputClass} value={form.name} onChange={(e) => update("name", e.target.value)} />
               </Field>
-              <Field label={t("f.field.whatsapp")} htmlFor="event-wa" required>
+              <Field label={t("f.field.whatsapp")} htmlFor="event-wa" required error={phoneError}>
                 <Input
                   id="event-wa"
                   type="tel"
+                  inputMode="tel"
                   required
+                  aria-invalid={phoneError ? true : undefined}
+                  aria-describedby={phoneError ? "event-wa-error" : undefined}
+                  onBlur={() => form.whatsapp && setPhoneTouched(true)}
                   autoComplete="tel"
                   className={inputClass}
                   placeholder={t("f.field.whatsappPlaceholder")}
@@ -311,7 +323,10 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
               />
             </Field>
 
-            <FormError message={errorKey ? t(errorKey) : null} />
+            <FormError
+              message={errorKey ? t(errorKey) : null}
+              whatsapp={{ href: whatsappUrl, label: t("errorWhatsApp"), onClick: () => trackWhatsAppClick({ source: "event_page", funnel: "event", context: "form_error" }) }}
+            />
 
             <Button
               type="submit"
