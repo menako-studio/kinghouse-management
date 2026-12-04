@@ -79,6 +79,28 @@ describe("Funnel WhatsApp messages", () => {
     expect(resolvePageWhatsApp("/locations/jagakarsa/villas/versatile-house-jagakarsa").funnel).toBe("stay")
     expect(resolvePageWhatsApp("/blog").funnel).toBe("general")
   })
+
+  it("opens WhatsApp directly where the page implies a purpose, and asks only on ambiguous pages", () => {
+    for (const path of ["/villas", "/locations/jagakarsa/villas/versatile-house-jagakarsa", "/events", "/owner-services", "/management-inquiry"]) {
+      expect(resolvePageWhatsApp(path).direct, path).toBe(true)
+    }
+    for (const path of ["/", "/about", "/contact", "/blog", "/faq"]) {
+      expect(resolvePageWhatsApp(path).direct, path).toBe(false)
+    }
+  })
+
+  it("treats /id pages like their English twins", () => {
+    expect(resolvePageWhatsApp("/id/villas").direct).toBe(true)
+    expect(resolvePageWhatsApp("/id/owner-services").funnel).toBe("owner")
+    expect(resolvePageWhatsApp("/id").direct).toBe(false)
+    expect(resolvePageWhatsApp("/identity-page").direct).toBe(false)
+  })
+
+  it("names the villa in the message on a villa detail page, but not on the list", () => {
+    const detail = resolvePageWhatsApp("/locations/jagakarsa/villas/versatile-house-jagakarsa", undefined, "Versatile House")
+    expect(detail.message).toContain("Versatile House")
+    expect(resolvePageWhatsApp("/villas", undefined, "Versatile House").message).not.toContain("Versatile House")
+  })
 })
 
 describe("Lead validation", () => {

@@ -1,10 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 import { usePathname } from "next/navigation"
 import { MessageCircle, X } from "lucide-react"
 import { useLocalization } from "@/lib/context/localization-context"
 import { buildWhatsAppUrl, resolvePageWhatsApp } from "@/lib/funnel/whatsapp"
+import { currentProperty } from "@/lib/funnel/page-context"
+import { trackWhatsAppClick } from "@/lib/analytics"
 
 export function FloatingWhatsApp() {
   const { t, language } = useLocalization()
@@ -19,7 +21,8 @@ export function FloatingWhatsApp() {
     return () => window.clearTimeout(timer)
   }, [])
 
-  const { target, message } = resolvePageWhatsApp(pathname || "/", { t, language })
+  const propertyName = useSyncExternalStore(currentProperty.subscribe, currentProperty.get, currentProperty.getServer)
+  const { target, message, funnel, direct } = resolvePageWhatsApp(pathname || "/", { t, language }, propertyName)
   const whatsappUrl = buildWhatsAppUrl(target, message)
 
   return (
@@ -35,6 +38,10 @@ export function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("waChooserTitle")}
+        // Pages that already say what the visitor wants (villa, events, owner) go straight to the matching line;
+        // on home, about, contact and blog the global chooser still asks who is writing.
+        data-wa-direct={direct ? "" : undefined}
+        onClick={direct ? () => trackWhatsAppClick({ source: "floating", funnel, propertyName, context: pathname || "/" }) : undefined}
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.35)] transition-all duration-300 hover:scale-108 hover:shadow-[0_12px_36px_rgba(37,211,102,0.5)] focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 active:scale-95"
       >
         {/* WhatsApp Vector Icon */}
