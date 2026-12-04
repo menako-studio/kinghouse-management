@@ -37,15 +37,11 @@ export function FloatingWhatsApp() {
         aria-label={t("waChooserTitle")}
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.35)] transition-all duration-300 hover:scale-108 hover:shadow-[0_12px_36px_rgba(37,211,102,0.5)] focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 active:scale-95"
       >
-        {/* Subtle Ambient Pulse Ring */}
-        <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-30 animate-ping group-hover:hidden" />
-
         {/* WhatsApp Vector Icon */}
         <MessageCircle className="h-7 w-7 fill-white text-white transition-transform group-hover:scale-110" />
 
         {/* Online Status Dot */}
         <span className="absolute top-0 right-0 flex h-3.5 w-3.5 items-center justify-center">
-          <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
         </span>
       </a>
