@@ -1,7 +1,7 @@
 import lighthouse from "lighthouse"
 import * as chromeLauncher from "chrome-launcher"
 import fs from "node:fs"
-const [,, label, outJson, ...pagesArg] = process.argv
+const [,, , outJson, ...pagesArg] = process.argv
 const BASE = process.env.BASE || "http://localhost:3100"
 const pages = pagesArg.length ? pagesArg : ["/", "/villas", "/locations/jagakarsa/villas/versatile-house-jagakarsa"]
 const mobileT = (cpu) => ({ rttMs: 150, throughputKbps: 1638.4, requestLatencyMs: 562.5, downloadThroughputKbps: 1474.56, uploadThroughputKbps: 675, cpuSlowdownMultiplier: cpu })
