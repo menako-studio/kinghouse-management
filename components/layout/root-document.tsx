@@ -25,11 +25,11 @@ const inter = Inter({
 /** Site-wide metadata shared by both root layouts (English and /id). */
 export const rootMetadata: Metadata = {
   title: {
-    default: "Kinghouse Management | Luxury Villa & Airbnb Management",
+    default: "Kinghouse Management | Private Villas & Apartments in Jakarta",
     template: "%s | Kinghouse Management",
   },
   description:
-    "Institutional short-stay villa & Airbnb asset management in Greater Jakarta. Maximize net yield with algorithmic dynamic pricing and 5-star operations.",
+    "Book private villas and apartments in Greater Jakarta, or let Kinghouse run your property on Airbnb: housekeeping, co-hosting or full management.",
   keywords: [
     "Kinghouse Management",
     "King House Management",
@@ -105,9 +105,9 @@ export const rootMetadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Kinghouse Management — Luxury Villa & Airbnb Property Management in Greater Jakarta",
+    title: "Kinghouse Management — Private Villas & Apartments in Greater Jakarta",
     description:
-      "Institutional short-stay villa & Airbnb asset management across South Jakarta, Tangerang, and Cikarang. Superior owner EBITDA, algorithmic dynamic pricing, and 24/7 guest concierge.",
+      "Book villas and apartments in South Jakarta, Tangerang, Palmerah and Cikarang. Own a property? Kinghouse manages it on Airbnb, with a concierge for in-house guests.",
     type: "website",
     locale: "en_US",
     alternateLocale: ["id_ID"],
@@ -124,9 +124,9 @@ export const rootMetadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kinghouse Management — Luxury Villa & Airbnb Asset Management",
+    title: "Kinghouse Management — Private Villas & Apartments in Greater Jakarta",
     description:
-      "Institutional short-stay villa & Airbnb asset management in Greater Jakarta. Maximize net yield with algorithmic dynamic pricing and 5-star operations.",
+      "Book private villas and apartments in Greater Jakarta, or let Kinghouse run your property on Airbnb: housekeeping, co-hosting or full management.",
     images: [
       `${SITE_CONFIG.baseUrl}/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg`,
     ],
@@ -149,7 +149,7 @@ const comprehensiveSchema = {
       ],
       url: SITE_CONFIG.baseUrl,
       description:
-        "Kinghouse Management is an editorial short-stay villa and property asset management firm in Greater Jakarta (South Jakarta, Tangerang, West Jakarta, Cikarang) operated by PT Kreasi Usman Gosse.",
+        "Kinghouse Management rents villas and apartments in Greater Jakarta (South Jakarta, Tangerang, West Jakarta, Cikarang) and manages short-stay properties for their owners. Operated by PT Kreasi Usman Gosse.",
       potentialAction: {
         "@type": "SearchAction",
         target: `${SITE_CONFIG.baseUrl}/villas?search={search_term_string}`,
@@ -170,7 +170,7 @@ const comprehensiveSchema = {
       url: SITE_CONFIG.baseUrl,
       logo: `${SITE_CONFIG.baseUrl}/brand/logo-primary-full-color.png`,
       description:
-        "Institutional short-stay property management company under PT Kreasi Usman Gosse. We optimize luxury villas and apartments through editorial photography, algorithmic dynamic pricing, and 5-star operations.",
+        "Kinghouse Management, run by PT Kreasi Usman Gosse, manages villas and apartments in Greater Jakarta for their owners: listing photography, pricing, cleaning and guest messaging.",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
