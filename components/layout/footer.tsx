@@ -200,7 +200,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/login" rel="nofollow" className="text-white/60 hover:text-white hover:underline">
+              <Link href="/login" rel="nofollow" className="text-white/90 hover:text-white hover:underline">
                 Admin
               </Link>
             </li>

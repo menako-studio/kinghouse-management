@@ -59,9 +59,9 @@ export function MobileBookingBar({ priceIdr }: MobileBookingBarProps) {
       <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
         <div className="min-w-0">
           {priceIdr > 0 ? (
-            <p className="truncate text-[#222222]">
-              <span className="font-serif text-xl">{formatPrice(priceIdr)}</span>{" "}
-              <span className="text-sm text-[#5C5347]">{t("perNight")}</span>
+            <p className="whitespace-nowrap text-[#222222]">
+              <span className="font-serif text-lg font-semibold">{formatPrice(priceIdr)}</span>{" "}
+              <span className="text-xs text-[#5C5347]">{t("perNight")}</span>
             </p>
           ) : (
             <p className="text-sm font-semibold text-[#222222]">{t("contactForPrice")}</p>
@@ -70,7 +70,7 @@ export function MobileBookingBar({ priceIdr }: MobileBookingBarProps) {
         <button
           type="button"
           onClick={goToBooking}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#231F1A] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#3A332B] active:scale-95"
+          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#231F1A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#3A332B] active:scale-95"
         >
           <CalendarCheck className="h-4 w-4" aria-hidden="true" />
           {t("f.stay.check")}

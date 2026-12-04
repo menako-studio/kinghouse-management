@@ -239,11 +239,12 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
             </Badge>
           </div>
 
-          <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#222222]">
+          {/* Stacked on phones (no separators needed); one line with bullets from sm up, where the items fit together. */}
+          <ul className="flex flex-col items-start gap-1.5 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1 sm:text-sm text-[#222222]">
             {metaItems.map((item, index) => (
               <li key={item.key} className="flex items-center gap-2">
                 {index > 0 && (
-                  <span aria-hidden="true" className="text-[#717171]">
+                  <span aria-hidden="true" className="hidden text-[#717171] sm:inline">
                     &bull;
                   </span>
                 )}
