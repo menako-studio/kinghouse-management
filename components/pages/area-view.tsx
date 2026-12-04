@@ -9,6 +9,7 @@ import { VillaCard } from "@/components/villas/villa-card"
 import { whatsappBase } from "@/lib/funnel/whatsapp"
 import { contentTranslator } from "@/lib/i18n/content"
 import { idPageMetadata, localeAlternates, localizePath, type SiteLocale } from "@/lib/i18n/site"
+import { serializeJsonLd } from "@/lib/security/json-ld"
 
 export function areaMetadata(area: string, locale: SiteLocale): Metadata {
   const areaData = MANAGED_AREAS.find((a) => a.slug === area)
@@ -95,6 +96,20 @@ const AREA_FAQS: Record<string, Array<{ question: string; answer: string }>> = {
       answer: "Yes. We offer daily to monthly stays for industrial executives at Jababeka, EJIP and MM2100, with premium cleaning standards and a 24-hour WhatsApp concierge.",
     },
   ],
+  bandung: [
+    {
+      question: "What does the Santorini Private Pool villa include?",
+      answer: "The rate is all in at Rp 3,700,000: 3 bedrooms, 3 bathrooms with water heater and shower, breakfast and amenities for 7 guests, mineral water, a pool, 2 gazebos, a kitchen, WiFi, free parking and free BBQ equipment.",
+    },
+    {
+      question: "How many guests can Villa Nature Ciwidey host?",
+      answer: "The villa is set for 15 guests, and more on request, with 2 bedrooms, 4 bathrooms, an open upper-floor sleeping hall, karaoke, a billiard table and a shared pool. Check-in is at 14:00 and check-out at 12:00.",
+    },
+    {
+      question: "How do I book and get rates for the Bandung villas?",
+      answer: "Message the Kinghouse WhatsApp concierge with your dates and group size. We confirm availability and rates directly, and Villa Nature Ciwidey is quoted on request.",
+    },
+  ],
 }
 
 /** /locations/[area] and /id/locations/[area] share this view. */
@@ -158,18 +173,18 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
       <script
         id="area-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(areaSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(areaSchema) }}
       />
       <script
         id="area-breadcrumb-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       {faqSchema && (
         <script
           id="area-faq-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
         />
       )}
 
@@ -362,7 +377,7 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
                   <span className="text-xs text-[#6F6659] font-medium">{other.region}</span>
                   <ArrowRight className="h-4 w-4 text-[#6F6659] group-hover:translate-x-1 group-hover:text-[#222222] transition-all" />
                 </div>
-                <h3 className="font-serif text-xl text-[#222222] mb-1 group-hover:text-[#A69C8E] transition-colors">
+                <h3 className="font-serif text-xl text-[#222222] mb-1 group-hover:text-[#736A5E] transition-colors">
                   {other.name}
                 </h3>
                 <p className="text-xs text-[#717171] line-clamp-2">{tx(other.description)}</p>

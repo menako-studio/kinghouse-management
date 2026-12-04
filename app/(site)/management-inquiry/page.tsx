@@ -97,7 +97,7 @@ export default function ManagementInquiryPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick({ source: "management_inquiry", funnel: "owner", context: "fast_track" })}
-                className="w-full inline-flex items-center justify-center space-x-2 rounded-full bg-[#25D366] text-[#0B2E18] py-3 px-5 text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-all shadow-md"
+                className="w-full inline-flex items-center justify-center space-x-2 rounded-full bg-[#15803D] text-white py-3 px-5 text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition-all shadow-md"
               >
                 <MessageCircle className="h-4 w-4 fill-white" />
                 <span>{tc("Fast-Track WhatsApp Audit")}</span>

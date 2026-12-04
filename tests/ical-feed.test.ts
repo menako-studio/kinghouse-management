@@ -114,7 +114,7 @@ describe("Villa slug & alias resolution", () => {
       for (const alias of PROPERTY_ALIASES[villa.id] ?? []) {
         expect(findVillaBySlug(alias)?.id, alias).toBe(villa.id)
       }
-      const roomId = villa.airbnbUrl.match(/rooms\/(\d+)/)?.[1]
+      const roomId = villa.airbnbUrl?.match(/rooms\/(\d+)/)?.[1]
       if (roomId) expect(PROPERTY_ALIASES[villa.id]).toContain(roomId)
     }
   })

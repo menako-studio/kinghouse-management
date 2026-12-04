@@ -102,9 +102,9 @@ export default function FaqPage() {
           {/* Still Have Questions CTA */}
           <div className="mt-14 rounded-3xl bg-[#776B4E] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg">
             <div className="space-y-2 text-center sm:text-left">
-              <h3 className="font-serif text-2xl uppercase tracking-wider font-normal">
+              <h2 className="font-serif text-2xl uppercase tracking-wider font-normal">
                 {tc("Have a specific question?")}
-              </h3>
+              </h2>
               <p className="text-xs text-[#F0EBE0] font-light max-w-md">
                 {tc("Our concierge team is available 24/7 on WhatsApp to assist with bespoke villa requests, check-in logistics, or asset management feasibility audits.")}
               </p>

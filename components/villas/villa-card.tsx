@@ -110,14 +110,20 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
           {/* Pricing & Booking Channel Modal Trigger */}
           <div className="flex items-center justify-between pt-2 border-t border-[#F0ECE1]">
             <div>
-              <span className="font-semibold text-base text-[#222222]">
-                {formatPrice(villa.price.idr)}
-              </span>
-              <span className="text-xs text-[#717171]"> {t("perNight")}</span>
-              {currency !== "IDR" && (
-                <span className="block text-xs text-[#75694B]">
-                  ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
-                </span>
+              {villa.priceOnRequest ? (
+                <span className="font-semibold text-base text-[#222222]">{tc("Contact for price")}</span>
+              ) : (
+                <>
+                  <span className="font-semibold text-base text-[#222222]">
+                    {formatPrice(villa.price.idr)}
+                  </span>
+                  <span className="text-xs text-[#717171]"> {t("perNight")}</span>
+                  {currency !== "IDR" && (
+                    <span className="block text-xs text-[#75694B]">
+                      ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
+                    </span>
+                  )}
+                </>
               )}
             </div>
 

@@ -70,7 +70,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
                   <span>{post.readTime} min read</span>
                 </span>
               </div>
-              <h2 className="font-serif text-2xl lg:text-3xl text-[#222222] leading-snug group-hover:text-[#A69C8E] transition-colors">
+              <h2 className="font-serif text-2xl lg:text-3xl text-[#222222] leading-snug group-hover:text-[#736A5E] transition-colors">
                 {post.title}
               </h2>
               <p className="text-sm text-[#717171] leading-relaxed line-clamp-3">{post.excerpt}</p>
@@ -127,7 +127,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
               <span>{post.readTime} min</span>
             </span>
           </div>
-          <h3 className="font-serif text-lg text-[#222222] leading-snug group-hover:text-[#A69C8E] transition-colors mb-3 flex-1">
+          <h3 className="font-serif text-lg text-[#222222] leading-snug group-hover:text-[#736A5E] transition-colors mb-3 flex-1">
             {post.title}
           </h3>
           <p className="text-xs text-[#717171] leading-relaxed line-clamp-2 mb-4">{post.excerpt}</p>

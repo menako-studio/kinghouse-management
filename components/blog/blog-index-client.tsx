@@ -59,9 +59,10 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
           </div>
 
           <div className="relative max-w-xs w-full">
-            <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#717171]" />
+            <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#717171]" aria-hidden="true" />
             <input
-              type="text"
+              type="search"
+              aria-label="Search insights"
               placeholder="Search insights..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

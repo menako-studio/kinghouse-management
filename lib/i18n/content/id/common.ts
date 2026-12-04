@@ -83,4 +83,8 @@ export const common: Record<string, string> = {
   "Next review": "Ulasan berikutnya",
   "Play video": "Putar video",
   "Pause video": "Jeda video",
+
+  // Bandung villas (direct-booking, no published rate)
+  "Bandung (West Java)": "Bandung (Jawa Barat)",
+  "Contact for price": "Hubungi untuk harga",
 }

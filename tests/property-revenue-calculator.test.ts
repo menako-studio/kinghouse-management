@@ -43,12 +43,14 @@ describe("AirDNA-Grade Property Revenue Simulator Benchmarks", () => {
     expect(kinghouseNet15 - selfNet).toBeGreaterThan(50000000) // >Rp 50M net annual lift
   })
 
-  it("validates all 4 active properties exist in CURATED_VILLAS catalog", () => {
-    expect(CURATED_VILLAS.length).toBe(4)
+  it("validates all active properties exist in CURATED_VILLAS catalog", () => {
+    expect(CURATED_VILLAS.length).toBe(6)
     const slugs = CURATED_VILLAS.map((v) => v.slug)
     expect(slugs).toContain("versatile-house-jagakarsa")
     expect(slugs).toContain("sky-house-tangerang")
     expect(slugs).toContain("bright-airy-apartment-palmerah")
     expect(slugs).toContain("skyline-luxury-orange-county-cikarang")
+    expect(slugs).toContain("santorini-private-pool-bandung")
+    expect(slugs).toContain("villa-nature-ciwidey")
   })
 })

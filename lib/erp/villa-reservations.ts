@@ -34,6 +34,8 @@ export const PROPERTY_ALIASES: Record<string, string[]> = {
     "villa-3",
     "1444158185166882045",
   ],
+  "villa-5": ["santorini-private-pool-bandung", "santorini-private-pool", "villa-5"],
+  "villa-6": ["villa-nature-ciwidey", "nature-ciwidey", "villa-6"],
 }
 
 /** Resolves a villa by slug, id, legacy slug or Airbnb room id. */

@@ -113,10 +113,10 @@ export default function NotFound() {
                 className="group p-4 rounded-xl sana-glass sana-card-hover border border-[#E8E4DC] block"
               >
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-semibold text-[#231F1A] group-hover:text-[#8C7F5F] transition-colors">
+                  <span className="text-xs font-semibold text-[#231F1A] group-hover:text-[#776B4E] transition-colors">
                     {area.name}
                   </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#CBBEA0] group-hover:text-[#8C7F5F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#CBBEA0] group-hover:text-[#776B4E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
                 <div className="flex items-center gap-1 text-xs text-[#5C5347]">
                   <MapPin className="w-3 h-3 text-[#75694B]" />

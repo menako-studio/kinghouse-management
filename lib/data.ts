@@ -74,6 +74,7 @@ export const CURATED_VILLAS: Villa[] = [
         extraGuestPriceIdr: 300000,
       },
     ],
+    peakSeasonRanges: [{ from: "12-27", to: "01-03" }],
     capacity: {
       guests: 12,
       bedrooms: 5,
@@ -495,6 +496,213 @@ export const CURATED_VILLAS: Villa[] = [
         "/properties/bright-airy/BrightAiry_Apartment_Kamar_Wide.webp",
     },
   },
+  {
+    id: "villa-5",
+    name: "Santorini Private Pool",
+    tagline: "Whitewashed Mediterranean villa with a mosaic pool, 3 bedrooms and breakfast for 7 included",
+    slug: "santorini-private-pool-bandung",
+    area: "Bandung",
+    areaSlug: "bandung",
+    location: "Bandung, Jawa Barat",
+    propertyType: "villa",
+    superhost: false,
+    guestFavorite: false,
+    rating: 0,
+    reviewsCount: 0,
+    // "All in" rate from the owner's price list: breakfast, amenities and BBQ gear are
+    // included, so no separate cleaning or service fee is added on top.
+    price: {
+      usd: 234,
+      idr: 3700000,
+      cleaningFeeIdr: 0,
+      serviceFeePercent: 0,
+    },
+    capacity: {
+      guests: 7,
+      bedrooms: 3,
+      beds: 3,
+      bathrooms: 3,
+    },
+    heroImage: "/properties/santorini-private-pool/santorini-01-pool-hero.webp",
+    gallery: [
+      {
+        url: "/properties/santorini-private-pool/santorini-01-pool-hero.webp",
+        caption: "Whitewashed villa with blue domes and arches facing a curved mosaic-tile swimming pool",
+        category: "pool",
+      },
+      {
+        url: "/properties/santorini-private-pool/santorini-02-bedroom-arch-bed.webp",
+        caption: "Bedroom with an arched headboard, white linens and blue curtains in Santorini style",
+        category: "bedroom",
+      },
+      {
+        url: "/properties/santorini-private-pool/santorini-03-bedroom-suite.webp",
+        caption: "Spacious bedroom with a double bed, white linens and warm recessed ceiling lights",
+        category: "bedroom",
+      },
+      {
+        url: "/properties/santorini-private-pool/santorini-04-pantry.webp",
+        caption: "Guest pantry corner with drinking water dispenser, microwave and tableware",
+        category: "kitchen",
+      },
+    ],
+    editorialDescription: {
+      lead: "A Mediterranean-style private villa where every wall is whitewashed and every accent is Aegean blue. Three bedrooms, two TV lounges with beanbags, two gazebos and a mosaic pool make it a ready-made base for a family or friends' getaway of up to 7 guests.",
+      architecturalHighlights:
+        "The architecture borrows from Santorini: white arched windows and doorways, blue domes and minarets against the sky, and thatched-roof gazebos beside a curved swimming pool lined with blue mosaic tile. Inside, arched alcoves and blue doors keep the same palette.",
+      theSpace:
+        "Three bedrooms and three bathrooms, all with water heater and shower. Two TV lounges (two smart TVs, beanbags) give the group room to spread out, and a full kitchen covers self-catering. Breakfast and amenities for 7, drinking water, free parking and free BBQ equipment are all part of the rate.",
+    },
+    amenities: [
+      { name: "Sharing Pool / Private Pool", category: "outdoor", icon: "Waves" },
+      { name: "2 Gazebos", category: "outdoor", icon: "Sun" },
+      { name: "Free BBQ Equipment", category: "outdoor", icon: "Flame" },
+      { name: "3 Bathrooms with Water Heater & Shower", category: "essentials", icon: "Droplets" },
+      { name: "2 TV Lounges (2 Smart TVs & Beanbags)", category: "luxury", icon: "Tv" },
+      { name: "Kitchen", category: "essentials", icon: "UtensilsCrossed" },
+      { name: "WiFi", category: "essentials", icon: "Wifi" },
+      { name: "Free Parking", category: "essentials", icon: "Car" },
+      { name: "Breakfast for 7 Guests", category: "services", icon: "Coffee" },
+      { name: "Amenities for 7 Guests", category: "services", icon: "Sparkles" },
+      { name: "Mineral Water Included", category: "services", icon: "Droplets" },
+    ],
+    nearbySpots: [],
+    featured: false,
+    architecturalStyle: "Santorini-Style Mediterranean",
+    seoMeta: {
+      metaTitle: "Santorini Private Pool Villa Bandung — 3BR for 7 Guests | Kinghouse",
+      metaDescription:
+        "Santorini-style villa in Bandung with mosaic pool, 3 bedrooms, 2 gazebos, breakfast for 7 and free BBQ gear. All-in Rp 3.700.000. Book direct on WhatsApp.",
+      focusKeyword: "villa private pool bandung",
+      ogImage: "/properties/santorini-private-pool/santorini-01-pool-hero.webp",
+    },
+  },
+  {
+    id: "villa-6",
+    name: "Villa Nature Ciwidey",
+    tagline: "Group villa in Ciwidey with karaoke, billiards and a shared pool for 15 guests or more",
+    slug: "villa-nature-ciwidey",
+    area: "Bandung",
+    areaSlug: "bandung",
+    location: "Ciwidey, Bandung",
+    propertyType: "villa",
+    superhost: false,
+    guestFavorite: false,
+    rating: 0,
+    reviewsCount: 0,
+    // No rate published yet: the UI shows "contact for price". price.idr stays 0.
+    priceOnRequest: true,
+    price: {
+      usd: 0,
+      idr: 0,
+      cleaningFeeIdr: 0,
+      serviceFeePercent: 0,
+    },
+    capacity: {
+      guests: 15,
+      bedrooms: 2,
+      beds: 2,
+      bathrooms: 4,
+    },
+    checkInTime: "14:00",
+    checkOutTime: "12:00",
+    heroImage: "/properties/nature-ciwidey/nature-01-exterior-dusk.webp",
+    gallery: [
+      {
+        url: "/properties/nature-ciwidey/nature-01-exterior-dusk.webp",
+        caption: "Single-storey villa glowing at dusk behind a paved parking court in Ciwidey",
+        category: "exterior",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-02-facade-garden.webp",
+        caption: "Warm-lit front porch with a decorative breeze-block facade and garden trees",
+        category: "exterior",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-03-living-double-height.webp",
+        caption: "Double-height living room with sofa seating, TV wall and an open staircase to the upper floor",
+        category: "living",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-04-living-lounge.webp",
+        caption: "Lounge corner with marble feature wall, TV and cove lighting",
+        category: "living",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-05-dining-stairs.webp",
+        caption: "Dining table and chairs beneath the open staircase, steps from the kitchen",
+        category: "dining",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-06-kitchen.webp",
+        caption: "Stone-clad kitchen with counter, sink and refrigerator for group cooking",
+        category: "kitchen",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-07-upper-floor-open-sleeping.webp",
+        caption: "Open upper-floor sleeping hall with room for mattresses",
+        category: "bedroom",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-08-bedroom.webp",
+        caption: "Bedroom with a double bed and a bathroom just inside the room",
+        category: "bedroom",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-09-billiard.webp",
+        caption: "Billiard table in the glass-walled games room",
+        category: "living",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-10-terrace.webp",
+        caption: "Covered terrace with long solid-wood bench and table for group meals",
+        category: "garden",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-11-balcony.webp",
+        caption: "Wood-floored balcony walkway looking out over the courtyard and surrounding hills",
+        category: "garden",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-12-night-courtyard.webp",
+        caption: "Lit courtyard with palm trees and an illuminated sculpture after dark",
+        category: "exterior",
+      },
+      {
+        url: "/properties/nature-ciwidey/nature-13-heart-landmark.webp",
+        caption: "Heart-shaped neon landmark in the courtyard, lit up after dark",
+        category: "garden",
+      },
+    ],
+    editorialDescription: {
+      lead: "A roomy group villa in Ciwidey, built for large gatherings. It sleeps 15 guests, and more on request, with 2 bedrooms, 4 bathrooms and a full open sleeping floor upstairs, so a family reunion or office retreat can stay under one roof.",
+      architecturalHighlights:
+        "A double-height living room with cove lighting and an open staircase anchors the house. Outside, a paved courtyard, covered terrace and wood-floored balcony look over the Ciwidey hills, and the courtyard is lit after dark with a heart-shaped neon landmark.",
+      theSpace:
+        "Two bedrooms plus an open upper-floor sleeping hall, four bathrooms, a fully equipped kitchen and a dining area under the stairs. For entertainment there is karaoke, a billiard table, a TV and a shared swimming pool, and free WiFi. Check-in is at 14:00 and check-out at 12:00.",
+    },
+    amenities: [
+      { name: "Shared Swimming Pool", category: "outdoor", icon: "Waves" },
+      { name: "Karaoke", category: "luxury", icon: "Speaker" },
+      { name: "Billiard Table", category: "luxury", icon: "Zap" },
+      { name: "Fully Equipped Kitchen", category: "essentials", icon: "UtensilsCrossed" },
+      { name: "4 Bathrooms", category: "essentials", icon: "Droplets" },
+      { name: "Open Upper-Floor Sleeping Hall", category: "essentials", icon: "Home" },
+      { name: "Free WiFi", category: "essentials", icon: "Wifi" },
+      { name: "TV", category: "essentials", icon: "Tv" },
+    ],
+    nearbySpots: [],
+    houseRules: ["Check-in: 2:00 PM • Check-out: 12:00 PM."],
+    featured: false,
+    architecturalStyle: "Highland Group Villa",
+    seoMeta: {
+      metaTitle: "Villa Nature Ciwidey — Group Villa with Karaoke & Billiards | Kinghouse",
+      metaDescription:
+        "Group villa in Ciwidey for 15+ guests: 2 bedrooms, 4 bathrooms, karaoke, billiards, shared pool and full kitchen. Ask Kinghouse for rates on WhatsApp.",
+      focusKeyword: "villa ciwidey kapasitas besar",
+      ogImage: "/properties/nature-ciwidey/nature-01-exterior-dusk.webp",
+    },
+  },
 ]
 
 // ─── TESTIMONIALS · MANAGEMENT TIERS · CASE STUDIES · TRUST PARTNERS ─────────
@@ -663,45 +871,9 @@ export const VILLA_EVENTS: VillaEvent[] = [
     ],
     packages: [
       {
-        name: "Half Day Garden Celebration (6 Hours)",
-        description: "Perfect for akad nikah or intimate morning/evening ceremony (20 - 50 Pax)",
-        packageType: "half-day",
-        pax: 30,
-        durationHours: 6,
-        priceIdr: 2800000,
-        weekendPriceIdr: 3800000,
-        priceNote: "Starting from IDR 2,8 Jt (Weekday) / IDR 3,8 Jt (Weekend) for 20 Pax",
-        includes: [
-          "Exclusive full private garden (500m²) and living hall access",
-          "6-Hour event duration with setup coordination window",
-          "Outdoor lawn setup area with swimming pool ambiance",
-          "Zero vendor markup & zero corkage fee (BYO caterer & decorator)",
-          "Air-conditioned indoor preparation rooms for bridal party",
-          "Parking area for up to 8 vehicles + security coordination",
-        ],
-      },
-      {
-        name: "Full Day Garden Wedding (12 Hours)",
-        description: "Complete all-day wedding & reception experience for up to 50 guests",
-        packageType: "full-day",
-        pax: 50,
-        durationHours: 12,
-        priceIdr: 4000000,
-        weekendPriceIdr: 5400000,
-        priceNote: "Starting from IDR 4,0 Jt (Weekday) / IDR 5,4 Jt (Weekend) for 20 Pax (up to 50 Pax)",
-        includes: [
-          "Full 12-Hour property access for ceremony and evening reception",
-          "Lush botanical garden lighting & indoor hall setup area",
-          "Sound system & microphone coordination area",
-          "Bridal suite & family preparation rooms",
-          "Vendor coordination support (catering, MUA, photography)",
-          "Zero vendor corkage fees",
-          "Parking for 10+ vehicles with on-site staff assistance",
-        ],
-      },
-      {
         name: "Full Board Wedding + Overnight Stay (15 Pax Stay)",
-        description: "Event venue access + overnight villa stay for up to 15 family members",
+        description:
+          "Wedding packages are Full Board only: setup, MUA and loading take far more than a fixed 6 or 12-hour slot, so you get the whole property plus an overnight stay for up to 15 family members",
         packageType: "full-board",
         pax: 50,
         durationHours: 24,
@@ -710,6 +882,7 @@ export const VILLA_EVENTS: VillaEvent[] = [
         priceNote: "Starting from IDR 5,6 Jt (Weekday) / IDR 6,6 Jt (Weekend) (20 Pax event + 15 Pax stay)",
         includes: [
           "Full property & event access + overnight accommodation for 15 guests",
+          "Flexible setup & preparation time (no fixed 6 or 12-hour cut-off)",
           "5 to 6 private bedrooms with hotel-grade linens",
           "Swimming pool & private garden access throughout the stay",
           "Dedicated Kinghouse day-of coordination contact",
@@ -721,7 +894,8 @@ export const VILLA_EVENTS: VillaEvent[] = [
     ],
     highlights: [
       "Private 500m² tropical garden & swimming pool — zero shared space",
-      "Tiered pricing: Half Day (6h), Full Day (12h), and Full Board with stay",
+      "Wedding packages are Full Board only: flexible setup time plus overnight stay",
+      "Looking for a half-day or full-day booking for a photo/video shoot, podcast or small event? Ask us for the event rate list",
       "Air-conditioned indoor backup spaces for guests",
       "Overnight accommodation available for up to 15 pax",
       "Zero corkage fee for catering, decorators, and baristas",

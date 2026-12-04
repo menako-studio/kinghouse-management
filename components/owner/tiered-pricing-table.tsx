@@ -99,7 +99,7 @@ export function TieredPricingTable() {
                               <Check className="h-3 w-3 text-[#222222]" />
                             </div>
                           ) : (
-                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5F5F5] text-[#999999] mt-0.5">
+                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5F5F5] text-[#717171] mt-0.5">
                               <X className="h-3 w-3" />
                             </div>
                           )}

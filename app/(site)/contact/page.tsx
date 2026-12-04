@@ -190,7 +190,7 @@ export default function ContactPage() {
                       href="https://maps.google.com/?q=18+Office+Park+Building+Jl.+TB+Simatupang+Kav.+18+Jakarta+Selatan+12520"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-[#222222] font-medium leading-relaxed block hover:text-[#8C7F5F] hover:underline transition-colors"
+                      className="text-xs text-[#222222] font-medium leading-relaxed block hover:text-[#776B4E] hover:underline transition-colors"
                     >
                       18 Office Park Building 21th Floor Unit C. Jl. TB Simatupang Kav. 18, Jakarta Selatan, 12520
                     </a>
@@ -235,10 +235,12 @@ export default function ContactPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold uppercase tracking-wider text-[#222222]">
+                        <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-[#222222]">
                           {tc("Full Name *")}
                         </label>
                         <Input
+                          id="contact-name"
+                          autoComplete="name"
                           required
                           placeholder="Marcus Aurelius"
                           value={tc(formData.name)}
@@ -248,10 +250,12 @@ export default function ContactPage() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold uppercase tracking-wider text-[#222222]">
+                        <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-wider text-[#222222]">
                           {tc("Email Address *")}
                         </label>
                         <Input
+                          id="contact-email"
+                          autoComplete="email"
                           type="email"
                           required
                           placeholder="marcus@example.com"
@@ -280,10 +284,11 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-[#222222]">
+                      <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider text-[#222222]">
                         {tc("Message Details *")}
                       </label>
                       <textarea
+                        id="contact-message"
                         required
                         rows={4}
                         placeholder={tc("Tell us about your property, dates, or specific requirements...")}

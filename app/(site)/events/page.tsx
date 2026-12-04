@@ -441,6 +441,7 @@ export default function EventsPage() {
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-12 items-start">
           {/* ================= LEFT SIDEBAR FILTER ================= */}
           <aside
+            aria-label={tc("Show Filter Options")}
             className={`w-full lg:w-72 shrink-0 space-y-6 lg:sticky lg:top-24 bg-white ${
               showMobileFilters ? "block" : "hidden lg:block"
             }`}
@@ -470,7 +471,7 @@ export default function EventsPage() {
                   return (
                     <label
                       key={item.id}
-                      className="flex items-center space-x-2.5 text-xs text-[#222225] hover:text-[#8C7F5F] cursor-pointer select-none transition-colors"
+                      className="flex items-center space-x-2.5 text-xs text-[#222225] hover:text-[#776B4E] cursor-pointer select-none transition-colors"
                     >
                       <input
                         type="checkbox"
@@ -559,6 +560,7 @@ export default function EventsPage() {
               <div className="relative">
                 <input
                   type="text"
+                  aria-label={tc("Search...")}
                   placeholder={tc("Search...")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -600,6 +602,7 @@ export default function EventsPage() {
                 <div className="relative">
                   <input
                     type="text"
+                    aria-label={tc("PROPERTY NAME")}
                     placeholder={tc("PROPERTY NAME")}
                     value={gridSearchQuery}
                     onChange={(e) => setGridSearchQuery(e.target.value)}
@@ -833,7 +836,7 @@ export default function EventsPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                <span className="text-xs text-[#888888]">
+                <span className="text-xs text-[#717171]">
                   {tc("Kinghouse Curated Residences • Jagakarsa, South Jakarta")}
                 </span>
                 <a

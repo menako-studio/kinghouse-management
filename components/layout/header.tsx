@@ -1,5 +1,6 @@
 "use client"
 
+import { trackOwnerCtaClick } from "@/lib/analytics"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
@@ -174,6 +175,7 @@ export function Header() {
           {/* OWNER SERVICES */}
           <Link
             href={localizeHref("/owner-services")}
+            onClick={() => trackOwnerCtaClick({ location: "header_nav" })}
             className={`text-xs font-medium uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap transition-colors py-2 ${
               pathname === "/owner-services" ? "text-[#75694B] font-semibold" : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
             }`}
@@ -204,7 +206,7 @@ export function Header() {
                 setLanguageDropdownOpen(false)
                 setPropertiesMenuOpen(false)
               }}
-              className="flex items-center space-x-1.5 text-xs uppercase tracking-[0.14em] font-medium text-[#231F1A]/90 hover:text-[#8C7F5F] transition-colors py-1.5 px-2 rounded-md hover:bg-[#F5F2EB]/80 cursor-pointer"
+              className="flex items-center space-x-1.5 text-xs uppercase tracking-[0.14em] font-medium text-[#231F1A]/90 hover:text-[#776B4E] transition-colors py-1.5 px-2 rounded-md hover:bg-[#F5F2EB]/80 cursor-pointer"
             >
               <span className="text-xs font-light text-[#231F1A]">$</span>
               <span className="font-semibold text-xs">{currentCurrencyConfig.short}</span>
@@ -258,7 +260,7 @@ export function Header() {
                 setCurrencyDropdownOpen(false)
                 setPropertiesMenuOpen(false)
               }}
-              className="flex items-center space-x-1.5 text-xs uppercase tracking-[0.14em] font-medium text-[#231F1A]/90 hover:text-[#8C7F5F] transition-colors py-1.5 px-2 rounded-md hover:bg-[#F5F2EB]/80 cursor-pointer"
+              className="flex items-center space-x-1.5 text-xs uppercase tracking-[0.14em] font-medium text-[#231F1A]/90 hover:text-[#776B4E] transition-colors py-1.5 px-2 rounded-md hover:bg-[#F5F2EB]/80 cursor-pointer"
             >
               <Globe className="h-3.5 w-3.5 text-[#231F1A]/85" />
               <span className="font-semibold text-xs">{currentLanguageConfig.code}</span>
@@ -483,21 +485,21 @@ export function Header() {
             <nav className="flex flex-col space-y-3">
               <Link
                 href={localizeHref("/villas")}
-                className="font-serif text-xl text-[#222222] hover:text-[#8C7F5F] py-1 border-b border-[#F5F3EF]"
+                className="font-serif text-xl text-[#222222] hover:text-[#776B4E] py-1 border-b border-[#F5F3EF]"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t("ourProperties")}
               </Link>
               <Link
                 href={localizeHref("/events")}
-                className="font-serif text-xl text-[#222222] hover:text-[#8C7F5F] py-1 border-b border-[#F5F3EF]"
+                className="font-serif text-xl text-[#222222] hover:text-[#776B4E] py-1 border-b border-[#F5F3EF]"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t("events")}
               </Link>
               <Link
                 href={localizeHref("/owner-services")}
-                className="font-serif text-xl text-[#222222] hover:text-[#8C7F5F] py-1 border-b border-[#F5F3EF]"
+                className="font-serif text-xl text-[#222222] hover:text-[#776B4E] py-1 border-b border-[#F5F3EF]"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t("ownerServices")}

@@ -46,13 +46,14 @@ export function SearchFilterBar() {
               aria-label={tc("Filter by destination in Greater Jakarta")}
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
-              className="-my-3 w-full bg-transparent py-3 text-xs sm:text-sm font-normal text-[#717171] focus:outline-none focus:text-[#222222] cursor-pointer"
+              className="-my-3 w-full bg-transparent py-3 text-xs sm:text-sm font-normal text-[#717171] focus:text-[#222222] cursor-pointer"
             >
               <option value="">{t("allGreaterJakarta")}</option>
               <option value="jagakarsa">{tc("Jagakarsa (South Jakarta)")}</option>
               <option value="tangerang">{tc("Tangerang (Banten)")}</option>
               <option value="palmerah">{tc("Palmerah (West Jakarta)")}</option>
               <option value="cikarang">{tc("Cikarang (East Jakarta Corridor)")}</option>
+              <option value="bandung">{tc("Bandung (West Java)")}</option>
             </Select>
           </div>
         </div>
@@ -107,7 +108,7 @@ export function SearchFilterBar() {
               aria-label={tc("Filter by number of guests")}
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
-              className="-my-3 w-full bg-transparent py-3 text-xs sm:text-sm font-normal text-[#717171] focus:outline-none focus:text-[#222222] cursor-pointer"
+              className="-my-3 w-full bg-transparent py-3 text-xs sm:text-sm font-normal text-[#717171] focus:text-[#222222] cursor-pointer"
             >
               <option value="1">{tc("1 Guest")}</option>
               <option value="2">{tc("2 Guests")}</option>

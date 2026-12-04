@@ -5,7 +5,7 @@ export const selectClassName =
   "flex h-12 w-full rounded-lg border border-[#D9D3C7] bg-white px-3.5 py-2 text-base text-[#222222] focus:border-[#222222] focus:outline-none cursor-pointer"
 
 export const textareaClassName =
-  "flex min-h-[96px] w-full rounded-lg border border-[#D9D3C7] bg-white px-3.5 py-2.5 text-base text-[#222222] placeholder:text-[#999999] focus-visible:border-[#222222] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#222222]"
+  "flex min-h-[96px] w-full rounded-lg border border-[#D9D3C7] bg-white px-3.5 py-2.5 text-base text-[#222222] placeholder:text-[#717171] focus-visible:border-[#222222] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#222222]"
 
 interface FieldProps {
   label: string

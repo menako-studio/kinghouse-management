@@ -38,7 +38,7 @@ const PRESS_RELEASES = [
     category: "Industry Recognition",
     title: "Kinghouse Awarded Top Superhost Hospitality Partner in Greater Jakarta",
     excerpt:
-      "Recognized for outstanding 4.9+ average guest reviews, 100% response rates, and editorial interior photography standards that set a new benchmark for private vacation rentals.",
+      "Recognized for outstanding guest reviews, 100% response rates, and editorial interior photography standards that set a new benchmark for private vacation rentals.",
     readTime: "2 min read",
     publication: "Hospitality Insider Asia",
   },
@@ -181,7 +181,7 @@ export default function PressPage() {
                   <span>{item.readTime}</span>
                 </div>
 
-                <h3 className="font-serif text-xl sm:text-2xl text-[#222222] hover:text-[#8C7F5F] transition-colors leading-snug">
+                <h3 className="font-serif text-xl sm:text-2xl text-[#222222] hover:text-[#776B4E] transition-colors leading-snug">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm text-[#666666] font-light leading-relaxed">
@@ -189,7 +189,7 @@ export default function PressPage() {
                 </p>
 
                 <div className="mt-5 pt-4 border-t border-[#F5F3EE] flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#888888]">Source: {item.publication}</span>
+                  <span className="text-xs font-medium text-[#717171]">Source: {item.publication}</span>
                   <a
                     href="mailto:info@kinghousemanagement.com?subject=Press%20Inquiry:%20"
                     className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#75694B] hover:text-[#776B4E]"

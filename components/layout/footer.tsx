@@ -72,7 +72,7 @@ export function Footer() {
   const headingClass = "text-sm font-semibold uppercase tracking-[0.14em] text-[#FBF6EC]"
 
   return (
-    <footer className="w-full bg-[#776B4E] text-white print:hidden">
+    <footer className="w-full bg-[#62583F] text-white print:hidden">
       <div className="mx-auto max-w-7xl px-6 pb-24 pt-14 sm:pb-10 lg:px-12 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
@@ -197,11 +197,6 @@ export function Footer() {
             <li>
               <Link href={localizeHref("/privacy")} className="inline-flex min-h-11 items-center hover:text-white hover:underline">
                 {t("ftPrivacy")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/login" rel="nofollow" className="text-white/90 hover:text-white hover:underline">
-                Admin
               </Link>
             </li>
           </ul>
