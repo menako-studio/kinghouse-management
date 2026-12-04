@@ -28,7 +28,9 @@ export function FloatingWhatsApp() {
   return (
     <aside
       aria-label={t("waChooserTitle")}
-      className="fixed bottom-6 right-6 z-50 flex items-center flex-col sm:flex-row-reverse gap-3 select-none print:hidden"
+      // On a villa page (propertyName is set) the booking bar owns the bottom edge on phones; WhatsApp stays in the
+      // booking card, and the floating button returns from the lg breakpoint up.
+      className={`fixed bottom-4 right-4 z-50 flex sm:bottom-6 sm:right-6 items-center flex-col sm:flex-row-reverse gap-3 select-none print:hidden${propertyName ? " max-lg:hidden" : ""}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -42,7 +44,7 @@ export function FloatingWhatsApp() {
         // on home, about, contact and blog the global chooser still asks who is writing.
         data-wa-direct={direct ? "" : undefined}
         onClick={direct ? () => trackWhatsAppClick({ source: "floating", funnel, propertyName, context: pathname || "/" }) : undefined}
-        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.35)] transition-all duration-300 hover:scale-108 hover:shadow-[0_12px_36px_rgba(37,211,102,0.5)] focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 active:scale-95"
+        className="group relative flex h-12 w-12 items-center sm:h-14 sm:w-14 justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.35)] transition-all duration-300 hover:scale-108 hover:shadow-[0_12px_36px_rgba(37,211,102,0.5)] focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 active:scale-95"
       >
         {/* WhatsApp Vector Icon */}
         <MessageCircle className="h-7 w-7 fill-white text-white transition-transform group-hover:scale-110" />

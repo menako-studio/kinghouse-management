@@ -73,7 +73,7 @@ export function Footer() {
 
   return (
     <footer className="w-full bg-[#776B4E] text-white print:hidden">
-      <div className="mx-auto max-w-7xl px-6 pb-10 pt-14 lg:px-12 lg:pt-16">
+      <div className="mx-auto max-w-7xl px-6 pb-24 pt-14 sm:pb-10 lg:px-12 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="col-span-2 space-y-5 md:col-span-3 lg:col-span-3">

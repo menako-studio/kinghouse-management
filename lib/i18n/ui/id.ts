@@ -12,6 +12,7 @@ export const id: Record<string, string> = {
   eventsAndWeddings: "Acara & Pernikahan",
   allLocations: "Semua Lokasi Jabodetabek",
   perNight: "/ malam",
+  contactForPrice: "Hubungi kami untuk harga",
   details: "Detail",
   guests: "Tamu",
   bedrooms: "Kamar Tidur",

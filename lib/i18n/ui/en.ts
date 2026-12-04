@@ -14,6 +14,7 @@ export const en: Record<string, string> = {
   eventsAndWeddings: "Events & Gatherings",
   allLocations: "All Jabodetabek Locations",
   perNight: "/ night",
+  contactForPrice: "Contact for price",
   details: "Details",
   guests: "Guests",
   bedrooms: "Bedrooms",

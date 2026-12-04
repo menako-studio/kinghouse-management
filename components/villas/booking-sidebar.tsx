@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useLocalization } from "@/lib/context/localization-context"
 import { BookingChannelModal } from "./booking-channel-modal"
+import { BOOKING_CARD_ID } from "./mobile-booking-bar"
 import {
   trackAirbnbClick,
   trackCheckAvailability,
@@ -127,7 +128,11 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
   }
 
   return (
-    <div className="sticky top-28 rounded-2xl border border-[#E8E4DC] bg-white p-6 sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
+    <div
+      id={BOOKING_CARD_ID}
+      tabIndex={-1}
+      className="sticky top-28 scroll-mt-24 rounded-2xl border border-[#E8E4DC] bg-white p-6 outline-none sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
+    >
       {/* Price Header */}
       <div className="flex items-baseline justify-between pb-6 border-b border-[#F0ECE1]">
         <div>

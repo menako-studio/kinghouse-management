@@ -8,6 +8,7 @@ import { CURATED_VILLAS } from "@/lib/data"
 import { SITE_CONFIG } from "@/lib/constants"
 import { BentoGallery } from "@/components/bento/bento-gallery"
 import { BookingSidebar } from "@/components/villas/booking-sidebar"
+import { MobileBookingBar } from "@/components/villas/mobile-booking-bar"
 import { AmenitiesGrid } from "@/components/villas/amenities-grid"
 import { LocationProximityMap } from "@/components/villas/location-proximity-map"
 import { SchemaMarkup } from "@/components/villas/schema-markup"
@@ -434,6 +435,9 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
           </div>
         </div>
       </div>
+
+      {/* Below lg the booking card is far down the page: keep the price and one action in reach. */}
+      <MobileBookingBar priceIdr={villa.price.idr} />
     </main>
   )
 }
