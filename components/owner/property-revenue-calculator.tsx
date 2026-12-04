@@ -243,6 +243,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                 {isId ? "Lokasi / Submarket Jabodetabek" : "Location / Greater Jakarta Submarket"}
               </label>
               <Select
+                aria-label={isId ? "Lokasi / Submarket Jabodetabek" : "Location / Greater Jakarta Submarket"}
                 value={selectedSubmarketKey}
                 onChange={(e) => handleSubmarketChange(e.target.value)}
                 className="w-full rounded-xl border border-[#CBBEA0]/40 bg-[#FAF7F1] px-3.5 py-2.5 text-xs sm:text-sm text-[#231F1A] focus:outline-hidden focus:ring-2 focus:ring-[#B8934C]/30"
@@ -296,6 +297,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                   {isId ? "Jumlah Kamar Tidur" : "Bedrooms"}
                 </label>
                 <Select
+                  aria-label={isId ? "Jumlah Kamar Tidur" : "Bedrooms"}
                   value={bedrooms}
                   onChange={(e) => setBedrooms(Number(e.target.value))}
                   className="w-full rounded-xl border border-[#CBBEA0]/40 bg-[#FAF7F1] px-3.5 py-2.5 text-xs sm:text-sm text-[#231F1A] focus:outline-hidden focus:ring-2 focus:ring-[#B8934C]/30"
@@ -313,6 +315,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                   {isId ? "Harga Sewa / Malam (IDR)" : "Nightly Base Rate (IDR)"}
                 </label>
                 <input
+                  aria-label={isId ? "Harga Sewa / Malam (IDR)" : "Nightly Base Rate (IDR)"}
                   id="calc-nightly-rate"
                   inputMode="numeric"
                   type="number"
@@ -320,7 +323,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                   min={100000}
                   value={customAdrIdr}
                   onChange={(e) => setCustomAdrIdr(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#CBBEA0]/40 bg-[#FAF7F1] px-3.5 py-2 text-xs sm:text-sm text-[#231F1A] focus:outline-hidden focus:ring-2 focus:ring-[#B8934C]/30 font-medium"
+                  className="min-h-11 w-full rounded-xl border border-[#CBBEA0]/40 bg-[#FAF7F1] px-3.5 py-2 text-xs sm:text-sm text-[#231F1A] focus:outline-hidden focus:ring-2 focus:ring-[#B8934C]/30 font-medium"
                 />
               </div>
             </div>
@@ -446,7 +449,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                     <span className="text-sm sm:text-base font-semibold text-white block">
                       {formatPrice(calculations.kinghouseGrossAnnual)}
                     </span>
-                    <span className="text-xs text-white/40 line-through">
+                    <span className="text-xs text-white/70 line-through">
                       {formatPrice(calculations.selfGrossAnnual)} ({isId ? "Mandiri" : "Self"})
                     </span>
                   </div>

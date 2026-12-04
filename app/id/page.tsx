@@ -3,9 +3,9 @@ import { idPageMetadata } from "@/lib/i18n/site"
 
 export const metadata = idPageMetadata({
   path: "/",
-  title: "Sewa Villa & Jasa Kelola Airbnb Jakarta | Kinghouse",
+  title: "Sewa Villa & Apartemen Harian di Jakarta | Kinghouse",
   description:
-    "Villa privat dan apartemen harian pilihan di Jabodetabek (Jagakarsa, Tangerang, Palmerah, Cikarang), plus jasa kelola Airbnb & villa untuk pemilik properti.",
+    "Sewa villa privat atau apartemen harian di Jabodetabek (Jagakarsa, Tangerang, Palmerah, Cikarang). Punya properti? Kinghouse mengelolanya di Airbnb.",
   keywords: [
     "sewa villa jakarta selatan",
     "villa private pool jakarta",
@@ -15,4 +15,6 @@ export const metadata = idPageMetadata({
   ],
 })
 
-export default HomePage
+export default function IndonesianHomePage() {
+  return <HomePage locale="id" />
+}

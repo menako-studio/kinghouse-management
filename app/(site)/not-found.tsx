@@ -29,8 +29,8 @@ export default function NotFound() {
       <div className="relative z-10 w-full max-w-4xl mx-auto text-center animate-sana-fade-in">
         
         {/* Floating Architectural Badge */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full sana-glass border border-[#E8E4DC] text-[#776B4E] mb-8 shadow-xs">
-          <Compass className="w-3.5 h-3.5 text-[#776B4E] animate-sana-float" />
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full sana-glass border border-[#E8E4DC] text-[#75694B] mb-8 shadow-xs">
+          <Compass className="w-3.5 h-3.5 text-[#75694B] animate-sana-float" />
           <span className="text-xs font-semibold uppercase tracking-[0.25em]">
             {isId ? "404 • LOKASI BELUM TERPETAKAN" : "404 • SANCTUARY UNCHARTED"}
           </span>
@@ -42,7 +42,7 @@ export default function NotFound() {
             404
           </div>
           <div className="absolute inset-0 flex items-center justify-center opacity-10 blur-sm pointer-events-none">
-            <span className="font-serif text-8xl sm:text-9xl lg:text-[11rem] font-light text-[#776B4E]">
+            <span className="font-serif text-8xl sm:text-9xl lg:text-[11rem] font-light text-[#75694B]">
               404
             </span>
           </div>
@@ -79,7 +79,7 @@ export default function NotFound() {
             href="/villas"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-white text-[#231F1A] border border-[#D5CFC3] text-xs font-semibold uppercase tracking-[0.18em] shadow-xs hover:border-[#8C7F5F] hover:bg-[#FAF7F1] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
           >
-            <Sparkles className="w-4 h-4 text-[#776B4E]" />
+            <Sparkles className="w-4 h-4 text-[#75694B]" />
             <span>{isId ? "Jelajahi Villa" : "Explore All Villas"}</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#5C5347]" />
           </Link>
@@ -101,7 +101,7 @@ export default function NotFound() {
 
         {/* Quick Location Shortcuts (Nakula/Sana Labs Inspired Bento Cards) */}
         <div className="max-w-3xl mx-auto pt-8 border-t border-[#E8E4DC]/80">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#776B4E] mb-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#75694B] mb-6">
             {isId ? "DESTINASI UNGGULAN JABODETABEK" : "CURATED JABODETABEK ENCLAVES"}
           </p>
 
@@ -119,7 +119,7 @@ export default function NotFound() {
                   <ArrowUpRight className="w-3.5 h-3.5 text-[#CBBEA0] group-hover:text-[#776B4E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
                 <div className="flex items-center gap-1 text-xs text-[#5C5347]">
-                  <MapPin className="w-3 h-3 text-[#776B4E]" />
+                  <MapPin className="w-3 h-3 text-[#75694B]" />
                   <span>{area.region}</span>
                 </div>
               </Link>

@@ -46,7 +46,7 @@ export default function ManagementInquiryPage() {
                   href="https://www.airbnb.com/users/profile/1470743715397835749?previous_page_name=PdpHomeMarketplace"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1.5 rounded-full bg-[#DFC58E]/20 hover:bg-[#DFC58E]/30 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#DFC58E] border border-[#DFC58E]/50 transition-all"
+                  className="inline-flex min-h-11 items-center space-x-1.5 rounded-full bg-[#DFC58E]/20 hover:bg-[#DFC58E]/30 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#DFC58E] border border-[#DFC58E]/50 transition-all"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>{tc("Official Airbnb Superhost ↗")}</span>
@@ -111,7 +111,7 @@ export default function ManagementInquiryPage() {
       <section className="py-16 lg:py-20 border-b border-[#E8E4DC]">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#776B4E]">
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#75694B]">
               {tc("End-to-End Asset Care")}
             </span>
             <h2 className="font-serif text-2xl sm:text-4xl text-[#222222] uppercase tracking-wider font-normal mt-1">
@@ -121,7 +121,7 @@ export default function ManagementInquiryPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="rounded-2xl border border-[#E8E4DC] bg-white p-8 hover:shadow-md transition-shadow">
-              <div className="h-12 w-12 rounded-xl bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center text-[#776B4E] mb-5">
+              <div className="h-12 w-12 rounded-xl bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center text-[#75694B] mb-5">
                 <TrendingUp className="h-6 w-6" />
               </div>
               <h3 className="font-serif text-xl text-[#222222] font-normal mb-2">
@@ -133,7 +133,7 @@ export default function ManagementInquiryPage() {
             </div>
 
             <div className="rounded-2xl border border-[#E8E4DC] bg-white p-8 hover:shadow-md transition-shadow">
-              <div className="h-12 w-12 rounded-xl bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center text-[#776B4E] mb-5">
+              <div className="h-12 w-12 rounded-xl bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center text-[#75694B] mb-5">
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <h3 className="font-serif text-xl text-[#222222] font-normal mb-2">
@@ -145,7 +145,7 @@ export default function ManagementInquiryPage() {
             </div>
 
             <div className="rounded-2xl border border-[#E8E4DC] bg-white p-8 hover:shadow-md transition-shadow">
-              <div className="h-12 w-12 rounded-xl bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center text-[#776B4E] mb-5">
+              <div className="h-12 w-12 rounded-xl bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center text-[#75694B] mb-5">
                 <CalendarCheck className="h-6 w-6" />
               </div>
               <h3 className="font-serif text-xl text-[#222222] font-normal mb-2">

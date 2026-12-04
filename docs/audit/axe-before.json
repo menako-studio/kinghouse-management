@@ -1,0 +1,215 @@
+{
+  "/": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 19,
+      "sample": [
+        ".bg-\\[\\#B8934C\\] > span :: Element has insufficient color contrast of 2.87 (foreground color: #ffffff, background color: #b8934c, font si",
+        "button[aria-label=\"Check-in Date\"] > .text-\\[\\#8A8275\\].min-w-0.truncate :: Element has insufficient color contrast of 3.79 (foreground color: #8a8275, background color: #ffffff, font si",
+        "button[aria-label=\"Check-out Date\"] > .text-\\[\\#8A8275\\].min-w-0.truncate :: Element has insufficient color contrast of 3.79 (foreground color: #8a8275, background color: #ffffff, font si"
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "nodes": 1,
+      "sample": [
+        ".w-14 :: Some page content is not contained by landmarks"
+      ]
+    }
+  ],
+  "/villas": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "nodes": 1,
+      "sample": [
+        ".pr-7.pl-3.appearance-none :: Element does not have inner text that is visible to screen readers"
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 18,
+      "sample": [
+        ".font-semibold.text-\\[\\#8C7F5F\\][href$=\"villas\"] :: Element has insufficient color contrast of 3.72 (foreground color: #8c7f5f, background color: #faf8f5, font si",
+        ".space-x-1\\.5.font-semibold.text-\\[\\#8C7F5F\\] > span :: Element has insufficient color contrast of 3.95 (foreground color: #8c7f5f, background color: #ffffff, font si",
+        "article:nth-child(1) > .space-y-2\\.5 > .pt-2 > .hover\\:text-\\[\\#222225\\].space-x-1 > span :: Element has insufficient color contrast of 3.95 (foreground color: #8c7f5f, background color: #ffffff, font si"
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "nodes": 1,
+      "sample": [
+        ".w-14 :: Some page content is not contained by landmarks"
+      ]
+    }
+  ],
+  "/locations/jagakarsa/villas/versatile-house-jagakarsa": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "nodes": 1,
+      "sample": [
+        ".appearance-none :: Element does not have inner text that is visible to screen readers"
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 17,
+      "sample": [
+        ".text-\\[\\#B8934C\\].self-start.sm\\:self-auto > span :: Element has insufficient color contrast of 2.75 (foreground color: #b8934c, background color: #fafafa, font si",
+        ".p-3\\.5.justify-between.bg-\\[\\#FAFAFA\\]:nth-child(1) > .text-right > .text-\\[\\#A69C8E\\].block.text-xs :: Element has insufficient color contrast of 2.59 (foreground color: #a69c8e, background color: #fafafa, font si",
+        ".p-3\\.5.justify-between.bg-\\[\\#FAFAFA\\]:nth-child(2) > .text-right > .text-\\[\\#A69C8E\\].block.text-xs :: Element has insufficient color contrast of 2.59 (foreground color: #a69c8e, background color: #fafafa, font si"
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "nodes": 1,
+      "sample": [
+        ".w-14 :: Some page content is not contained by landmarks"
+      ]
+    }
+  ],
+  "/owner-services": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "nodes": 2,
+      "sample": [
+        ".space-y-2:nth-child(2) > .py-2\\.5.sm\\:text-sm.focus\\:outline-hidden :: Element does not have inner text that is visible to screen readers",
+        ".space-y-2:nth-child(1) > .py-2\\.5.sm\\:text-sm.focus\\:outline-hidden :: Element does not have inner text that is visible to screen readers"
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 23,
+      "sample": [
+        ".mb-10 > .tracking-\\[0\\.15em\\].uppercase.text-\\[\\#8C7F5F\\] :: Element has insufficient color contrast of 3.69 (foreground color: #8c7f5f, background color: #faf7f1, font si",
+        ".mt-5.gap-1\\.5[href$=\"airbnb-cleaning-jakarta\"] :: Element has insufficient color contrast of 3.95 (foreground color: #8c7f5f, background color: #ffffff, font si",
+        ".text-white\\/40 :: Element has insufficient color contrast of 3.77 (foreground color: #7b7976, background color: #231f1a, font si"
+      ]
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "nodes": 1,
+      "sample": [
+        "input[step=\"50000\"] :: Element does not have an implicit (wrapped) <label>"
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "nodes": 1,
+      "sample": [
+        ".w-14 :: Some page content is not contained by landmarks"
+      ]
+    }
+  ],
+  "/contact": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "nodes": 1,
+      "sample": [
+        ".focus-visible\\:ring-\\[\\#8C7F5F\\]\\/40 :: Element does not have inner text that is visible to screen readers"
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 13,
+      "sample": [
+        ".tracking-\\[0\\.2em\\].text-\\[\\#A69C8E\\].font-semibold :: Element has insufficient color contrast of 2.7 (foreground color: #a69c8e, background color: #ffffff, font siz",
+        ".text-emerald-600 :: Element has insufficient color contrast of 3.46 (foreground color: #009966, background color: #ecfdf5, font si",
+        ".group-hover\\:bg-\\[\\#F2ECE1\\] > span :: Element has insufficient color contrast of 3.72 (foreground color: #8c7f5f, background color: #faf8f5, font si"
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "nodes": 1,
+      "sample": [
+        ".w-14 :: Some page content is not contained by landmarks"
+      ]
+    }
+  ],
+  "/events": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "nodes": 1,
+      "sample": [
+        ".pr-7.pl-3.appearance-none :: Element does not have inner text that is visible to screen readers"
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 55,
+      "sample": [
+        ".gap-x-2 > .text-\\[\\#8C7F5F\\].font-semibold :: Element has insufficient color contrast of 3.72 (foreground color: #8c7f5f, background color: #faf8f5, font si",
+        ".max-w-2xl.mb-8 > .tracking-\\[0\\.15em\\].font-bold.text-sm :: Element has insufficient color contrast of 3.95 (foreground color: #8c7f5f, background color: #ffffff, font si",
+        ".transition-shadow.hover\\:shadow-lg.text-left:nth-child(1) > .p-6.gap-3.flex-1 > .pt-2.gap-1\\.5.inline-flex :: Element has insufficient color contrast of 3.72 (foreground color: #8c7f5f, background color: #faf8f5, font si"
+      ]
+    },
+    {
+      "id": "heading-order",
+      "impact": "moderate",
+      "nodes": 1,
+      "sample": [
+        ".bg-white\\/\\[0\\.04\\].p-5.border-white\\/10:nth-child(1) > .text-\\[\\#DFC58E\\].space-x-2\\.5.items-center > h4 :: Heading order invalid"
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "nodes": 1,
+      "sample": [
+        ".w-14 :: Some page content is not contained by landmarks"
+      ]
+    },
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "sample": [
+        ".pb-20 > .sm\\:p-10.rounded-3xl.p-6 > .overflow-x-auto.rounded-2xl.bg-white :: Element should have focusable content"
+      ]
+    }
+  ],
+  "/management-inquiry": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 12,
+      "sample": [
+        ".hover\\:opacity-90 > span :: Element has insufficient color contrast of 1.98 (foreground color: #ffffff, background color: #25d366, font si",
+        ".tracking-\\[0\\.2em\\].text-\\[\\#8C7F5F\\].uppercase :: Element has insufficient color contrast of 3.69 (foreground color: #8c7f5f, background color: #faf7f1, font si",
+        ".tracking-\\[0\\.15em\\] :: Element has insufficient color contrast of 3.78 (foreground color: #8c7f5f, background color: #fafafa, font si"
+      ]
+    },
+    {
+      "id": "heading-order",
+      "impact": "moderate",
+      "nodes": 1,
+      "sample": [
+        ".text-lg :: Heading order invalid"
+      ]
+    },
+    {
+      "id": "region",
+      "impact": "moderate",
+      "nodes": 1,
+      "sample": [
+        ".w-14 :: Some page content is not contained by landmarks"
+      ]
+    }
+  ]
+}

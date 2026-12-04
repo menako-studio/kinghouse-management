@@ -78,7 +78,7 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
           <div className="mx-auto max-w-7xl px-6 lg:px-12">
             <div className="flex items-center justify-between mb-8">
               <h2 className="font-serif text-2xl text-[#222222]">Featured Article</h2>
-              <span className="text-xs text-[#736A5E] uppercase tracking-wider font-medium">Editor&apos;s Pick</span>
+              <span className="text-xs text-[#6F6659] uppercase tracking-wider font-medium">Editor&apos;s Pick</span>
             </div>
             <div className="space-y-6">
               {featuredPosts.map((post) => (
@@ -96,7 +96,7 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
             <h2 className="font-serif text-2xl text-[#222222]">
               {selectedCategory === "all" && !searchQuery ? "All Articles" : "Filtered Articles"}
             </h2>
-            <span className="text-xs text-[#736A5E]">{filteredPosts.length} posts</span>
+            <span className="text-xs text-[#6F6659]">{filteredPosts.length} posts</span>
           </div>
 
           {filteredPosts.length > 0 ? (

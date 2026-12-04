@@ -17,7 +17,7 @@ export function TieredPricingTable() {
       <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-16">
         {/* Section Header */}
         <div className="max-w-3xl space-y-4 text-center mx-auto">
-          <span className="text-sm uppercase tracking-[0.18em] font-semibold text-[#776B4E]">
+          <span className="text-sm uppercase tracking-[0.18em] font-semibold text-[#75694B]">
             {tc("Fees")}
           </span>
           <h2 className="font-serif text-4xl sm:text-5xl text-[#222222]">
@@ -109,7 +109,7 @@ export function TieredPricingTable() {
                                 ? feature.highlight
                                   ? "font-semibold text-[#222222]"
                                   : "text-[#444444]"
-                                : "text-[#717171] line-through opacity-60"
+                                : "text-[#6B6558] line-through decoration-[#6B6558]/70"
                             }`}
                           >
                             {tc(feature.title)}

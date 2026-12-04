@@ -68,12 +68,12 @@ export function Footer() {
   ]
 
   const linkClass =
-    "inline-block py-1 text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline"
-  const headingClass = "text-sm font-semibold uppercase tracking-[0.14em] text-[#EFE2CE]"
+    "inline-flex min-h-11 min-w-11 items-center text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline"
+  const headingClass = "text-sm font-semibold uppercase tracking-[0.14em] text-[#FBF6EC]"
 
   return (
     <footer className="w-full bg-[#62583F] text-white print:hidden">
-      <div className="mx-auto max-w-7xl px-6 pb-10 pt-14 lg:px-12 lg:pt-16">
+      <div className="mx-auto max-w-7xl px-6 pb-24 pt-14 sm:pb-10 lg:px-12 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="col-span-2 space-y-5 md:col-span-3 lg:col-span-3">
@@ -101,7 +101,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-1 rounded-full border border-white/30 px-4 text-sm font-medium text-white transition-colors hover:bg-white hover:text-[#231F1A]"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-full border border-white/30 px-4 text-sm font-medium text-white transition-colors hover:bg-white hover:text-[#231F1A]"
                 >
                   {s.label}
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
@@ -149,23 +149,23 @@ export function Footer() {
             </button>
             <ul className="space-y-3 text-base text-white/90">
               <li className="flex gap-3">
-                <Mail className="mt-1 h-4 w-4 shrink-0 text-[#EFE2CE]" aria-hidden="true" />
+                <Mail className="mt-1 h-4 w-4 shrink-0 text-[#FBF6EC]" aria-hidden="true" />
                 <a
                   href={`mailto:${EMAIL}`}
                   onClick={() => trackEmailClick({ source: "footer", email: EMAIL })}
-                  className="break-words text-[0.9375rem] hover:text-white hover:underline [overflow-wrap:anywhere]"
+                  className="inline-flex min-h-11 items-center break-words text-[0.9375rem] hover:text-white hover:underline [overflow-wrap:anywhere]"
                 >
                   {EMAIL}
                 </a>
               </li>
               <li className="flex gap-3">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#EFE2CE]" aria-hidden="true" />
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#FBF6EC]" aria-hidden="true" />
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">
                   18 Office Park, Lt. 21 Unit C, Jl. TB Simatupang Kav. 18, Jakarta Selatan 12520
                 </a>
               </li>
               <li className="flex gap-3">
-                <Clock className="mt-1 h-4 w-4 shrink-0 text-[#EFE2CE]" aria-hidden="true" />
+                <Clock className="mt-1 h-4 w-4 shrink-0 text-[#FBF6EC]" aria-hidden="true" />
                 <span>
                   {t("ftOffice")}
                   <br />
@@ -175,7 +175,7 @@ export function Footer() {
             </ul>
             <Link
               href={localizeHref("/management-inquiry")}
-              className="inline-flex items-center gap-1.5 text-base font-semibold text-[#EFE2CE] hover:text-white hover:underline"
+              className="inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-[#FBF6EC] hover:text-white hover:underline"
             >
               {t("ftOwnerCta")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -184,18 +184,18 @@ export function Footer() {
         </div>
 
         {/* Bottom bar: legal only */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/20 pt-6 text-sm text-white/80 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/20 pt-6 text-sm text-white md:flex-row md:items-center md:justify-between">
           <p>
             &copy; {currentYear} Kinghouse Management · PT Kreasi Usman Gosse
           </p>
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <li>
-              <Link href={localizeHref("/terms")} className="hover:text-white hover:underline">
+              <Link href={localizeHref("/terms")} className="inline-flex min-h-11 items-center hover:text-white hover:underline">
                 {t("ftTerms")}
               </Link>
             </li>
             <li>
-              <Link href={localizeHref("/privacy")} className="hover:text-white hover:underline">
+              <Link href={localizeHref("/privacy")} className="inline-flex min-h-11 items-center hover:text-white hover:underline">
                 {t("ftPrivacy")}
               </Link>
             </li>

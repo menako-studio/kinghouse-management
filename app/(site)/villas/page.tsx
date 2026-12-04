@@ -122,7 +122,7 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
 
           {/* Villa Name */}
           <Link href={`/locations/${villa.areaSlug}/villas/${villa.slug}`}>
-            <h2 className="font-serif text-xl sm:text-2xl text-[#222225] font-normal leading-snug group-hover:text-[#776B4E] transition-colors line-clamp-1">
+            <h2 className="font-serif text-xl sm:text-2xl text-[#222225] font-normal leading-snug group-hover:text-[#75694B] transition-colors line-clamp-1 py-2.5 -my-2.5">
               {villa.name}
             </h2>
           </Link>
@@ -151,7 +151,7 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
 
           {/* Suitable for Event Flag */}
           {isEventCapable && (
-            <div className="flex items-center space-x-1.5 text-xs font-semibold text-[#776B4E]">
+            <div className="flex items-center space-x-1.5 text-xs font-semibold text-[#75694B]">
               <Sparkles className="h-3.5 w-3.5" />
               <span>{tc("Suitable for Event")}</span>
             </div>
@@ -174,9 +174,9 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="text-xs text-[#776B4E] hover:text-[#222225] font-semibold flex items-center space-x-1 cursor-pointer transition-colors"
+              className="text-xs text-[#75694B] hover:text-[#222225] font-semibold flex min-h-11 items-center space-x-1 cursor-pointer transition-colors"
             >
-              <span>{tc("View Multi-Channel Booking Options")}</span>
+              <span>{tc("Choose where to book")}</span>
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -355,11 +355,11 @@ function VillasCatalogContent() {
       <section className="border-b border-[#E8E4DC] bg-[#FAF8F5] py-6 text-center">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-2.5">
           <nav className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs uppercase tracking-widest text-[#6B6862]">
-            <Link href="/" className="hover:text-[#222225] transition-colors">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-[#222225] transition-colors">
               {tc("HOME")}
             </Link>
             <span>/</span>
-            <Link href="/villas" className="text-[#776B4E] font-semibold">
+            <Link href="/villas" className="inline-flex min-h-11 items-center text-[#75694B] font-semibold">
               {tc("PROPERTIES")}
             </Link>
             <span>/</span>
@@ -383,7 +383,7 @@ function VillasCatalogContent() {
             className="w-full py-3 px-4 rounded-xl border border-[#E8E4DC] bg-[#FAF8F5] flex items-center justify-between text-xs font-semibold text-[#222225] shadow-xs cursor-pointer"
           >
             <div className="flex items-center space-x-2">
-              <SlidersHorizontal className="h-4 w-4 text-[#776B4E]" />
+              <SlidersHorizontal className="h-4 w-4 text-[#75694B]" />
               <span>{tc(showMobileFilters ? "Hide Filter Options" : "Show Filter Options")}</span>
             </div>
             {isFilterActive && (
@@ -397,6 +397,7 @@ function VillasCatalogContent() {
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-12 items-start">
           {/* ================= LEFT SIDEBAR FILTER ================= */}
           <aside
+            aria-label={tc("Show Filter Options")}
             className={`w-full lg:w-72 shrink-0 space-y-6 lg:sticky lg:top-24 bg-white ${
               showMobileFilters ? "block" : "hidden lg:block"
             }`}
@@ -430,7 +431,7 @@ function VillasCatalogContent() {
                         type="checkbox"
                         checked={checked}
                         onChange={() => togglePropertyType(item.id)}
-                        className="h-4 w-4 rounded border-[#D5CFC3] text-[#776B4E] focus:ring-0 focus:ring-offset-0 accent-[#8C7F5F]"
+                        className="h-4 w-4 rounded border-[#D5CFC3] text-[#75694B] focus:ring-0 focus:ring-offset-0 accent-[#8C7F5F]"
                       />
                       <span>{item.label}</span>
                     </label>
@@ -461,6 +462,7 @@ function VillasCatalogContent() {
               </span>
               <div className="relative">
                 <Select
+                  aria-label={t("destinationHeader")}
                   value={selectedArea}
                   onChange={(e) => setSelectedArea(e.target.value)}
                   className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
@@ -482,6 +484,7 @@ function VillasCatalogContent() {
               </span>
               <div className="relative">
                 <Select
+                  aria-label={t("bedrooms")}
                   value={selectedRooms}
                   onChange={(e) => setSelectedRooms(e.target.value)}
                   className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
@@ -526,7 +529,7 @@ function VillasCatalogContent() {
               <button
                 type="button"
                 onClick={() => setShowMobileFilters(false)}
-                className="w-full py-2.5 px-3 bg-[#776B4E] hover:bg-[#62583F] text-white text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer shadow-xs"
+                className="w-full py-2.5 px-3 bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer shadow-xs"
               >
                 {t("applyButton")}
               </button>
@@ -557,7 +560,7 @@ function VillasCatalogContent() {
                     placeholder={t("propertyNamePlaceholder")}
                     value={gridSearchQuery}
                     onChange={(e) => setGridSearchQuery(e.target.value)}
-                    className="w-36 sm:w-44 pl-3 pr-7 py-1.5 text-xs font-medium uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] placeholder-[#6B6862] focus:outline-none focus:border-[#8C7F5F]"
+                    className="min-h-11 w-36 sm:w-44 pl-3 pr-7 py-1.5 text-xs font-medium uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] placeholder-[#6B6862] focus:outline-none focus:border-[#8C7F5F]"
                   />
                   <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-[#6B6862]" />
                 </div>
@@ -565,6 +568,7 @@ function VillasCatalogContent() {
                 {/* Sort Dropdown */}
                 <div className="relative">
                   <Select
+                    aria-label={t("sortByHeader")}
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
                     className="appearance-none pl-3 pr-7 py-1.5 text-xs font-semibold uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
@@ -590,7 +594,7 @@ function VillasCatalogContent() {
                 <p className="font-serif text-2xl text-[#222225]">{t("noVillasFoundMessage")}</p>
                 <button
                   onClick={handleClear}
-                  className="px-5 py-2 bg-[#776B4E] text-white text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#62583F] transition-colors cursor-pointer"
+                  className="px-5 py-2 bg-[#776B4E] text-white text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#665B41] transition-colors cursor-pointer"
                 >
                   {t("resetFiltersButton")}
                 </button>
@@ -602,7 +606,7 @@ function VillasCatalogContent() {
               <button
                 type="button"
                 onClick={handleClear}
-                className="inline-flex items-center px-8 py-3 bg-[#776B4E] hover:bg-[#62583F] text-white text-xs font-bold uppercase tracking-widest rounded-md transition-colors shadow-sm cursor-pointer"
+                className="inline-flex items-center px-8 py-3 bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-bold uppercase tracking-widest rounded-md transition-colors shadow-sm cursor-pointer"
               >
                 {tc("VIEW ALL PROPERTIES")}
               </button>
@@ -617,7 +621,7 @@ function VillasCatalogContent() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Left: About Column */}
             <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#776B4E]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#75694B]">
                 {tc("ABOUT")}
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-[#222225] font-normal uppercase tracking-wide">
@@ -629,7 +633,7 @@ function VillasCatalogContent() {
               <div className="pt-2">
                 <Link
                   href="/about"
-                  className="text-xs uppercase font-bold tracking-widest text-[#222225] border-b border-[#222225] pb-0.5 hover:text-[#776B4E] hover:border-[#8C7F5F] transition-colors"
+                  className="inline-flex min-h-11 items-center text-xs uppercase font-bold tracking-widest text-[#222225] border-b border-[#222225] pb-0.5 hover:text-[#8C7F5F] hover:border-[#8C7F5F] transition-colors"
                 >
                   {tc("READ MORE")}
                 </Link>
@@ -663,7 +667,7 @@ function VillasCatalogContent() {
                   </div>
                   <div className="grid grid-cols-3 p-3.5">
                     <span className="font-medium text-[#6B6862]">{tc("Price Range")}</span>
-                    <span className="col-span-2 font-semibold text-[#776B4E]">
+                    <span className="col-span-2 font-semibold text-[#75694B]">
                       {tc("Start from IDR 390,000 to IDR 3,500,000 / night")}
                     </span>
                   </div>
@@ -761,7 +765,7 @@ function VillasCatalogContent() {
                     className="w-full flex items-center justify-between text-left text-xs sm:text-sm font-medium text-[#222225] hover:text-[#776B4E] transition-colors py-1 cursor-pointer"
                   >
                     <span>{tc(faq.q)}</span>
-                    <span className="ml-4 shrink-0 text-[#776B4E]">
+                    <span className="ml-4 shrink-0 text-[#75694B]">
                       {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                     </span>
                   </button>

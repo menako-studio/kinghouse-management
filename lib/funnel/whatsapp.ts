@@ -80,17 +80,30 @@ export function eventWhatsAppMessage(
  * with the right need instead of one generic message for every service.
  */
 export function resolvePageWhatsApp(
-  pathname: string,
-  locale: MessageLocale = DEFAULT_LOCALE
-): { target: LeadTarget; funnel: "owner" | "stay" | "event" | "general"; message: string } {
+  rawPathname: string,
+  locale: MessageLocale = DEFAULT_LOCALE,
+  /** Villa shown on the page (villa detail), so the message names it. */
+  propertyName?: string
+): {
+  target: LeadTarget
+  funnel: "owner" | "stay" | "event" | "general"
+  message: string
+  /**
+   * True when the page already tells us what the visitor wants (villa, events, owner pages), so the
+   * "who are you chatting as?" chooser would only add a step. False on ambiguous pages (home, about, contact, blog).
+   */
+  direct: boolean
+} {
+  const pathname = rawPathname.replace(/^\/id(?=\/|$)/, "") || "/"
   if (/^\/(owner-services|management-inquiry|services)(\/|$)/.test(pathname)) {
-    return { target: "OWNER", funnel: "owner", message: ownerWhatsAppMessage({ service: "undecided" }, locale) }
+    return { target: "OWNER", funnel: "owner", direct: true, message: ownerWhatsAppMessage({ service: "undecided" }, locale) }
   }
   if (/^\/events(\/|$)/.test(pathname)) {
-    return { target: "EVENT", funnel: "event", message: eventWhatsAppMessage({}, locale) }
+    return { target: "EVENT", funnel: "event", direct: true, message: eventWhatsAppMessage({}, locale) }
   }
   if (/^\/(villas|stay)(\/|$)/.test(pathname) || /^\/locations\/[^/]+\/villas\//.test(pathname)) {
-    return { target: "STAY", funnel: "stay", message: stayWhatsAppMessage({}, locale) }
+    const isDetail = /^\/(villas|stay)\/[^/]+/.test(pathname) || /^\/locations\/[^/]+\/villas\/[^/]+/.test(pathname)
+    return { target: "STAY", funnel: "stay", direct: true, message: stayWhatsAppMessage(isDetail ? { propertyName } : {}, locale) }
   }
-  return { target: "STAY", funnel: "general", message: locale.t("f.wa.general") }
+  return { target: "STAY", funnel: "general", direct: false, message: locale.t("f.wa.general") }
 }

@@ -13,20 +13,30 @@ interface FieldProps {
   htmlFor?: string
   required?: boolean
   hint?: string
+  /** Field-level message; shown under the input and tied to it through `${htmlFor}-error` (set aria-describedby there). */
+  error?: string
   className?: string
   children: React.ReactNode
 }
 
-export function Field({ label, htmlFor, required, hint, className, children }: FieldProps) {
+export function Field({ label, htmlFor, required, hint, error, className, children }: FieldProps) {
   const text = (
     <>
       {label}
-      {required && <span className="text-[#776B4E]"> *</span>}
+      {required && <span className="text-[#75694B]"> *</span>}
     </>
   )
   const labelClass = "block text-sm font-semibold text-[#222222]"
-  const hintEl = hint && <p className="text-sm text-[#5C5347]">{hint}</p>
-
+  const hintEl = (
+    <>
+      {error && (
+        <p id={htmlFor ? `${htmlFor}-error` : undefined} className="text-sm font-medium text-red-700">
+          {error}
+        </p>
+      )}
+      {hint && <p className="text-sm text-[#5C5347]">{hint}</p>}
+    </>
+  )
   if (!htmlFor) {
     return (
       <fieldset className={cn("space-y-1.5", className)}>
@@ -64,7 +74,7 @@ export function ChoiceChip({ checked, onChange, label, type = "checkbox", name }
         "inline-flex cursor-pointer select-none items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
         "focus-within:ring-2 focus-within:ring-[#8C7F5F]/40",
         checked
-          ? "border-[#8C7F5F] bg-[#776B4E] text-white"
+          ? "border-[#776B4E] bg-[#776B4E] text-white"
           : "border-[#E8E4DC] bg-white text-[#222222] hover:border-[#8C7F5F]"
       )}
     >
@@ -92,11 +102,30 @@ export function HoneypotField({ value, onChange }: { value: string; onChange: (v
   )
 }
 
-export function FormError({ message }: { message: string | null }) {
+export function FormError({
+  message,
+  whatsapp,
+}: {
+  message: string | null
+  /** Fallback channel shown with the message, so a failed send is never a dead end. */
+  whatsapp?: { href: string; label: string; onClick?: () => void }
+}) {
   if (!message) return null
   return (
-    <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
-      {message}
-    </p>
+    <div role="alert" className="space-y-1 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-800">
+      <p>{message}</p>
+      {whatsapp && (
+        <a
+          href={whatsapp.href}
+          data-wa-direct
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={whatsapp.onClick}
+          className="inline-flex min-h-11 items-center font-semibold text-red-900 underline underline-offset-2 hover:text-red-950"
+        >
+          {whatsapp.label}
+        </a>
+      )}
+    </div>
   )
 }

@@ -13,6 +13,7 @@ import {
 } from "@/lib/funnel/config"
 import { buildWhatsAppUrl, ownerWhatsAppMessage } from "@/lib/funnel/whatsapp"
 import { submitLead, type LeadErrorKey } from "@/lib/funnel/client"
+import { isValidWhatsAppNumber } from "@/lib/validations"
 import { trackWhatsAppClick } from "@/lib/analytics"
 import { useLocalization } from "@/lib/context/localization-context"
 import type { OwnerLeadInput } from "@/lib/validations"
@@ -39,6 +40,8 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorKey, setErrorKey] = useState<LeadErrorKey | null>(null)
+  const [phoneTouched, setPhoneTouched] = useState(false)
+  const phoneError = phoneTouched && !isValidWhatsAppNumber(form.whatsapp) ? t("whatsappInvalid") : undefined
 
   const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -46,6 +49,11 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorKey(null)
+    if (!isValidWhatsAppNumber(form.whatsapp)) {
+      setPhoneTouched(true)
+      document.getElementById("owner-wa")?.focus()
+      return
+    }
     setIsSubmitting(true)
 
     const result = await submitLead(
@@ -78,7 +86,7 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
       <div className="mx-auto max-w-4xl px-6 lg:px-12">
         <div className="rounded-3xl border border-[#E8E4DC] bg-[#FAFAFA] p-6 shadow-[0_10px_50px_rgba(0,0,0,0.03)] sm:p-12">
           <div className="mb-8 space-y-2">
-            <span className="text-sm font-semibold uppercase tracking-[0.15em] text-[#776B4E]">{t("f.owner.eyebrow")}</span>
+            <span className="text-sm font-semibold uppercase tracking-[0.15em] text-[#75694B]">{t("f.owner.eyebrow")}</span>
             <h2 className="font-serif text-3xl text-[#222222] sm:text-4xl">{t("f.owner.title")}</h2>
             <p className="max-w-xl text-base leading-relaxed text-[#5C5347]">{t("f.owner.subtitle")}</p>
           </div>
@@ -98,14 +106,15 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
                   onChange={(e) => update("name", e.target.value)}
                 />
               </Field>
-              <Field label={t("f.field.whatsapp")} htmlFor="owner-wa" required>
+              <Field label={t("f.field.whatsapp")} htmlFor="owner-wa" required error={phoneError}>
                 <Input
                   id="owner-wa"
                   type="tel"
                   inputMode="tel"
-                  pattern="(\+62|62|0)[0-9 ]{8,16}|\+[1-9][0-9 ]{8,16}"
-                  title="+62 8xx xxxx xxxx / 08xx xxxx xxxx"
                   required
+                  aria-invalid={phoneError ? true : undefined}
+                  aria-describedby={phoneError ? "owner-wa-error" : undefined}
+                  onBlur={() => form.whatsapp && setPhoneTouched(true)}
                   autoComplete="tel"
                   className="h-12 text-base"
                   placeholder={t("f.field.whatsappPlaceholder")}
@@ -166,7 +175,10 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
               </strong>
             </p>
 
-            <FormError message={errorKey ? t(errorKey) : null} />
+            <FormError
+              message={errorKey ? t(errorKey) : null}
+              whatsapp={{ href: whatsappUrl, label: t("errorWhatsApp"), onClick: () => trackWhatsAppClick({ source, funnel: "owner", context: "form_error" }) }}
+            />
 
             <Button
               type="submit"
@@ -194,10 +206,10 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
           <div className="mt-6 flex flex-col gap-4 border-t border-[#E8E4DC] pt-5 text-sm text-[#5C5347] sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <p className="flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-[#776B4E]" /> {t("f.confidential")}
+                <ShieldCheck className="h-4 w-4 text-[#75694B]" /> {t("f.confidential")}
               </p>
               <p className="flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-[#776B4E]" /> {t("f.officeHours")}
+                <Clock className="h-4 w-4 text-[#75694B]" /> {t("f.officeHours")}
               </p>
             </div>
             <a

@@ -1,13 +1,18 @@
 "use client"
 
 import { useState } from "react"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "@/components/ui/localized-link"
 import { Star, ArrowUpRight, Bed, Bath, Users, Sparkles } from "lucide-react"
 import type { VillaCardData } from "@/lib/types"
 import { Badge } from "@/components/ui/badge"
 import { useLocalization } from "@/lib/context/localization-context"
-import { BookingChannelModal } from "./booking-channel-modal"
+
+// The booking popup is a few KB of JSX and analytics code per card; it is fetched on the first click, not at hydration.
+const BookingChannelModal = dynamic(() => import("./booking-channel-modal").then((m) => m.BookingChannelModal), {
+  ssr: false,
+})
 
 interface VillaCardProps {
   villa: VillaCardData
@@ -17,6 +22,7 @@ interface VillaCardProps {
 export function VillaCard({ villa, priority = false }: VillaCardProps) {
   const { formatPrice, currency, t, tc } = useLocalization()
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [hasOpenedModal, setHasOpenedModal] = useState(false)
 
   return (
     <>
@@ -55,7 +61,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
                   <span>{villa.rating.toFixed(2)}</span>
                 </>
               ) : (
-                <span className="text-xs text-[#776B4E]">{tc("New")}</span>
+                <span className="text-xs text-[#75694B]">{tc("New")}</span>
               )}
             </div>
           </div>
@@ -75,7 +81,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
             <div>
               <Link
                 href={`/locations/${villa.areaSlug}/villas/${villa.slug}`}
-                className="text-base font-semibold tracking-tight text-[#222222] hover:text-[#776B4E] line-clamp-1 transition-colors"
+                className="py-2.5 -my-2.5 text-base font-semibold tracking-tight text-[#222222] hover:text-[#75694B] line-clamp-1 transition-colors"
               >
                 {villa.name}
               </Link>
@@ -86,17 +92,17 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
           {/* Spec Icons */}
           <div className="flex items-center space-x-3 text-xs text-[#717171] pt-0.5">
             <span className="flex items-center space-x-1">
-              <Users className="h-3.5 w-3.5 text-[#776B4E]" />
+              <Users className="h-3.5 w-3.5 text-[#75694B]" />
               <span>{villa.capacity.guests} {t("guests")}</span>
             </span>
             <span>&bull;</span>
             <span className="flex items-center space-x-1">
-              <Bed className="h-3.5 w-3.5 text-[#776B4E]" />
+              <Bed className="h-3.5 w-3.5 text-[#75694B]" />
               <span>{villa.capacity.bedrooms} {t("bedrooms")}</span>
             </span>
             <span>&bull;</span>
             <span className="flex items-center space-x-1">
-              <Bath className="h-3.5 w-3.5 text-[#776B4E]" />
+              <Bath className="h-3.5 w-3.5 text-[#75694B]" />
               <span>{villa.capacity.bathrooms} {t("baths")}</span>
             </span>
           </div>
@@ -113,8 +119,8 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
                   </span>
                   <span className="text-xs text-[#717171]"> {t("perNight")}</span>
                   {currency !== "IDR" && (
-                    <span className="block text-xs text-[#776B4E]">
-                      ≈ {formatPrice(villa.price.idr, "IDR")} / malam
+                    <span className="block text-xs text-[#75694B]">
+                      ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
                     </span>
                   )}
                 </>
@@ -123,11 +129,14 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
 
             <button
               type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center space-x-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#FAF6EE] text-[#6B4B2A] border border-[#E8DFC8] hover:bg-[#6B4B2A] hover:text-white transition-all cursor-pointer shadow-2xs active:scale-95"
+              onClick={() => {
+                setHasOpenedModal(true)
+                setIsModalOpen(true)
+              }}
+              className="inline-flex items-center space-x-1 min-h-11 text-xs font-semibold px-4 py-1.5 rounded-full bg-[#FAF6EE] text-[#6B4B2A] border border-[#E8DFC8] hover:bg-[#6B4B2A] hover:text-white transition-all cursor-pointer shadow-2xs active:scale-95"
             >
               <Sparkles className="h-3 w-3" />
-              <span>{tc("Book Options")}</span>
+              <span>{tc("Choose where to book")}</span>
               <ArrowUpRight className="h-3 w-3 ml-0.5" />
             </button>
           </div>
@@ -135,11 +144,9 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
       </div>
 
       {/* Multi-Channel Booking Popup Modal */}
-      <BookingChannelModal
-        villa={villa}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      {hasOpenedModal && (
+        <BookingChannelModal villa={villa} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      )}
     </>
   )
 }

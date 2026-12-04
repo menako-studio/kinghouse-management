@@ -17,6 +17,7 @@ import {
 import { buildWhatsAppUrl, eventWhatsAppMessage } from "@/lib/funnel/whatsapp"
 import { submitLead, type LeadErrorKey } from "@/lib/funnel/client"
 import { trackWhatsAppClick } from "@/lib/analytics"
+import { isValidWhatsAppNumber } from "@/lib/validations"
 import { useLocalization } from "@/lib/context/localization-context"
 import type { EventLeadInput } from "@/lib/validations"
 import { Select } from "@/components/ui/select"
@@ -59,6 +60,8 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorKey, setErrorKey] = useState<FormErrorKey | null>(null)
+  const [phoneTouched, setPhoneTouched] = useState(false)
+  const phoneError = phoneTouched && !isValidWhatsAppNumber(form.whatsapp) ? t("whatsappInvalid") : undefined
 
   const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -83,6 +86,11 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
       return
     }
     setErrorKey(null)
+    if (!isValidWhatsAppNumber(form.whatsapp)) {
+      setPhoneTouched(true)
+      document.getElementById("event-wa")?.focus()
+      return
+    }
     setIsSubmitting(true)
 
     const result = await submitLead(
@@ -136,7 +144,7 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Venue rules — written once here so they are not asked again in chat */}
         <aside className="space-y-5 self-start rounded-3xl border border-[#E8E4DC] bg-[#FAF8F5] p-6 sm:p-8 lg:order-2">
-          <div className="flex items-center gap-2 text-[#776B4E]">
+          <div className="flex items-center gap-2 text-[#75694B]">
             <Info className="h-5 w-5" />
             <h3 className="text-sm font-bold uppercase tracking-wider">{t("f.rules.title")}</h3>
           </div>
@@ -149,14 +157,14 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
             ))}
           </dl>
           <p className="text-sm text-[#5C5347]">{t("f.rules.fullRules")}</p>
-          <a href="#pricelist" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#776B4E] hover:underline">
+          <a href="#pricelist" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#75694B] hover:underline">
             {t("f.rules.priceList")} <ArrowRight className="h-4 w-4" />
           </a>
         </aside>
 
         <div className="rounded-3xl border border-[#E8E4DC] bg-white p-6 shadow-xs sm:p-10 lg:col-span-2">
           <div className="mb-6 space-y-1">
-            <span className="text-sm font-bold uppercase tracking-[0.15em] text-[#776B4E]">{t("f.ef.eyebrow")}</span>
+            <span className="text-sm font-bold uppercase tracking-[0.15em] text-[#75694B]">{t("f.ef.eyebrow")}</span>
             <h2 className="font-serif text-3xl text-[#222225]">{t("f.ef.title")}</h2>
             <p className="text-base text-[#5C5347]">{t("f.ef.subtitle")}</p>
           </div>
@@ -183,11 +191,15 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
               <Field label={t("f.field.name")} htmlFor="event-name" required>
                 <Input id="event-name" required minLength={2} autoComplete="name" className={inputClass} value={form.name} onChange={(e) => update("name", e.target.value)} />
               </Field>
-              <Field label={t("f.field.whatsapp")} htmlFor="event-wa" required>
+              <Field label={t("f.field.whatsapp")} htmlFor="event-wa" required error={phoneError}>
                 <Input
                   id="event-wa"
                   type="tel"
+                  inputMode="tel"
                   required
+                  aria-invalid={phoneError ? true : undefined}
+                  aria-describedby={phoneError ? "event-wa-error" : undefined}
+                  onBlur={() => form.whatsapp && setPhoneTouched(true)}
                   autoComplete="tel"
                   className={inputClass}
                   placeholder={t("f.field.whatsappPlaceholder")}
@@ -311,13 +323,16 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
               />
             </Field>
 
-            <FormError message={errorKey ? t(errorKey) : null} />
+            <FormError
+              message={errorKey ? t(errorKey) : null}
+              whatsapp={{ href: whatsappUrl, label: t("errorWhatsApp"), onClick: () => trackWhatsAppClick({ source: "event_page", funnel: "event", context: "form_error" }) }}
+            />
 
             <Button
               type="submit"
               size="lg"
               disabled={isSubmitting}
-              className="h-14 w-full bg-[#776B4E] text-base font-semibold text-white shadow-md hover:bg-[#62583F]"
+              className="h-14 w-full bg-[#776B4E] text-base font-semibold text-white shadow-md hover:bg-[#665B41]"
             >
               {isSubmitting ? (
                 t("f.sending")
@@ -331,7 +346,7 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
 
           <div className="mt-6 flex flex-col gap-3 border-t border-[#E8E4DC] pt-5 text-sm text-[#5C5347] sm:flex-row sm:items-center sm:justify-between">
             <p className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-[#776B4E]" /> {t("f.officeHours")}
+              <Clock className="h-4 w-4 text-[#75694B]" /> {t("f.officeHours")}
             </p>
             <a
               href={whatsappUrl}

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { notFound } from "next/navigation"
 import Link from "@/components/ui/localized-link"
 import type { Metadata } from "next"
@@ -7,6 +8,7 @@ import { CURATED_VILLAS } from "@/lib/data"
 import { SITE_CONFIG } from "@/lib/constants"
 import { BentoGallery } from "@/components/bento/bento-gallery"
 import { BookingSidebar } from "@/components/villas/booking-sidebar"
+import { MobileBookingBar } from "@/components/villas/mobile-booking-bar"
 import { AmenitiesGrid } from "@/components/villas/amenities-grid"
 import { LocationProximityMap } from "@/components/villas/location-proximity-map"
 import { SchemaMarkup } from "@/components/villas/schema-markup"
@@ -160,6 +162,52 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
     "villa": "Private Villa",
   }
 
+  // Rating row: only the items this villa has, with a separator between neighbours (never a dangling one).
+  const metaItems: { key: string; node: ReactNode }[] = [
+    villa.rating > 0
+      ? {
+          key: "rating",
+          node: (
+            <div className="flex items-center space-x-1 font-semibold">
+              <Star className="h-4 w-4 fill-[#222222] text-[#222222]" />
+              <span>{villa.rating.toFixed(2)}</span>
+              <span className="text-[#717171] font-normal">({tx("{count} reviews", { count: villa.reviewsCount })})</span>
+            </div>
+          ),
+        }
+      : {
+          key: "rating",
+          node: (
+            <div className="flex items-center space-x-1 text-[#6F6659]">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span className="text-xs">{tx("New Listing")}</span>
+            </div>
+          ),
+        },
+    ...(villa.superhost
+      ? [
+          {
+            key: "superhost",
+            node: (
+              <div className="flex items-center space-x-1.5 font-medium">
+                <Sparkles className="h-3.5 w-3.5 text-[#6F6659]" />
+                <span>Airbnb Superhost</span>
+              </div>
+            ),
+          },
+        ]
+      : []),
+    {
+      key: "location",
+      node: (
+        <div className="flex items-center space-x-1 text-[#717171]">
+          <MapPin className="h-3.5 w-3.5" />
+          <span>{tx(villa.location)}</span>
+        </div>
+      ),
+    },
+  ]
+
   return (
     <main className="min-h-screen bg-white pb-24">
       {/* GA4 View Item Tracker */}
@@ -186,9 +234,9 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
       <div className="mx-auto max-w-7xl px-6 lg:px-12 pt-6">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center space-x-2 text-xs text-[#717171] mb-6">
-          <Link href="/" className="hover:text-[#222222] transition-colors">{tx("Home")}</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-[#222222] transition-colors">{tx("Home")}</Link>
           <ChevronRight className="h-3 w-3" />
-          <Link href="/villas" className="hover:text-[#222222] transition-colors">{tx("Properties")}</Link>
+          <Link href="/villas" className="inline-flex min-h-11 items-center hover:text-[#222222] transition-colors">{tx("Properties")}</Link>
           <ChevronRight className="h-3 w-3" />
           <span className="text-[#222222] font-medium">{villa.name}</span>
         </nav>
@@ -204,40 +252,19 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
             </Badge>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-[#222222]">
-            {/* Rating & Reviews */}
-            {villa.rating > 0 && (
-              <div className="flex items-center space-x-1 font-semibold">
-                <Star className="h-4 w-4 fill-[#222222] text-[#222222]" />
-                <span>{villa.rating.toFixed(2)}</span>
-                <span className="text-[#717171] font-normal">({tx("{count} reviews", { count: villa.reviewsCount })})</span>
-              </div>
-            )}
-            {villa.rating === 0 && (
-              <div className="flex items-center space-x-1 text-[#736A5E]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span className="text-xs">{tx("New Listing")}</span>
-              </div>
-            )}
-
-            <span>&bull;</span>
-
-            {/* Superhost Badge */}
-            {villa.superhost && (
-              <div className="flex items-center space-x-1.5 font-medium">
-                <Sparkles className="h-3.5 w-3.5 text-[#736A5E]" />
-                <span>Airbnb Superhost</span>
-              </div>
-            )}
-
-            <span>&bull;</span>
-
-            {/* Micro Location */}
-            <div className="flex items-center space-x-1 text-[#717171]">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>{tx(villa.location)}</span>
-            </div>
-          </div>
+          {/* Stacked on phones (no separators needed); one line with bullets from sm up, where the items fit together. */}
+          <ul className="flex flex-col items-start gap-1.5 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1 sm:text-sm text-[#222222]">
+            {metaItems.map((item, index) => (
+              <li key={item.key} className="flex items-center gap-2">
+                {index > 0 && (
+                  <span aria-hidden="true" className="hidden text-[#717171] sm:inline">
+                    &bull;
+                  </span>
+                )}
+                {item.node}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* 1. Bento-Box Image Gallery (Airbnb style 1 + 4 Grid) */}
@@ -255,7 +282,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                 <h2 className="font-serif text-2xl text-[#222222]">
                   {tx(PROPERTY_TYPE_LABELS[villa.propertyType] ?? "Property")} — {tx("Managed by Kinghouse")}
                 </h2>
-                <div className="flex items-center space-x-4 text-xs sm:text-sm text-[#717171]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#717171]">
                   <span>{villa.capacity.guests} {tx("Guests")}</span>
                   <span>&bull;</span>
                   <span>{villa.capacity.bedrooms} {tx("Bedrooms")}</span>
@@ -291,7 +318,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
             {/* In-House Hospitality Commitment Badge */}
             <div className="rounded-2xl border border-[#EBEBEB] bg-[#FAFAFA] p-6 flex items-start space-x-4">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#222222] text-white">
-                <ShieldCheck className="h-5 w-5 text-[#736A5E]" />
+                <ShieldCheck className="h-5 w-5 text-[#6F6659]" />
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm font-semibold text-[#222222]">{tx("Kinghouse Superhost Standard")}</h4>
@@ -359,7 +386,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                       href={`${whatsappBase("EVENT")}?text=Halo%20Kinghouse!%20Saya%20tertarik%20untuk%20menanyakan%20event%20/%20wedding%20di%20Versatile%20House%20Jagakarsa.`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center p-2.5 rounded-xl bg-[#25D366] text-white hover:bg-[#20ba59] transition-colors"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#25D366] text-white hover:bg-[#20ba59] transition-colors"
                       title={tx("Wedding consultation via WhatsApp")}
                     >
                       <MessageCircle className="h-4 w-4" />
@@ -384,7 +411,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                   </div>
                   <Link
                     href={`/stay/${villa.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B8934C] hover:text-[#776B4E] transition-colors self-start sm:self-auto"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#806428] hover:text-[#75694B] transition-colors self-start sm:self-auto"
                   >
                     <span>{tx("Open the Digital Stay Guide")}</span>
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -423,6 +450,9 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
           </div>
         </div>
       </div>
+
+      {/* Below lg the booking card is far down the page: keep the price and one action in reach. */}
+      <MobileBookingBar priceIdr={villa.price.idr} />
     </main>
   )
 }

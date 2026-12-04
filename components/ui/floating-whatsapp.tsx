@@ -1,10 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, useSyncExternalStore } from "react"
 import { usePathname } from "next/navigation"
 import { MessageCircle, X } from "lucide-react"
 import { useLocalization } from "@/lib/context/localization-context"
 import { buildWhatsAppUrl, resolvePageWhatsApp } from "@/lib/funnel/whatsapp"
+import { currentProperty } from "@/lib/funnel/page-context"
+import { trackWhatsAppClick } from "@/lib/analytics"
 
 export function FloatingWhatsApp() {
   const { t, language } = useLocalization()
@@ -19,12 +21,16 @@ export function FloatingWhatsApp() {
     return () => window.clearTimeout(timer)
   }, [])
 
-  const { target, message } = resolvePageWhatsApp(pathname || "/", { t, language })
+  const propertyName = useSyncExternalStore(currentProperty.subscribe, currentProperty.get, currentProperty.getServer)
+  const { target, message, funnel, direct } = resolvePageWhatsApp(pathname || "/", { t, language }, propertyName)
   const whatsappUrl = buildWhatsAppUrl(target, message)
 
   return (
-    <div
-      className="fixed bottom-6 right-6 z-50 flex items-center flex-col sm:flex-row-reverse gap-3 select-none print:hidden"
+    <aside
+      aria-label={t("waChooserTitle")}
+      // On a villa page (propertyName is set) the booking bar owns the bottom edge on phones; WhatsApp stays in the
+      // booking card, and the floating button returns from the lg breakpoint up.
+      className={`fixed bottom-4 right-4 z-50 flex sm:bottom-6 sm:right-6 items-center flex-col sm:flex-row-reverse gap-3 select-none print:hidden${propertyName ? " max-lg:hidden" : ""}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -34,17 +40,17 @@ export function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("waChooserTitle")}
-        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.35)] transition-all duration-300 hover:scale-108 hover:shadow-[0_12px_36px_rgba(37,211,102,0.5)] focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 active:scale-95"
+        // Pages that already say what the visitor wants (villa, events, owner) go straight to the matching line;
+        // on home, about, contact and blog the global chooser still asks who is writing.
+        data-wa-direct={direct ? "" : undefined}
+        onClick={direct ? () => trackWhatsAppClick({ source: "floating", funnel, propertyName, context: pathname || "/" }) : undefined}
+        className="group relative flex h-12 w-12 items-center sm:h-14 sm:w-14 justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_30px_rgba(37,211,102,0.35)] transition-all duration-300 hover:scale-108 hover:shadow-[0_12px_36px_rgba(37,211,102,0.5)] focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 active:scale-95"
       >
-        {/* Subtle Ambient Pulse Ring */}
-        <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-30 animate-ping group-hover:hidden" />
-
         {/* WhatsApp Vector Icon */}
         <MessageCircle className="h-7 w-7 fill-white text-white transition-transform group-hover:scale-110" />
 
         {/* Online Status Dot */}
         <span className="absolute top-0 right-0 flex h-3.5 w-3.5 items-center justify-center">
-          <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
         </span>
       </a>
@@ -81,6 +87,6 @@ export function FloatingWhatsApp() {
           </button>
         </div>
       )}
-    </div>
+    </aside>
   )
 }

@@ -197,15 +197,15 @@ export function DatePicker({
           }
         }}
         className={cn(
-          "flex w-full items-center gap-2 text-left cursor-pointer",
+          "flex min-h-11 w-full items-center gap-2 text-left cursor-pointer",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7F5F]/40",
           "disabled:cursor-not-allowed disabled:opacity-60",
           className
         )}
         {...aria}
       >
-        {!hideIcon && <Calendar className="h-4 w-4 shrink-0 text-[#776B4E]" aria-hidden="true" />}
-        <span className={cn("min-w-0 flex-1 truncate", !selected && "text-[#6B6862]")}>{label}</span>
+        {!hideIcon && <Calendar className="h-4 w-4 shrink-0 text-[#75694B]" aria-hidden="true" />}
+        <span className={cn("min-w-0 flex-1 truncate", !selected && "text-[#6B6558]")}>{label}</span>
       </button>
       {name && <input type="hidden" name={name} value={value} />}
 
@@ -247,7 +247,7 @@ export function DatePicker({
 
             <div role="grid" onKeyDown={onGridKey} className="grid grid-cols-7 gap-0.5 text-center">
               {weekdayNames.map((w) => (
-                <span key={w} role="columnheader" className="py-1 text-xs font-semibold uppercase text-[#6B6862]">
+                <span key={w} role="columnheader" className="py-1 text-xs font-semibold uppercase text-[#6B6558]">
                   {w}
                 </span>
               ))}

@@ -87,7 +87,7 @@ export function OwnerServicesView({ locale }: { locale: SiteLocale }) {
                 href="https://www.airbnb.com/users/profile/1470743715397835749"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#DFC58E]/50 bg-black/40 px-4 text-sm font-semibold text-[#DFC58E] backdrop-blur-md transition-colors hover:bg-black/60"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#DFC58E]/50 bg-black/40 px-4 text-sm font-semibold text-[#DFC58E] backdrop-blur-md transition-colors hover:bg-black/60"
               >
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
                 {tx("Official Airbnb Superhost")} · ★ {SITE_RATING.value.toFixed(1)}

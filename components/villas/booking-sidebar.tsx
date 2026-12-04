@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useLocalization } from "@/lib/context/localization-context"
 import { BookingChannelModal } from "./booking-channel-modal"
+import { BOOKING_CARD_ID } from "./mobile-booking-bar"
 import {
   trackAirbnbClick,
   trackCheckAvailability,
@@ -139,7 +140,11 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
   }
 
   return (
-    <div className="sticky top-28 rounded-2xl border border-[#E8E4DC] bg-white p-6 sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]">
+    <div
+      id={BOOKING_CARD_ID}
+      tabIndex={-1}
+      className="sticky top-28 scroll-mt-24 rounded-2xl border border-[#E8E4DC] bg-white p-6 outline-none sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
+    >
       {/* Price Header */}
       <div className="flex items-baseline justify-between pb-6 border-b border-[#F0ECE1]">
         <div>
@@ -188,7 +193,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               min={todayIso()}
               placeholder={tc("Add date")}
               onChange={(e) => changeDates(e.target.value, checkOut)}
-              className="w-full bg-transparent text-xs text-[#222222] font-medium cursor-pointer pt-0.5"
+              className="-my-3 w-full bg-transparent py-3 text-xs text-[#222222] font-medium cursor-pointer"
             />
           </div>
           <div className="p-3">
@@ -201,7 +206,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               placeholder={tc("Add date")}
               min={checkIn ? addDays(checkIn, 1) : undefined}
               onChange={(e) => changeDates(checkIn, e.target.value)}
-              className="w-full bg-transparent text-xs text-[#222222] font-medium cursor-pointer pt-0.5"
+              className="-my-3 w-full bg-transparent py-3 text-xs text-[#222222] font-medium cursor-pointer"
             />
           </div>
         </div>
@@ -211,9 +216,10 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
             {tc("Guests")}
           </label>
           <Select
+            aria-label={tc("Guests")}
             value={guestCount}
             onChange={(e) => setGuestCount(e.target.value)}
-            className="w-full bg-transparent text-xs text-[#222222] font-medium cursor-pointer pt-0.5"
+            className="-my-3 w-full bg-transparent py-3 text-xs text-[#222222] font-medium cursor-pointer"
           >
             {Array.from({ length: villa.capacity.guests }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>
@@ -365,7 +371,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
                   source: "booking_sidebar",
                 })
               }}
-              className="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#E51D53]/30 bg-[#FFF5F7] text-[#E51D53] hover:bg-[#FFE8EE] text-xs font-semibold transition-colors text-center"
+              className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#E51D53]/30 bg-[#FFF5F7] text-[#B01040] hover:bg-[#FFE8EE] text-xs font-semibold transition-colors text-center"
             >
               <span>Airbnb</span>
               <ArrowUpRight className="h-3 w-3" />
@@ -384,7 +390,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
                     source: "booking_sidebar",
                   })
                 }}
-                className="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#003580]/30 bg-[#F0F5FD] text-[#003580] hover:bg-[#E1ECFB] text-xs font-semibold transition-colors text-center"
+                className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#003580]/30 bg-[#F0F5FD] text-[#003580] hover:bg-[#E1ECFB] text-xs font-semibold transition-colors text-center"
               >
                 <span>Agoda</span>
                 <ArrowUpRight className="h-3 w-3" />
@@ -403,7 +409,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
                     value: estimatedTotal,
                   })
                 }}
-                className="flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#25D366]/30 bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7] text-xs font-semibold transition-colors text-center"
+                className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#25D366]/30 bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7] text-xs font-semibold transition-colors text-center"
               >
                 <span>WhatsApp</span>
                 <MessageSquare className="h-3 w-3" />
@@ -415,7 +421,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
         <p className="mt-3 text-center text-xs text-[#717171]">
           {villa.airbnbUrl
-            ? tc("Best Price Guarantee • Verified Airbnb Superhost • 24/7 Concierge")
+            ? tc("Best Price Guarantee • Verified Airbnb Superhost • 24/7 concierge for in-house guests")
             : tc("Best Price Guarantee • 24/7 Concierge")}
         </p>
 
@@ -434,7 +440,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               value: hasValidDates ? estimatedTotal : undefined,
             })
           }
-          className="mt-2 flex items-center justify-center gap-1.5 text-sm font-semibold text-[#15803D] hover:underline"
+          className="mt-2 flex min-h-11 items-center justify-center gap-1.5 text-sm font-semibold text-[#15803D] hover:underline"
         >
           <MessageSquare className="h-4 w-4" /> {t("f.stay.help")}
         </a>
@@ -474,7 +480,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
         <div className="flex justify-between pt-3 border-t border-[#F0ECE1] text-sm font-semibold text-[#222222]">
           <span>{tc("Estimated Total")} ({currency})</span>
-          <span className="text-[#776B4E] font-bold">{formatPrice(estimatedTotal)}</span>
+          <span className="text-[#75694B] font-bold">{formatPrice(estimatedTotal)}</span>
         </div>
       </div>
       )}
