@@ -1,13 +1,18 @@
 "use client"
 
 import { useState } from "react"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "@/components/ui/localized-link"
 import { Star, ArrowUpRight, Bed, Bath, Users, Sparkles } from "lucide-react"
 import type { VillaCardData } from "@/lib/types"
 import { Badge } from "@/components/ui/badge"
 import { useLocalization } from "@/lib/context/localization-context"
-import { BookingChannelModal } from "./booking-channel-modal"
+
+// The booking popup is a few KB of JSX and analytics code per card; it is fetched on the first click, not at hydration.
+const BookingChannelModal = dynamic(() => import("./booking-channel-modal").then((m) => m.BookingChannelModal), {
+  ssr: false,
+})
 
 interface VillaCardProps {
   villa: VillaCardData
@@ -17,6 +22,7 @@ interface VillaCardProps {
 export function VillaCard({ villa, priority = false }: VillaCardProps) {
   const { formatPrice, currency, t, tc } = useLocalization()
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [hasOpenedModal, setHasOpenedModal] = useState(false)
 
   return (
     <>
@@ -117,7 +123,10 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
 
             <button
               type="button"
-              onClick={() => setIsModalOpen(true)}
+              onClick={() => {
+                setHasOpenedModal(true)
+                setIsModalOpen(true)
+              }}
               className="inline-flex items-center space-x-1 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#FAF6EE] text-[#6B4B2A] border border-[#E8DFC8] hover:bg-[#6B4B2A] hover:text-white transition-all cursor-pointer shadow-2xs active:scale-95"
             >
               <Sparkles className="h-3 w-3" />
@@ -129,11 +138,9 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
       </div>
 
       {/* Multi-Channel Booking Popup Modal */}
-      <BookingChannelModal
-        villa={villa}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      {hasOpenedModal && (
+        <BookingChannelModal villa={villa} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      )}
     </>
   )
 }
