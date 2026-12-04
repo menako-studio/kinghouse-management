@@ -267,6 +267,7 @@ export default function ContactPage() {
                         {tc("Inquiry Nature")}
                       </label>
                       <Select
+                        aria-label={tc("Inquiry Nature")}
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         className="flex h-11 w-full rounded-lg border border-[#EBEBEB] bg-white px-3.5 py-2 text-xs sm:text-sm text-[#222222] focus:border-[#222222] focus:outline-none cursor-pointer"

@@ -507,6 +507,7 @@ export default function EventsPage() {
               </span>
               <div className="relative">
                 <Select
+                  aria-label={tc("DESTINATION")}
                   value={selectedDestination}
                   onChange={(e) => setSelectedDestination(e.target.value)}
                   className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
@@ -527,6 +528,7 @@ export default function EventsPage() {
               </span>
               <div className="relative">
                 <Select
+                  aria-label={tc("EVENT CAPACITY (PAX)")}
                   value={selectedPax}
                   onChange={(e) => setSelectedPax(e.target.value)}
                   className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
@@ -609,6 +611,7 @@ export default function EventsPage() {
                 {/* Sort Dropdown */}
                 <div className="relative">
                   <Select
+                    aria-label={tc("SORT BY")}
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
                     className="appearance-none pl-3 pr-7 py-1.5 text-xs font-semibold uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"

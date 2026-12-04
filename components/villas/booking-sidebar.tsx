@@ -191,6 +191,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
             {tc("Guests")}
           </label>
           <Select
+            aria-label={tc("Guests")}
             value={guestCount}
             onChange={(e) => setGuestCount(e.target.value)}
             className="w-full bg-transparent text-xs text-[#222222] font-medium focus:outline-none cursor-pointer pt-0.5"

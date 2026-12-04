@@ -267,6 +267,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                 {isId ? "Lokasi / Submarket Jabodetabek" : "Location / Greater Jakarta Submarket"}
               </label>
               <Select
+                aria-label={isId ? "Lokasi / Submarket Jabodetabek" : "Location / Greater Jakarta Submarket"}
                 value={selectedSubmarketKey}
                 onChange={(e) => handleSubmarketChange(e.target.value)}
                 className="w-full rounded-xl border border-[#CBBEA0]/40 bg-[#FAF7F1] px-3.5 py-2.5 text-xs sm:text-sm text-[#231F1A] focus:outline-hidden focus:ring-2 focus:ring-[#B8934C]/30"
@@ -286,6 +287,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                   {isId ? "Jumlah Kamar Tidur" : "Bedrooms"}
                 </label>
                 <Select
+                  aria-label={isId ? "Jumlah Kamar Tidur" : "Bedrooms"}
                   value={bedrooms}
                   onChange={(e) => setBedrooms(Number(e.target.value))}
                   className="w-full rounded-xl border border-[#CBBEA0]/40 bg-[#FAF7F1] px-3.5 py-2.5 text-xs sm:text-sm text-[#231F1A] focus:outline-hidden focus:ring-2 focus:ring-[#B8934C]/30"
@@ -303,6 +305,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                   {isId ? "Harga Sewa / Malam (IDR)" : "Nightly Base Rate (IDR)"}
                 </label>
                 <input
+                  aria-label={isId ? "Harga Sewa / Malam (IDR)" : "Nightly Base Rate (IDR)"}
                   type="number"
                   step={50000}
                   min={100000}

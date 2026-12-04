@@ -104,6 +104,23 @@ export function Select({
   const typeahead = React.useRef({ text: "", timer: 0 })
   const reactId = React.useId()
   const listId = `${id ?? reactId}-listbox`
+  const triggerId = id ?? reactId
+  const hasOwnName = Boolean(aria["aria-label"] || aria["aria-labelledby"])
+
+  // The trigger is a <button role="combobox">, so a sibling `<label htmlFor>` does not name it the way it
+  // names a native <select>. Wire the label (or a wrapping <label>) to the button after mount, and keep the
+  // selected value in the name ("Guests 2") so screen readers announce both.
+  React.useEffect(() => {
+    const trigger = triggerRef.current
+    if (!trigger || hasOwnName) return
+    const label =
+      (id ? document.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(id)}"]`) : null) ??
+      trigger.closest("label")
+    if (!label) return
+    if (!label.id) label.id = `${triggerId}-label`
+    trigger.setAttribute("aria-labelledby", `${label.id} ${triggerId}`)
+    return () => trigger.removeAttribute("aria-labelledby")
+  }, [hasOwnName, id, triggerId])
 
   const commit = (option: SelectOption | undefined) => {
     if (!option || option.disabled) return
@@ -246,7 +263,7 @@ export function Select({
       <button
         ref={triggerRef}
         type="button"
-        id={id}
+        id={triggerId}
         role="combobox"
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -255,6 +272,7 @@ export function Select({
         aria-required={required || undefined}
         disabled={disabled}
         title={title}
+        aria-label={!hasOwnName && !id && !title && placeholder ? placeholder : undefined}
         onClick={() => (open ? closeMenu() : openMenu())}
         onKeyDown={onKeyDown}
         className={cn(
