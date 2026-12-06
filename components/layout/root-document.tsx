@@ -10,6 +10,9 @@ import { PageViewTracker } from "@/components/analytics/page-view-tracker"
 import { SITE_CONFIG, SITE_RATING } from "@/lib/constants"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
+// Guest-facing lodging entries list the B2C line (stays); the corporate entries keep the B2B line (SITE_CONFIG.contact.phone).
+const GUEST_PHONE = SITE_CONFIG.contact.whatsappGuest.replace(/[^+\d]/g, "")
+
 const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
@@ -254,7 +257,7 @@ const comprehensiveSchema = {
           name: "Versatile House With Beautiful Garden Beyond",
           description: "Spacious 5BR luxury villa with private swimming pool and expansive tropical garden in Jagakarsa, South Jakarta.",
           url: `${SITE_CONFIG.baseUrl}/locations/jagakarsa/villas/versatile-house-jagakarsa`,
-          telephone: "+6282123933218",
+          telephone: GUEST_PHONE,
           address: {
             "@type": "PostalAddress",
             streetAddress: "Jl. RM Kahfi 1, Cipedak, Kec. Jagakarsa",
@@ -275,7 +278,7 @@ const comprehensiveSchema = {
           name: "Sky House Tangerang • Hotel-Style Bed",
           description: "Modern hotel-grade short stay apartment in Pinang, Tangerang, 5 minutes from IKEA & Mall Alam Sutera.",
           url: `${SITE_CONFIG.baseUrl}/locations/tangerang/villas/sky-house-tangerang`,
-          telephone: "+6282123933218",
+          telephone: GUEST_PHONE,
           address: {
             "@type": "PostalAddress",
             streetAddress: "Jl. MH Thamrin No.KM.2, Kebon Nanas, Kec. Pinang",
@@ -296,7 +299,7 @@ const comprehensiveSchema = {
           name: "Bright & Airy Apartment Palmerah",
           description: "Contemporary urban apartment in Palmerah, West Jakarta, 10 min walk to Palmerah KRL Station and close to Senayan.",
           url: `${SITE_CONFIG.baseUrl}/locations/palmerah/villas/bright-airy-apartment-palmerah`,
-          telephone: "+6282123933218",
+          telephone: GUEST_PHONE,
           address: {
             "@type": "PostalAddress",
             streetAddress: "Jl. Palmerah Barat, Gelora, Kec. Tanah Abang",
@@ -317,7 +320,7 @@ const comprehensiveSchema = {
           name: "Skyline Luxury at Orange County Cikarang",
           description: "Executive high-rise serviced apartment in Orange County Newport Tower, Lippo Cikarang with skyline panorama and pool.",
           url: `${SITE_CONFIG.baseUrl}/locations/cikarang/villas/skyline-luxury-orange-county-cikarang`,
-          telephone: "+6282123933218",
+          telephone: GUEST_PHONE,
           address: {
             "@type": "PostalAddress",
             streetAddress: "Newport Tower, Orange County, Cibatu, Cikarang Selatan",

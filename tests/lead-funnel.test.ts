@@ -80,6 +80,15 @@ describe("Funnel WhatsApp messages", () => {
     expect(resolvePageWhatsApp("/blog").funnel).toBe("general")
   })
 
+  it("sends the HK on Demand page (owner product) to the owner line, in both languages", () => {
+    for (const path of ["/airbnb-cleaning-jakarta", "/id/airbnb-cleaning-jakarta"]) {
+      const page = resolvePageWhatsApp(path)
+      expect(page.target, path).toBe("OWNER")
+      expect(page.funnel, path).toBe("owner")
+      expect(page.direct, path).toBe(true)
+    }
+  })
+
   it("opens WhatsApp directly where the page implies a purpose, and asks only on ambiguous pages", () => {
     for (const path of ["/villas", "/locations/jagakarsa/villas/versatile-house-jagakarsa", "/events", "/owner-services", "/management-inquiry"]) {
       expect(resolvePageWhatsApp(path).direct, path).toBe(true)
