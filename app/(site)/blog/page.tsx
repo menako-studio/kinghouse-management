@@ -3,7 +3,7 @@ import { BookOpen, Rss } from "lucide-react"
 import { getBlogPosts } from "@/lib/blog/service"
 import { BlogIndexClient } from "@/components/blog/blog-index-client"
 import { SITE_CONFIG, DEFAULT_OG_IMAGES } from "@/lib/constants"
-import { whatsappBase } from "@/lib/funnel/whatsapp"
+import Link from "@/components/ui/localized-link"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
 export const revalidate = 120
@@ -130,14 +130,14 @@ export default async function BlogPage() {
           <p className="text-[#6F6659] text-sm mb-8 max-w-md mx-auto">
             Consult with Kinghouse asset managers regarding your Airbnb listing. Zero commitment, complimentary audit.
           </p>
-          <a
-            href={`${whatsappBase("OWNER")}?text=Hello%20Kinghouse!%20I%20would%20like%20a%20consultation%20regarding%20my%20Airbnb%20property%20management.`}
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* Owner intent: send to the owner page. Blog posts rank for guest searches too,
+              so a direct owner WhatsApp link here would pull guests onto the owner line. */}
+          <Link
+            href="/owner-services"
             className="inline-flex items-center space-x-2 bg-white text-[#222222] px-8 py-3 rounded-full text-sm font-semibold hover:bg-[#F5F4F0] transition-colors"
           >
-            <span>Free WhatsApp Consultation</span>
-          </a>
+            <span>Free Consultation</span>
+          </Link>
         </div>
       </section>
     </main>
