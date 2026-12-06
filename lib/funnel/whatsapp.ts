@@ -95,6 +95,10 @@ export function resolvePageWhatsApp(
   direct: boolean
 } {
   const pathname = rawPathname.replace(/^\/id(?=\/|$)/, "") || "/"
+  // HK on Demand is an owner (B2B) product, so its landing page must not fall through to the guest line.
+  if (/^\/airbnb-cleaning-jakarta(\/|$)/.test(pathname)) {
+    return { target: "OWNER", funnel: "owner", direct: true, message: ownerWhatsAppMessage({ service: "hk-on-demand" }, locale) }
+  }
   if (/^\/(owner-services|management-inquiry|services)(\/|$)/.test(pathname)) {
     return { target: "OWNER", funnel: "owner", direct: true, message: ownerWhatsAppMessage({ service: "undecided" }, locale) }
   }
