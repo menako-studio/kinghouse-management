@@ -6,7 +6,6 @@ import { MANAGED_AREAS, SITE_CONFIG, DEFAULT_OG_IMAGES } from "@/lib/constants"
 import { CURATED_VILLAS } from "@/lib/data"
 import { toVillaCardData } from "@/lib/types"
 import { VillaCard } from "@/components/villas/villa-card"
-import { whatsappBase } from "@/lib/funnel/whatsapp"
 import { contentTranslator } from "@/lib/i18n/content"
 import { idPageMetadata, localeAlternates, localizePath, type SiteLocale } from "@/lib/i18n/site"
 import { serializeJsonLd } from "@/lib/security/json-ld"
@@ -310,15 +309,16 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
                   </p>
                 </div>
 
-                <a
-                  href={`${whatsappBase("OWNER")}?text=Hello%20Kinghouse!%20I%20own%20a%20property%20in%20${areaData.name}%20and%20would%20like%20a%20management%20consultation.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                {/* Owner intent: go to the owner page, not straight to the owner WhatsApp line.
+                    This page ranks for guest searches; a direct wa.me link here made the
+                    chooser pre-select "Property Owner" for guests. */}
+                <Link
+                  href="/owner-services"
                   className="flex items-center justify-center space-x-2 w-full bg-[#222222] text-white py-3 rounded-xl text-xs font-semibold hover:bg-[#333333] transition-colors"
                 >
                   <span>{tx("Consult Regarding {area} Property", { area: areaData.name })}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
