@@ -170,7 +170,7 @@ export default async function GuestStayPage({ params }: PageProps) {
             className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 transition-all shadow-lg shadow-emerald-950/50"
           >
             <MessageCircle className="h-4 w-4" />
-            Hubungi WhatsApp Host (+62 821-2393-3218)
+            Hubungi WhatsApp Host (+{compendium.whatsappConciergePhone})
           </a>
         </div>
       </main>
