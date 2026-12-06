@@ -5,7 +5,6 @@ import Link from "@/components/ui/localized-link"
 import { Clock, Calendar, ArrowLeft, Tag, ArrowRight } from "lucide-react"
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/blog/service"
 import { SITE_CONFIG } from "@/lib/constants"
-import { whatsappBase } from "@/lib/funnel/whatsapp"
 import { formatInlineMarkdown } from "@/lib/blog/inline-markdown"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
@@ -364,15 +363,14 @@ export default async function BlogPostPage({ params }: PageProps) {
             <p className="text-[#6F6659] text-sm mb-8 max-w-sm mx-auto">
               Complimentary asset audit for villas and apartments across Greater Jakarta.
             </p>
-            <a
-              href={`${whatsappBase("OWNER")}?text=Hello%20Kinghouse!%20I%20read%20your%20journal%20article%20and%20would%20like%20a%20consultation%20for%20my%20property.`}
-              target="_blank"
-              rel="noopener noreferrer"
+            {/* Owner intent: send to the owner page, not the owner WhatsApp line (see blog index). */}
+            <Link
+              href="/owner-services"
               className="inline-flex items-center space-x-2 bg-white text-[#222222] px-8 py-3 rounded-full text-sm font-semibold hover:bg-[#F5F4F0] transition-colors"
             >
-              <span>Connect on WhatsApp</span>
+              <span>Explore Owner Services</span>
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
