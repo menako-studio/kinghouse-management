@@ -268,7 +268,7 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
         <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
           <div className="max-w-3xl space-y-6">
             <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs text-xs tracking-wider uppercase text-[#DFC58E]">
-              <span className="h-2 w-2 rounded-full bg-[#DFC58E] animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-[#DFC58E]" />
               <span>{content.heroBadge}</span>
             </div>
 

@@ -323,7 +323,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Article Content */}
-        <article className="py-10 prose-content max-w-none">
+        <article className="py-10 prose-content max-w-[68ch]">
           {renderContent(post.content)}
         </article>
 

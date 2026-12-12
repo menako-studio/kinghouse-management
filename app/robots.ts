@@ -9,23 +9,21 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        // /login and /stay/* are noindex: Google must be able to fetch them to see that, so they are not blocked here.
         disallow: [
           "/dashboard",
           "/dashboard/*",
           "/api/*",
-          "/login",
-          "/stay/*",
         ],
       },
       {
         userAgent: "Googlebot",
         allow: "/",
+        // /login and /stay/* are noindex: Google must be able to fetch them to see that, so they are not blocked here.
         disallow: [
           "/dashboard",
           "/dashboard/*",
           "/api/*",
-          "/login",
-          "/stay/*",
         ],
       },
     ],

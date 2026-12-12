@@ -67,7 +67,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
           </div>
 
           {/* Bottom Location Overlay */}
-          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-lg bg-black/50 p-2.5 backdrop-blur-sm text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-lg bg-black/50 p-2.5 backdrop-blur-sm text-white text-xs">
             <span className="font-light truncate">{tc(villa.location)}</span>
             <span className="shrink-0 flex items-center text-xs font-medium uppercase tracking-wider">
               {t("details")} <ArrowUpRight className="ml-0.5 h-3 w-3" />
@@ -79,12 +79,15 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
         <div className="flex flex-col space-y-2">
           <div className="flex items-start justify-between">
             <div>
-              <Link
-                href={`/locations/${villa.areaSlug}/villas/${villa.slug}`}
-                className="py-2.5 -my-2.5 text-base font-semibold tracking-tight text-[#222222] hover:text-[#75694B] line-clamp-1 transition-colors"
-              >
-                {villa.name}
-              </Link>
+              {/* Padding for the 44px hit area sits on this wrapper: on the clamped link it showed the second line. */}
+              <div className="py-2.5 -my-2.5">
+                <Link
+                  href={`/locations/${villa.areaSlug}/villas/${villa.slug}`}
+                  className="block text-base font-semibold tracking-tight text-[#222222] hover:text-[#75694B] line-clamp-1 transition-colors"
+                >
+                  {villa.name}
+                </Link>
+              </div>
               <p className="text-xs text-[#717171] line-clamp-1">{tc(villa.tagline)}</p>
             </div>
           </div>

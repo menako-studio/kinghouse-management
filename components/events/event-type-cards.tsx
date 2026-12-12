@@ -16,7 +16,7 @@ export function EventTypeCards({ selected, onSelect }: EventTypeCardsProps) {
 
   const choose = (id: EventTypeId) => {
     onSelect(id)
-    document.getElementById("event-form")?.scrollIntoView({ behavior: "smooth", block: "start" })
+    document.getElementById("event-form")?.scrollIntoView({ block: "start" })
   }
 
   return (

@@ -175,6 +175,7 @@ export async function getBlogPostBySlug(
     post && (visibility === "admin" || isLive(post)) ? post : null
 
   const supabase = getSupabaseServerClient()
+  let lookupFailed = false
 
   if (supabase) {
     try {
@@ -197,12 +198,16 @@ export async function getBlogPostBySlug(
       if (!error && data) {
         return visible(mapRowToBlogPost(data))
       }
+      lookupFailed = Boolean(error)
     } catch (err) {
       console.warn("Supabase single blog fetch failed:", err)
+      lookupFailed = true
     }
   }
 
   const found = runtimeBlogPosts.find((p) => p.slug === slug) ?? SCHEDULED_POSTS.find((p) => p.slug === slug)
+  // A slow or failing database is not "no such article": a 404 here would make Google drop a live URL.
+  if (!found && lookupFailed) throw new Error("Blog article lookup failed; try again")
   return visible(found)
 }
 

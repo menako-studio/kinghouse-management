@@ -31,7 +31,7 @@ export function OwnerServiceCards() {
 
   const choose = (id: OwnerServiceId) => {
     setService(id)
-    document.getElementById("owner-form")?.scrollIntoView({ behavior: "smooth", block: "start" })
+    document.getElementById("owner-form")?.scrollIntoView({ block: "start" })
   }
 
   return (
