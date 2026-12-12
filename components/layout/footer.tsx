@@ -103,7 +103,7 @@ export function Footer() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 rounded-full border border-white/30 px-4 text-sm font-medium text-white transition-colors hover:bg-white hover:text-[#231F1A]"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-full border border-white/30 px-4 text-sm font-medium text-white transition-colors hover:bg-white hover:text-brand-charcoal"
                 >
                   {s.label}
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
@@ -144,7 +144,7 @@ export function Footer() {
             <button
               type="button"
               onClick={() => openChooser({ source: "footer", context: "footer" })}
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-base font-semibold text-[#231F1A] transition-colors hover:bg-[#FAF7F1] sm:w-auto"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-base font-semibold text-brand-charcoal transition-colors hover:bg-[#FAF7F1] sm:w-auto"
             >
               <MessageCircle className="h-5 w-5 text-[#25D366]" aria-hidden="true" />
               {t("waChooserTitle")}

@@ -62,16 +62,16 @@ export default function ContactPage() {
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
           <div className="max-w-3xl space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#DFC58E] backdrop-blur-md border border-white/15">
+              <span className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-light backdrop-blur-md border border-white/15">
                 {tc("Direct Communication Desk")}
               </span>
               <a
                 href="https://www.airbnb.com/users/profile/1470743715397835749?previous_page_name=PdpHomeMarketplace"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full bg-[#DFC58E]/20 hover:bg-[#DFC58E]/30 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#DFC58E] backdrop-blur-md border border-[#DFC58E]/50 transition-all hover:scale-105"
+                className="inline-flex items-center rounded-full bg-brand-gold-light/20 hover:bg-brand-gold-light/30 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-gold-light backdrop-blur-md border border-brand-gold-light/50 transition-all hover:scale-105"
               >
-                <Sparkles className="mr-1.5 h-3.5 w-3.5 text-[#DFC58E]" />
+                <Sparkles className="mr-1.5 h-3.5 w-3.5 text-brand-gold-light" />
                 <span>{tc("Official Airbnb Superhost • 4.5★ ↗")}</span>
               </a>
             </div>
@@ -96,7 +96,7 @@ export default function ContactPage() {
                 <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#6F6659]">
                   {tc("Direct Channels")}
                 </span>
-                <h2 className="font-serif text-3xl text-[#222222]">
+                <h2 className="font-serif text-3xl text-ink">
                   {tc("Concierge & Asset Management Desk")}
                 </h2>
               </div>
@@ -106,13 +106,13 @@ export default function ContactPage() {
                 href="https://www.airbnb.com/users/profile/1470743715397835749?previous_page_name=PdpHomeMarketplace"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-2xl border border-[#E8E4DC] bg-white overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
+                className="group block rounded-2xl border border-border-subtle bg-white overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
                 title={tc("Official Airbnb Superhost Profile")}
               >
-                <div className="bg-[#FAF8F5] px-3.5 py-2 border-b border-[#E8E4DC] flex items-center justify-between text-xs">
+                <div className="bg-canvas px-3.5 py-2 border-b border-border-subtle flex items-center justify-between text-xs">
                   <div className="flex items-center space-x-1.5">
                     <span className="h-2 w-2 rounded-full bg-[#FF385C]" />
-                    <span className="font-semibold text-[#222222]">{tc("Official Airbnb Superhost Profile")}</span>
+                    <span className="font-semibold text-ink">{tc("Official Airbnb Superhost Profile")}</span>
                   </div>
                   <span className="text-xs text-emerald-800 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                     {tc("Verified")}
@@ -127,21 +127,21 @@ export default function ContactPage() {
                     className="w-full h-auto rounded-xl object-contain shadow-xs transition-transform duration-300 group-hover:scale-[1.01]"
                   />
                 </div>
-                <div className="bg-[#FAF8F5] px-4 py-2.5 border-t border-[#E8E4DC] flex items-center justify-between text-xs text-[#75694B] font-semibold group-hover:bg-[#F2ECE1] transition-colors">
+                <div className="bg-canvas px-4 py-2.5 border-t border-border-subtle flex items-center justify-between text-xs text-bronze font-semibold group-hover:bg-[#F2ECE1] transition-colors">
                   <span>{tc("View the original profile on airbnb.com")}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </div>
               </a>
 
               {/* Fast WhatsApp Channel */}
-              <div className="rounded-2xl border border-[#EBEBEB] bg-[#FAFAFA] p-6 space-y-4">
+              <div className="rounded-2xl border border-hairline bg-[#FAFAFA] p-6 space-y-4">
                 <div className="flex items-center space-x-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#222222] text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-white">
                     <MessageSquare className="h-5 w-5 text-[#25D366]" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#222222]">{tc("Instant WhatsApp Concierge")}</h3>
-                    <p className="text-xs text-[#717171]">{tc("Average reply time: under 15 minutes")}</p>
+                    <h3 className="text-sm font-semibold text-ink">{tc("Instant WhatsApp Concierge")}</h3>
+                    <p className="text-xs text-mute">{tc("Average reply time: under 15 minutes")}</p>
                   </div>
                 </div>
                 <Button asChild className="w-full text-xs uppercase tracking-wider font-semibold">
@@ -155,11 +155,11 @@ export default function ContactPage() {
               </div>
 
               {/* Contact Details List */}
-              <div className="space-y-4 pt-2 text-sm text-[#222222]">
+              <div className="space-y-4 pt-2 text-sm text-ink">
                 <div className="flex items-start space-x-3">
                   <Mail className="h-5 w-5 text-[#6F6659] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs text-[#717171] block">{tc("Direct Inquiries")}</span>
+                    <span className="text-xs text-mute block">{tc("Direct Inquiries")}</span>
                     <a
                       href="mailto:info@kinghousemanagement.com"
                       onClick={() => trackEmailClick({ source: "contact_page", email: "info@kinghousemanagement.com" })}
@@ -173,7 +173,7 @@ export default function ContactPage() {
                 <div className="flex items-start space-x-3">
                   <Phone className="h-5 w-5 text-[#6F6659] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs text-[#717171] block">{tc("Property Owner Desk (B2B)")}</span>
+                    <span className="text-xs text-mute block">{tc("Property Owner Desk (B2B)")}</span>
                     <a
                       href={`https://wa.me/${WA_OWNER_NUMBER}?text=${encodeURIComponent("Hello Kinghouse, I own a property and would like to discuss housekeeping, co-hosting or full management.")}`}
                       target="_blank"
@@ -189,16 +189,16 @@ export default function ContactPage() {
                 <div className="flex items-start space-x-3">
                   <MapPin className="h-5 w-5 text-[#6F6659] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-xs text-[#717171] block">{tc("Headquarters • PT Kreasi Usman Gosse")}</span>
+                    <span className="text-xs text-mute block">{tc("Headquarters • PT Kreasi Usman Gosse")}</span>
                     <a
                       href="https://maps.google.com/?q=18+Office+Park+Building+Jl.+TB+Simatupang+Kav.+18+Jakarta+Selatan+12520"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-[#222222] font-medium leading-relaxed block hover:text-[#776B4E] hover:underline transition-colors"
+                      className="text-xs text-ink font-medium leading-relaxed block hover:text-nakula-khaki-dark hover:underline transition-colors"
                     >
                       18 Office Park Building 21th Floor Unit C. Jl. TB Simatupang Kav. 18, Jakarta Selatan, 12520
                     </a>
-                    <span className="inline-flex items-center space-x-1 text-xs text-[#75694B] mt-1 font-semibold">
+                    <span className="inline-flex items-center space-x-1 text-xs text-bronze mt-1 font-semibold">
                       <a
                         href="https://maps.google.com/?q=18+Office+Park+Building+Jl.+TB+Simatupang+Kav.+18+Jakarta+Selatan+12520"
                         target="_blank"
@@ -216,14 +216,14 @@ export default function ContactPage() {
 
             {/* Inquiries Form Column */}
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-[#EBEBEB] bg-[#FAFAFA] p-8 sm:p-12 shadow-xs">
+              <div className="rounded-3xl border border-hairline bg-[#FAFAFA] p-8 sm:p-12 shadow-xs">
                 {waUrl ? (
                   <div role="status" className="text-center py-12 space-y-4 animate-kh-fade">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#222222] text-white">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white">
                       <MessageSquare className="h-7 w-7" aria-hidden="true" />
                     </div>
-                    <h3 className="font-serif text-2xl text-[#222222]">{tc("Continue in WhatsApp")}</h3>
-                    <p className="text-sm text-[#717171] max-w-sm mx-auto">
+                    <h3 className="font-serif text-2xl text-ink">{tc("Continue in WhatsApp")}</h3>
+                    <p className="text-sm text-mute max-w-sm mx-auto">
                       {tc("Your message is ready in WhatsApp. Press Send there so it reaches our team.")}
                     </p>
                     <div className="flex flex-wrap justify-center gap-3">
@@ -240,13 +240,13 @@ export default function ContactPage() {
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="space-y-1">
-                      <h3 className="font-serif text-2xl text-[#222222]">{tc("Send a Direct Inquiry")}</h3>
-                      <p className="text-xs text-[#717171]">{tc("We respond to all requests within 24 hours.")}</p>
+                      <h3 className="font-serif text-2xl text-ink">{tc("Send a Direct Inquiry")}</h3>
+                      <p className="text-xs text-mute">{tc("We respond to all requests within 24 hours.")}</p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-[#222222]">
+                        <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-ink">
                           {tc("Full Name *")}
                         </label>
                         <Input
@@ -261,7 +261,7 @@ export default function ContactPage() {
                       </div>
 
                       <div className="space-y-1.5">
-                        <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-wider text-[#222222]">
+                        <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-wider text-ink">
                           {tc("Email Address *")}
                         </label>
                         <Input
@@ -278,14 +278,14 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-[#222222]">
+                      <label className="text-xs font-bold uppercase tracking-wider text-ink">
                         {tc("Inquiry Nature")}
                       </label>
                       <Select
                         aria-label={tc("Inquiry Nature")}
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="flex h-11 w-full rounded-lg border border-[#EBEBEB] bg-white px-3.5 py-2 text-xs sm:text-sm text-[#222222] focus:border-[#222222] focus:outline-none cursor-pointer"
+                        className="flex h-11 w-full rounded-lg border border-hairline bg-white px-3.5 py-2 text-xs sm:text-sm text-ink focus:border-ink focus:outline-none cursor-pointer"
                       >
                         <option value="Owner Asset Management">{tc("Owner Asset Management (HK on Demand, Co-Hosting, Full Management)")}</option>
                         <option value="Guest Reservation Inquiry">{tc("Guest Reservation / Airbnb Inquiry")}</option>
@@ -295,7 +295,7 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider text-[#222222]">
+                      <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider text-ink">
                         {tc("Message Details *")}
                       </label>
                       <textarea
@@ -305,7 +305,7 @@ export default function ContactPage() {
                         placeholder={tc("Tell us about your property, dates, or specific requirements...")}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full rounded-lg border border-[#EBEBEB] bg-white p-3.5 text-xs sm:text-sm text-[#222222] focus:border-[#222222] focus:outline-none"
+                        className="w-full rounded-lg border border-hairline bg-white p-3.5 text-xs sm:text-sm text-ink focus:border-ink focus:outline-none"
                       />
                     </div>
 

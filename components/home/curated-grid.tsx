@@ -15,17 +15,17 @@ export function CuratedGrid({ villas: featuredVillas }: { villas: VillaCardData[
     <section className="section-macro-spacing bg-white">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Editorial Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-[#EBEBEB] gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-6 border-b border-hairline gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center space-x-2">
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#5C5347]">
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-brand-warm-stone">
                 {t("collection2026")}
               </span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#222222]">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ink">
               {t("architecturalSanctuaries")}
             </h2>
-            <p className="text-sm sm:text-base text-[#717171] leading-relaxed">
+            <p className="text-sm sm:text-base text-mute leading-relaxed">
               {t("curatedGridSubtitle")}
             </p>
           </div>

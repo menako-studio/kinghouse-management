@@ -79,7 +79,7 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
   const getCategoryBadge = (cat: AlertCategory) => {
     switch (cat) {
       case "blog":
-        return <span className="text-[11px] font-bold uppercase bg-[#FAF6EE] text-[#776B4E] px-1.5 py-0.5 rounded-md border border-[#E8DFC8]">Blog</span>
+        return <span className="text-[11px] font-bold uppercase bg-[#FAF6EE] text-nakula-khaki-dark px-1.5 py-0.5 rounded-md border border-[#E8DFC8]">Blog</span>
       case "booking":
         return <span className="text-[11px] font-bold uppercase bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded-md border border-emerald-200">Booking</span>
       case "expense":
@@ -89,23 +89,23 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
       case "sync":
         return <span className="text-[11px] font-bold uppercase bg-amber-50 text-amber-800 px-1.5 py-0.5 rounded-md border border-amber-200">iCal</span>
       default:
-        return <span className="text-[11px] font-bold uppercase bg-[#FAF8F5] text-[#6B6862] px-1.5 py-0.5 rounded-md border border-[#E8E4DC]">System</span>
+        return <span className="text-[11px] font-bold uppercase bg-canvas text-mute px-1.5 py-0.5 rounded-md border border-border-subtle">System</span>
     }
   }
 
   return (
     <>
-      <header className="h-16 border-b border-[#E8E4DC] bg-white/90 backdrop-blur-xl px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+      <header className="h-16 border-b border-border-subtle bg-white/90 backdrop-blur-xl px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
         {/* Left: Breadcrumbs & Suite Context */}
         <div className="flex items-center space-x-2.5 text-xs">
           <Link
             href="/dashboard"
-            className="font-medium text-[#6B6862] hover:text-[#222225] transition-colors"
+            className="font-medium text-mute hover:text-ink transition-colors"
           >
             Kinghouse CMS
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-[#B8934C]" />
-          <span className="font-semibold text-[#222225] bg-[#FAF8F5] px-3 py-1 rounded-full border border-[#E8E4DC] text-xs tracking-wide">
+          <ChevronRight className="h-3.5 w-3.5 text-brand-gold" />
+          <span className="font-semibold text-ink bg-canvas px-3 py-1 rounded-full border border-border-subtle text-xs tracking-wide">
             {getBreadcrumb()}
           </span>
         </div>
@@ -113,9 +113,9 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
         {/* Right: Live Sync Badge, Notifications, & Profile Menu */}
         <div className="flex items-center space-x-3 sm:space-x-4">
           {/* Environment & Live Sync Status */}
-          <div className="hidden lg:flex items-center space-x-2 text-xs text-[#6B6862] bg-[#FAF8F5] px-3.5 py-1.5 rounded-full border border-[#E8E4DC]">
+          <div className="hidden lg:flex items-center space-x-2 text-xs text-mute bg-canvas px-3.5 py-1.5 rounded-full border border-border-subtle">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-medium text-[#222225]">4 Properti Terhubung</span>
+            <span className="font-medium text-ink">4 Properti Terhubung</span>
             <span className="text-[#D5CFC3]">&bull;</span>
             <span className="text-emerald-700 font-semibold flex items-center space-x-1">
               <span>Kalender Airbnb Aktif</span>
@@ -130,24 +130,24 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
                 setIsNotificationsOpen(!isNotificationsOpen)
                 setIsProfileOpen(false)
               }}
-              className="relative p-2 rounded-xl text-[#6B6862] hover:text-[#222225] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+              className="relative p-2 rounded-xl text-mute hover:text-ink hover:bg-canvas transition-colors cursor-pointer"
               aria-label="Pemberitahuan"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#B8934C] animate-pulse" />
+                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-brand-gold animate-pulse" />
               )}
             </button>
 
             {isNotificationsOpen && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-4 z-50 animate-sana-fade-in">
-                <div className="flex items-center justify-between pb-3 border-b border-[#FAF8F5]">
+              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-3xl bg-white border border-border-subtle shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-4 z-50 animate-sana-fade-in">
+                <div className="flex items-center justify-between pb-3 border-b border-canvas">
                   <div className="flex items-center space-x-2">
-                    <span className="text-sm font-semibold text-[#222225]">
+                    <span className="text-sm font-semibold text-ink">
                       Pemberitahuan Sistem
                     </span>
                     {unreadCount > 0 ? (
-                      <span className="text-[11px] bg-[#B8934C]/15 text-[#B8934C] px-2 py-0.5 rounded-full font-bold">
+                      <span className="text-[11px] bg-brand-gold/15 text-bronze px-2 py-0.5 rounded-full font-bold">
                         {unreadCount} Baru
                       </span>
                     ) : (
@@ -161,7 +161,7 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
                       <button
                         type="button"
                         onClick={markAllAsRead}
-                        className="text-xs font-semibold text-[#776B4E] hover:text-[#222225] cursor-pointer"
+                        className="text-xs font-semibold text-nakula-khaki-dark hover:text-ink cursor-pointer"
                       >
                         Tandai Dibaca
                       </button>
@@ -169,14 +169,14 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
                     <button
                       type="button"
                       onClick={() => setIsNotificationsOpen(false)}
-                      className="text-xs text-[#6B6862] hover:text-[#222225] cursor-pointer p-1"
+                      className="text-xs text-mute hover:text-ink cursor-pointer p-1"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
 
-                <div className="divide-y divide-[#FAF8F5] text-xs max-h-72 overflow-y-auto">
+                <div className="divide-y divide-canvas text-xs max-h-72 overflow-y-auto">
                   {alerts.length > 0 ? (
                     alerts.map((alert) => (
                       <div
@@ -189,50 +189,50 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
                           }
                         }}
                         className={`py-3 rounded-2xl px-2.5 transition-colors cursor-pointer group relative ${
-                          alert.isRead ? "hover:bg-[#FAF8F5] opacity-75" : "bg-[#FAF8F5]/80 hover:bg-[#F3EFE6]"
+                          alert.isRead ? "hover:bg-canvas opacity-75" : "bg-canvas/80 hover:bg-[#F3EFE6]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center space-x-1.5">
                             {!alert.isRead && (
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#B8934C] flex-shrink-0" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-brand-gold flex-shrink-0" />
                             )}
-                            <span className="font-semibold text-[#222225] line-clamp-1">
+                            <span className="font-semibold text-ink line-clamp-1">
                               {alert.title}
                             </span>
                           </div>
                           <div className="flex items-center space-x-1.5 flex-shrink-0">
                             {getCategoryBadge(alert.category)}
-                            <span className="text-[11px] text-[#776B4E] font-mono">{alert.timeAgo}</span>
+                            <span className="text-[11px] text-nakula-khaki-dark font-mono">{alert.timeAgo}</span>
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation()
                                 clearAlert(alert.id)
                               }}
-                              className="opacity-0 group-hover:opacity-100 p-1 text-[#6B6862] hover:text-rose-600 rounded transition-opacity cursor-pointer"
+                              className="opacity-0 group-hover:opacity-100 p-1 text-mute hover:text-rose-600 rounded transition-opacity cursor-pointer"
                               title="Hapus Notifikasi"
                             >
                               <X className="h-3 w-3" />
                             </button>
                           </div>
                         </div>
-                        <p className="text-xs text-[#6B6862] mt-1 leading-relaxed">
+                        <p className="text-xs text-mute mt-1 leading-relaxed">
                           {alert.message}
                         </p>
                       </div>
                     ))
                   ) : (
                     <div className="py-8 text-center space-y-1">
-                      <p className="text-xs font-semibold text-[#222225]">Tidak Ada Notifikasi</p>
-                      <p className="text-xs text-[#6B6862]">Semua sistem beroperasi normal tanpa kendala.</p>
+                      <p className="text-xs font-semibold text-ink">Tidak Ada Notifikasi</p>
+                      <p className="text-xs text-mute">Semua sistem beroperasi normal tanpa kendala.</p>
                     </div>
                   )}
                 </div>
 
                 {alerts.length > 0 && (
-                  <div className="pt-2 border-t border-[#FAF8F5] flex items-center justify-between text-xs">
-                    <span className="text-[#6B6862] font-mono">{alerts.length} Total Alerts</span>
+                  <div className="pt-2 border-t border-canvas flex items-center justify-between text-xs">
+                    <span className="text-mute font-mono">{alerts.length} Total Alerts</span>
                     <button
                       type="button"
                       onClick={clearAllAlerts}
@@ -254,31 +254,31 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
                 setIsProfileOpen(!isProfileOpen)
                 setIsNotificationsOpen(false)
               }}
-              className="flex items-center space-x-2.5 p-1.5 rounded-2xl hover:bg-[#FAF8F5] transition-colors border border-transparent hover:border-[#E8E4DC] cursor-pointer"
+              className="flex items-center space-x-2.5 p-1.5 rounded-2xl hover:bg-canvas transition-colors border border-transparent hover:border-border-subtle cursor-pointer"
             >
-              <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-[#19191B] to-[#28282B] text-[#DFC58E] flex items-center justify-center text-xs font-bold ring-2 ring-[#B8934C]/30 shadow-xs">
+              <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-[#19191B] to-[#28282B] text-brand-gold-light flex items-center justify-center text-xs font-bold ring-2 ring-brand-gold/30 shadow-xs">
                 KH
               </div>
               <div className="hidden md:flex flex-col text-left">
-                <div className="text-xs font-semibold text-[#222225] flex items-center space-x-1">
+                <div className="text-xs font-semibold text-ink flex items-center space-x-1">
                   <span>{adminUser.name}</span>
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                 </div>
-                <span className="text-[11px] text-[#6B6862] font-mono leading-none">
+                <span className="text-[11px] text-mute font-mono leading-none">
                   Super Admin
                 </span>
               </div>
-              <ChevronDown className="h-3.5 w-3.5 text-[#6B6862]" />
+              <ChevronDown className="h-3.5 w-3.5 text-mute" />
             </button>
 
             {/* Profile Dropdown Drawer */}
             {isProfileOpen && (
-              <div className="absolute right-0 mt-2 w-72 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_25px_60px_rgba(0,0,0,0.12)] p-2.5 z-50 animate-sana-fade-in">
+              <div className="absolute right-0 mt-2 w-72 rounded-3xl bg-white border border-border-subtle shadow-[0_25px_60px_rgba(0,0,0,0.12)] p-2.5 z-50 animate-sana-fade-in">
                 {/* Header Card */}
                 <div className="p-3.5 bg-[#19191B] text-white rounded-2xl mb-2 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-[#B8934C]/15 rounded-full blur-xl pointer-events-none" />
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-brand-gold/15 rounded-full blur-xl pointer-events-none" />
                   <div className="flex items-center space-x-2.5 relative z-10">
-                    <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#B8934C] to-[#8C7F5F] text-[#19191B] flex items-center justify-center text-xs font-bold">
+                    <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-brand-gold to-[#8C7F5F] text-[#19191B] flex items-center justify-center text-xs font-bold">
                       KH
                     </div>
                     <div className="flex-1 min-w-0">
@@ -300,25 +300,25 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
                 </div>
 
                 {/* Actions */}
-                <div className="space-y-1 text-xs text-[#222225]">
+                <div className="space-y-1 text-xs text-ink">
                   <button
                     type="button"
                     onClick={() => {
                       setIsProfileOpen(false)
                       setIsProfileModalOpen(true)
                     }}
-                    className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-[#FAF8F5] transition-colors text-left cursor-pointer"
+                    className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-canvas transition-colors text-left cursor-pointer"
                   >
-                    <User className="h-4 w-4 text-[#6B6862]" />
+                    <User className="h-4 w-4 text-mute" />
                     <span>Profil &amp; Keamanan Akun</span>
                   </button>
 
                   <Link
                     href="/dashboard/settings"
                     onClick={() => setIsProfileOpen(false)}
-                    className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-[#FAF8F5] transition-colors text-left"
+                    className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-canvas transition-colors text-left"
                   >
-                    <Settings className="h-4 w-4 text-[#6B6862]" />
+                    <Settings className="h-4 w-4 text-mute" />
                     <span>Pengaturan CMS &amp; Kontak</span>
                   </Link>
 
@@ -326,17 +326,17 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
                     href="/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#FAF8F5] transition-colors text-left text-[#6B6862] hover:text-[#222225]"
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-canvas transition-colors text-left text-mute hover:text-ink"
                   >
                     <span className="flex items-center space-x-2.5">
                       <ExternalLink className="h-4 w-4" />
                       <span>Buka Website Tamu</span>
                     </span>
-                    <span className="text-[11px] uppercase font-mono text-[#776B4E]">Tab Baru</span>
+                    <span className="text-[11px] uppercase font-mono text-nakula-khaki-dark">Tab Baru</span>
                   </a>
                 </div>
 
-                <div className="pt-2 mt-1 border-t border-[#E8E4DC]">
+                <div className="pt-2 mt-1 border-t border-border-subtle">
                   <button
                     type="button"
                     onClick={handleLogout}
@@ -356,19 +356,19 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
       {/* Account Profile & Security Modal */}
       {isProfileModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-kh-fade">
-          <div className="bg-white rounded-3xl border border-[#E8E4DC] shadow-2xl max-w-lg w-full overflow-hidden animate-kh-fade">
+          <div className="bg-white rounded-3xl border border-border-subtle shadow-2xl max-w-lg w-full overflow-hidden animate-kh-fade">
             {/* Modal Header */}
             <div className="p-6 bg-[#19191B] text-white flex items-center justify-between relative overflow-hidden">
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#B8934C]/15 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-10 -right-10 w-32 h-32 bg-brand-gold/15 rounded-full blur-2xl pointer-events-none" />
               <div className="flex items-center space-x-3 relative z-10">
-                <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-[#B8934C] to-[#8C7F5F] text-[#19191B] flex items-center justify-center font-bold text-sm">
+                <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-brand-gold to-[#8C7F5F] text-[#19191B] flex items-center justify-center font-bold text-sm">
                   KH
                 </div>
                 <div>
                   <h3 className="text-lg text-white font-semibold">
                     Admin Profile & Credentials
                   </h3>
-                  <p className="text-xs text-[#DFC58E]">
+                  <p className="text-xs text-brand-gold-light">
                     Kinghouse Hospitality Asset Management Suite
                   </p>
                 </div>
@@ -387,17 +387,17 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
               {/* Identity Details */}
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC]">
-                    <span className="text-[11px] uppercase font-semibold tracking-wider text-[#6B6862] block mb-1">
+                  <div className="p-4 rounded-2xl bg-canvas border border-border-subtle">
+                    <span className="text-[11px] uppercase font-semibold tracking-wider text-mute block mb-1">
                       Account Name
                     </span>
-                    <span className="font-semibold text-[#222225] text-sm">
+                    <span className="font-semibold text-ink text-sm">
                       {adminUser.name}
                     </span>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC]">
-                    <span className="text-[11px] uppercase font-semibold tracking-wider text-[#6B6862] block mb-1">
+                  <div className="p-4 rounded-2xl bg-canvas border border-border-subtle">
+                    <span className="text-[11px] uppercase font-semibold tracking-wider text-mute block mb-1">
                       Role & Permissions
                     </span>
                     <span className="inline-flex items-center space-x-1 font-semibold text-emerald-700 text-sm">
@@ -407,36 +407,36 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] text-xs">
-                  <span className="text-[11px] uppercase font-semibold tracking-wider text-[#6B6862] block mb-1">
+                <div className="p-4 rounded-2xl bg-canvas border border-border-subtle text-xs">
+                  <span className="text-[11px] uppercase font-semibold tracking-wider text-mute block mb-1">
                     Administrative Email
                   </span>
-                  <span className="font-mono text-[#222225] font-semibold text-sm">
+                  <span className="font-mono text-ink font-semibold text-sm">
                     {adminUser.email}
                   </span>
                 </div>
               </div>
 
               {/* Security Status Box */}
-              <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-[#E8E4DC] space-y-3">
+              <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-border-subtle space-y-3">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center space-x-2">
-                    <Lock className="h-4 w-4 text-[#776B4E]" />
-                    <span className="font-semibold text-[#222225]">Session Security</span>
+                    <Lock className="h-4 w-4 text-nakula-khaki-dark" />
+                    <span className="font-semibold text-ink">Session Security</span>
                   </div>
                   <span className="text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
                     Active &bull; HMAC-SHA256
                   </span>
                 </div>
 
-                <div className="space-y-1.5 text-xs text-[#6B6862]">
+                <div className="space-y-1.5 text-xs text-mute">
                   <div className="flex justify-between">
                     <span>Session Expiry:</span>
-                    <span className="font-medium text-[#222225]">7 Days Rolling</span>
+                    <span className="font-medium text-ink">7 Days Rolling</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Cookie Policy:</span>
-                    <span className="font-mono text-xs text-[#222225]">HttpOnly, SameSite=Lax</span>
+                    <span className="font-mono text-xs text-ink">HttpOnly, SameSite=Lax</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Multi-Factor Authorization:</span>
@@ -450,7 +450,7 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
                 <Link
                   href="/dashboard/settings"
                   onClick={() => setIsProfileModalOpen(false)}
-                  className="flex-1 py-3 px-4 rounded-2xl bg-[#222225] text-white text-xs font-semibold hover:bg-[#19191B] transition-colors text-center shadow-xs"
+                  className="flex-1 py-3 px-4 rounded-2xl bg-ink text-white text-xs font-semibold hover:bg-[#19191B] transition-colors text-center shadow-xs"
                 >
                   Manage Security & API Keys
                 </Link>

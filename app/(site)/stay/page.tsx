@@ -19,7 +19,7 @@ export default function GuestDirectoryPage() {
   const properties = Object.values(GUEST_COMPENDIUMS)
 
   return (
-    <div className="min-h-screen bg-[#191714] text-stone-100 font-sans py-12 px-4 sm:px-6 selection:bg-[#CBBEA0] selection:text-[#231F1A]">
+    <div className="min-h-screen bg-[#191714] text-stone-100 font-sans py-12 px-4 sm:px-6 selection:bg-brand-sandstone selection:text-brand-charcoal">
       <div className="mx-auto max-w-3xl">
         {/* Header */}
         <div className="text-center mb-10 flex flex-col items-center">
@@ -33,7 +33,7 @@ export default function GuestDirectoryPage() {
               className="h-8 sm:h-9 w-auto object-contain"
             />
           </Link>
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#CBBEA0]/10 px-3.5 py-1.5 text-xs font-medium text-[#CBBEA0] border border-[#CBBEA0]/20 mb-3">
+          <div className="inline-flex items-center gap-2 rounded-full bg-brand-sandstone/10 px-3.5 py-1.5 text-xs font-medium text-brand-sandstone border border-brand-sandstone/20 mb-3">
             <Sparkles className="h-3.5 w-3.5" />
             Digital Guest Directory
           </div>
@@ -51,7 +51,7 @@ export default function GuestDirectoryPage() {
             <Link
               key={prop.propertySlug}
               href={`/stay/${prop.propertySlug}`}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-stone-800 bg-[#231F1A]/80 p-5 transition-all duration-300 hover:border-[#CBBEA0]/50 hover:bg-[#231F1A] hover:shadow-[0_10px_30px_rgba(203,190,160,0.08)]"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-stone-800 bg-brand-charcoal/80 p-5 transition-all duration-300 hover:border-brand-sandstone/50 hover:bg-brand-charcoal hover:shadow-[0_10px_30px_rgba(203,190,160,0.08)]"
             >
               <div>
                 <div className="relative h-48 w-full overflow-hidden rounded-2xl mb-4 bg-stone-900">
@@ -66,21 +66,21 @@ export default function GuestDirectoryPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent" />
                   <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1 text-xs font-medium text-stone-300">
-                    <MapPin className="h-3 w-3 text-[#CBBEA0]" />
+                    <MapPin className="h-3 w-3 text-brand-sandstone" />
                     <span>{prop.area}</span>
                   </div>
                 </div>
 
-                <h2 className="text-base font-medium text-stone-100 font-serif group-hover:text-[#CBBEA0] transition-colors">
+                <h2 className="text-base font-medium text-stone-100 font-serif group-hover:text-brand-sandstone transition-colors">
                   {prop.propertyName}
                 </h2>
               </div>
 
               <div className="mt-4 flex items-center justify-between border-t border-stone-800/80 pt-3">
-                <span className="text-xs font-semibold text-stone-400 group-hover:text-[#CBBEA0] transition-colors">
+                <span className="text-xs font-semibold text-stone-400 group-hover:text-brand-sandstone transition-colors">
                   Buka Panduan Digital
                 </span>
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-stone-800 text-stone-300 group-hover:bg-[#CBBEA0] group-hover:text-[#231F1A] transition-all">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-stone-800 text-stone-300 group-hover:bg-brand-sandstone group-hover:text-brand-charcoal transition-all">
                   <ArrowRight className="h-3.5 w-3.5" />
                 </div>
               </div>

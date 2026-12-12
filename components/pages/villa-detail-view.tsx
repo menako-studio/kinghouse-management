@@ -126,9 +126,9 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
           key: "rating",
           node: (
             <div className="flex items-center space-x-1 font-semibold">
-              <Star className="h-4 w-4 fill-[#222222] text-[#222222]" />
+              <Star className="h-4 w-4 fill-ink text-ink" />
               <span>{villa.rating.toFixed(2)}</span>
-              <span className="text-[#717171] font-normal">({tx("{count} reviews", { count: villa.reviewsCount })})</span>
+              <span className="text-mute font-normal">({tx("{count} reviews", { count: villa.reviewsCount })})</span>
             </div>
           ),
         }
@@ -157,7 +157,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
     {
       key: "location",
       node: (
-        <div className="flex items-center space-x-1 text-[#717171]">
+        <div className="flex items-center space-x-1 text-mute">
           <MapPin className="h-3.5 w-3.5" />
           <span>{tx(villa.location)}</span>
         </div>
@@ -185,18 +185,18 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
 
       <div className="mx-auto max-w-7xl px-6 lg:px-12 pt-6">
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center space-x-2 text-xs text-[#717171] mb-6">
-          <Link href="/" className="inline-flex min-h-11 items-center hover:text-[#222222] transition-colors">{tx("Home")}</Link>
+        <nav className="flex items-center space-x-2 text-xs text-mute mb-6">
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-ink transition-colors">{tx("Home")}</Link>
           <ChevronRight className="h-3 w-3" />
-          <Link href="/villas" className="inline-flex min-h-11 items-center hover:text-[#222222] transition-colors">{tx("Properties")}</Link>
+          <Link href="/villas" className="inline-flex min-h-11 items-center hover:text-ink transition-colors">{tx("Properties")}</Link>
           <ChevronRight className="h-3 w-3" />
-          <span className="text-[#222222] font-medium">{villa.name}</span>
+          <span className="text-ink font-medium">{villa.name}</span>
         </nav>
 
         {/* Header Info */}
         <div className="space-y-4 mb-8">
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#222222] font-normal">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ink font-normal">
               {villa.name}
             </h1>
             <Badge variant="accent" className="text-xs uppercase tracking-wider self-start sm:self-auto py-1 px-3">
@@ -205,11 +205,11 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
           </div>
 
           {/* Stacked on phones (no separators needed); one line with bullets from sm up, where the items fit together. */}
-          <ul className="flex flex-col items-start gap-1.5 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1 sm:text-sm text-[#222222]">
+          <ul className="flex flex-col items-start gap-1.5 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1 sm:text-sm text-ink">
             {metaItems.map((item, index) => (
               <li key={item.key} className="flex items-center gap-2">
                 {index > 0 && (
-                  <span aria-hidden="true" className="hidden text-[#717171] sm:inline">
+                  <span aria-hidden="true" className="hidden text-mute sm:inline">
                     &bull;
                   </span>
                 )}
@@ -229,12 +229,12 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
           {/* Left Column (Editorial & Amenities) */}
           <div className="lg:col-span-7 space-y-10">
             {/* Micro-Data Specs Bar */}
-            <div className="flex items-center justify-between pb-8 border-b border-[#EBEBEB]">
+            <div className="flex items-center justify-between pb-8 border-b border-hairline">
               <div className="space-y-1">
-                <h2 className="font-serif text-2xl text-[#222222]">
+                <h2 className="font-serif text-2xl text-ink">
                   {tx(PROPERTY_TYPE_LABELS[villa.propertyType] ?? "Property")} — {tx("Managed by Kinghouse")}
                 </h2>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-[#717171]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-mute">
                   <span>{villa.capacity.guests} {tx("Guests")}</span>
                   <span>&bull;</span>
                   <span>{villa.capacity.bedrooms} {tx("Bedrooms")}</span>
@@ -248,33 +248,33 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
 
             {/* Editorial Overview & Lead */}
             <div className="space-y-6">
-              <p className="text-base sm:text-lg text-[#222222] font-light leading-relaxed">
+              <p className="text-base sm:text-lg text-ink font-light leading-relaxed">
                 {tx(villa.editorialDescription.lead)}
               </p>
 
               <div className="space-y-3 pt-2">
-                <h3 className="font-serif text-xl text-[#222222]">{tx("Architectural Highlights")}</h3>
-                <p className="text-sm text-[#717171] leading-relaxed">
+                <h3 className="font-serif text-xl text-ink">{tx("Architectural Highlights")}</h3>
+                <p className="text-sm text-mute leading-relaxed">
                   {tx(villa.editorialDescription.architecturalHighlights)}
                 </p>
               </div>
 
               <div className="space-y-3 pt-2">
-                <h3 className="font-serif text-xl text-[#222222]">{tx("The Space & Materials")}</h3>
-                <p className="text-sm text-[#717171] leading-relaxed">
+                <h3 className="font-serif text-xl text-ink">{tx("The Space & Materials")}</h3>
+                <p className="text-sm text-mute leading-relaxed">
                   {tx(villa.editorialDescription.theSpace)}
                 </p>
               </div>
             </div>
 
             {/* In-House Hospitality Commitment Badge */}
-            <div className="rounded-2xl border border-[#EBEBEB] bg-[#FAFAFA] p-6 flex items-start space-x-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#222222] text-white">
+            <div className="rounded-2xl border border-hairline bg-[#FAFAFA] p-6 flex items-start space-x-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-white">
                 <ShieldCheck className="h-5 w-5 text-[#6F6659]" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-sm font-semibold text-[#222222]">{tx("Kinghouse Superhost Standard")}</h4>
-                <p className="text-xs text-[#717171] leading-relaxed">
+                <h4 className="text-sm font-semibold text-ink">{tx("Kinghouse Superhost Standard")}</h4>
+                <p className="text-xs text-mute leading-relaxed">
                   {tx("Every stay includes daily housekeeping, linen changes, private butler service on demand, and 24/7 WhatsApp concierge backing.")}
                 </p>
               </div>
@@ -282,7 +282,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
 
             {/* Wedding & Private Event Spotlight (Exclusive to Versatile House) */}
             {villa.slug === "versatile-house-jagakarsa" && (
-              <div className="relative overflow-hidden rounded-3xl border border-[#DFC58E]/40 bg-gradient-to-br from-[#222225] via-[#1E1E22] to-[#141416] p-6 sm:p-8 text-white shadow-lg space-y-6">
+              <div className="relative overflow-hidden rounded-3xl border border-brand-gold-light/40 bg-gradient-to-br from-ink via-[#1E1E22] to-[#141416] p-6 sm:p-8 text-white shadow-lg space-y-6">
                 <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/10 shadow-md">
                   <Image
                     src="/properties/versatile-house/events/portfolio/ceremony-lawn-altar.jpg"
@@ -293,12 +293,12 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                   <div className="absolute top-3 left-3">
-                    <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#DFC58E] text-[#19191B] shadow-sm">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-gold-light text-[#19191B] shadow-sm">
                       {tx("Wedding & Event Venue")}
                     </span>
                   </div>
                   <div className="absolute bottom-3 left-4 right-4 text-white">
-                    <span className="text-xs text-[#DFC58E] uppercase tracking-wider font-semibold block">
+                    <span className="text-xs text-brand-gold-light uppercase tracking-wider font-semibold block">
                       {tx("500m² Tropical Garden • Up to 50 Guests Seated")}
                     </span>
                     <h3 className="font-serif text-xl sm:text-2xl font-normal drop-shadow-sm">
@@ -329,7 +329,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                   <div className="flex items-center gap-2.5 w-full sm:w-auto">
                     <Link
                       href="/events/garden-wedding-jagakarsa"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-xl bg-white text-[#222225] text-xs font-semibold hover:bg-[#FAF8F5] transition-all"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-xl bg-white text-ink text-xs font-semibold hover:bg-canvas transition-all"
                     >
                       <span>{tx("View Wedding Packages & Lookbook")}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -353,18 +353,18 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
 
             {/* House Rules & Stay Policies */}
             {villa.houseRules && villa.houseRules.length > 0 && (
-              <div className="rounded-2xl border border-[#EBEBEB] bg-[#FAFAFA] p-6 sm:p-8 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EBEBEB] pb-4">
+              <div className="rounded-2xl border border-hairline bg-[#FAFAFA] p-6 sm:p-8 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-hairline pb-4">
                   <div className="space-y-1">
-                    <h3 className="font-serif text-2xl text-[#222222]">{tx("House Rules & Policies")}</h3>
-                    <p className="text-xs text-[#717171]">
+                    <h3 className="font-serif text-2xl text-ink">{tx("House Rules & Policies")}</h3>
+                    <p className="text-xs text-mute">
                       {tx("Stay rules and policies at {name}", { name: villa.name })}
                     </p>
                   </div>
                   {villa.slug in GUEST_COMPENDIUMS && (
                     <Link
                       href={`/stay/${villa.slug}`}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#806428] hover:text-[#75694B] transition-colors self-start sm:self-auto"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#806428] hover:text-bronze transition-colors self-start sm:self-auto"
                     >
                       <span>{tx("Open the Digital Stay Guide")}</span>
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -376,9 +376,9 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                   {villa.houseRules.map((rule, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2.5 rounded-xl border border-[#EBEBEB] bg-white p-3.5 text-xs text-[#444444] shadow-xs"
+                      className="flex items-start gap-2.5 rounded-xl border border-hairline bg-white p-3.5 text-xs text-[#444444] shadow-xs"
                     >
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#222222] text-xs font-bold text-white mt-0.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white mt-0.5">
                         {idx + 1}
                       </span>
                       <span className="leading-relaxed">{tx(rule)}</span>

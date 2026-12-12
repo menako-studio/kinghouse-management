@@ -151,25 +151,25 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
     <div
       id={BOOKING_CARD_ID}
       tabIndex={-1}
-      className="sticky top-28 scroll-mt-24 rounded-2xl border border-[#E8E4DC] bg-white p-6 outline-none sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
+      className="sticky top-28 scroll-mt-24 rounded-2xl border border-border-subtle bg-white p-6 outline-none sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
     >
       {/* Price Header */}
       <div className="flex items-baseline justify-between pb-6 border-b border-[#F0ECE1]">
         <div>
           {villa.priceOnRequest ? (
-            <span className="font-serif text-2xl font-normal text-[#222222]">
+            <span className="font-serif text-2xl font-normal text-ink">
               {tc("Contact for price")}
             </span>
           ) : (
             <div className="flex items-baseline space-x-1">
-              <span className="font-serif text-3xl font-normal text-[#222222]">
+              <span className="font-serif text-3xl font-normal text-ink">
                 {formatPrice(villa.price.idr)}
               </span>
-              <span className="text-sm text-[#717171]"> {t("perNight")}</span>
+              <span className="text-sm text-mute"> {t("perNight")}</span>
             </div>
           )}
           {!villa.priceOnRequest && currency !== "IDR" && (
-            <span className="text-xs text-[#776B4E] block">
+            <span className="text-xs text-nakula-khaki-dark block">
               ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
             </span>
           )}
@@ -177,22 +177,22 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
         <div className="text-right">
           {villa.reviewsCount > 0 && (
-            <div className="flex items-center space-x-1 text-xs font-semibold text-[#222222]">
+            <div className="flex items-center space-x-1 text-xs font-semibold text-ink">
               <span>★ {villa.rating.toFixed(2)}</span>
-              <span className="text-[#717171] font-normal">({tc("{count} reviews", { count: villa.reviewsCount })})</span>
+              <span className="text-mute font-normal">({tc("{count} reviews", { count: villa.reviewsCount })})</span>
             </div>
           )}
-          <span className="text-xs uppercase tracking-wider text-[#776B4E] font-semibold block">
+          <span className="text-xs uppercase tracking-wider text-nakula-khaki-dark font-semibold block">
             {villa.airbnbUrl ? "Airbnb Superhost" : tc("Managed by Kinghouse")}
           </span>
         </div>
       </div>
 
       {/* Date & Guest Selector Box (Airbnb Style) */}
-      <div className="my-6 overflow-hidden rounded-xl border border-[#E8E4DC] divide-y divide-[#E8E4DC]">
-        <div className="grid grid-cols-2 divide-x divide-[#E8E4DC] bg-[#FAF8F5]">
+      <div className="my-6 overflow-hidden rounded-xl border border-border-subtle divide-y divide-border-subtle">
+        <div className="grid grid-cols-2 divide-x divide-border-subtle bg-canvas">
           <div className="p-3">
-            <span id="booking-checkin-label" className="block text-xs font-bold uppercase tracking-wider text-[#222222]">
+            <span id="booking-checkin-label" className="block text-xs font-bold uppercase tracking-wider text-ink">
               {tc("Check-in")}
             </span>
             <DatePicker
@@ -202,11 +202,11 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               min={todayIso()}
               placeholder={tc("Add date")}
               onChange={(e) => changeDates(e.target.value, checkOut)}
-              className="-my-3 w-full bg-transparent py-3 text-xs text-[#222222] font-medium cursor-pointer"
+              className="-my-3 w-full bg-transparent py-3 text-xs text-ink font-medium cursor-pointer"
             />
           </div>
           <div className="p-3">
-            <span id="booking-checkout-label" className="block text-xs font-bold uppercase tracking-wider text-[#222222]">
+            <span id="booking-checkout-label" className="block text-xs font-bold uppercase tracking-wider text-ink">
               {tc("Check-out")}
             </span>
             <DatePicker
@@ -216,20 +216,20 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               placeholder={tc("Add date")}
               min={checkIn ? addDays(checkIn, 1) : undefined}
               onChange={(e) => changeDates(checkIn, e.target.value)}
-              className="-my-3 w-full bg-transparent py-3 text-xs text-[#222222] font-medium cursor-pointer"
+              className="-my-3 w-full bg-transparent py-3 text-xs text-ink font-medium cursor-pointer"
             />
           </div>
         </div>
 
         <div className="p-3 bg-white">
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#222222]">
+          <label className="block text-xs font-bold uppercase tracking-wider text-ink">
             {tc("Guests")}
           </label>
           <Select
             aria-label={tc("Guests")}
             value={guestCount}
             onChange={(e) => setGuestCount(e.target.value)}
-            className="-my-3 w-full bg-transparent py-3 text-xs text-[#222222] font-medium cursor-pointer"
+            className="-my-3 w-full bg-transparent py-3 text-xs text-ink font-medium cursor-pointer"
           >
             {Array.from({ length: villa.capacity.guests }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>
@@ -249,7 +249,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               type="button"
               onClick={checkAvailability}
               disabled={availability.status === "checking"}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#2D2118] bg-white py-3 text-sm font-semibold text-[#2D2118] transition-colors hover:bg-[#FAF8F5] disabled:opacity-60"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#2D2118] bg-white py-3 text-sm font-semibold text-[#2D2118] transition-colors hover:bg-canvas disabled:opacity-60"
             >
               <CalendarCheck className="h-4 w-4" />
               {availability.status === "checking" ? t("f.stay.checking") : t("f.stay.check")}
@@ -275,7 +275,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
           )}
 
           {availability.status === "error" && (
-            <p role="status" className="rounded-xl border border-[#E8E4DC] bg-[#FAF8F5] p-3 text-sm text-[#5C5347]">
+            <p role="status" className="rounded-xl border border-border-subtle bg-canvas p-3 text-sm text-brand-warm-stone">
               {t("f.stay.error")}
             </p>
           )}
@@ -287,14 +287,14 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               </p>
               {availability.alternatives.length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="text-[#5C5347]">{t("f.stay.nearest")}</p>
+                  <p className="text-brand-warm-stone">{t("f.stay.nearest")}</p>
                   <div className="flex flex-wrap gap-2">
                     {availability.alternatives.map((alt) => (
                       <button
                         key={alt.checkIn}
                         type="button"
                         onClick={() => changeDates(alt.checkIn, alt.checkOut)}
-                        className="cursor-pointer rounded-full border border-[#8C7F5F] bg-white px-3 py-1.5 text-sm font-semibold text-[#5C5347] hover:bg-[#FAF8F5]"
+                        className="cursor-pointer rounded-full border border-[#8C7F5F] bg-white px-3 py-1.5 text-sm font-semibold text-brand-warm-stone hover:bg-canvas"
                       >
                         {formatDateFor(language, alt.checkIn)} – {formatDateFor(language, alt.checkOut)}
                       </button>
@@ -304,11 +304,11 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
               )}
 
               {notifyState === "sent" ? (
-                <p className="rounded-lg bg-white p-2.5 text-[#5C5347]">{t("f.stay.notifySent")}</p>
+                <p className="rounded-lg bg-white p-2.5 text-brand-warm-stone">{t("f.stay.notifySent")}</p>
               ) : (
-                <form onSubmit={submitNotify} className="relative space-y-2 rounded-lg bg-white p-3 text-[#222222]">
+                <form onSubmit={submitNotify} className="relative space-y-2 rounded-lg bg-white p-3 text-ink">
                   <HoneypotField value={notify.website} onChange={(v) => setNotify((n) => ({ ...n, website: v }))} />
-                  <p className="flex items-center gap-1.5 text-sm font-semibold text-[#5C5347]">
+                  <p className="flex items-center gap-1.5 text-sm font-semibold text-brand-warm-stone">
                     <BellRing className="h-4 w-4" /> {t("f.stay.notifyTitle")}
                   </p>
                   <Input
@@ -429,7 +429,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
         </div>
 
 
-        <p className="mt-3 text-center text-xs text-[#717171]">
+        <p className="mt-3 text-center text-xs text-mute">
           {villa.airbnbUrl
             ? tc("Best Price Guarantee • Verified Airbnb Superhost • 24/7 concierge for in-house guests")
             : tc("Best Price Guarantee • 24/7 Concierge")}
@@ -468,45 +468,45 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
       {/* Pricing Breakdown */}
       {villa.priceOnRequest ? (
-        <p className="mt-6 pt-6 border-t border-[#F0ECE1] text-xs text-[#717171]">
+        <p className="mt-6 pt-6 border-t border-[#F0ECE1] text-xs text-mute">
           {tc("Rates for this villa are quoted on request. Message us on WhatsApp with your dates and group size.")}
         </p>
       ) : (
-      <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2.5 text-xs text-[#717171]">
+      <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2.5 text-xs text-mute">
         <div className="flex justify-between">
           <span className="underline decoration-dotted">
             {hasStayPricing ? nightsLabel : `${formatPrice(villa.price.idr)} × ${nightsLabel}`}
           </span>
-          <span className="text-[#222222] font-medium">{formatPrice(baseTotal)}</span>
+          <span className="text-ink font-medium">{formatPrice(baseTotal)}</span>
         </div>
         {cleaningFee > 0 && (
           <div className="flex justify-between">
             <span className="underline decoration-dotted">{tc("Cleaning & Linen Preparation")}</span>
-            <span className="text-[#222222] font-medium">{formatPrice(cleaningFee)}</span>
+            <span className="text-ink font-medium">{formatPrice(cleaningFee)}</span>
           </div>
         )}
         {serviceFee > 0 && (
           <div className="flex justify-between">
             <span className="underline decoration-dotted">{tc("Airbnb Service Fee (est.)")}</span>
-            <span className="text-[#222222] font-medium">{formatPrice(serviceFee)}</span>
+            <span className="text-ink font-medium">{formatPrice(serviceFee)}</span>
           </div>
         )}
 
-        <div className="flex justify-between pt-3 border-t border-[#F0ECE1] text-sm font-semibold text-[#222222]">
+        <div className="flex justify-between pt-3 border-t border-[#F0ECE1] text-sm font-semibold text-ink">
           <span>{tc("Estimated Total")} ({currency})</span>
-          <span className="text-[#75694B] font-bold">{formatPrice(estimatedTotal)}</span>
+          <span className="text-bronze font-bold">{formatPrice(estimatedTotal)}</span>
         </div>
       </div>
       )}
 
       {/* Trust Badges */}
-      <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2 text-xs text-[#717171]">
+      <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2 text-xs text-mute">
         <div className="flex items-center space-x-2">
-          <ShieldCheck className="h-4 w-4 text-[#776B4E]" />
+          <ShieldCheck className="h-4 w-4 text-nakula-khaki-dark" />
           <span>{villa.airbnbUrl ? tc("Best Price Guarantee & Verified Airbnb Superhost") : tc("Best Price Guarantee")}</span>
         </div>
         <div className="flex items-center space-x-2">
-          <Sparkles className="h-4 w-4 text-[#B8934C]" />
+          <Sparkles className="h-4 w-4 text-brand-gold" />
           <span>{tc("Kinghouse dedicated on-site butler & daily housekeeping")}</span>
         </div>
       </div>

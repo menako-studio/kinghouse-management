@@ -40,7 +40,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
   if (featured) {
     return (
       <Link href={`/blog/${post.slug}`} className="group block">
-        <article className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-[#EBEBEB] bg-white hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] transition-all duration-300">
+        <article className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden border border-hairline bg-white hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] transition-all duration-300">
           {/* Image */}
           <div className="relative aspect-[4/3] lg:aspect-auto overflow-hidden">
             <Image
@@ -70,22 +70,22 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
                   <span>{post.readTime} min read</span>
                 </span>
               </div>
-              <h2 className="font-serif text-2xl lg:text-3xl text-[#222222] leading-snug group-hover:text-[#736A5E] transition-colors">
+              <h2 className="font-serif text-2xl lg:text-3xl text-ink leading-snug group-hover:text-[#736A5E] transition-colors">
                 {post.title}
               </h2>
-              <p className="text-sm text-[#717171] leading-relaxed line-clamp-3">{post.excerpt}</p>
+              <p className="text-sm text-mute leading-relaxed line-clamp-3">{post.excerpt}</p>
             </div>
-            <div className="flex items-center justify-between pt-6 border-t border-[#EBEBEB] mt-6">
+            <div className="flex items-center justify-between pt-6 border-t border-hairline mt-6">
               <div className="flex items-center space-x-3">
                 <div className="relative h-8 w-8 rounded-full overflow-hidden bg-[#F5F4F0]">
                   <Image src={post.author.avatar} alt={post.author.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-[#222222]">{post.author.name}</p>
+                  <p className="text-xs font-semibold text-ink">{post.author.name}</p>
                   <p className="text-xs text-[#6F6659]">{post.author.role}</p>
                 </div>
               </div>
-              <span className="flex items-center space-x-1 text-xs font-semibold text-[#222222] group-hover:gap-2 transition-all">
+              <span className="flex items-center space-x-1 text-xs font-semibold text-ink group-hover:gap-2 transition-all">
                 <span>Read</span>
                 <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
               </span>
@@ -98,7 +98,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
 
   return (
     <Link href={`/blog/${post.slug}`} className="group block">
-      <article className="rounded-2xl overflow-hidden border border-[#EBEBEB] bg-white hover:shadow-[0_12px_40px_rgba(0,0,0,0.07)] transition-all duration-300 h-full flex flex-col">
+      <article className="rounded-2xl overflow-hidden border border-hairline bg-white hover:shadow-[0_12px_40px_rgba(0,0,0,0.07)] transition-all duration-300 h-full flex flex-col">
         {/* Image */}
         <div className="relative aspect-[16/9] overflow-hidden flex-shrink-0">
           <Image
@@ -127,10 +127,10 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
               <span>{post.readTime} min</span>
             </span>
           </div>
-          <h3 className="font-serif text-lg text-[#222222] leading-snug group-hover:text-[#736A5E] transition-colors mb-3 flex-1">
+          <h3 className="font-serif text-lg text-ink leading-snug group-hover:text-[#736A5E] transition-colors mb-3 flex-1">
             {post.title}
           </h3>
-          <p className="text-xs text-[#717171] leading-relaxed line-clamp-2 mb-4">{post.excerpt}</p>
+          <p className="text-xs text-mute leading-relaxed line-clamp-2 mb-4">{post.excerpt}</p>
           <div className="flex flex-wrap gap-1.5 mb-4">
             {post.tags.slice(0, 3).map((tag) => (
               <span
@@ -142,12 +142,12 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
               </span>
             ))}
           </div>
-          <div className="flex items-center justify-between pt-4 border-t border-[#EBEBEB]">
+          <div className="flex items-center justify-between pt-4 border-t border-hairline">
             <div className="flex items-center space-x-2">
               <div className="relative h-6 w-6 rounded-full overflow-hidden bg-[#F5F4F0]">
                 <Image src={post.author.avatar} alt={post.author.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
               </div>
-              <p className="text-xs font-medium text-[#717171]">{post.author.name}</p>
+              <p className="text-xs font-medium text-mute">{post.author.name}</p>
             </div>
             <ArrowRight className="h-3.5 w-3.5 text-[#6F6659] group-hover:translate-x-1 transition-transform" />
           </div>

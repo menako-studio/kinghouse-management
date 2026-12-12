@@ -223,10 +223,9 @@ function ToastContainer({
   toasts: ToastItem[]
   onDismiss: (id: string) => void
 }) {
-  if (toasts.length === 0) return null
-
+  // Always mounted: a live region has to exist before its first message to be announced.
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col space-y-3 max-w-sm w-full pointer-events-none">
+    <div aria-live="polite" className="fixed bottom-6 right-6 z-50 flex flex-col space-y-3 max-w-sm w-full pointer-events-none">
       {toasts.map((toast) => {
         let icon = <CheckCircle2 className="h-5 w-5 text-emerald-500 flex-shrink-0" />
         let borderColor = "border-emerald-200"
@@ -239,20 +238,21 @@ function ToastContainer({
           icon = <AlertTriangle className="h-5 w-5 text-amber-500 flex-shrink-0" />
           borderColor = "border-amber-200"
         } else if (toast.type === "info") {
-          icon = <Info className="h-5 w-5 text-[#B8934C] flex-shrink-0" />
-          borderColor = "border-[#E8E4DC]"
+          icon = <Info className="h-5 w-5 text-brand-gold flex-shrink-0" />
+          borderColor = "border-border-subtle"
         }
 
         return (
           <div
             key={toast.id}
+            role={toast.type === "error" ? "alert" : "status"}
             className={`pointer-events-auto p-4 rounded-2xl ${bgColor} border ${borderColor} shadow-[0_12px_30px_rgba(0,0,0,0.12)] flex items-start space-x-3 animate-kh-sheet`}
           >
             {icon}
             <div className="flex-1 min-w-0 pr-2">
-              <p className="text-xs font-semibold text-[#222225] leading-snug">{toast.title}</p>
+              <p className="text-xs font-semibold text-ink leading-snug">{toast.title}</p>
               {toast.message && (
-                <p className="text-xs text-[#717171] mt-0.5 leading-relaxed font-light">
+                <p className="text-xs text-mute mt-0.5 leading-relaxed font-light">
                   {toast.message}
                 </p>
               )}
@@ -260,7 +260,7 @@ function ToastContainer({
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              className="p-1 text-[#717171] hover:text-[#222225] rounded-lg transition-colors cursor-pointer"
+              className="p-1 text-mute hover:text-ink rounded-lg transition-colors cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>

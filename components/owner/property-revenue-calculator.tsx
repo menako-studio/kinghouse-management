@@ -199,22 +199,22 @@ Please provide information on scheduling a complimentary physical audit and onbo
   }
 
   return (
-    <section ref={sectionRef} id="calculator" className="section-macro-spacing bg-[#FAF7F1] relative border-y border-[#CBBEA0]/30 select-none">
+    <section ref={sectionRef} id="calculator" className="section-macro-spacing bg-[#FAF7F1] relative border-y border-brand-sandstone/30 select-none">
       <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center space-x-2 rounded-full bg-[#231F1A]/5 px-3.5 py-1 text-xs font-semibold text-[#6B4B2A] border border-[#6B4B2A]/20">
-            <Sparkles className="h-3.5 w-3.5 text-[#B8934C]" />
+          <div className="inline-flex items-center space-x-2 rounded-full bg-brand-charcoal/5 px-3.5 py-1 text-xs font-semibold text-[#6B4B2A] border border-[#6B4B2A]/20">
+            <Sparkles className="h-3.5 w-3.5 text-brand-gold" />
             <span className="uppercase tracking-widest text-xs">
               {isId ? "Simulator Pendapatan Standar AirDNA" : "AirDNA-Grade Revenue Simulator"}
             </span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-5xl text-[#231F1A] font-normal tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl text-brand-charcoal font-normal tracking-tight">
             {isId
               ? "Hitung Potensi Pendapatan Bersih Properti Anda"
               : "Calculate Your Property's Net Revenue Potential"}
           </h2>
-          <p className="text-sm sm:text-base text-[#5C5347] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-brand-warm-stone max-w-2xl mx-auto leading-relaxed">
             {isId
               ? "Berdasarkan benchmark empiris submarket Jabodetabek dan algoritma Dynamic Pricing Kinghouse. Bandingkan hasil jika dikelola mandiri vs dikelola profesional."
               : "Based on empirical Greater Jakarta submarket benchmarks and Kinghouse dynamic pricing algorithms. Compare self-managed yields vs professional institutional co-hosting."}
@@ -224,13 +224,13 @@ Please provide information on scheduling a complimentary physical audit and onbo
         {/* Simulator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Controls Column (Left, 5 Cols) */}
-          <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#E8E4DC] shadow-[0_10px_35px_rgba(0,0,0,0.03)] space-y-6">
-            <div className="border-b border-[#E8E4DC] pb-4">
-              <h3 className="font-serif text-xl text-[#231F1A] flex items-center gap-2">
-                <Building2 className="h-5 w-5 text-[#B8934C]" />
+          <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-border-subtle shadow-[0_10px_35px_rgba(0,0,0,0.03)] space-y-6">
+            <div className="border-b border-border-subtle pb-4">
+              <h3 className="font-serif text-xl text-brand-charcoal flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-brand-gold" />
                 {isId ? "Parameter Properti Anda" : "Your Property Parameters"}
               </h3>
-              <p className="text-xs text-[#5C5347] mt-1">
+              <p className="text-xs text-brand-warm-stone mt-1">
                 {isId
                   ? "Pilih lokasi dan karakteristik unit Anda untuk kalkulasi akurat."
                   : "Select your asset location and specifications for an accurate projection."}
@@ -239,14 +239,14 @@ Please provide information on scheduling a complimentary physical audit and onbo
 
             {/* Submarket Selector */}
             <div className="space-y-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#231F1A] block">
+              <label className="text-xs font-semibold uppercase tracking-wider text-brand-charcoal block">
                 {isId ? "Lokasi / Submarket Jabodetabek" : "Location / Greater Jakarta Submarket"}
               </label>
               <Select
                 aria-label={isId ? "Lokasi / Submarket Jabodetabek" : "Location / Greater Jakarta Submarket"}
                 value={selectedSubmarketKey}
                 onChange={(e) => handleSubmarketChange(e.target.value)}
-                className="w-full rounded-xl border border-[#CBBEA0]/40 bg-[#FAF7F1] px-3.5 py-2.5 text-xs sm:text-sm text-[#231F1A] focus:outline-hidden focus:ring-2 focus:ring-[#B8934C]/30"
+                className="w-full rounded-xl border border-brand-sandstone/40 bg-[#FAF7F1] px-3.5 py-2.5 text-xs sm:text-sm text-brand-charcoal focus:outline-hidden focus:ring-2 focus:ring-brand-gold/30"
               >
                 {SUBMARKET_OPTIONS.map((opt) => (
                   <option key={opt.key} value={opt.key}>
@@ -258,7 +258,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
 
             {/* Apartment presets */}
             <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#231F1A] block">
+              <span className="text-xs font-semibold uppercase tracking-wider text-brand-charcoal block">
                 {isId ? "Preset Apartemen" : "Apartment presets"}
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -279,8 +279,8 @@ Please provide information on scheduling a complimentary physical audit and onbo
                       }}
                       className={`rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
                         active
-                          ? "border-[#231F1A] bg-[#231F1A] text-white"
-                          : "border-[#CBBEA0]/40 bg-[#FAF7F1] text-[#231F1A] hover:border-[#B8934C]"
+                          ? "border-brand-charcoal bg-brand-charcoal text-white"
+                          : "border-brand-sandstone/40 bg-[#FAF7F1] text-brand-charcoal hover:border-brand-gold"
                       }`}
                     >
                       {isId ? preset.id : preset.en}
@@ -293,14 +293,14 @@ Please provide information on scheduling a complimentary physical audit and onbo
             {/* Bedrooms and Custom ADR */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-[#231F1A] block">
+                <label className="text-xs font-semibold uppercase tracking-wider text-brand-charcoal block">
                   {isId ? "Jumlah Kamar Tidur" : "Bedrooms"}
                 </label>
                 <Select
                   aria-label={isId ? "Jumlah Kamar Tidur" : "Bedrooms"}
                   value={bedrooms}
                   onChange={(e) => setBedrooms(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#CBBEA0]/40 bg-[#FAF7F1] px-3.5 py-2.5 text-xs sm:text-sm text-[#231F1A] focus:outline-hidden focus:ring-2 focus:ring-[#B8934C]/30"
+                  className="w-full rounded-xl border border-brand-sandstone/40 bg-[#FAF7F1] px-3.5 py-2.5 text-xs sm:text-sm text-brand-charcoal focus:outline-hidden focus:ring-2 focus:ring-brand-gold/30"
                 >
                   <option value={1}>{isId ? "1 Kamar (Studio / Suite)" : "1 Bedroom (Studio / Suite)"}</option>
                   <option value={2}>{isId ? "2 Kamar Tidur" : "2 Bedrooms"}</option>
@@ -311,7 +311,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="calc-nightly-rate" className="text-xs font-semibold uppercase tracking-wider text-[#231F1A] block">
+                <label htmlFor="calc-nightly-rate" className="text-xs font-semibold uppercase tracking-wider text-brand-charcoal block">
                   {isId ? "Harga Sewa / Malam (IDR)" : "Nightly Base Rate (IDR)"}
                 </label>
                 <input
@@ -323,14 +323,14 @@ Please provide information on scheduling a complimentary physical audit and onbo
                   min={100000}
                   value={customAdrIdr}
                   onChange={(e) => setCustomAdrIdr(Number(e.target.value))}
-                  className="min-h-11 w-full rounded-xl border border-[#CBBEA0]/40 bg-[#FAF7F1] px-3.5 py-2 text-xs sm:text-sm text-[#231F1A] focus:outline-hidden focus:ring-2 focus:ring-[#B8934C]/30 font-medium"
+                  className="min-h-11 w-full rounded-xl border border-brand-sandstone/40 bg-[#FAF7F1] px-3.5 py-2 text-xs sm:text-sm text-brand-charcoal focus:outline-hidden focus:ring-2 focus:ring-brand-gold/30 font-medium"
                 />
               </div>
             </div>
 
             {/* Management fee by property type */}
-            <div className="space-y-2 pt-2 border-t border-[#E8E4DC]">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#231F1A] block">{t("f.fee.calcType")}</span>
+            <div className="space-y-2 pt-2 border-t border-border-subtle">
+              <span className="text-xs font-semibold uppercase tracking-wider text-brand-charcoal block">{t("f.fee.calcType")}</span>
               <div className="grid grid-cols-2 gap-3">
                 {(["apartment", "villa"] as const).map((kind) => {
                   const active = propertyKind === kind
@@ -342,8 +342,8 @@ Please provide information on scheduling a complimentary physical audit and onbo
                       onClick={() => setPropertyKind(kind)}
                       className={`p-3 rounded-xl text-left border transition-all ${
                         active
-                          ? "bg-[#231F1A] text-white border-[#231F1A] shadow-sm"
-                          : "bg-[#FAF7F1] text-[#231F1A] border-[#CBBEA0]/40 hover:border-[#B8934C]"
+                          ? "bg-brand-charcoal text-white border-brand-charcoal shadow-sm"
+                          : "bg-[#FAF7F1] text-brand-charcoal border-brand-sandstone/40 hover:border-brand-gold"
                       }`}
                     >
                       <span className="block text-sm font-bold">
@@ -351,7 +351,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                           ? `${MANAGEMENT_FEES.apartmentPercent}%`
                           : `${MANAGEMENT_FEES.villaMinPercent}–${MANAGEMENT_FEES.villaMaxPercent}%`}
                       </span>
-                      <span className={`block text-xs ${active ? "text-white/75" : "text-[#5C5347]"}`}>
+                      <span className={`block text-xs ${active ? "text-white/75" : "text-brand-warm-stone"}`}>
                         {kind === "apartment"
                           ? t("f.fee.calcApartment")
                           : t("f.fee.calcVilla", { beds: MANAGEMENT_FEES.villaMinBedrooms })}
@@ -360,25 +360,25 @@ Please provide information on scheduling a complimentary physical audit and onbo
                   )
                 })}
               </div>
-              <p className="text-xs text-[#5C5347]">{t("f.fee.calcAssumption", { pct: calculations.commissionPercent })}</p>
+              <p className="text-xs text-brand-warm-stone">{t("f.fee.calcAssumption", { pct: calculations.commissionPercent })}</p>
             </div>
           </div>
 
           {/* Results Column (Right, 7 Cols) */}
           <div className="lg:col-span-7 space-y-6">
             {/* Primary Net Yield Card */}
-            <div className="bg-[#231F1A] text-white rounded-3xl p-6 sm:p-10 shadow-[0_20px_50px_rgba(35,31,26,0.2)] border border-[#CBBEA0]/30 relative overflow-hidden">
+            <div className="bg-brand-charcoal text-white rounded-3xl p-6 sm:p-10 shadow-[0_20px_50px_rgba(35,31,26,0.2)] border border-brand-sandstone/30 relative overflow-hidden">
               {/* Background Ambient Glow */}
-              <div className="absolute top-0 right-0 w-80 h-80 bg-[#B8934C]/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-80 h-80 bg-brand-gold/15 rounded-full blur-3xl pointer-events-none" />
 
               <div className="relative z-10 space-y-8">
                 {/* Header Badge */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center rounded-full bg-[#B8934C]/20 px-3 py-1 text-xs font-semibold text-[#EFE2CE] border border-[#B8934C]/30">
-                    <TrendingUp className="mr-1.5 h-3.5 w-3.5 text-[#B8934C]" />
+                  <span className="inline-flex items-center rounded-full bg-brand-gold/20 px-3 py-1 text-xs font-semibold text-[#EFE2CE] border border-brand-gold/30">
+                    <TrendingUp className="mr-1.5 h-3.5 w-3.5 text-brand-gold" />
                     {isId ? "Proyeksi Kenaikan Laba Bersih Owner" : "Projected Net Owner Yield Lift"}
                   </span>
-                  <span className="text-xs text-[#CBBEA0] font-mono">
+                  <span className="text-xs text-brand-sandstone font-mono">
                     Audit: {currentSubmarket.area}
                   </span>
                 </div>
@@ -392,7 +392,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                     <span className="font-serif text-3xl sm:text-5xl text-white font-normal">
                       {formatPrice(calculations.kinghouseNetMonthly)}
                     </span>
-                    <span className="text-sm sm:text-base text-[#CBBEA0] font-light">
+                    <span className="text-sm sm:text-base text-brand-sandstone font-light">
                       {isId ? "/ bulan" : "/ month"}
                     </span>
                   </div>
@@ -424,16 +424,16 @@ Please provide information on scheduling a complimentary physical audit and onbo
 
                   <div className="space-y-2">
                     <div className="flex justify-between text-xs">
-                      <span className="text-[#CBBEA0] font-semibold">
+                      <span className="text-brand-sandstone font-semibold">
                         {isId ? "Okupansi Bersama Kinghouse Dynamic Yield:" : "Occupancy with Kinghouse Dynamic Yield:"}
                       </span>
-                      <span className="font-mono text-[#CBBEA0] font-bold">
+                      <span className="font-mono text-brand-sandstone font-bold">
                         {calculations.kinghouseOccupancyPercent}% ({calculations.kinghouseNightsBooked} {isId ? "malam/thn" : "nights/yr"})
                       </span>
                     </div>
                     <div className="h-3 w-full bg-white/10 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-[#B8934C] to-[#EFE2CE] rounded-full transition-all duration-500 shadow-[0_0_12px_rgba(184,147,76,0.5)]"
+                        className="h-full bg-gradient-to-r from-brand-gold to-[#EFE2CE] rounded-full transition-all duration-500 shadow-[0_0_12px_rgba(184,147,76,0.5)]"
                         style={{ width: `${calculations.kinghouseOccupancyPercent}%` }}
                       />
                     </div>
@@ -458,7 +458,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                     <span className="text-xs uppercase tracking-wider text-white/50 block">
                       {isId ? `Fee Kinghouse (${calculations.commissionPercent}%)` : `Kinghouse Fee (${calculations.commissionPercent}%)`}
                     </span>
-                    <span className="text-sm sm:text-base font-semibold text-[#CBBEA0] block">
+                    <span className="text-sm sm:text-base font-semibold text-brand-sandstone block">
                       {formatPrice(calculations.kinghouseManagementFeeAnnual)}
                     </span>
                     <span className="text-xs text-white/50">
@@ -481,7 +481,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
 
                 {/* Step-by-step working: one rate in every row */}
                 <details className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-white/80" open>
-                  <summary className="cursor-pointer text-xs font-bold uppercase tracking-wider text-[#CBBEA0]">
+                  <summary className="cursor-pointer text-xs font-bold uppercase tracking-wider text-brand-sandstone">
                     {isId ? "Lihat perhitungan langkah demi langkah" : "See the step-by-step calculation"}
                   </summary>
                   <ol className="mt-3 space-y-2 font-mono leading-relaxed">
@@ -512,7 +512,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                 {/* Dynamic Pricing Engine Explainer Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-white/80">
                   <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                    <span className="text-xs font-bold text-[#CBBEA0] block">
+                    <span className="text-xs font-bold text-brand-sandstone block">
                       ✦ {isId ? "Lonjakan Akhir Pekan" : "Weekend Surge"}
                     </span>
                     <p className="text-xs text-white/70 leading-snug">
@@ -522,7 +522,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                    <span className="text-xs font-bold text-[#CBBEA0] block">
+                    <span className="text-xs font-bold text-brand-sandstone block">
                       ✦ {isId ? "Libur Nasional" : "National Holidays"}
                     </span>
                     <p className="text-xs text-white/70 leading-snug">
@@ -532,7 +532,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-white/5 border border-white/10 space-y-1">
-                    <span className="text-xs font-bold text-[#CBBEA0] block">
+                    <span className="text-xs font-bold text-brand-sandstone block">
                       ✦ {isId ? "0% Fee OTA Direct" : "0% Platform Fee Direct"}
                     </span>
                     <p className="text-xs text-white/70 leading-snug">
@@ -548,7 +548,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                   <Button
                     size="lg"
                     asChild
-                    className="h-auto min-h-14 flex-1 whitespace-normal border-none bg-white px-6 py-3 text-base font-semibold text-[#231F1A] shadow-xl hover:bg-[#FAF7F1] hover:text-black"
+                    className="h-auto min-h-14 flex-1 whitespace-normal border-none bg-white px-6 py-3 text-base font-semibold text-brand-charcoal shadow-xl hover:bg-[#FAF7F1] hover:text-black"
                   >
                     <a
                       href={whatsappUrl}
@@ -568,7 +568,7 @@ Please provide information on scheduling a complimentary physical audit and onbo
                     onClick={handlePrintAudit}
                     className="h-auto min-h-14 whitespace-normal border-white/25 px-6 py-3 text-base font-semibold text-white hover:bg-white/10"
                   >
-                    <Printer className="mr-2 h-4 w-4 text-[#CBBEA0]" />
+                    <Printer className="mr-2 h-4 w-4 text-brand-sandstone" />
                     {isId ? "Cetak (A4)" : "Print (A4)"}
                   </Button>
                 </div>

@@ -120,20 +120,20 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
         {/* Scrollable Content Area */}
         <div className="max-h-[70vh] overflow-y-auto px-6 py-5 space-y-5 scrollbar-thin">
           {/* Villa Summary */}
-          <div className="flex items-center justify-between rounded-xl bg-[#FAF8F5] p-3.5 border border-[#EFE9DF]">
+          <div className="flex items-center justify-between rounded-xl bg-canvas p-3.5 border border-[#EFE9DF]">
             <div>
-              <p className="text-xs font-semibold text-[#222222] line-clamp-1">{villa.name}</p>
-              <p className="text-xs text-[#717171]">{villa.location}</p>
+              <p className="text-xs font-semibold text-ink line-clamp-1">{villa.name}</p>
+              <p className="text-xs text-mute">{villa.location}</p>
             </div>
             <div className="text-right">
               {villa.priceOnRequest ? (
-                <span className="text-sm font-bold text-[#222222]">{tc("Contact for price")}</span>
+                <span className="text-sm font-bold text-ink">{tc("Contact for price")}</span>
               ) : (
                 <>
-                  <span className="text-sm font-bold text-[#222222]">
+                  <span className="text-sm font-bold text-ink">
                     {formatPrice(villa.price.idr)}
                   </span>
-                  <span className="text-xs text-[#717171] block">{t("perNight")}</span>
+                  <span className="text-xs text-mute block">{t("perNight")}</span>
                 </>
               )}
             </div>
@@ -143,12 +143,12 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
           <div className="space-y-2.5">
             {/* Perk 1 */}
             <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
-              <div className="rounded-lg bg-[#FAF6EE] p-2 text-[#75694B] shrink-0">
+              <div className="rounded-lg bg-[#FAF6EE] p-2 text-bronze shrink-0">
                 <Star className="h-4 w-4 fill-[#8C7F5F]" />
               </div>
               <div className="flex-1">
-                <h4 className="text-xs font-semibold text-[#222222]">Best rate, guaranteed</h4>
-                <p className="text-xs text-[#717171]">
+                <h4 className="text-xs font-semibold text-ink">Best rate, guaranteed</h4>
+                <p className="text-xs text-mute">
                   We match or beat any price you find elsewhere, with zero OTA commission markup.
                 </p>
               </div>
@@ -156,12 +156,12 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
 
             {/* Perk 2 */}
             <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
-              <div className="rounded-lg bg-[#FAF6EE] p-2 text-[#75694B] shrink-0">
+              <div className="rounded-lg bg-[#FAF6EE] p-2 text-bronze shrink-0">
                 <Coffee className="h-4 w-4" />
               </div>
               <div className="flex-1">
-                <h4 className="text-xs font-semibold text-[#222222]">Welcome Hospitality & Refreshments</h4>
-                <p className="text-xs text-[#717171]">
+                <h4 className="text-xs font-semibold text-ink">Welcome Hospitality & Refreshments</h4>
+                <p className="text-xs text-mute">
                   Complimentary welcome amenities & direct concierge coordination on arrival.
                 </p>
               </div>
@@ -170,12 +170,12 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
             {/* Perk 3 (Jakarta airport pick-up: not offered for Bandung villas) */}
             {offersAirportTransfer && (
             <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
-              <div className="rounded-lg bg-[#FAF6EE] p-2 text-[#75694B] shrink-0">
+              <div className="rounded-lg bg-[#FAF6EE] p-2 text-bronze shrink-0">
                 <Car className="h-4 w-4" />
               </div>
               <div className="flex-1">
-                <h4 className="text-xs font-semibold text-[#222222]">1x Airport Pick-up Option*</h4>
-                <p className="text-xs text-[#717171]">
+                <h4 className="text-xs font-semibold text-ink">1x Airport Pick-up Option*</h4>
+                <p className="text-xs text-mute">
                   Arrive with ease. Complimentary for extended stays (&ge;4 nights) or select as add-on below.
                 </p>
               </div>
@@ -184,12 +184,12 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
 
             {/* Perk 4 */}
             <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
-              <div className="rounded-lg bg-[#FAF6EE] p-2 text-[#75694B] shrink-0">
+              <div className="rounded-lg bg-[#FAF6EE] p-2 text-bronze shrink-0">
                 <Award className="h-4 w-4" />
               </div>
               <div className="flex-1">
-                <h4 className="text-xs font-semibold text-[#222222]">Kinghouse Member Perks</h4>
-                <p className="text-xs text-[#717171]">
+                <h4 className="text-xs font-semibold text-ink">Kinghouse Member Perks</h4>
+                <p className="text-xs text-mute">
                   Priority early check-in / late check-out (subject to availability) & a 24/7 butler line for in-house guests.
                 </p>
               </div>
@@ -202,14 +202,14 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
           <div className="rounded-xl border border-[#E8DFC8] bg-[#FDFCF9] p-4 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-1.5">
-                <Car className="h-4 w-4 text-[#75694B]" />
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#222222]">
+                <Car className="h-4 w-4 text-bronze" />
+                <h4 className="text-xs font-bold uppercase tracking-wider text-ink">
                   Add Airport Transfer (Upsell Service)
                 </h4>
               </div>
-              <span className="text-xs font-semibold text-[#75694B] uppercase">Optional</span>
+              <span className="text-xs font-semibold text-bronze uppercase">Optional</span>
             </div>
-            <p className="text-xs text-[#717171]">
+            <p className="text-xs text-mute">
               Private air-conditioned MPV with dedicated Kinghouse chauffeur from Soekarno-Hatta (CGK) or Halim (HLP).
             </p>
 
@@ -224,23 +224,23 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
                     className={`text-left p-2.5 rounded-lg border text-xs transition-all relative flex flex-col justify-between cursor-pointer ${
                       isSelected
                         ? "border-[#8C7F5F] bg-[#FAF5EC] ring-1 ring-[#8C7F5F]"
-                        : "border-[#EFE9DF] bg-white hover:bg-[#FAF8F5]"
+                        : "border-[#EFE9DF] bg-white hover:bg-canvas"
                     }`}
                   >
                     {opt.badge && (
-                      <span className="absolute top-2 right-2 text-xs font-bold bg-[#776B4E] text-white px-1.5 py-0.5 rounded-sm">
+                      <span className="absolute top-2 right-2 text-xs font-bold bg-nakula-khaki-dark text-white px-1.5 py-0.5 rounded-sm">
                         {opt.badge}
                       </span>
                     )}
                     <div>
-                      <div className="flex items-center space-x-1.5 font-semibold text-[#222222]">
-                        {opt.id !== "none" && <CheckCircle2 className={`h-3 w-3 ${isSelected ? "text-[#75694B]" : "text-[#CCCCCC]"}`} />}
+                      <div className="flex items-center space-x-1.5 font-semibold text-ink">
+                        {opt.id !== "none" && <CheckCircle2 className={`h-3 w-3 ${isSelected ? "text-bronze" : "text-[#CCCCCC]"}`} />}
                         <span>{opt.label}</span>
                       </div>
-                      <p className="text-xs text-[#717171] mt-0.5">{opt.sublabel}</p>
+                      <p className="text-xs text-mute mt-0.5">{opt.sublabel}</p>
                     </div>
-                    <div className="mt-2 text-right font-semibold text-[#222222]">
-                      {opt.price > 0 ? formatPrice(opt.price) : <span className="text-[#75694B]">Included</span>}
+                    <div className="mt-2 text-right font-semibold text-ink">
+                      {opt.price > 0 ? formatPrice(opt.price) : <span className="text-bronze">Included</span>}
                     </div>
                   </button>
                 )
@@ -336,7 +336,7 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackWhatsAppClick({ source: "booking_modal", propertyName: villa.name, context: "ota_inquiry" })}
-                    className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#EBEBEB] bg-[#FAFAFA] text-[#717171] hover:bg-[#F2EFEB] text-xs font-medium transition-colors"
+                    className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-hairline bg-[#FAFAFA] text-mute hover:bg-[#F2EFEB] text-xs font-medium transition-colors"
                   >
                     <span>Agoda Inquire</span>
                     <ExternalLink className="h-3 w-3" />
@@ -350,7 +350,7 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
         </div>
 
         {/* Footer Guarantee */}
-        <div className="flex items-center justify-center space-x-1.5 border-t border-[#F0EBE1] bg-[#FAF8F5] py-2.5 text-xs text-[#75694B]">
+        <div className="flex items-center justify-center space-x-1.5 border-t border-[#F0EBE1] bg-canvas py-2.5 text-xs text-bronze">
           <ShieldCheck className="h-3.5 w-3.5" />
           <span>Secure direct reservation &bull; Best Price Guarantee &bull; Verified Host</span>
         </div>

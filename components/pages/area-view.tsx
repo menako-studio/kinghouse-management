@@ -188,34 +188,34 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
       )}
 
       {/* Hero Header */}
-      <section className="bg-[#FAFAFA] border-b border-[#EBEBEB] pt-24 pb-16">
+      <section className="bg-[#FAFAFA] border-b border-hairline pt-24 pb-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           {/* Breadcrumb */}
-          <nav className="flex items-center space-x-2 text-xs text-[#717171] mb-8">
-            <Link href="/" className="hover:text-[#222222]">{tx("Home")}</Link>
+          <nav className="flex items-center space-x-2 text-xs text-mute mb-8">
+            <Link href="/" className="hover:text-ink">{tx("Home")}</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link href="/villas" className="hover:text-[#222222]">{tx("Properties")}</Link>
+            <Link href="/villas" className="hover:text-ink">{tx("Properties")}</Link>
             <ChevronRight className="h-3 w-3" />
-            <span className="text-[#222222] font-semibold">{areaData.name}</span>
+            <span className="text-ink font-semibold">{areaData.name}</span>
           </nav>
 
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center space-x-2 bg-white border border-[#EBEBEB] rounded-full px-3.5 py-1 text-xs font-semibold text-[#222222]">
+            <div className="inline-flex items-center space-x-2 bg-white border border-hairline rounded-full px-3.5 py-1 text-xs font-semibold text-ink">
               <MapPin className="h-3.5 w-3.5 text-[#6F6659]" />
               <span>{areaData.region}</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#222222] font-normal leading-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-ink font-normal leading-tight">
               {tx("Curated Properties in")}
               <br />
               <span className="text-[#6F6659]">{areaData.name}</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#717171] font-light leading-relaxed">
+            <p className="text-base sm:text-lg text-mute font-light leading-relaxed">
               {tx(areaData.description)}
             </p>
 
-            <div className="flex items-center space-x-2 pt-2 text-xs text-[#222222] font-medium">
+            <div className="flex items-center space-x-2 pt-2 text-xs text-ink font-medium">
               <Sparkles className="h-4 w-4 text-[#6F6659]" />
               <span>{tx("Area Highlight:")} <strong>{tx(areaData.highlight)}</strong></span>
             </div>
@@ -228,10 +228,10 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="flex items-center justify-between mb-10">
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#222222]">
+              <h2 className="font-serif text-2xl sm:text-3xl text-ink">
                 {tx("Accommodations in {area}", { area: areaData.name })}
               </h2>
-              <p className="text-xs text-[#717171] mt-1">
+              <p className="text-xs text-mute mt-1">
                 {tx("{count} verified listings managed to Kinghouse Superhost standards", { count: villasInArea.length })}
               </p>
             </div>
@@ -247,7 +247,7 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-[#EBEBEB] p-12 text-center text-sm text-[#717171]">
+            <div className="rounded-2xl border border-dashed border-hairline p-12 text-center text-sm text-mute">
               {tx("New properties in {area} are currently undergoing curation.", { area: areaData.name })}
             </div>
           )}
@@ -255,17 +255,17 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
       </section>
 
       {/* Area Local SEO Context & Why Stay Here */}
-      <section className="bg-[#FAFAFA] border-y border-[#EBEBEB] py-20">
+      <section className="bg-[#FAFAFA] border-y border-hairline py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#6F6659]">
                 {tx("Local Area Guide")}
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#222222]">
+              <h2 className="font-serif text-3xl sm:text-4xl text-ink">
                 {tx("Why Stay in {area}?", { area: areaData.name })}
               </h2>
-              <p className="text-sm text-[#717171] leading-relaxed">
+              <p className="text-sm text-mute leading-relaxed">
                 {tx("{area} provides a distinctive stay experience within Greater Jakarta. With strategic connectivity and peaceful neighborhoods, units in this area are prime choices for travelers seeking tranquility, expansive living spaces, or proximity to key commercial hubs.", { area: areaData.name })}
               </p>
 
@@ -276,7 +276,7 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
                   "High-speed fiber WiFi and dedicated work desks ideal for remote professionals",
                   "Transparent, secure reservations processed directly through Airbnb",
                 ].map((point, idx) => (
-                  <div key={idx} className="flex items-start space-x-3 text-xs text-[#222222]">
+                  <div key={idx} className="flex items-start space-x-3 text-xs text-ink">
                     <CheckCircle2 className="h-4 w-4 text-[#6F6659] mt-0.5 flex-shrink-0" />
                     <span>{tx(point)}</span>
                   </div>
@@ -285,26 +285,26 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-[#EBEBEB] bg-white p-8 space-y-6 shadow-sm">
+              <div className="rounded-3xl border border-hairline bg-white p-8 space-y-6 shadow-sm">
                 <div className="flex items-center space-x-3 pb-4 border-b border-[#F5F4F0]">
                   <ShieldCheck className="h-6 w-6 text-[#6F6659]" />
                   <div>
-                    <h3 className="font-serif text-lg text-[#222222]">
+                    <h3 className="font-serif text-lg text-ink">
                       {tx("Own a Property in {area}?", { area: areaData.name })}
                     </h3>
-                    <p className="text-xs text-[#717171]">
+                    <p className="text-xs text-mute">
                       {tx("Maximize your occupancy rate and revenue with Kinghouse")}
                     </p>
                   </div>
                 </div>
 
-                <p className="text-xs text-[#717171] leading-relaxed">
+                <p className="text-xs text-mute leading-relaxed">
                   {tx("We handle the end-to-end asset management: editorial photography, Airbnb SEO listing optimization, dynamic pricing algorithms, turnover housekeeping, and 24/7 guest communications.")}
                 </p>
 
-                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#EBEBEB] text-xs space-y-1">
-                  <p className="font-semibold text-[#222222]">{tx("Estimated Yield in {area}:", { area: areaData.name })}</p>
-                  <p className="text-[#717171]">
+                <div className="p-4 rounded-xl bg-[#FAFAFA] border border-hairline text-xs space-y-1">
+                  <p className="font-semibold text-ink">{tx("Estimated Yield in {area}:", { area: areaData.name })}</p>
+                  <p className="text-mute">
                     {tx("Average")} <strong>{tx("Rp 15 - 45 Million / month")}</strong> {tx("with >75% occupancy.")}
                   </p>
                 </div>
@@ -314,7 +314,7 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
                     chooser pre-select "Property Owner" for guests. */}
                 <Link
                   href="/owner-services"
-                  className="flex items-center justify-center space-x-2 w-full bg-[#222222] text-white py-3 rounded-xl text-xs font-semibold hover:bg-[#333333] transition-colors"
+                  className="flex items-center justify-center space-x-2 w-full bg-ink text-white py-3 rounded-xl text-xs font-semibold hover:bg-[#333333] transition-colors"
                 >
                   <span>{tx("Consult Regarding {area} Property", { area: areaData.name })}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -327,16 +327,16 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
 
       {/* Local Area FAQ Accordion Section */}
       {areaFaqs.length > 0 && (
-        <section className="bg-white border-b border-[#EBEBEB] py-20">
+        <section className="bg-white border-b border-hairline py-20">
           <div className="mx-auto max-w-4xl px-6 lg:px-12">
             <div className="text-center space-y-3 mb-12">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#6F6659]">
                 {tx("Frequently Asked Questions")}
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#222222]">
+              <h2 className="font-serif text-3xl sm:text-4xl text-ink">
                 {tx("Questions About Staying in {area}", { area: areaData.name })}
               </h2>
-              <p className="text-sm text-[#717171]">
+              <p className="text-sm text-mute">
                 {tx("Key information and booking guidance for short stays in {area}, {region}.", { area: areaData.name, region: areaData.region })}
               </p>
             </div>
@@ -345,12 +345,12 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
               {areaFaqs.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[#EBEBEB] bg-[#FAFAFA] p-6 space-y-2 hover:border-[#222222]/30 transition-colors"
+                  className="rounded-2xl border border-hairline bg-[#FAFAFA] p-6 space-y-2 hover:border-ink/30 transition-colors"
                 >
-                  <h3 className="font-serif text-lg text-[#222222] font-medium">
+                  <h3 className="font-serif text-lg text-ink font-medium">
                     {tx(faq.question)}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#717171] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-mute leading-relaxed">
                     {tx(faq.answer)}
                   </p>
                 </div>
@@ -363,7 +363,7 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
       {/* Explore Other Areas */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <h2 className="font-serif text-2xl text-[#222222] mb-8">
+          <h2 className="font-serif text-2xl text-ink mb-8">
             {tx("Explore Other Greater Jakarta Enclaves")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -371,16 +371,16 @@ export function AreaView({ area, locale }: { area: string; locale: SiteLocale })
               <Link
                 key={other.slug}
                 href={`/locations/${other.slug}`}
-                className="group p-6 rounded-2xl border border-[#EBEBEB] bg-white hover:border-[#222222] transition-colors"
+                className="group p-6 rounded-2xl border border-hairline bg-white hover:border-ink transition-colors"
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs text-[#6F6659] font-medium">{other.region}</span>
-                  <ArrowRight className="h-4 w-4 text-[#6F6659] group-hover:translate-x-1 group-hover:text-[#222222] transition-all" />
+                  <ArrowRight className="h-4 w-4 text-[#6F6659] group-hover:translate-x-1 group-hover:text-ink transition-all" />
                 </div>
-                <h3 className="font-serif text-xl text-[#222222] mb-1 group-hover:text-[#736A5E] transition-colors">
+                <h3 className="font-serif text-xl text-ink mb-1 group-hover:text-[#736A5E] transition-colors">
                   {other.name}
                 </h3>
-                <p className="text-xs text-[#717171] line-clamp-2">{tx(other.description)}</p>
+                <p className="text-xs text-mute line-clamp-2">{tx(other.description)}</p>
               </Link>
             ))}
           </div>

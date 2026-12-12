@@ -149,30 +149,30 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
     <section id="event-form" className="scroll-mt-24 mx-auto max-w-7xl px-6 pb-16 pt-4 lg:px-12">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* Venue rules — written once here so they are not asked again in chat */}
-        <aside className="space-y-5 self-start rounded-3xl border border-[#E8E4DC] bg-[#FAF8F5] p-6 sm:p-8 lg:order-2">
-          <div className="flex items-center gap-2 text-[#75694B]">
+        <aside className="space-y-5 self-start rounded-3xl border border-border-subtle bg-canvas p-6 sm:p-8 lg:order-2">
+          <div className="flex items-center gap-2 text-bronze">
             <Info className="h-5 w-5" />
             <h3 className="text-sm font-bold uppercase tracking-wider">{t("f.rules.title")}</h3>
           </div>
           <dl className="space-y-3">
             {EVENT_VENUE_RULES.map((rule) => (
-              <div key={rule.labelKey} className="border-b border-[#E8E4DC] pb-3 last:border-0 last:pb-0">
-                <dt className="text-sm font-semibold text-[#5C5347]">{t(rule.labelKey)}</dt>
-                <dd className="mt-0.5 text-base text-[#222225]">{t(rule.valueKey)}</dd>
+              <div key={rule.labelKey} className="border-b border-border-subtle pb-3 last:border-0 last:pb-0">
+                <dt className="text-sm font-semibold text-brand-warm-stone">{t(rule.labelKey)}</dt>
+                <dd className="mt-0.5 text-base text-ink">{t(rule.valueKey)}</dd>
               </div>
             ))}
           </dl>
-          <p className="text-sm text-[#5C5347]">{t("f.rules.fullRules")}</p>
-          <a href="#pricelist" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#75694B] hover:underline">
+          <p className="text-sm text-brand-warm-stone">{t("f.rules.fullRules")}</p>
+          <a href="#pricelist" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-bronze hover:underline">
             {t("f.rules.priceList")} <ArrowRight className="h-4 w-4" />
           </a>
         </aside>
 
-        <div className="rounded-3xl border border-[#E8E4DC] bg-white p-6 shadow-xs sm:p-10 lg:col-span-2">
+        <div className="rounded-3xl border border-border-subtle bg-white p-6 shadow-xs sm:p-10 lg:col-span-2">
           <div className="mb-6 space-y-1">
-            <span className="text-sm font-bold uppercase tracking-[0.15em] text-[#75694B]">{t("f.ef.eyebrow")}</span>
-            <h2 className="font-serif text-3xl text-[#222225]">{t("f.ef.title")}</h2>
-            <p className="text-base text-[#5C5347]">{t("f.ef.subtitle")}</p>
+            <span className="text-sm font-bold uppercase tracking-[0.15em] text-bronze">{t("f.ef.eyebrow")}</span>
+            <h2 className="font-serif text-3xl text-ink">{t("f.ef.title")}</h2>
+            <p className="text-base text-brand-warm-stone">{t("f.ef.subtitle")}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="relative space-y-5">
@@ -274,7 +274,7 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
 
             {/* Type-specific questions */}
             {eventType === "wedding" && (
-              <div className="grid grid-cols-1 gap-5 rounded-2xl bg-[#FAF8F5] p-5 md:grid-cols-3">
+              <div className="grid grid-cols-1 gap-5 rounded-2xl bg-canvas p-5 md:grid-cols-3">
                 <Field label={t("f.ef.session")}>
                   <div className="flex flex-wrap gap-2">
                     {(["akad", "resepsi", "keduanya"] as const).map((session) => (
@@ -299,7 +299,7 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
             )}
 
             {eventType === "gathering" && (
-              <div className="rounded-2xl bg-[#FAF8F5] p-5">
+              <div className="rounded-2xl bg-canvas p-5">
                 <Field label={t("f.ef.ownCatering")}>
                   {yesNo("ownVendor", form.ownVendor, (v) => update("ownVendor", v))}
                 </Field>
@@ -307,7 +307,7 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
             )}
 
             {eventType === "shooting" && (
-              <div className="grid grid-cols-1 gap-5 rounded-2xl bg-[#FAF8F5] p-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 rounded-2xl bg-canvas p-5 sm:grid-cols-2">
                 <Field label={t("f.ef.purpose")}>
                   <div className="flex flex-wrap gap-2">
                     {(["komersial", "pribadi"] as const).map((purpose) => (
@@ -355,7 +355,7 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
               type="submit"
               size="lg"
               disabled={isSubmitting}
-              className="h-14 w-full bg-[#776B4E] text-base font-semibold text-white shadow-md hover:bg-[#665B41]"
+              className="h-14 w-full bg-nakula-khaki-dark text-base font-semibold text-white shadow-md hover:bg-[#665B41]"
             >
               {isSubmitting ? (
                 t("f.sending")
@@ -367,9 +367,9 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
             </Button>
           </form>
 
-          <div className="mt-6 flex flex-col gap-3 border-t border-[#E8E4DC] pt-5 text-sm text-[#5C5347] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 border-t border-border-subtle pt-5 text-sm text-brand-warm-stone sm:flex-row sm:items-center sm:justify-between">
             <p className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-[#75694B]" /> {t("f.officeHours")}
+              <Clock className="h-4 w-4 text-bronze" /> {t("f.officeHours")}
             </p>
             <a
               href={whatsappUrl}

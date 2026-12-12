@@ -266,16 +266,16 @@ export default function DashboardAnalyticsPage() {
   return (
     <div className="space-y-8 animate-sana-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E4DC] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
         <div>
-          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-[#222225] bg-[#FAF8F5] px-3 py-1 rounded-full border border-[#E8E4DC] mb-3">
-            <BarChart3 className="h-3.5 w-3.5 text-[#B8934C]" />
+          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-ink bg-canvas px-3 py-1 rounded-full border border-border-subtle mb-3">
+            <BarChart3 className="h-3.5 w-3.5 text-brand-gold" />
             <span>LAPORAN PENDAPATAN & KEUANGAN</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl text-[#222225] font-semibold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
             Pendapatan, Biaya & Bagi Hasil
           </h1>
-          <p className="text-sm text-[#717171] mt-1 font-light leading-relaxed">
+          <p className="text-sm text-mute mt-1 font-light leading-relaxed">
             Ringkasan pendapatan sewa, buku pengeluaran operasional, dan laporan cetak bagi hasil untuk pemilik villa.
           </p>
         </div>
@@ -284,29 +284,29 @@ export default function DashboardAnalyticsPage() {
           <button
             type="button"
             onClick={() => setIsImportModalOpen(true)}
-            className="inline-flex items-center space-x-2 bg-white border border-[#E8E4DC] text-[#222225] px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#FAF8F5] hover:border-[#DAD5CC] transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-canvas hover:border-[#DAD5CC] transition-all shadow-xs cursor-pointer"
             title="Upload CSV laporan payout resmi dari tab Airbnb Host Earnings"
           >
-            <Upload className="h-3.5 w-3.5 text-[#B8934C]" />
+            <Upload className="h-3.5 w-3.5 text-brand-gold" />
             <span>Impor Payout Airbnb (CSV)</span>
           </button>
 
           <button
             type="button"
             onClick={handlePrintStatement}
-            className="inline-flex items-center space-x-2 bg-white border border-[#E8E4DC] text-[#222225] px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#FAF8F5] hover:border-[#DAD5CC] transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-canvas hover:border-[#DAD5CC] transition-all shadow-xs cursor-pointer"
             title="Cetak format invoice resmi A4 untuk dikirim ke pemilik villa"
           >
-            <Printer className="h-3.5 w-3.5 text-[#B8934C]" />
+            <Printer className="h-3.5 w-3.5 text-brand-gold" />
             <span>Cetak Laporan Owner</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsExpenseModalOpen(true)}
-            className="inline-flex items-center space-x-2 bg-[#222225] text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
           >
-            <Plus className="h-3.5 w-3.5 text-[#B8934C]" />
+            <Plus className="h-3.5 w-3.5 text-brand-gold" />
             <span>Catat Biaya Operasional</span>
           </button>
         </div>
@@ -321,14 +321,14 @@ export default function DashboardAnalyticsPage() {
 
       {/* Property Filter Bar */}
       <div className="flex items-center space-x-2 overflow-x-auto pb-2">
-        <span className="text-xs font-semibold text-[#717171] flex-shrink-0 mr-1">Filter Properti:</span>
+        <span className="text-xs font-semibold text-mute flex-shrink-0 mr-1">Filter Properti:</span>
         <button
           type="button"
           onClick={() => setSelectedPropertyId("all")}
           className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
             selectedPropertyId === "all"
-              ? "bg-[#222225] text-white shadow-xs"
-              : "bg-white text-[#717171] hover:text-[#222225] border border-[#E8E4DC]"
+              ? "bg-ink text-white shadow-xs"
+              : "bg-white text-mute hover:text-ink border border-border-subtle"
           }`}
         >
           Semua Portofolio (4 Unit)
@@ -340,8 +340,8 @@ export default function DashboardAnalyticsPage() {
             onClick={() => setSelectedPropertyId(villa.id)}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
               selectedPropertyId === villa.id
-                ? "bg-[#222225] text-white shadow-xs"
-                : "bg-white text-[#717171] hover:text-[#222225] border border-[#E8E4DC]"
+                ? "bg-ink text-white shadow-xs"
+                : "bg-white text-mute hover:text-ink border border-border-subtle"
             }`}
           >
             {villa.area}: {villa.name.split(" ")[0]}...
@@ -351,24 +351,24 @@ export default function DashboardAnalyticsPage() {
 
       {/* KPI Cards - Calculated Dynamically */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="p-7 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
+        <div className="p-7 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#717171] uppercase tracking-wider">Pendapatan Kotor (Gross)</span>
-            <div className="h-8 w-8 rounded-xl bg-[#FAF8F5] flex items-center justify-center text-[#222225]">
-              <DollarSign className="h-4 w-4 text-[#B8934C]" />
+            <span className="text-xs font-semibold text-mute uppercase tracking-wider">Pendapatan Kotor (Gross)</span>
+            <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-ink">
+              <DollarSign className="h-4 w-4 text-brand-gold" />
             </div>
           </div>
-          <p className="text-3xl font-semibold text-[#222225] tracking-tight">{formatCurrency(grossRevenue, "IDR")}</p>
+          <p className="text-3xl font-semibold text-ink tracking-tight">{formatCurrency(grossRevenue, "IDR")}</p>
           <span className="inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
             {activeReservations.length} Transaksi Menginap
           </span>
         </div>
 
-        <div className="p-7 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
+        <div className="p-7 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#717171] uppercase tracking-wider">Bagi Hasil Bersih Pemilik (Net)</span>
-            <div className="h-8 w-8 rounded-xl bg-[#FAF8F5] flex items-center justify-center text-[#222225]">
-              <Award className="h-4 w-4 text-[#B8934C]" />
+            <span className="text-xs font-semibold text-mute uppercase tracking-wider">Bagi Hasil Bersih Pemilik (Net)</span>
+            <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-ink">
+              <Award className="h-4 w-4 text-brand-gold" />
             </div>
           </div>
           <p className="text-3xl font-bold text-emerald-700 tracking-tight">{formatCurrency(netOwnerRemittance, "IDR")}</p>
@@ -377,11 +377,11 @@ export default function DashboardAnalyticsPage() {
           </span>
         </div>
 
-        <div className="p-7 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
+        <div className="p-7 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#717171] uppercase tracking-wider">Total Biaya Operasional</span>
-            <div className="h-8 w-8 rounded-xl bg-[#FAF8F5] flex items-center justify-center text-[#222225]">
-              <Receipt className="h-4 w-4 text-[#B8934C]" />
+            <span className="text-xs font-semibold text-mute uppercase tracking-wider">Total Biaya Operasional</span>
+            <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-ink">
+              <Receipt className="h-4 w-4 text-brand-gold" />
             </div>
           </div>
           <p className="text-3xl font-semibold text-rose-700 tracking-tight">{formatCurrency(totalExpenses, "IDR")}</p>
@@ -390,14 +390,14 @@ export default function DashboardAnalyticsPage() {
           </span>
         </div>
 
-        <div className="p-7 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
+        <div className="p-7 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#717171] uppercase tracking-wider">Rata-rata Tarif / Malam (ADR)</span>
-            <div className="h-8 w-8 rounded-xl bg-[#FAF8F5] flex items-center justify-center text-[#222225]">
-              <TrendingUp className="h-4 w-4 text-[#B8934C]" />
+            <span className="text-xs font-semibold text-mute uppercase tracking-wider">Rata-rata Tarif / Malam (ADR)</span>
+            <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-ink">
+              <TrendingUp className="h-4 w-4 text-brand-gold" />
             </div>
           </div>
-          <p className="text-3xl font-semibold text-[#222225] tracking-tight">{formatCurrency(adr, "IDR")}</p>
+          <p className="text-3xl font-semibold text-ink tracking-tight">{formatCurrency(adr, "IDR")}</p>
           <span className="inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
             {totalNights} Total Malam Terjual
           </span>
@@ -405,41 +405,41 @@ export default function DashboardAnalyticsPage() {
       </div>
 
       {/* POS Expense Ledger Table */}
-      <div className="rounded-3xl border border-[#E8E4DC] bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
-        <div className="p-6 sm:p-8 border-b border-[#E8E4DC] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-[#FAF8F5]">
+      <div className="rounded-3xl border border-border-subtle bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
+        <div className="p-6 sm:p-8 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-canvas">
           <div>
-            <h3 className="text-xl text-[#222225] font-semibold">Buku Pengeluaran Operasional / POS ({activeExpenses.length})</h3>
-            <p className="text-xs text-[#717171]">Transparansi nota belanja, token listrik PLN, laundry linen, dan maintenance</p>
+            <h3 className="text-xl text-ink font-semibold">Buku Pengeluaran Operasional / POS ({activeExpenses.length})</h3>
+            <p className="text-xs text-mute">Transparansi nota belanja, token listrik PLN, laundry linen, dan maintenance</p>
           </div>
 
           <button
             type="button"
             onClick={handleExportExpensesCsv}
             disabled={activeExpenses.length === 0}
-            className="inline-flex items-center space-x-2 bg-white border border-[#E8E4DC] text-[#222225] px-4 py-2 rounded-2xl text-xs font-semibold hover:bg-[#FAF8F5] transition-all shadow-xs cursor-pointer self-start sm:self-auto disabled:opacity-50"
+            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-4 py-2 rounded-2xl text-xs font-semibold hover:bg-canvas transition-all shadow-xs cursor-pointer self-start sm:self-auto disabled:opacity-50"
           >
-            <Download className="h-3.5 w-3.5 text-[#B8934C]" />
+            <Download className="h-3.5 w-3.5 text-brand-gold" />
             <span>Export Pengeluaran (CSV)</span>
           </button>
         </div>
 
         {activeExpenses.length === 0 ? (
           <div className="p-12 text-center space-y-4">
-            <div className="h-12 w-12 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center mx-auto text-[#776B4E]">
+            <div className="h-12 w-12 rounded-2xl bg-canvas border border-border-subtle flex items-center justify-center mx-auto text-nakula-khaki-dark">
               <Receipt className="h-6 w-6" />
             </div>
             <div className="space-y-1">
-              <h4 className="text-base font-semibold text-[#222225]">Buku Pengeluaran Bersih</h4>
-              <p className="text-xs text-[#717171] max-w-md mx-auto leading-relaxed">
+              <h4 className="text-base font-semibold text-ink">Buku Pengeluaran Bersih</h4>
+              <p className="text-xs text-mute max-w-md mx-auto leading-relaxed">
                 Belum ada nota pengeluaran operasional yang dicatat. Semua angka laba bersih di atas dihitung 100% riil tanpa potongan fiktif.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsExpenseModalOpen(true)}
-              className="inline-flex items-center space-x-2 bg-[#222225] text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#19191B] transition-all cursor-pointer"
+              className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#19191B] transition-all cursor-pointer"
             >
-              <Plus className="h-3.5 w-3.5 text-[#DFC58E]" />
+              <Plus className="h-3.5 w-3.5 text-brand-gold-light" />
               <span>Tambah Nota Pengeluaran Pertama</span>
             </button>
           </div>
@@ -447,7 +447,7 @@ export default function DashboardAnalyticsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E8E4DC] bg-[#FAFAF8] text-[11px] font-bold uppercase tracking-wider text-[#717171]">
+                <tr className="border-b border-border-subtle bg-[#FAFAF8] text-[11px] font-bold uppercase tracking-wider text-mute">
                   <th className="py-4 px-6">ID & Tanggal</th>
                   <th className="py-4 px-6">Properti</th>
                   <th className="py-4 px-6">Kategori POS</th>
@@ -457,26 +457,26 @@ export default function DashboardAnalyticsPage() {
                   <th className="py-4 px-6 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#FAF8F5] text-xs">
+              <tbody className="divide-y divide-canvas text-xs">
                 {activeExpenses.map((exp) => (
                   <tr key={exp.id} className="hover:bg-[#FAFAF8]/90 transition-colors">
                     <td className="py-4 px-6">
-                      <p className="font-semibold text-[#222225]">{exp.date}</p>
-                      <span className="text-[11px] text-[#717171] font-mono">{exp.id}</span>
+                      <p className="font-semibold text-ink">{exp.date}</p>
+                      <span className="text-[11px] text-mute font-mono">{exp.id}</span>
                     </td>
                     <td className="py-4 px-6">
-                      <p className="font-medium text-[#222225] max-w-[200px] truncate">{exp.propertyName}</p>
+                      <p className="font-medium text-ink max-w-[200px] truncate">{exp.propertyName}</p>
                     </td>
                     <td className="py-4 px-6">
-                      <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FAF8F5] text-[#222225] border border-[#E8E4DC]">
+                      <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-canvas text-ink border border-border-subtle">
                         {exp.category}
                       </span>
                     </td>
                     <td className="py-4 px-6">
-                      <p className="text-[#222225] font-medium">{exp.description}</p>
+                      <p className="text-ink font-medium">{exp.description}</p>
                     </td>
-                    <td className="py-4 px-6 text-xs text-[#717171]">
-                      <p className="font-medium text-[#222225]">{exp.recordedBy}</p>
+                    <td className="py-4 px-6 text-xs text-mute">
+                      <p className="font-medium text-ink">{exp.recordedBy}</p>
                       {exp.vendorName && <span className="text-[11px]">{exp.vendorName}</span>}
                     </td>
                     <td className="py-4 px-6 font-bold text-rose-700">
@@ -510,21 +510,21 @@ export default function DashboardAnalyticsPage() {
               if (e.target === e.currentTarget) setIsImportModalOpen(false)
             }}
           >
-            <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-[#E8E4DC] max-h-[90vh] overflow-y-auto space-y-5">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E8E4DC]">
+            <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle max-h-[90vh] overflow-y-auto space-y-5">
+              <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
                 <div className="flex items-center space-x-3">
-                  <div className="h-10 w-10 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center text-[#776B4E]">
+                  <div className="h-10 w-10 rounded-2xl bg-canvas border border-border-subtle flex items-center justify-center text-nakula-khaki-dark">
                     <FileSpreadsheet className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl text-[#222225] font-semibold">Import Airbnb Payout (CSV)</h3>
-                    <p className="text-xs text-[#717171]">Ambil mutasi resmi dari Airbnb Host &gt; Earnings</p>
+                    <h3 className="text-xl text-ink font-semibold">Import Airbnb Payout (CSV)</h3>
+                    <p className="text-xs text-mute">Ambil mutasi resmi dari Airbnb Host &gt; Earnings</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsImportModalOpen(false)}
-                  className="h-8 w-8 rounded-full bg-[#FAF8F5] flex items-center justify-center text-[#717171] hover:text-[#222225] transition-colors cursor-pointer"
+                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -533,11 +533,11 @@ export default function DashboardAnalyticsPage() {
               <div className="space-y-4 text-xs">
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-[#E8E4DC] hover:border-[#8C7F5F] rounded-2xl p-6 text-center cursor-pointer transition-colors bg-[#FAF8F5]/60 hover:bg-[#FAF8F5] space-y-2"
+                  className="border-2 border-dashed border-border-subtle hover:border-[#8C7F5F] rounded-2xl p-6 text-center cursor-pointer transition-colors bg-canvas/60 hover:bg-canvas space-y-2"
                 >
-                  <Upload className="h-6 w-6 text-[#776B4E] mx-auto" />
-                  <p className="font-semibold text-[#222225]">Pilih file CSV Payout dari komputer</p>
-                  <p className="text-xs text-[#717171]">File .csv resmi yang diunduh dari akun Airbnb Host</p>
+                  <Upload className="h-6 w-6 text-nakula-khaki-dark mx-auto" />
+                  <p className="font-semibold text-ink">Pilih file CSV Payout dari komputer</p>
+                  <p className="text-xs text-mute">File .csv resmi yang diunduh dari akun Airbnb Host</p>
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -559,9 +559,9 @@ export default function DashboardAnalyticsPage() {
                   </div>
                 )}
 
-                <div className="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] text-[#717171] text-xs space-y-1">
-                  <div className="flex items-center space-x-1.5 font-semibold text-[#222225]">
-                    <AlertCircle className="h-3.5 w-3.5 text-[#B8934C]" />
+                <div className="p-3.5 rounded-2xl bg-canvas border border-border-subtle text-mute text-xs space-y-1">
+                  <div className="flex items-center space-x-1.5 font-semibold text-ink">
+                    <AlertCircle className="h-3.5 w-3.5 text-brand-gold" />
                     <span>Cara Download CSV dari Airbnb Host:</span>
                   </div>
                   <ol className="list-decimal list-inside space-y-0.5 pl-1">
@@ -572,11 +572,11 @@ export default function DashboardAnalyticsPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end space-x-3 pt-3 border-t border-[#E8E4DC]">
+              <div className="flex items-center justify-end space-x-3 pt-3 border-t border-border-subtle">
                 <button
                   type="button"
                   onClick={() => setIsImportModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-[#717171] hover:text-[#222225]"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-mute hover:text-ink"
                 >
                   Batal
                 </button>
@@ -584,7 +584,7 @@ export default function DashboardAnalyticsPage() {
                   type="button"
                   onClick={handleConfirmImport}
                   disabled={!importStats || importStats.rows === 0}
-                  className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#222225] text-white hover:bg-[#19191B] transition-all disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-ink text-white hover:bg-[#19191B] transition-all disabled:opacity-50 cursor-pointer"
                 >
                   Konfirmasi Import Payout
                 </button>
@@ -604,16 +604,16 @@ export default function DashboardAnalyticsPage() {
               if (e.target === e.currentTarget) setIsExpenseModalOpen(false)
             }}
           >
-            <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-[#E8E4DC] max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E8E4DC]">
+            <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
                 <div>
-                  <h3 className="text-2xl text-[#222225] font-semibold">Catat Pengeluaran Operasional / POS</h3>
-                  <p className="text-xs text-[#717171] mt-0.5">Input nota belanja, token listrik PLN, laundry, atau service AC</p>
+                  <h3 className="text-2xl text-ink font-semibold">Catat Pengeluaran Operasional / POS</h3>
+                  <p className="text-xs text-mute mt-0.5">Input nota belanja, token listrik PLN, laundry, atau service AC</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsExpenseModalOpen(false)}
-                  className="h-8 w-8 rounded-full bg-[#FAF8F5] flex items-center justify-center text-[#717171] hover:text-[#222225] transition-colors cursor-pointer"
+                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -627,7 +627,7 @@ export default function DashboardAnalyticsPage() {
                   <Select
                     value={expPropertyId}
                     onChange={(e) => setExpPropertyId(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-semibold text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
                   >
                     {CURATED_VILLAS.map((villa) => (
                       <option key={villa.id} value={villa.id}>
@@ -645,7 +645,7 @@ export default function DashboardAnalyticsPage() {
                     <Select
                       value={expCategory}
                       onChange={(e) => setExpCategory(e.target.value as ExpenseCategory)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                     >
                       <option value="PLN & Utilities">PLN & Utilities (Listrik/Air/WiFi)</option>
                       <option value="Linen & Laundry">Linen & Laundry Cuci Sprei</option>
@@ -666,7 +666,7 @@ export default function DashboardAnalyticsPage() {
                       step={5000}
                       value={expAmount}
                       onChange={(e) => setExpAmount(Number(e.target.value))}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-semibold text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
                     />
                   </div>
                 </div>
@@ -681,7 +681,7 @@ export default function DashboardAnalyticsPage() {
                     placeholder="Contoh: Token listrik PLN 5.500 VA / Cuci sprei 15kg"
                     value={expDescription}
                     onChange={(e) => setExpDescription(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle text-ink focus:outline-none focus:border-brand-gold"
                   />
                 </div>
 
@@ -694,7 +694,7 @@ export default function DashboardAnalyticsPage() {
                       required
                       value={expDate}
                       onChange={(e) => setExpDate(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle text-ink focus:outline-none focus:border-brand-gold"
                     />
                   </div>
 
@@ -707,22 +707,22 @@ export default function DashboardAnalyticsPage() {
                       placeholder="Contoh: PLN UID / Indomaret"
                       value={expVendor}
                       onChange={(e) => setExpVendor(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle text-ink focus:outline-none focus:border-brand-gold"
                     />
                   </div>
                 </div>
 
-                <div className="pt-4 flex items-center justify-end space-x-3 border-t border-[#E8E4DC]">
+                <div className="pt-4 flex items-center justify-end space-x-3 border-t border-border-subtle">
                   <button
                     type="button"
                     onClick={() => setIsExpenseModalOpen(false)}
-                    className="px-5 py-2.5 rounded-2xl border border-[#E8E4DC] font-semibold text-[#717171] hover:bg-[#FAF8F5] transition-colors"
+                    className="px-5 py-2.5 rounded-2xl border border-border-subtle font-semibold text-mute hover:bg-canvas transition-colors"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-2xl bg-[#222225] text-white font-semibold hover:bg-[#19191B] transition-all shadow-xs cursor-pointer"
+                    className="px-6 py-2.5 rounded-2xl bg-ink text-white font-semibold hover:bg-[#19191B] transition-all shadow-xs cursor-pointer"
                   >
                     Simpan Nota POS
                   </button>
@@ -743,13 +743,13 @@ export default function DashboardAnalyticsPage() {
               if (e.target === e.currentTarget) setDeleteConfirmExp(null)
             }}
           >
-            <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-[#E8E4DC] text-center space-y-4">
+            <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle text-center space-y-4">
               <div className="h-12 w-12 rounded-full bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
                 <Trash2 className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-[#222225]">Hapus Nota Pengeluaran?</h3>
-                <p className="text-xs text-[#717171] mt-1">
+                <h3 className="text-lg font-semibold text-ink">Hapus Nota Pengeluaran?</h3>
+                <p className="text-xs text-mute mt-1">
                   Nota <strong>{deleteConfirmExp.id}</strong> ({deleteConfirmExp.description}) sebesar{" "}
                   <strong>{formatCurrency(deleteConfirmExp.amountIdr, "IDR")}</strong> akan dihapus dari buku operasional.
                 </p>
@@ -758,7 +758,7 @@ export default function DashboardAnalyticsPage() {
                 <button
                   type="button"
                   onClick={() => setDeleteConfirmExp(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold border border-[#E8E4DC] text-[#717171] hover:bg-[#FAF8F5]"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold border border-border-subtle text-mute hover:bg-canvas"
                 >
                   Batal
                 </button>

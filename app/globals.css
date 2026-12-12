@@ -71,6 +71,15 @@
   --color-cta: var(--cta-primary);
   --color-border-subtle: var(--border-subtle);
 
+  /* Recurring neutrals and brand text colours (previously ~1,700 arbitrary [#hex] classes). */
+  --color-ink: #222222;
+  --color-canvas: #FAF8F5;
+  --color-mute: #6B6B6B;            /* body-secondary text, 5.3:1 on white, 4.9:1 on #F5F4F0 */
+  --color-bronze: #75694B;          /* gold that is readable as text (5.4:1 on white); --brand-gold is for graphics */
+  --color-hairline: #EBEBEB;
+  --color-brand-gold-light: #DFC58E;
+  --color-nakula-khaki-dark: #776B4E;
+
   --font-serif: var(--font-serif-family);
   --font-sans: var(--font-sans-family);
 }
