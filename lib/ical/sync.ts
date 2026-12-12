@@ -2,6 +2,7 @@ import { parseIcalString } from "./parser"
 import { Reservation, ChannelType } from "@/lib/erp/types"
 import { calculateReservationPayout } from "@/lib/erp/calculations"
 import { CURATED_VILLAS } from "@/lib/data"
+import { getVillaIcalFeedConfig } from "./feeds"
 import { getSupabaseServerClient } from "@/lib/supabase/server"
 import { upsertReservationsToStore } from "@/lib/erp/store"
 
@@ -295,19 +296,20 @@ export function getLastIcalSyncSummary(): IcalSyncSummary | undefined {
 export async function syncAllConfiguredProperties(): Promise<IcalSyncSummary> {
   const jobs: Array<{ villaSlug: string; name: string; url: string; channel: ChannelType }> = []
   for (const villa of CURATED_VILLAS) {
-    if (villa.airbnbIcalUrl) {
-      jobs.push({ villaSlug: villa.slug, name: villa.name, url: villa.airbnbIcalUrl, channel: "Airbnb" })
+    const feeds = getVillaIcalFeedConfig(villa.slug)
+    if (feeds.airbnb) {
+      jobs.push({ villaSlug: villa.slug, name: villa.name, url: feeds.airbnb, channel: "Airbnb" })
     }
-    if (villa.airbnbEventIcalUrl) {
+    if (feeds.airbnbEvent) {
       jobs.push({
         villaSlug: villa.slug,
         name: `${villa.name} (Event Listing)`,
-        url: villa.airbnbEventIcalUrl,
+        url: feeds.airbnbEvent,
         channel: "Airbnb",
       })
     }
-    if (villa.agodaIcalUrl) {
-      jobs.push({ villaSlug: villa.slug, name: villa.name, url: villa.agodaIcalUrl, channel: "Agoda" })
+    if (feeds.agoda) {
+      jobs.push({ villaSlug: villa.slug, name: villa.name, url: feeds.agoda, channel: "Agoda" })
     }
   }
 

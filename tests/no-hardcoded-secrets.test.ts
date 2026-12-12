@@ -18,8 +18,9 @@ const ALLOWED_FILES = new Set(["tests/no-hardcoded-secrets.test.ts", "tests/pen-
 
 // Owner decision: the Airbnb iCal tokens and guest WiFi passwords below are kept in
 // the repository on purpose (they are already in git history). Remove this list
-// when they move to environment variables again.
-const ACCEPTED_EXPOSURE = new Set(["lib/data.ts", "lib/guest-guide/data.ts"])
+// when they move to environment variables again. The iCal tokens live only in a
+// server-only module: lib/data.ts is bundled into public pages.
+const ACCEPTED_EXPOSURE = new Set(["lib/ical/feeds.ts", "lib/guest-guide/data.ts"])
 
 function trackedFiles(): string[] {
   return execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" })
@@ -39,6 +40,10 @@ describe("repository contains no committed secrets", () => {
       }
     }
     expect(hits).toEqual([])
+  })
+
+  it("keeps the iCal tokens in a module the browser bundle cannot import", () => {
+    expect(readFileSync("lib/ical/feeds.ts", "utf8")).toMatch(/^import "server-only"/)
   })
 
   it("does not track real .env files", () => {

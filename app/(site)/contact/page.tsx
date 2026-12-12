@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { Mail, Phone, MapPin, MessageSquare, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react"
+import { Mail, Phone, MapPin, MessageSquare, ArrowUpRight, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -12,30 +12,34 @@ import {
 } from "@/lib/analytics"
 import { WA_OWNER_NUMBER } from "@/lib/funnel/config"
 import { useWhatsAppChooser } from "@/components/funnel/whatsapp-chooser"
+import { contactWhatsAppUrl } from "@/lib/funnel/whatsapp"
 import { useLocalization } from "@/lib/context/localization-context"
 import { Select } from "@/components/ui/select"
 
 export default function ContactPage() {
   const { tc } = useLocalization()
   const { open: openChooser } = useWhatsAppChooser()
-  const [submitted, setSubmitted] = useState(false)
+  // The chat link the form opened; set means the form was submitted.
+  const [waUrl, setWaUrl] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "Owner Inquiries",
+    subject: "Owner Asset Management",
     message: "",
   })
 
+  // There is no contact inbox: the message goes to the topic's WhatsApp line, where the visitor presses Send.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    // No name or email in analytics (Google forbids PII); the topic is enough for the funnel.
     trackEvent("contact_form_submit", {
       event_category: "Lead Generation",
       event_label: formData.subject,
-      sender_name: formData.name,
-      sender_email: formData.email,
       inquiry_subject: formData.subject,
     })
-    setSubmitted(true)
+    const url = contactWhatsAppUrl(formData, tc)
+    window.open(url, "_blank", "noopener,noreferrer")
+    setWaUrl(url)
   }
 
   return (
@@ -213,18 +217,25 @@ export default function ContactPage() {
             {/* Inquiries Form Column */}
             <div className="lg:col-span-7">
               <div className="rounded-3xl border border-[#EBEBEB] bg-[#FAFAFA] p-8 sm:p-12 shadow-xs">
-                {submitted ? (
-                  <div className="text-center py-12 space-y-4 animate-kh-fade">
+                {waUrl ? (
+                  <div role="status" className="text-center py-12 space-y-4 animate-kh-fade">
                     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#222222] text-white">
-                      <CheckCircle2 className="h-7 w-7 text-[#6F6659]" />
+                      <MessageSquare className="h-7 w-7" aria-hidden="true" />
                     </div>
-                    <h3 className="font-serif text-2xl text-[#222222]">{tc("Message Dispatched")}</h3>
-                    <p className="text-xs text-[#717171] max-w-sm mx-auto">
-                      {tc("Thank you for contacting Kinghouse. Our hospitality concierge or senior asset manager will follow up shortly.")}
+                    <h3 className="font-serif text-2xl text-[#222222]">{tc("Continue in WhatsApp")}</h3>
+                    <p className="text-sm text-[#717171] max-w-sm mx-auto">
+                      {tc("Your message is ready in WhatsApp. Press Send there so it reaches our team.")}
                     </p>
-                    <Button variant="outline" size="sm" onClick={() => setSubmitted(false)}>
-                      {tc("Send Another Message")}
-                    </Button>
+                    <div className="flex flex-wrap justify-center gap-3">
+                      <Button asChild size="sm">
+                        <a href={waUrl} target="_blank" rel="noopener noreferrer">
+                          {tc("Open WhatsApp again")}
+                        </a>
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={() => setWaUrl(null)}>
+                        {tc("Send Another Message")}
+                      </Button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
@@ -243,7 +254,7 @@ export default function ContactPage() {
                           autoComplete="name"
                           required
                           placeholder="Marcus Aurelius"
-                          value={tc(formData.name)}
+                          value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           className="bg-white"
                         />
@@ -299,7 +310,7 @@ export default function ContactPage() {
                     </div>
 
                     <Button type="submit" size="lg" className="w-full text-xs uppercase tracking-widest font-semibold h-12">
-                      {tc("Submit Inquiry")}
+                      {tc("Send via WhatsApp")}
                     </Button>
                   </form>
                 )}
