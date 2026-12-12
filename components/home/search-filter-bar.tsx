@@ -9,7 +9,7 @@ import { DatePicker, todayIso } from "@/components/ui/date-picker"
 
 export function SearchFilterBar() {
   const router = useRouter()
-  const { t, tc } = useLocalization()
+  const { t, tc, localizeHref } = useLocalization()
   const [destination, setDestination] = useState("")
   const [checkIn, setCheckIn] = useState("")
   const [checkOut, setCheckOut] = useState("")
@@ -23,7 +23,7 @@ export function SearchFilterBar() {
     if (checkIn) params.set("checkIn", checkIn)
     if (checkOut) params.set("checkOut", checkOut)
 
-    router.push(`/villas?${params.toString()}`)
+    router.push(localizeHref(`/villas?${params.toString()}`))
   }
 
   return (

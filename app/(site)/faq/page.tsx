@@ -13,9 +13,6 @@ export default function FaqPage() {
   const [activeCategory, setActiveCategory] = useState("guests")
   const [openItem, setOpenItem] = useState<string | null>("guests-0")
 
-  const currentCategoryData =
-    FAQ_CATEGORIES.find((c) => c.id === activeCategory) || FAQ_CATEGORIES[0]
-
   return (
     <main className="min-h-screen bg-[#FAF7F1]">
       {/* Hero */}
@@ -46,6 +43,7 @@ export default function FaqPage() {
                 <button
                   key={cat.id}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => {
                     setActiveCategory(cat.id)
                     setOpenItem(`${cat.id}-0`)
@@ -64,9 +62,11 @@ export default function FaqPage() {
           </div>
 
           {/* Accordion List */}
-          <div className="space-y-4">
-            {currentCategoryData.items.map((item, idx) => {
-              const itemId = `${currentCategoryData.id}-${idx}`
+          {/* Every category and answer is in the page HTML (FAQ markup must match visible content); only the active tab and open answer are shown. */}
+          {FAQ_CATEGORIES.map((category) => (
+          <div key={category.id} hidden={category.id !== activeCategory} className="space-y-4">
+            {category.items.map((item, idx) => {
+              const itemId = `${category.id}-${idx}`
               const isOpen = openItem === itemId
 
               return (
@@ -76,6 +76,8 @@ export default function FaqPage() {
                 >
                   <button
                     type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${itemId}`}
                     onClick={() => setOpenItem(isOpen ? null : itemId)}
                     className="w-full flex items-center justify-between p-6 text-left transition-colors hover:bg-[#FAF8F5]"
                   >
@@ -89,15 +91,18 @@ export default function FaqPage() {
                     />
                   </button>
 
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-1 text-sm text-[#666666] font-light leading-relaxed border-t border-[#F5F3EE]">
-                      {tc(item.answer)}
-                    </div>
-                  )}
+                  <div
+                    id={`faq-${itemId}`}
+                    hidden={!isOpen}
+                    className="px-6 pb-6 pt-1 text-sm text-[#666666] font-light leading-relaxed border-t border-[#F5F3EE]"
+                  >
+                    {tc(item.answer)}
+                  </div>
                 </div>
               )
             })}
           </div>
+          ))}
 
           {/* Still Have Questions CTA */}
           <div className="mt-14 rounded-3xl bg-[#776B4E] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg">
@@ -105,7 +110,7 @@ export default function FaqPage() {
               <h2 className="font-serif text-2xl uppercase tracking-wider font-normal">
                 {tc("Have a specific question?")}
               </h2>
-              <p className="text-xs text-[#F0EBE0] font-light max-w-md">
+              <p className="text-xs text-white font-light max-w-md">
                 {tc("Our concierge team is available 24/7 on WhatsApp to assist with bespoke villa requests, check-in logistics, or asset management feasibility audits.")}
               </p>
             </div>

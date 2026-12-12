@@ -265,7 +265,8 @@ describe("SEO, Sitemaps & Technical Optimization", () => {
     expect(defaultRule).toBeDefined()
     expect(defaultRule?.disallow).toContain("/dashboard/*")
     expect(defaultRule?.disallow).toContain("/api/*")
-    expect(defaultRule?.disallow).toContain("/login")
+    // /login is noindex (login/layout.tsx); blocking it would hide that from Google.
+    expect(defaultRule?.disallow).not.toContain("/login")
   })
 
   it("verifies sitemap does not expose /dashboard, /login, or /api routes and indexes all published blog articles", async () => {

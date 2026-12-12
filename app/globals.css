@@ -99,6 +99,13 @@ html {
   outline-color: #fff;
 }
 
+/* Balanced line breaks stop one-word last lines on headings. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 /* Skip link: hidden until focused by keyboard. */
 .skip-link {
   position: absolute;

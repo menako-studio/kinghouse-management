@@ -323,7 +323,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Article Content */}
-        <article className="py-10 prose-content max-w-none">
+        <article className="py-10 prose-content max-w-[68ch]">
           {renderContent(post.content)}
         </article>
 
@@ -359,7 +359,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <h2 className="font-serif text-3xl sm:text-4xl text-white mb-3">
               Optimize Your Property with Kinghouse
             </h2>
-            <p className="text-[#6F6659] text-sm mb-8 max-w-sm mx-auto">
+            <p className="text-[#B5AA94] text-sm mb-8 max-w-sm mx-auto">
               Complimentary asset audit for villas and apartments across Greater Jakarta.
             </p>
             {/* Owner intent: send to the owner page, not the owner WhatsApp line (see blog index). */}

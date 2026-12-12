@@ -21,85 +21,71 @@ function sanitizeXmlUrl(url: string): string {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = CANONICAL_BASE_URL
-  const currentDate = new Date()
 
   // 1. Static Core Landing Pages
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
-      lastModified: currentDate,
       changeFrequency: "daily",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/villas`,
-      lastModified: currentDate,
       changeFrequency: "daily",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/owner-services`,
-      lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/events`,
-      lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: currentDate,
       changeFrequency: "daily",
       priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/management-inquiry`,
-      lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/airbnb-cleaning-jakarta`,
-      lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/faq`,
-      lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/press`,
-      lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.75,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.6,
     },
@@ -108,7 +94,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 2. Dynamic Area Landing Pages (/locations/[area])
   const areaRoutes: MetadataRoute.Sitemap = MANAGED_AREAS.map((area) => ({
     url: `${baseUrl}/locations/${area.slug}`,
-    lastModified: currentDate,
     changeFrequency: "weekly",
     priority: 0.85,
   }))
@@ -118,7 +103,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // and is omitted from the XML sitemap to prevent GSC redirect-in-sitemap warnings.
   const villaRoutes: MetadataRoute.Sitemap = CURATED_VILLAS.map((villa) => ({
     url: `${baseUrl}/locations/${villa.areaSlug}/villas/${villa.slug}`,
-    lastModified: currentDate,
     changeFrequency: "daily",
     priority: 0.9,
     images: villa.gallery
@@ -129,7 +113,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 4. Dynamic Event Packages (/events/[slug])
   const eventRoutes: MetadataRoute.Sitemap = VILLA_EVENTS.map((event) => ({
     url: `${baseUrl}/events/${event.slug}`,
-    lastModified: currentDate,
     changeFrequency: "weekly",
     priority: 0.85,
     images: [
@@ -147,7 +130,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((post) => post.status === "Published")
       .map((post) => ({
         url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: new Date(post.publishedAt || currentDate),
+        lastModified: post.publishedAt ? new Date(post.publishedAt) : undefined,
         changeFrequency: "weekly",
         priority: 0.8,
         images: [

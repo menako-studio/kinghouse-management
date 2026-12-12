@@ -51,7 +51,7 @@ export function TrustSocialProof() {
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-white/70">
                 <div className="flex items-center space-x-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
                   <span className="font-medium text-white">{t("superhostActiveHost")}</span>
                 </div>
               </div>

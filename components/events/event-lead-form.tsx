@@ -38,7 +38,7 @@ const inputClass = "h-12 text-base"
  */
 export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormProps) {
   const router = useRouter()
-  const { t, tc, language } = useLocalization()
+  const { t, tc, language, localizeHref } = useLocalization()
   const [form, setForm] = useState({
     name: "",
     whatsapp: "",
@@ -129,7 +129,7 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
       setIsSubmitting(false)
       return
     }
-    router.push("/thanks")
+    router.push(localizeHref("/thanks"))
   }
 
   const whatsappUrl = buildWhatsAppUrl(

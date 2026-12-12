@@ -119,7 +119,7 @@ function LoginForm() {
             {/* Protocol Badge Header */}
             <div className="flex items-center justify-between mb-7">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#B8934C]/15 border border-[#B8934C]/30 text-[11px] font-semibold tracking-wider text-white/90">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#DFC58E] animate-pulse" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#DFC58E]" />
                 <span className="text-[#DFC58E] uppercase">
                   MANAGEMENT CMS
                 </span>

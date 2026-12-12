@@ -48,7 +48,7 @@ export function LocationProximityMap({ location, area, nearbySpots, directBookin
         {/* Circular Radar / Area Marker */}
         <div className="relative z-10 flex flex-col items-center">
           <div className="relative flex h-20 w-20 items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-[#A69C8E]/20 animate-ping" />
+            <div className="absolute inset-0 rounded-full bg-[#A69C8E]/20" />
             <div className="absolute inset-2 rounded-full bg-[#A69C8E]/30" />
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#222222] text-white shadow-lg">
               <MapPin className="h-5 w-5" />

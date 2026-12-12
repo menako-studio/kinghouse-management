@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { localeAlternates } from "@/lib/i18n/site"
-import { SITE_CONFIG, DEFAULT_OG_IMAGES } from "@/lib/constants"
+import { SITE_CONFIG, DEFAULT_OG_IMAGES, MANAGEMENT_FEES } from "@/lib/constants"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
 export const metadata: Metadata = {
@@ -53,6 +53,7 @@ const inquirySchema = {
         { "@type": "City", name: "Tangerang" },
         { "@type": "City", name: "Jakarta Barat" },
         { "@type": "City", name: "Cikarang" },
+        { "@type": "City", name: "Bandung" },
       ],
       offers: {
         "@type": "Offer",
@@ -60,8 +61,8 @@ const inquirySchema = {
           "@type": "UnitPriceSpecification",
           priceType: "Commission",
           unitText: "Percent of Gross Revenue",
-          minPrice: "15",
-          maxPrice: "20",
+          minPrice: String(MANAGEMENT_FEES.villaMinPercent),
+          maxPrice: String(MANAGEMENT_FEES.apartmentPercent),
           priceCurrency: "IDR",
         },
       },

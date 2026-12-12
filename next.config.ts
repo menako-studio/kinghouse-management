@@ -28,8 +28,12 @@ const nextConfig: NextConfig = {
       { key: "Cache-Control", value: "private, no-store" },
       { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
     ];
+    // Photos and brand files are replaced under new names, so browsers and the CDN may keep them for a month.
+    const longCache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }];
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
+      { source: "/properties/:path*", headers: longCache },
+      { source: "/brand/:path*", headers: longCache },
       ...["/dashboard", "/dashboard/:path*", "/login", "/api/auth/:path*", "/api/erp/:path*", "/api/cron/:path*"].map((source) => ({
         source,
         headers: privateHeaders,

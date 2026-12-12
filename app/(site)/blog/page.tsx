@@ -128,7 +128,7 @@ export default async function BlogPage() {
           <h2 className="font-serif text-3xl sm:text-4xl text-white mb-4">
             Ready to Maximize Your Property Yields?
           </h2>
-          <p className="text-[#6F6659] text-sm mb-8 max-w-md mx-auto">
+          <p className="text-[#B5AA94] text-sm mb-8 max-w-md mx-auto">
             Consult with Kinghouse asset managers regarding your Airbnb listing. Zero commitment, complimentary audit.
           </p>
           {/* Owner intent: send to the owner page. Blog posts rank for guest searches too,

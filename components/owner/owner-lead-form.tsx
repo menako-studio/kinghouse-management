@@ -29,7 +29,7 @@ type PropertyType = OwnerLeadInput["propertyType"]
  */
 export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page" | "management_inquiry" }) {
   const router = useRouter()
-  const { t, language } = useLocalization()
+  const { t, language, localizeHref } = useLocalization()
   const { service, setService } = useOwnerService()
   const [form, setForm] = useState({
     name: "",
@@ -77,7 +77,7 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
       setIsSubmitting(false)
       return
     }
-    router.push("/thanks")
+    router.push(localizeHref("/thanks"))
   }
 
   const whatsappUrl = buildWhatsAppUrl("OWNER", ownerWhatsAppMessage({ service }, { t, language }))
