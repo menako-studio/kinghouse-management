@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { localeAlternates } from "@/lib/i18n/site"
 import { SITE_CONFIG, DEFAULT_OG_IMAGES } from "@/lib/constants"
-import Script from "next/script"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
 export const metadata: Metadata = {
@@ -77,7 +76,7 @@ export default function ManagementInquiryLayout({
 }) {
   return (
     <>
-      <Script
+      <script
         id="management-inquiry-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(inquirySchema) }}

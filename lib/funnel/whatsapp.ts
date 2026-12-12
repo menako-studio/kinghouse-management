@@ -23,6 +23,22 @@ export function buildWhatsAppUrl(target: LeadTarget, message: string): string {
   return `${whatsappBase(target)}?text=${encodeURIComponent(message)}`
 }
 
+/** Contact-form topics the owner (B2B) team answers; every other topic goes to the guest line. */
+const OWNER_CONTACT_SUBJECTS = new Set(["Owner Asset Management", "Architectural Partnership"])
+
+/** Contact form → pre-filled chat on the line that handles its topic. `tc` localizes the fixed words. */
+export function contactWhatsAppUrl(
+  form: { name: string; email: string; subject: string; message: string },
+  tc: (text: string) => string = (text) => text
+): string {
+  const message = [
+    `${tc("Hello Kinghouse, my name is")} ${form.name.trim()} (${form.email.trim()}).`,
+    `${tc("Topic")}: ${tc(form.subject)}`,
+    form.message.trim(),
+  ].join("\n\n")
+  return buildWhatsAppUrl(OWNER_CONTACT_SUBJECTS.has(form.subject) ? "OWNER" : "STAY", message)
+}
+
 export interface MessageLocale {
   t: Translate
   language: LanguageCode

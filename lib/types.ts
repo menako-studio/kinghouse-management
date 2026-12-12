@@ -44,12 +44,9 @@ export interface Villa {
   propertyType: "entire-home" | "private-room" | "entire-apartment" | "villa"
   /** Absent for villas sold directly (WhatsApp) with no Airbnb listing. */
   airbnbUrl?: string
-  airbnbIcalUrl?: string
   airbnbEventUrl?: string
-  airbnbEventIcalUrl?: string
   bookingComUrl?: string
   agodaUrl?: string
-  agodaIcalUrl?: string
   superhost: boolean
   guestFavorite: boolean
   rating: number

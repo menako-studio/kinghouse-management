@@ -1,6 +1,5 @@
 import { Metadata } from "next"
 import { localeAlternates } from "@/lib/i18n/site"
-import Script from "next/script"
 import { SITE_CONFIG, DEFAULT_OG_IMAGES } from "@/lib/constants"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
@@ -57,7 +56,7 @@ export default function ContactLayout({
 }) {
   return (
     <>
-      <Script
+      <script
         id="contact-page-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactPageSchema) }}

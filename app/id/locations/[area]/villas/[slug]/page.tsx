@@ -6,6 +6,9 @@ interface PageProps {
   params: Promise<{ area: string; slug: string }>
 }
 
+// Only pre-built URLs exist; any other slug (or a villa under the wrong area) 404s instead of duplicating a page.
+export const dynamicParams = false
+
 export async function generateStaticParams() {
   return CURATED_VILLAS.map((villa) => ({ area: villa.areaSlug, slug: villa.slug }))
 }

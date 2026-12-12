@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest"
 import { EventLeadSchema, OwnerLeadSchema, StayLeadSchema } from "@/lib/validations"
 import {
   buildWhatsAppUrl,
+  contactWhatsAppUrl,
   eventWhatsAppMessage,
   ownerWhatsAppMessage,
   resolvePageWhatsApp,
@@ -109,6 +110,20 @@ describe("Funnel WhatsApp messages", () => {
     const detail = resolvePageWhatsApp("/locations/jagakarsa/villas/versatile-house-jagakarsa", undefined, "Versatile House")
     expect(detail.message).toContain("Versatile House")
     expect(resolvePageWhatsApp("/villas", undefined, "Versatile House").message).not.toContain("Versatile House")
+  })
+
+  it("sends contact-form messages to the owner line for owner topics and the guest line otherwise", () => {
+    const form = { name: "Dewi", email: "dewi@example.com", message: "Kapan bisa survei?" }
+    const owner = contactWhatsAppUrl({ ...form, subject: "Owner Asset Management" })
+    expect(owner.startsWith(`https://wa.me/${WHATSAPP_LINES.OWNER}?text=`)).toBe(true)
+    expect(contactWhatsAppUrl({ ...form, subject: "Architectural Partnership" })).toContain(`wa.me/${WHATSAPP_LINES.OWNER}?`)
+    expect(contactWhatsAppUrl({ ...form, subject: "Guest Reservation Inquiry" })).toContain(`wa.me/${WHATSAPP_LINES.STAY}?`)
+    expect(contactWhatsAppUrl({ ...form, subject: "General Question" })).toContain(`wa.me/${WHATSAPP_LINES.STAY}?`)
+
+    const text = decodeURIComponent(owner.split("?text=")[1])
+    expect(text).toContain("Dewi (dewi@example.com)")
+    expect(text).toContain("Owner Asset Management")
+    expect(text).toContain("Kapan bisa survei?")
   })
 })
 

@@ -1,6 +1,5 @@
 import { OwnerCtaAnchor } from "@/components/analytics/tracked-anchor"
 import Image from "next/image"
-import Script from "next/script"
 import { ArrowRight, Sparkles } from "lucide-react"
 import { PropertyRevenueCalculator } from "@/components/owner/property-revenue-calculator"
 import { PlanComparisonTable } from "@/components/owner/plan-comparison-table"
@@ -60,7 +59,7 @@ export function OwnerServicesView({ locale }: { locale: SiteLocale }) {
     <main className="min-h-screen bg-white">
       <OwnerServiceProvider>
         {/* Schema.org Service JSON-LD */}
-        <Script
+        <script
           id="owner-services-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(ownerServicesSchema) }}

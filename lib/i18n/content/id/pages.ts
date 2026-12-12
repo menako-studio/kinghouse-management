@@ -68,10 +68,16 @@ export const pages: Record<string, string> = {
   "Chat with Kinghouse": "Chat dengan Kinghouse",
   "What can we help you with?": "Apa yang bisa kami bantu?",
   "Open in Google Maps": "Buka di Google Maps",
-  "Message Dispatched": "Pesan Terkirim",
-  "Thank you for contacting Kinghouse. Our hospitality concierge or senior asset manager will follow up shortly.":
-    "Terima kasih telah menghubungi Kinghouse. Tim concierge atau manajer properti kami akan segera menindaklanjuti.",
+  "Continue in WhatsApp": "Lanjutkan di WhatsApp",
+  "Your message is ready in WhatsApp. Press Send there so it reaches our team.":
+    "Pesan Anda sudah siap di WhatsApp. Tekan Kirim di sana agar sampai ke tim kami.",
+  "Open WhatsApp again": "Buka WhatsApp lagi",
   "Send Another Message": "Kirim Pesan Lain",
+  "Hello Kinghouse, my name is": "Halo Kinghouse, saya",
+  "Topic": "Topik",
+  "Owner Asset Management": "Pengelolaan Properti",
+  "Guest Reservation Inquiry": "Reservasi Tamu",
+  "Architectural Partnership": "Kerja Sama Arsitektur & Media",
   "Send a Direct Inquiry": "Kirim Pertanyaan",
   "We respond to all requests within 24 hours.": "Kami membalas semua pesan dalam 24 jam.",
   "Full Name *": "Nama Lengkap *",
@@ -82,7 +88,7 @@ export const pages: Record<string, string> = {
   "Architectural & Media Partnership": "Kerja Sama Arsitektur & Media",
   "General Question": "Pertanyaan Umum",
   "Message Details *": "Isi Pesan *",
-  "Submit Inquiry": "Kirim Pesan",
+  "Send via WhatsApp": "Kirim via WhatsApp",
   "Tell us about your property, dates, or specific requirements...": "Ceritakan tentang properti, tanggal, atau kebutuhan Anda...",
 
   // Management inquiry

@@ -1,13 +1,12 @@
 import type { Metadata } from "next"
 import { Cormorant_Garamond, Inter } from "next/font/google"
-import Script from "next/script"
 import "@/app/globals.css"
 import { SiteShell } from "@/components/layout/site-shell"
 import { LocalizationProvider } from "@/lib/context/localization-context"
 import { GoogleAnalytics } from "@/components/analytics/google-analytics"
 import { AnalyticsGate } from "@/components/analytics/analytics-gate"
 import { PageViewTracker } from "@/components/analytics/page-view-tracker"
-import { SITE_CONFIG, SITE_RATING } from "@/lib/constants"
+import { SITE_CONFIG } from "@/lib/constants"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
 // Guest-facing lodging entries list the B2C line (stays); the corporate entries keep the B2B line (SITE_CONFIG.contact.phone).
@@ -221,13 +220,6 @@ const comprehensiveSchema = {
       ],
       currenciesAccepted: "IDR, USD, EUR, AUD, SGD, JPY, CNY, GBP",
       paymentAccepted: "Bank Transfer, Credit Card, QRIS, Cash, Airbnb, Agoda, Booking.com",
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: SITE_RATING.value.toFixed(1),
-        reviewCount: String(SITE_RATING.reviewCount),
-        bestRating: "5",
-        worstRating: "1",
-      },
       address: {
         "@type": "PostalAddress",
         streetAddress: "18 Office Park Building 21th Floor Unit C. Jl. TB Simatupang Kav. 18",
@@ -362,7 +354,7 @@ export function RootDocument({ lang, children }: { lang: "en" | "id"; children: 
         </AnalyticsGate>
 
         {/* Unified Schema.org Structured Data */}
-        <Script
+        <script
           id="structured-data-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(comprehensiveSchema) }}

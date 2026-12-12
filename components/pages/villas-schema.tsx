@@ -1,4 +1,3 @@
-import Script from "next/script"
 import { SITE_CONFIG } from "@/lib/constants"
 import { CURATED_VILLAS } from "@/lib/data"
 import { contentTranslator } from "@/lib/i18n/content"
@@ -23,7 +22,7 @@ export function VillasSchema({ locale }: { locale: SiteLocale }) {
     })),
   }
   return (
-    <Script
+    <script
       id="villas-itemlist-schema"
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}

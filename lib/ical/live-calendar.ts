@@ -1,5 +1,6 @@
 import { Villa } from "@/lib/types"
 import { parseIcalString } from "./parser"
+import { getVillaIcalFeedConfig } from "./feeds"
 import type { DateRange } from "@/lib/funnel/availability"
 
 /** OTA calendars are re-read at most every 5 minutes (shared Next.js data cache). */
@@ -16,7 +17,8 @@ export interface LiveCalendarResult {
 }
 
 export function getVillaIcalFeeds(villa: Villa): string[] {
-  return [villa.airbnbIcalUrl, villa.airbnbEventIcalUrl, villa.agodaIcalUrl].filter((u): u is string => Boolean(u))
+  const feeds = getVillaIcalFeedConfig(villa.slug)
+  return [feeds.airbnb, feeds.airbnbEvent, feeds.agoda].filter((u): u is string => Boolean(u))
 }
 
 async function fetchFeedRanges(url: string): Promise<DateRange[] | null> {
