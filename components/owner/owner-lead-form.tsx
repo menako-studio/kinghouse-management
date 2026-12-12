@@ -10,10 +10,11 @@ import { Field, FormError, HoneypotField, selectClassName } from "@/components/f
 import {
   OWNER_PROPERTY_TYPES,
   OWNER_SERVICE_CHOICES,
+  type OwnerServiceChoice,
 } from "@/lib/funnel/config"
 import { buildWhatsAppUrl, ownerWhatsAppMessage } from "@/lib/funnel/whatsapp"
 import { submitLead, type LeadErrorKey } from "@/lib/funnel/client"
-import { isValidWhatsAppNumber } from "@/lib/validations"
+import { isValidWhatsAppNumber } from "@/lib/validations/phone"
 import { trackWhatsAppClick } from "@/lib/analytics"
 import { useLocalization } from "@/lib/context/localization-context"
 import type { OwnerLeadInput } from "@/lib/validations"
@@ -29,7 +30,7 @@ type PropertyType = OwnerLeadInput["propertyType"]
 export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page" | "management_inquiry" }) {
   const router = useRouter()
   const { t, language } = useLocalization()
-  const { service } = useOwnerService()
+  const { service, setService } = useOwnerService()
   const [form, setForm] = useState({
     name: "",
     whatsapp: "",
@@ -166,14 +167,22 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
               </Field>
             </div>
 
-            {/* The chosen package comes from the cards above; the rest (email,
-                listing status) is asked after the form is sent. */}
-            <p className="text-sm text-[#5C5347]">
-              {t("f.owner.service")}:{" "}
-              <strong className="text-[#222222]">
-                {t(OWNER_SERVICE_CHOICES.find((s) => s.id === service)?.labelKey ?? OWNER_SERVICE_CHOICES[0].labelKey)}
-              </strong>
-            </p>
+            {/* Pre-filled by the service cards and fee table above, but editable so the lead is tagged with
+                what the owner actually wants; email and listing status are asked after the form is sent. */}
+            <Field label={t("f.owner.service")} htmlFor="owner-service">
+              <Select
+                id="owner-service"
+                value={service}
+                onChange={(e) => setService(e.target.value as OwnerServiceChoice)}
+                className={selectClassName}
+              >
+                {OWNER_SERVICE_CHOICES.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {t(s.labelKey)}
+                  </option>
+                ))}
+              </Select>
+            </Field>
 
             <FormError
               message={errorKey ? t(errorKey) : null}

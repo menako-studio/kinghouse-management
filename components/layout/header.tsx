@@ -155,15 +155,6 @@ export function Header() {
           </div>
 
           <Link
-            href={localizeHref("/villas")}
-            className={`text-xs font-medium uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap transition-colors py-2 ${
-              pathname === "/offers" ? "text-[#75694B] font-semibold" : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
-            }`}
-          >
-            {t("monthlyOffers")}
-          </Link>
-
-          <Link
             href={localizeHref("/events")}
             className={`text-xs font-medium uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap transition-colors py-2 ${
               pathname === "/events" ? "text-[#75694B] font-semibold" : "text-[#231F1A]/85 hover:text-[#8C7F5F]"
@@ -331,7 +322,8 @@ export function Header() {
       {/* Mega Menu Dropdown for "OUR PROPERTIES" (Exact Nakula Khaki Theme) */}
       {propertiesMenuOpen && (
         <div
-          className="w-full bg-[#776B4E] text-white shadow-2xl border-t border-[#7A6E50] animate-kh-fade"
+          // Overlay below the sticky bar: in normal flow it pushed the whole page down 262px on hover.
+          className="focus-on-dark absolute inset-x-0 top-full w-full bg-[#776B4E] text-white shadow-2xl border-t border-[#7A6E50] animate-kh-fade"
           onMouseLeave={() => setPropertiesMenuOpen(false)}
         >
           <div className="mx-auto max-w-7xl px-6 py-10 lg:px-12">

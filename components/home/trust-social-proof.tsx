@@ -1,25 +1,12 @@
 "use client"
 
-import { useState } from "react"
 import Image from "next/image"
-import { Star, ChevronLeft, ChevronRight, Quote, CheckCircle, ArrowUpRight, Sparkles } from "lucide-react"
-import { TESTIMONIALS, TRUST_PARTNERS } from "@/lib/marketing-data"
-import { Badge } from "@/components/ui/badge"
+import { ArrowUpRight, Sparkles } from "lucide-react"
+import { TRUST_PARTNERS } from "@/lib/marketing-data"
 import { useLocalization } from "@/lib/context/localization-context"
 
 export function TrustSocialProof() {
   const { t, tc } = useLocalization()
-  const [currentTestimonial, setCurrentTestimonial] = useState(0)
-
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % TESTIMONIALS.length)
-  }
-
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
-  }
-
-  const current = TESTIMONIALS[currentTestimonial]
 
   return (
     <section className="bg-[#FAFAFA] border-y border-[#EBEBEB] py-20 lg:py-28">
@@ -100,87 +87,6 @@ export function TrustSocialProof() {
                 </span>
               </div>
             </a>
-          </div>
-        </div>
-
-        {/* Verified Reviews Carousel */}
-        <div className="mx-auto max-w-4xl rounded-2xl bg-white p-8 sm:p-12 lg:p-16 shadow-[0_10px_40px_rgba(0,0,0,0.03)] border border-[#EBEBEB] relative">
-          <Quote className="h-10 w-10 text-[#6F6659]/25 absolute top-8 right-8" />
-
-          <div className="flex flex-col space-y-6">
-            {/* Top Tag & Stars */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <Badge
-                  variant={current.type === "owner" ? "accent" : "secondary"}
-                  className="text-xs uppercase tracking-wider font-semibold"
-                >
-                  {current.type === "owner" ? t("verifiedVillaOwner") : t("verifiedGuestReview")}
-                </Badge>
-                {current.propertyName && (
-                  <span className="text-xs text-[#717171] hidden sm:inline">
-                    &bull; {current.propertyName}
-                  </span>
-                )}
-              </div>
-
-              <div className="flex items-center space-x-1">
-                {[...Array(current.rating)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-[#222222] text-[#222222]" />
-                ))}
-              </div>
-            </div>
-
-            {/* Quote Body */}
-            <blockquote className="font-serif text-xl sm:text-2xl lg:text-3xl font-normal leading-relaxed text-[#222222] tracking-tight">
-              &ldquo;{tc(current.quote)}&rdquo;
-            </blockquote>
-
-            {/* Metric Highlight (if owner) */}
-            {current.metricLift && (
-              <div className="inline-flex items-center space-x-2 text-xs font-semibold text-[#222222] bg-[#FAFAFA] border border-[#EBEBEB] rounded-lg px-3 py-1.5 self-start">
-                <CheckCircle className="h-3.5 w-3.5 text-[#6F6659]" />
-                <span>{t("verifiedMetricHighlight")}: {tc(current.metricLift)}</span>
-              </div>
-            )}
-
-            {/* Author Footer & Controls */}
-            <div className="flex items-center justify-between pt-6 border-t border-[#EBEBEB]">
-              <div className="flex items-center space-x-4">
-                <span
-                  aria-hidden="true"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#231F1A] font-serif text-lg text-[#DFC58E]"
-                >
-                  {current.author
-                    .split(" ")
-                    .map((w) => w[0])
-                    .slice(0, 2)
-                    .join("")}
-                </span>
-                <div>
-                  <h4 className="text-sm font-semibold text-[#222222]">{current.author}</h4>
-                  <p className="text-xs text-[#717171]">{tc(current.roleOrLocation)}</p>
-                </div>
-              </div>
-
-              {/* Carousel Controls */}
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={prevTestimonial}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#EBEBEB] text-[#222222] hover:bg-[#FAFAFA] transition-colors"
-                  aria-label={tc("Previous review")}
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={nextTestimonial}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-[#EBEBEB] text-[#222222] hover:bg-[#FAFAFA] transition-colors"
-                  aria-label={tc("Next review")}
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </div>

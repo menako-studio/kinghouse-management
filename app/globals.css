@@ -94,6 +94,11 @@ html {
   outline-offset: 2px;
 }
 
+/* Gold-dark is ~1.2-1.7:1 on the olive footer and mega menu; white clears 3:1 there. */
+.focus-on-dark :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline-color: #fff;
+}
+
 /* Skip link: hidden until focused by keyboard. */
 .skip-link {
   position: absolute;

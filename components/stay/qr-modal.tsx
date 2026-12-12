@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useId, useState } from "react"
 import { QrCode, X, Copy, Check, Printer } from "lucide-react"
+import { ModalDialog } from "@/components/ui/modal-dialog"
 
 interface QrModalProps {
   propertySlug: string
@@ -11,6 +12,7 @@ interface QrModalProps {
 export function QrModal({ propertySlug, propertyName }: QrModalProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const titleId = useId()
 
   const stayUrl = typeof window !== "undefined"
     ? `${window.location.origin}/stay/${propertySlug}`
@@ -41,22 +43,27 @@ export function QrModal({ propertySlug, propertyName }: QrModalProps) {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md animate-kh-fade">
+        <ModalDialog
+          onClose={() => setIsOpen(false)}
+          aria-labelledby={titleId}
+          className="flex items-center justify-center bg-black/70 p-4 backdrop-blur-md animate-kh-fade"
+        >
           <div className="relative w-full max-w-sm rounded-3xl border border-stone-800 bg-stone-950 p-6 shadow-2xl">
             <button
               onClick={() => setIsOpen(false)}
+              aria-label="Tutup"
               className="absolute right-4 top-4 rounded-full bg-stone-900 p-1.5 text-stone-400 hover:text-white transition-colors"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
             <div className="text-center mb-5">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-400 border border-amber-500/20 mb-2">
                 Digital Guest Concendium
               </div>
-              <h3 className="text-base font-bold text-stone-100 font-serif">
+              <h2 id={titleId} className="text-base font-bold text-stone-100 font-serif">
                 {propertyName}
-              </h3>
+              </h2>
               <p className="text-xs text-stone-400 mt-1">
                 Scan QR untuk membuka WiFi, panduan villa, & pesan layanan tambahan.
               </p>
@@ -79,6 +86,7 @@ export function QrModal({ propertySlug, propertyName }: QrModalProps) {
               <input
                 type="text"
                 readOnly
+                aria-label="Link halaman tamu"
                 value={stayUrl}
                 className="w-full bg-transparent text-xs text-stone-300 font-mono"
               />
@@ -108,7 +116,7 @@ export function QrModal({ propertySlug, propertyName }: QrModalProps) {
               </button>
             </div>
           </div>
-        </div>
+        </ModalDialog>
       )}
     </>
   )

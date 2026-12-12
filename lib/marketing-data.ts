@@ -1,56 +1,6 @@
-// Testimonials, management tiers, case studies and trust partners. Kept apart
+// Management tiers, case studies and trust partners. Kept apart
 // from lib/data so client components that show them do not bundle every villa.
-import type { Testimonial, ManagementTier, CaseStudy } from "./types"
-
-// ─── TESTIMONIALS ─────────────────────────────────────────────────────────────
-
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    id: "test-1",
-    type: "owner",
-    author: "Budi Santoso",
-    roleOrLocation: "Owner, Versatile House Jagakarsa",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
-    rating: 5,
-    quote:
-      "Kinghouse transformed our family home in Jagakarsa into a steady income stream. From zero bookings to 80%+ occupancy in 3 months — their Airbnb SEO and listing optimization is genuinely impressive.",
-    propertyName: "Versatile House With Beautiful Garden Beyond",
-  },
-  {
-    id: "test-2",
-    type: "guest",
-    author: "David Lim",
-    roleOrLocation: "Operations Manager, Singapore (Business Travel)",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
-    rating: 5,
-    quote:
-      "Stayed at the Orange County apartment for 2 weeks while overseeing our Jababeka plant. The location is perfect, the apartment felt like a hotel suite, and Kinghouse's WhatsApp support was instant. Will rebook.",
-    propertyName: "Skyline Luxury at Orange County",
-  },
-  {
-    id: "test-3",
-    type: "owner",
-    author: "Sari Wijaya",
-    roleOrLocation: "Owner, Sky House Tangerang",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
-    rating: 5,
-    quote:
-      "I was skeptical at first, but the team's photography and copywriting completely changed how guests perceive our humble room. Rating jumped from 4.6 to 4.9 and bookings are now fully automated.",
-    propertyName: "Sky House • Hotel-Style Bed + IKEA 5min",
-    metricLift: "4.6 → 4.9 Rating",
-  },
-  {
-    id: "test-4",
-    type: "guest",
-    author: "Ayu Pramesti",
-    roleOrLocation: "Marketing Director, Jakarta",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&q=80",
-    rating: 5,
-    quote:
-      "Booked the Jagakarsa house for our team offsite — 10 colleagues, 5 days. The garden was perfect for morning sessions, the kitchen handled our catering, and the house was spotless on arrival. Effortless.",
-    propertyName: "Versatile House With Beautiful Garden Beyond",
-  },
-]
+import type { ManagementTier, CaseStudy } from "./types"
 
 // ─── MANAGEMENT TIERS ─────────────────────────────────────────────────────────
 

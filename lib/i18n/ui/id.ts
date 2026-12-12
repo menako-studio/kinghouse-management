@@ -102,7 +102,7 @@ export const id: Record<string, string> = {
   // Airbnb Superhost Section
   superhostBadge: "Status Resmi Airbnb Superhost",
   superhostTitle: "Diakui Resmi di Airbnb",
-  superhostDescription: "Kinghouse Management memegang status aktif Superhost dengan identitas 100% terverifikasi, rating 4.5★, serta rekam jejak pelayanan bintang 5 di seluruh properti terkelola di Jabodetabek.",
+  superhostDescription: "Kinghouse Management memegang status aktif Superhost dengan identitas 100% terverifikasi, rating 4.5★, serta rekam jejak pelayanan prima di seluruh properti terkelola di Jabodetabek.",
   superhostActiveHost: "Host Aktif",
   viewOnAirbnb: "Buka di Airbnb",
 

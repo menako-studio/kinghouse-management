@@ -8,9 +8,9 @@ import { SITE_CONFIG } from "@/lib/constants"
 import { formatInlineMarkdown } from "@/lib/blog/inline-markdown"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
-export const dynamic = "force-dynamic"
+// Cached and prefetchable; dashboard edits refresh it at once (app/api/blog), scheduled posts within 5 min.
 export const dynamicParams = true
-export const revalidate = 0
+export const revalidate = 300
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -185,13 +185,12 @@ function renderContent(content: string) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
-  const post = await getBlogPostBySlug(slug)
+  const [post, allPosts] = await Promise.all([getBlogPostBySlug(slug), getBlogPosts()])
 
   if (!post) {
     notFound()
   }
 
-  const allPosts = await getBlogPosts()
   const relatedPosts = allPosts.filter(
     (p) => p.id !== post.id && (p.category === post.category || p.tags.some((t) => post.tags.includes(t)))
   ).slice(0, 3)

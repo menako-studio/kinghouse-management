@@ -16,7 +16,7 @@ export const CURATED_VILLAS: Villa[] = [
     airbnbUrl: "https://www.airbnb.com/rooms/45834267",
     airbnbEventUrl: "https://www.airbnb.com/rooms/1172798010727828525",
     agodaUrl: "https://www.agoda.com/versatile-house-with-beautiful-garden-beyond-h88935814/hotel/jakarta-id.html",
-    superhost: false,
+    superhost: true,
     guestFavorite: false,
     rating: 4.9,
     reviewsCount: 68,
@@ -192,7 +192,7 @@ export const CURATED_VILLAS: Villa[] = [
     propertyType: "private-room",
     airbnbUrl: "https://www.airbnb.com/rooms/1325106294978348497",
     agodaUrl: "https://www.agoda.com/sky-house-hotel-style-bed-ikea-5min/hotel/tangerang-id.html",
-    superhost: false,
+    superhost: true,
     guestFavorite: false,
     rating: 4.91,
     reviewsCount: 22,
@@ -295,7 +295,7 @@ export const CURATED_VILLAS: Villa[] = [
     propertyType: "entire-apartment",
     airbnbUrl: "https://www.airbnb.com/rooms/1691723711820833674",
     agodaUrl: "https://www.agoda.com/skyline-luxury-at-orange-county/hotel/cikarang-id.html",
-    superhost: false,
+    superhost: true,
     guestFavorite: false,
     rating: 4.83,
     reviewsCount: 6,
@@ -397,7 +397,7 @@ export const CURATED_VILLAS: Villa[] = [
     location: "Palmerah, Jakarta Barat",
     propertyType: "entire-apartment",
     airbnbUrl: "https://www.airbnb.com/rooms/1444158185166882045",
-    superhost: false,
+    superhost: true,
     guestFavorite: false,
     rating: 0,
     reviewsCount: 0,
@@ -693,8 +693,8 @@ export const CURATED_VILLAS: Villa[] = [
   },
 ]
 
-// ─── TESTIMONIALS · MANAGEMENT TIERS · CASE STUDIES · TRUST PARTNERS ─────────
-export { TESTIMONIALS, MANAGEMENT_TIERS, CASE_STUDIES, TRUST_PARTNERS } from "./marketing-data"
+// ─── MANAGEMENT TIERS · CASE STUDIES · TRUST PARTNERS ─────────
+export { MANAGEMENT_TIERS, CASE_STUDIES, TRUST_PARTNERS } from "./marketing-data"
 
 // ─── BLOG POSTS ───────────────────────────────────────────────────────────────
 // Blog content lives in lib/blog/posts.ts (split out for easier maintenance).

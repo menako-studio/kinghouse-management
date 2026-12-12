@@ -47,6 +47,8 @@ export default function ThanksPage() {
   const mounted = useMounted()
   const payload = mounted ? readThanksPayload() : null
   const lead = payload?.lead
+  // Older stored payloads have no flag: they were only written after a request went out.
+  const unsent = payload?.stored === false
   const locale = { t, language }
 
   return (
@@ -54,15 +56,23 @@ export default function ThanksPage() {
       <div className="mx-auto max-w-2xl px-6">
         <div className="rounded-3xl border border-[#E8E4DC] bg-white p-6 text-center shadow-sm sm:p-12">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#231F1A]">
-            <CheckCircle2 className="h-8 w-8 text-[#DFC58E]" />
+            {unsent ? (
+              <MessageCircle className="h-8 w-8 text-[#DFC58E]" aria-hidden="true" />
+            ) : (
+              <CheckCircle2 className="h-8 w-8 text-[#DFC58E]" aria-hidden="true" />
+            )}
           </div>
 
           <h1 className="mt-6 font-serif text-3xl text-[#222222] sm:text-4xl">
-            {lead ? t("f.thanks.title", { name: lead.name.trim().split(/\s+/)[0] }) : t("f.thanks.titleGeneric")}
+            {lead
+              ? t(unsent ? "f.thanks.titleUnsent" : "f.thanks.title", { name: lead.name.trim().split(/\s+/)[0] })
+              : t("f.thanks.titleGeneric")}
           </h1>
           <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-[#5C5347]">
             {lead
-              ? t("f.thanks.reply", {
+              ? unsent
+                ? t("f.thanks.replyUnsent", { team: t(`f.thanks.team.${lead.target}`) })
+                : t("f.thanks.reply", {
                   team: t(`f.thanks.team.${lead.target}`),
                   time: t(RESPONSE_TARGETS[lead.target].labelKey),
                 })
@@ -95,7 +105,7 @@ export default function ThanksPage() {
               >
                 <MessageCircle className="h-5 w-5 fill-white" /> {t("f.thanks.sendWhatsapp")}
               </a>
-              <p className="mt-2 text-sm text-[#5C5347]">{t("f.thanks.sendHint")}</p>
+              <p className="mt-2 text-sm text-[#5C5347]">{t(unsent ? "f.thanks.sendHintUnsent" : "f.thanks.sendHint")}</p>
 
               <div className="mt-6">
                 <NextStep payload={payload} />

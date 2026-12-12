@@ -60,4 +60,11 @@ describe("Structured data and crawlable URLs", () => {
   it("links a villa to its stay guide only when that guide exists (/stay has no page for the others)", () => {
     expect(read("components/pages/villa-detail-view.tsx")).toMatch(/villa\.slug in GUEST_COMPENDIUMS &&/)
   })
+
+  it("keeps blog pages cacheable and the index free of article bodies", () => {
+    const article = read("app/(site)/blog/[slug]/page.tsx")
+    expect(article).not.toMatch(/force-dynamic|revalidate = 0\b/)
+    expect(read("app/(site)/blog/page.tsx")).toMatch(/content: ""/)
+    expect(read("app/api/blog/route.ts")).toMatch(/revalidatePath\("\/blog\/\[slug\]", "page"\)/)
+  })
 })

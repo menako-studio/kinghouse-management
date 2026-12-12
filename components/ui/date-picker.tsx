@@ -27,8 +27,11 @@ export interface DatePickerProps {
   className?: string
   /** Hide the calendar icon inside the trigger (when the field already shows one). */
   hideIcon?: boolean
+  /** Field name; the trigger is announced as "<label>: <selected date>". */
   "aria-label"?: string
+  /** id(s) of the visible label; the selected date is appended to the accessible name. */
   "aria-labelledby"?: string
+  "aria-describedby"?: string
   title?: string
 }
 
@@ -67,7 +70,9 @@ export function DatePicker({
   className,
   hideIcon,
   title,
-  ...aria
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
 }: DatePickerProps) {
   const { language } = useLocalization()
   const isId = language === "ID"
@@ -83,9 +88,13 @@ export function DatePicker({
   const popRef = React.useRef<HTMLDivElement>(null)
   const reactId = React.useId()
   const dialogId = `${id ?? reactId}-calendar`
+  const valueId = `${reactId}-value`
+  const monthLabelId = `${reactId}-month`
 
   const isDisabledDay = (d: Date) =>
     (minDate !== null && d < minDate) || (maxDate !== null && d > maxDate)
+  // The highlighted day must stay selectable: a disabled button cannot hold focus.
+  const clamp = (d: Date) => (minDate && d < minDate ? minDate : maxDate && d > maxDate ? maxDate : d)
 
   const commit = (iso: string) => {
     const target = { value: iso, name }
@@ -110,7 +119,7 @@ export function DatePicker({
 
   const openPicker = () => {
     if (disabled) return
-    setFocusDate(selected ?? (minDate && minDate > new Date() ? minDate : new Date()))
+    setFocusDate(clamp(selected ?? addDays(new Date(), 0)))
     place()
     setOpen(true)
   }
@@ -156,7 +165,7 @@ export function DatePicker({
     }
     if (moves[e.key]) {
       e.preventDefault()
-      setFocusDate(moves[e.key]())
+      setFocusDate(clamp(moves[e.key]()))
     } else if (e.key === "Escape") {
       e.preventDefault()
       close()
@@ -189,6 +198,10 @@ export function DatePicker({
         aria-controls={open ? dialogId : undefined}
         disabled={disabled}
         title={title}
+        aria-label={ariaLabel ? `${ariaLabel}: ${label}` : undefined}
+        aria-labelledby={ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined}
+        // Named by a <label htmlFor={id}> instead: the date is then read as the description.
+        aria-describedby={[ariaDescribedBy, !ariaLabel && !ariaLabelledBy && id ? valueId : undefined].filter(Boolean).join(" ") || undefined}
         onClick={() => (open ? close() : openPicker())}
         onKeyDown={(e) => {
           if (!open && (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ")) {
@@ -198,14 +211,13 @@ export function DatePicker({
         }}
         className={cn(
           "flex min-h-11 w-full items-center gap-2 text-left cursor-pointer",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7F5F]/40",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#806428]",
           "disabled:cursor-not-allowed disabled:opacity-60",
           className
         )}
-        {...aria}
       >
         {!hideIcon && <Calendar className="h-4 w-4 shrink-0 text-[#75694B]" aria-hidden="true" />}
-        <span className={cn("min-w-0 flex-1 truncate", !selected && "text-[#6B6558]")}>{label}</span>
+        <span id={valueId} className={cn("min-w-0 flex-1 truncate", !selected && "text-[#6B6558]")}>{label}</span>
       </button>
       {name && <input type="hidden" name={name} value={value} />}
 
@@ -217,26 +229,26 @@ export function DatePicker({
             id={dialogId}
             role="dialog"
             aria-modal="false"
-            aria-label={aria["aria-label"] ?? (isId ? "Pilih tanggal" : "Choose a date")}
+            aria-label={ariaLabel ?? (isId ? "Pilih tanggal" : "Choose a date")}
             style={position}
             className="z-[80] rounded-2xl border border-[#E8E4DC] bg-white p-3 font-sans text-[#231F1A] shadow-[0_20px_40px_-12px_rgba(35,31,26,0.25)] animate-kh-pop"
           >
             <div className="mb-2 flex items-center justify-between">
               <button
                 type="button"
-                onClick={() => setFocusDate(addMonths(monthStart, -1))}
+                onClick={() => setFocusDate(clamp(addMonths(monthStart, -1)))}
                 disabled={prevDisabled}
                 aria-label={isId ? "Bulan sebelumnya" : "Previous month"}
                 className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#FAF7F1] disabled:opacity-30"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
-              <span className="text-base font-semibold" aria-live="polite">
+              <span id={monthLabelId} className="text-base font-semibold" aria-live="polite">
                 {monthStart.toLocaleDateString(locale, { month: "long", year: "numeric" })}
               </span>
               <button
                 type="button"
-                onClick={() => setFocusDate(addMonths(monthStart, 1))}
+                onClick={() => setFocusDate(clamp(addMonths(monthStart, 1)))}
                 disabled={nextDisabled}
                 aria-label={isId ? "Bulan berikutnya" : "Next month"}
                 className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#FAF7F1] disabled:opacity-30"
@@ -245,46 +257,52 @@ export function DatePicker({
               </button>
             </div>
 
-            <div role="grid" onKeyDown={onGridKey} className="grid grid-cols-7 gap-0.5 text-center">
-              {weekdayNames.map((w) => (
-                <span key={w} role="columnheader" className="py-1 text-xs font-semibold uppercase text-[#6B6558]">
-                  {w}
-                </span>
+            <div role="grid" aria-labelledby={monthLabelId} onKeyDown={onGridKey} className="flex flex-col gap-0.5 text-center">
+              <div role="row" className="grid grid-cols-7 gap-0.5">
+                {weekdayNames.map((w) => (
+                  <span key={w} role="columnheader" className="py-1 text-xs font-semibold uppercase text-[#6B6558]">
+                    {w}
+                  </span>
+                ))}
+              </div>
+              {Array.from({ length: 6 }, (_, week) => (
+                <div key={week} role="row" className="grid grid-cols-7 gap-0.5">
+                  {days.slice(week * 7, week * 7 + 7).map((d) => {
+                    const iso = toIso(d)
+                    const inMonth = d.getMonth() === monthStart.getMonth()
+                    const isSelected = iso === value
+                    const isFocus = iso === toIso(focusDate)
+                    const off = isDisabledDay(d)
+                    return (
+                      <button
+                        key={iso}
+                        type="button"
+                        role="gridcell"
+                        data-day={iso}
+                        tabIndex={isFocus ? 0 : -1}
+                        disabled={off}
+                        aria-selected={isSelected}
+                        aria-label={d.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+                        onClick={() => {
+                          commit(iso)
+                          close()
+                        }}
+                        className={cn(
+                          "flex h-11 items-center justify-center rounded-full text-base transition-colors",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#806428]",
+                          inMonth ? "text-[#231F1A]" : "text-[#B5AD9F]",
+                          !isSelected && !off && "hover:bg-[#FAF7F1]",
+                          iso === todayIso && !isSelected && "font-semibold underline decoration-[#B8934C] underline-offset-4",
+                          isSelected && "bg-[#231F1A] font-semibold text-white",
+                          off && "cursor-not-allowed text-[#D5CFC3] line-through"
+                        )}
+                      >
+                        {d.getDate()}
+                      </button>
+                    )
+                  })}
+                </div>
               ))}
-              {days.map((d) => {
-                const iso = toIso(d)
-                const inMonth = d.getMonth() === monthStart.getMonth()
-                const isSelected = iso === value
-                const isFocus = iso === toIso(focusDate)
-                const off = isDisabledDay(d)
-                return (
-                  <button
-                    key={iso}
-                    type="button"
-                    role="gridcell"
-                    data-day={iso}
-                    tabIndex={isFocus ? 0 : -1}
-                    disabled={off}
-                    aria-selected={isSelected}
-                    aria-label={d.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
-                    onClick={() => {
-                      commit(iso)
-                      close()
-                    }}
-                    className={cn(
-                      "flex h-11 items-center justify-center rounded-full text-base transition-colors",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7F5F]",
-                      inMonth ? "text-[#231F1A]" : "text-[#B5AD9F]",
-                      !isSelected && !off && "hover:bg-[#FAF7F1]",
-                      iso === todayIso && !isSelected && "font-semibold underline decoration-[#B8934C] underline-offset-4",
-                      isSelected && "bg-[#231F1A] font-semibold text-white",
-                      off && "cursor-not-allowed text-[#D5CFC3] line-through"
-                    )}
-                  >
-                    {d.getDate()}
-                  </button>
-                )
-              })}
             </div>
 
             <div className="mt-2 flex items-center justify-between border-t border-[#E8E4DC] pt-2 text-sm">

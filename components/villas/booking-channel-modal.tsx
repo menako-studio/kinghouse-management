@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useId, useState } from "react"
 import {
   X,
   Star,
@@ -22,34 +22,27 @@ import {
   trackAirbnbClick,
   trackEvent,
 } from "@/lib/analytics"
-import { whatsappBase } from "@/lib/funnel/whatsapp"
+import { buildWhatsAppUrl, stayWhatsAppMessage, whatsappBase } from "@/lib/funnel/whatsapp"
+import { ModalDialog } from "@/components/ui/modal-dialog"
 
 interface BookingChannelModalProps {
-
   villa: VillaCardData
   isOpen: boolean
   onClose: () => void
+  /** Stay the guest already picked (ISO `YYYY-MM-DD`), carried into the WhatsApp message. */
+  checkIn?: string
+  checkOut?: string
+  guests?: number
 }
 
 type AirportTransferOption = "none" | "pickup" | "dropoff" | "roundtrip"
 
-export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelModalProps) {
-  const { formatPrice, t, tc } = useLocalization()
+export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut, guests }: BookingChannelModalProps) {
+  const { formatPrice, t, tc, language } = useLocalization()
+  const titleId = useId()
   // Airport transfers run from the Jakarta airports (CGK/HLP); the Bandung villas do not offer them.
   const offersAirportTransfer = villa.areaSlug !== "bandung"
   const [selectedTransfer, setSelectedTransfer] = useState<AirportTransferOption>("none")
-
-  // Lock body scroll when modal is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden"
-    } else {
-      document.body.style.overflow = "unset"
-    }
-    return () => {
-      document.body.style.overflow = "unset"
-    }
-  }, [isOpen])
 
   if (!isOpen) return null
 
@@ -96,45 +89,32 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
       transferNote = ` + Roundtrip VIP Airport Transfer (${formatPrice(600000)})`
     }
 
-    const message = `Hello Kinghouse! I would like to book "${villa.name}" (${villa.area}).\n\n${villa.priceOnRequest ? "Please share your rates.\n" : `Rate: ${formatPrice(villa.price.idr)}/night\n`}Upselling Add-on:${transferNote ? transferNote : " None (Stay Only)"}\n\nPlease share available dates and direct booking perks!`
-    return `${whatsappBase("STAY")}?text=${encodeURIComponent(message)}`
+    const message = stayWhatsAppMessage({ propertyName: villa.name, checkIn, checkOut, guests }, { t, language })
+    return buildWhatsAppUrl("STAY", transferNote ? `${message}\nAdd-on:${transferNote}` : message)
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/60 backdrop-blur-sm animate-kh-fade"
-      onClick={onClose}
+    <ModalDialog
+      onClose={onClose}
+      aria-labelledby={titleId}
+      className="flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/60 backdrop-blur-sm animate-kh-fade"
     >
-      <div
-        className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl border border-[#E8E2D6] animate-kh-fade"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl border border-[#E8E2D6] animate-kh-fade">
         {/* Header Banner — Nakula Style Dark Bronze */}
         <div className="relative bg-[#2D2118] px-6 py-5 text-center text-white">
           <button
             onClick={onClose}
             className="absolute right-4 top-4 rounded-full p-1.5 text-white/70 hover:bg-white/10 hover:text-white transition-colors"
-            aria-label="Close modal"
+            aria-label="Close booking options"
           >
             <X className="h-5 w-5" />
           </button>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D8B486]">
+          <h2 id={titleId} className="text-xs font-bold uppercase tracking-[0.2em] text-[#D8B486]">
             BOOK DIRECT — EXCLUSIVE PERKS
-          </p>
+          </h2>
           <p className="mt-1 text-xs text-white/80 font-light">
             Every perk, only when you book directly with Kinghouse
           </p>
-        </div>
-
-        {/* Urgency / Social Proof Banner */}
-        <div className="flex items-center justify-between border-b border-[#F0EBE1] bg-[#FDFBF7] px-6 py-2.5 text-xs text-[#554D42]">
-          <div className="flex items-center space-x-1.5 font-medium">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#B8934C] animate-pulse" />
-            <span>High demand in this season</span>
-          </div>
-          <div className="flex items-center space-x-1 text-[#7A7165]">
-            <span>👁️ 3 guests viewing right now</span>
-          </div>
         </div>
 
         {/* Scrollable Content Area */}
@@ -375,6 +355,6 @@ export function BookingChannelModal({ villa, isOpen, onClose }: BookingChannelMo
           <span>Secure direct reservation &bull; Best Price Guarantee &bull; Verified Host</span>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   )
 }
