@@ -88,15 +88,6 @@ export function generateVacationRentalSchema(villa: Villa, baseUrl = SITE_CONFIG
     }
   }
 
-  if (villa.rating > 0) {
-    schema["aggregateRating"] = {
-      "@type": "AggregateRating",
-      "ratingValue": villa.rating,
-      "reviewCount": villa.reviewsCount,
-      "bestRating": "5.0",
-      "worstRating": "1.0",
-    }
-  }
-
+  // No aggregateRating: the stars are Airbnb's, and Google ignores or penalizes ratings copied from another site.
   return schema
 }

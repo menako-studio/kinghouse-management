@@ -5,6 +5,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { Star, ShieldCheck, ChevronRight, Sparkles, MapPin, MessageCircle, ArrowUpRight } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
+import { GUEST_COMPENDIUMS } from "@/lib/guest-guide/data"
 import { SITE_CONFIG } from "@/lib/constants"
 import { BentoGallery } from "@/components/bento/bento-gallery"
 import { BookingSidebar } from "@/components/villas/booking-sidebar"
@@ -409,13 +410,15 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                       {tx("Stay rules and policies at {name}", { name: villa.name })}
                     </p>
                   </div>
-                  <Link
-                    href={`/stay/${villa.slug}`}
-                    className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#806428] hover:text-[#75694B] transition-colors self-start sm:self-auto"
-                  >
-                    <span>{tx("Open the Digital Stay Guide")}</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </Link>
+                  {villa.slug in GUEST_COMPENDIUMS && (
+                    <Link
+                      href={`/stay/${villa.slug}`}
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#806428] hover:text-[#75694B] transition-colors self-start sm:self-auto"
+                    >
+                      <span>{tx("Open the Digital Stay Guide")}</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
