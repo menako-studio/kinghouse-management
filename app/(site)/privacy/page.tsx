@@ -162,7 +162,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           {/* Quick links footer */}
-          <div className="mt-8 flex items-center justify-between text-xs text-[#777777]">
+          <div className="mt-8 flex items-center justify-between text-xs text-[#666666]">
             <Link href="/terms" className="hover:text-[#776B4E] transition-colors flex items-center space-x-1">
               <Lock className="h-3.5 w-3.5" />
               <span>Read Terms &amp; Conditions</span>

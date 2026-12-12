@@ -47,6 +47,8 @@ export function GuideSection({
       {/* Navigation Tabs */}
       <div className="flex flex-wrap gap-2 border-b border-stone-800 pb-4 mb-6">
         <button
+          type="button"
+          aria-pressed={activeTab === "access"}
           onClick={() => setActiveTab("access")}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
             activeTab === "access"
@@ -59,6 +61,8 @@ export function GuideSection({
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === "appliances"}
           onClick={() => setActiveTab("appliances")}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
             activeTab === "appliances"
@@ -71,6 +75,8 @@ export function GuideSection({
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === "rules"}
           onClick={() => setActiveTab("rules")}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
             activeTab === "rules"
@@ -83,6 +89,8 @@ export function GuideSection({
         </button>
 
         <button
+          type="button"
+          aria-pressed={activeTab === "local"}
           onClick={() => setActiveTab("local")}
           className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all ${
             activeTab === "local"

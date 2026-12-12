@@ -166,7 +166,7 @@ export default function TermsPage() {
           </div>
 
           {/* Quick links footer */}
-          <div className="mt-8 flex items-center justify-between text-xs text-[#777777]">
+          <div className="mt-8 flex items-center justify-between text-xs text-[#666666]">
             <Link href="/privacy" className="hover:text-[#776B4E] transition-colors flex items-center space-x-1">
               <Shield className="h-3.5 w-3.5" />
               <span>Read Privacy Policy</span>

@@ -426,6 +426,8 @@ function VillasCatalogContent() {
           <button
             type="button"
             onClick={() => setShowMobileFilters(!showMobileFilters)}
+            aria-expanded={showMobileFilters}
+            aria-controls="villa-filters"
             className="w-full py-3 px-4 rounded-xl border border-[#E8E4DC] bg-[#FAF8F5] flex items-center justify-between text-xs font-semibold text-[#222225] shadow-xs cursor-pointer"
           >
             <div className="flex items-center space-x-2">
@@ -443,6 +445,7 @@ function VillasCatalogContent() {
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-12 items-start">
           {/* ================= LEFT SIDEBAR FILTER ================= */}
           <aside
+            id="villa-filters"
             aria-label={tc("Show Filter Options")}
             className={`w-full lg:w-72 shrink-0 space-y-6 lg:sticky lg:top-24 bg-white ${
               showMobileFilters ? "block" : "hidden lg:block"
@@ -591,7 +594,7 @@ function VillasCatalogContent() {
                   placeholder={t("searchByNameOrArea")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-3 pr-8 py-2 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] placeholder-[#A59877] focus:outline-none focus:border-[#8C7F5F]"
+                  className="w-full pl-3 pr-8 py-2 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] placeholder-[#7A6F55] focus:outline-none focus:border-[#8C7F5F]"
                 />
                 <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#6B6862]" />
               </div>

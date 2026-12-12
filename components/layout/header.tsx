@@ -91,8 +91,20 @@ export function Header() {
         setPropertiesMenuOpen(false)
       }
     }
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setPropertiesMenuOpen(false)
+        setCurrencyDropdownOpen(false)
+        setLanguageDropdownOpen(false)
+        setMobileMenuOpen(false)
+      }
+    }
     document.addEventListener("mousedown", handleClickOutside)
-    return () => document.removeEventListener("mousedown", handleClickOutside)
+    document.addEventListener("keydown", handleEscape)
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+      document.removeEventListener("keydown", handleEscape)
+    }
   }, [])
 
   return (
@@ -139,6 +151,8 @@ export function Header() {
                 setLanguageDropdownOpen(false)
               }}
               onMouseEnter={() => setPropertiesMenuOpen(true)}
+              aria-expanded={propertiesMenuOpen}
+              aria-haspopup="true"
               className={`flex items-center space-x-1 text-xs font-medium uppercase tracking-[0.08em] 2xl:tracking-[0.14em] whitespace-nowrap transition-colors py-2 cursor-pointer ${
                 propertiesMenuOpen || pathname.startsWith("/villas") || pathname.startsWith("/locations")
                   ? "text-[#75694B] font-semibold"
@@ -148,7 +162,7 @@ export function Header() {
               <span>{t("ourProperties")}</span>
               <ChevronDown
                 className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  propertiesMenuOpen ? "rotate-180 text-[#75694B]" : "text-[#888888]"
+                  propertiesMenuOpen ? "rotate-180 text-[#75694B]" : "text-[#666666]"
                 }`}
               />
             </button>
@@ -197,6 +211,8 @@ export function Header() {
                 setLanguageDropdownOpen(false)
                 setPropertiesMenuOpen(false)
               }}
+              aria-expanded={currencyDropdownOpen}
+              aria-haspopup="true"
               className="flex items-center space-x-1.5 text-xs uppercase tracking-[0.14em] font-medium text-[#231F1A]/90 hover:text-[#776B4E] transition-colors py-1.5 px-2 rounded-md hover:bg-[#F5F2EB]/80 cursor-pointer"
             >
               <span className="text-xs font-light text-[#231F1A]">$</span>
@@ -251,6 +267,8 @@ export function Header() {
                 setCurrencyDropdownOpen(false)
                 setPropertiesMenuOpen(false)
               }}
+              aria-expanded={languageDropdownOpen}
+              aria-haspopup="true"
               className="flex items-center space-x-1.5 text-xs uppercase tracking-[0.14em] font-medium text-[#231F1A]/90 hover:text-[#776B4E] transition-colors py-1.5 px-2 rounded-md hover:bg-[#F5F2EB]/80 cursor-pointer"
             >
               <Globe className="h-3.5 w-3.5 text-[#231F1A]/85" />
@@ -314,6 +332,8 @@ export function Header() {
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           className="xl:hidden ml-auto md:ml-0 flex h-11 w-11 items-center justify-center text-[#222222] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C7F5F] rounded-md hover:bg-[#F5F2EB]"
           aria-label="Toggle navigation menu"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav"
         >
           {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -436,12 +456,12 @@ export function Header() {
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="xl:hidden fixed inset-x-0 top-20 bottom-0 bg-white z-50 overflow-y-auto px-6 py-8 flex flex-col justify-between border-t border-[#E8E4DC]">
+        <div id="mobile-nav" className="xl:hidden fixed inset-x-0 top-20 bottom-0 bg-white z-50 overflow-y-auto px-6 py-8 flex flex-col justify-between border-t border-[#E8E4DC]">
           <div className="space-y-6">
             {/* Quick Currency & Language Selectors */}
             <div className="flex items-center justify-between pb-4 border-b border-[#F0ECE1]">
               <div className="flex items-center space-x-2">
-                <span className="text-xs text-[#777777]">Currency:</span>
+                <span className="text-xs text-[#666666]">Currency:</span>
                 <Select
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
@@ -457,7 +477,7 @@ export function Header() {
               </div>
 
               <div className="flex items-center space-x-2">
-                <span className="text-xs text-[#777777]">Lang:</span>
+                <span className="text-xs text-[#666666]">Lang:</span>
                 <Select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value as LanguageCode)}
