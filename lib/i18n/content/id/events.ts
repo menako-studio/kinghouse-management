@@ -147,8 +147,8 @@ export const events: Record<string, string> = {
   "Peak Season Price": "Harga Musim Ramai",
   "Extra Guest": "Tamu Tambahan",
   "Inquire Custom Stay via WhatsApp": "Tanya Paket Menginap via WhatsApp",
-  "Bespoke 500m² private lawn, ceremony pool, crystal chandelier dining hall, and bridal suites for up to 150 guests.":
-    "Taman pribadi 500m², kolam renang, ruang makan dengan lampu kristal, dan kamar pengantin untuk hingga 150 tamu.",
+  "Bespoke 500m² private lawn, ceremony pool, crystal chandelier dining hall, and bridal suites for up to 50 seated guests.":
+    "Taman pribadi 500m², kolam renang, ruang makan dengan lampu kristal, dan kamar pengantin untuk hingga 50 tamu duduk.",
 
   // Price list (VERSATILE_HOUSE_EVENT_PRICELIST)
   "At Kinghouse, we've curated a collection of private villa venues across Greater Jakarta — each one a beautiful, intimate setting where your celebration can unfold with total privacy, zero vendor markup, and dedicated staff.":

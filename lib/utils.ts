@@ -38,9 +38,10 @@ export function generateVacationRentalSchema(villa: Villa, baseUrl = SITE_CONFIG
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "VacationRental",
-    "name": villa.seoMeta?.metaTitle ?? `${villa.name} | Kinghouse`,
+    "name": villa.name,
+    "identifier": villa.slug,
     "description": villa.editorialDescription.lead,
-    "image": villa.gallery.map((g) => g.url),
+    "image": villa.gallery.map((g) => (g.url.startsWith("http") ? g.url : `${baseUrl}${g.url}`)),
     "url": `${baseUrl}/locations/${villa.areaSlug}/villas/${villa.slug}`,
     "address": {
       "@type": "PostalAddress",

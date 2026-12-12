@@ -7,6 +7,7 @@ import { GoogleAnalytics } from "@/components/analytics/google-analytics"
 import { AnalyticsGate } from "@/components/analytics/analytics-gate"
 import { PageViewTracker } from "@/components/analytics/page-view-tracker"
 import { SITE_CONFIG } from "@/lib/constants"
+import { nightlyPriceRange, siteNightlyPriceRange } from "@/lib/seo/prices"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
 // Guest-facing lodging entries list the B2C line (stays); the corporate entries keep the B2B line (SITE_CONFIG.contact.phone).
@@ -188,6 +189,7 @@ const comprehensiveSchema = {
         { "@type": "City", name: "Tangerang" },
         { "@type": "City", name: "Jakarta Barat" },
         { "@type": "City", name: "Cikarang" },
+        { "@type": "City", name: "Bandung" },
       ],
       sameAs: [
         "https://www.tiktok.com/@kinghousemanagement",
@@ -234,7 +236,7 @@ const comprehensiveSchema = {
         longitude: 106.8344,
       },
       url: SITE_CONFIG.baseUrl,
-      priceRange: "Rp 280.000 - Rp 1.900.000 / night",
+      priceRange: siteNightlyPriceRange(),
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -263,7 +265,7 @@ const comprehensiveSchema = {
             latitude: -6.3494,
             longitude: 106.8431,
           },
-          priceRange: "Rp 1.900.000 / night",
+          priceRange: nightlyPriceRange("versatile-house-jagakarsa"),
         },
         {
           "@type": "LodgingBusiness",
@@ -284,7 +286,7 @@ const comprehensiveSchema = {
             latitude: -6.1783,
             longitude: 106.6319,
           },
-          priceRange: "Rp 320.000 / night",
+          priceRange: nightlyPriceRange("sky-house-tangerang"),
         },
         {
           "@type": "LodgingBusiness",
@@ -305,7 +307,7 @@ const comprehensiveSchema = {
             latitude: -6.2002,
             longitude: 106.7977,
           },
-          priceRange: "Rp 280.000 / night",
+          priceRange: nightlyPriceRange("bright-airy-apartment-palmerah"),
         },
         {
           "@type": "LodgingBusiness",
@@ -326,7 +328,7 @@ const comprehensiveSchema = {
             latitude: -6.3577,
             longitude: 107.1483,
           },
-          priceRange: "Rp 350.000 / night",
+          priceRange: nightlyPriceRange("skyline-luxury-orange-county-cikarang"),
         },
       ],
     },

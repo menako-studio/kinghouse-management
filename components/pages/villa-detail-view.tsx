@@ -112,50 +112,6 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
     ],
   }
 
-
-  // FAQ JSON-LD
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: tx("What is the maximum guest capacity at {name}?", { name: villa.name }),
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: tx("This property comfortably accommodates up to {guests} guests with {bedrooms} bedrooms, {beds} beds, and {bathrooms} bathrooms.", villa.capacity),
-        },
-      },
-      {
-        "@type": "Question",
-        name: tx("How do I reserve this property?"),
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: villa.airbnbUrl
-            ? tx("This property is available for instant booking via Airbnb at {url}. You can also connect with the Kinghouse WhatsApp concierge for direct assistance.", { url: villa.airbnbUrl })
-            : tx("This property is booked directly through the Kinghouse WhatsApp concierge. Share your dates and group size and we will confirm availability and rates."),
-        },
-      },
-      {
-        "@type": "Question",
-        name: tx("Where is {name} located?", { name: villa.name }),
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: [
-            tx("The property is situated in {location}.", { location: villa.location }),
-            villa.nearbySpots[0]
-              ? tx("Distance to {name} is approximately {distance} ({time}).", {
-                  name: villa.nearbySpots[0].name,
-                  distance: villa.nearbySpots[0].distance,
-                  time: tx(villa.nearbySpots[0].travelTime),
-                })
-              : "",
-          ].join(" ").trim(),
-        },
-      },
-    ],
-  }
-
   const PROPERTY_TYPE_LABELS: Record<string, string> = {
     "entire-home": "Entire Villa",
     "private-room": "Private Suite",
@@ -225,11 +181,6 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
         id="breadcrumb-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
-      />
-      <script
-        id="faq-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
 
       <div className="mx-auto max-w-7xl px-6 lg:px-12 pt-6">
