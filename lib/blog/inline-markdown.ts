@@ -38,6 +38,6 @@ export function formatInlineMarkdown(text: string): string {
       if (!safe) return label
       const external = /^https?:\/\//i.test(safe)
       const rel = external ? " target='_blank' rel='noopener noreferrer nofollow'" : ""
-      return `<a href='${safe}' class='text-[#B8934C] hover:underline font-semibold'${rel}>${label}</a>`
+      return `<a href='${safe}' class='text-[#75694B] hover:underline font-semibold'${rel}>${label}</a>`
     })
 }

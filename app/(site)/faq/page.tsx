@@ -43,6 +43,7 @@ export default function FaqPage() {
                 <button
                   key={cat.id}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => {
                     setActiveCategory(cat.id)
                     setOpenItem(`${cat.id}-0`)
@@ -109,7 +110,7 @@ export default function FaqPage() {
               <h2 className="font-serif text-2xl uppercase tracking-wider font-normal">
                 {tc("Have a specific question?")}
               </h2>
-              <p className="text-xs text-[#F0EBE0] font-light max-w-md">
+              <p className="text-xs text-white font-light max-w-md">
                 {tc("Our concierge team is available 24/7 on WhatsApp to assist with bespoke villa requests, check-in logistics, or asset management feasibility audits.")}
               </p>
             </div>

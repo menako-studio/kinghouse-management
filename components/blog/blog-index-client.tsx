@@ -46,6 +46,8 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
             {CATEGORY_FILTERS.map((cat) => (
               <button
                 key={cat.slug}
+                type="button"
+                aria-pressed={selectedCategory === cat.slug}
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={`flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                   selectedCategory === cat.slug

@@ -139,7 +139,7 @@ export default function PressPage() {
                     {item.quote}
                   </p>
                 </div>
-                <p className="text-xs text-[#777777] uppercase tracking-wider font-medium mt-4">
+                <p className="text-xs text-[#666666] uppercase tracking-wider font-medium mt-4">
                   {item.author}
                 </p>
               </div>
@@ -160,7 +160,7 @@ export default function PressPage() {
                 Press Releases
               </h2>
             </div>
-            <p className="text-xs text-[#777777] mt-2 md:mt-0">
+            <p className="text-xs text-[#666666] mt-2 md:mt-0">
               Showing official communications from Kinghouse Management
             </p>
           </div>
@@ -171,7 +171,7 @@ export default function PressPage() {
                 key={item.id}
                 className="rounded-2xl border border-[#E8E4DC] bg-white p-7 sm:p-8 transition-all hover:border-[#8C7F5F]/60 hover:shadow-lg"
               >
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#888888] mb-3">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[#666666] mb-3">
                   <span className="rounded-full bg-[#FAF8F3] px-3 py-1 font-medium text-[#75694B] border border-[#8C7F5F]/20">
                     {item.category}
                   </span>
@@ -209,14 +209,14 @@ export default function PressPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="rounded-3xl bg-[#776B4E] text-white p-8 sm:p-12 lg:p-16">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center space-x-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center space-x-2 rounded-full bg-black/20 px-4 py-1.5 text-xs font-medium uppercase tracking-wider mb-4">
                 <Award className="h-3.5 w-3.5" />
                 <span>Kinghouse Official Brand Kit</span>
               </div>
               <h2 className="font-serif text-2xl sm:text-4xl uppercase tracking-[0.1em] font-normal leading-tight">
                 Download Press & Media Assets
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#F0EBE0] font-light leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-white font-light leading-relaxed">
                 Access official Kinghouse logos in high-resolution vector and PNG formats, executive portraits, and approved property photography for publications.
               </p>
 
