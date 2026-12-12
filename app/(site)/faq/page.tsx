@@ -16,9 +16,9 @@ export default function FaqPage() {
   return (
     <main className="min-h-screen bg-[#FAF7F1]">
       {/* Hero */}
-      <section className="bg-[#231F1A] text-white pt-28 pb-16 lg:pt-32 lg:pb-20 supergraphic-blueprint-charcoal">
+      <section className="bg-brand-charcoal text-white pt-28 pb-16 lg:pt-32 lg:pb-20 supergraphic-blueprint-charcoal">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 text-center">
-          <div className="inline-flex items-center space-x-2 text-[#DFC58E] text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+          <div className="inline-flex items-center space-x-2 text-brand-gold-light text-xs uppercase tracking-[0.2em] font-semibold mb-3">
             <HelpCircle className="h-4 w-4" />
             <span>{tc("Kinghouse Knowledge Base")}</span>
           </div>
@@ -50,8 +50,8 @@ export default function FaqPage() {
                   }}
                   className={`flex items-center space-x-2 min-h-11 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
                     isActive
-                      ? "bg-[#776B4E] text-white shadow-md scale-102"
-                      : "bg-white text-[#666666] border border-[#E8E4DC] hover:border-[#8C7F5F] hover:text-[#222222]"
+                      ? "bg-nakula-khaki-dark text-white shadow-md scale-102"
+                      : "bg-white text-[#666666] border border-border-subtle hover:border-[#8C7F5F] hover:text-ink"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -72,20 +72,20 @@ export default function FaqPage() {
               return (
                 <div
                   key={itemId}
-                  className="rounded-2xl border border-[#E8E4DC] bg-white transition-all overflow-hidden"
+                  className="rounded-2xl border border-border-subtle bg-white transition-all overflow-hidden"
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`faq-${itemId}`}
                     onClick={() => setOpenItem(isOpen ? null : itemId)}
-                    className="w-full flex items-center justify-between p-6 text-left transition-colors hover:bg-[#FAF8F5]"
+                    className="w-full flex items-center justify-between p-6 text-left transition-colors hover:bg-canvas"
                   >
-                    <span className="font-serif text-base sm:text-lg text-[#222222] font-normal pr-4">
+                    <span className="font-serif text-base sm:text-lg text-ink font-normal pr-4">
                       {tc(item.question)}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 text-[#75694B] shrink-0 transition-transform duration-200 ${
+                      className={`h-4 w-4 text-bronze shrink-0 transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -105,7 +105,7 @@ export default function FaqPage() {
           ))}
 
           {/* Still Have Questions CTA */}
-          <div className="mt-14 rounded-3xl bg-[#776B4E] text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg">
+          <div className="mt-14 rounded-3xl bg-nakula-khaki-dark text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-lg">
             <div className="space-y-2 text-center sm:text-left">
               <h2 className="font-serif text-2xl uppercase tracking-wider font-normal">
                 {tc("Have a specific question?")}
@@ -119,7 +119,7 @@ export default function FaqPage() {
               <button
                 type="button"
                 onClick={() => openChooser({ source: "contact_page", context: "faq" })}
-                className="inline-flex items-center space-x-2 rounded-full bg-white text-[#75694B] px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#FAF8F5] transition-all shadow-sm"
+                className="inline-flex items-center space-x-2 rounded-full bg-white text-bronze px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-canvas transition-all shadow-sm"
               >
                 <MessageCircle className="h-4 w-4 text-[#25D366]" />
                 <span>{tc("Chat on WhatsApp")}</span>

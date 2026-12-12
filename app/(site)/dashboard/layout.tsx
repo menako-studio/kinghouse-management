@@ -29,9 +29,9 @@ export default async function DashboardLayout({
 
   return (
     <NotificationProvider>
-      <div className="cms-dashboard-root font-sans flex min-h-screen bg-[#FAF8F5] text-[#222225] relative selection:bg-[#B8934C] selection:text-[#19191B]">
+      <div className="cms-dashboard-root font-sans flex min-h-screen bg-canvas text-ink relative selection:bg-brand-gold selection:text-[#19191B]">
         {/* Subtle Ambient Lighting Accents */}
-        <div className="fixed top-0 left-64 right-0 h-96 bg-gradient-to-b from-[#B8934C]/[0.03] to-transparent pointer-events-none z-0" />
+        <div className="fixed top-0 left-64 right-0 h-96 bg-gradient-to-b from-brand-gold/[0.03] to-transparent pointer-events-none z-0" />
 
         {/* Collapsible Sidebar */}
         <DashboardSidebar adminUser={adminUser} />

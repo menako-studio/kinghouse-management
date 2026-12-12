@@ -40,7 +40,7 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
   return (
     <>
       {/* Category Filter Tabs & Search */}
-      <section className="border-b border-[#EBEBEB] bg-white sticky top-16 z-20 shadow-xs">
+      <section className="border-b border-hairline bg-white sticky top-16 z-20 shadow-xs">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 flex flex-col md:flex-row md:items-center justify-between gap-4 py-3">
           <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-hide">
             {CATEGORY_FILTERS.map((cat) => (
@@ -51,8 +51,8 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={`flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                   selectedCategory === cat.slug
-                    ? "bg-[#222222] text-white shadow-xs"
-                    : "text-[#717171] hover:text-[#222222] hover:bg-[#F5F4F0] bg-[#FAFAFA] border border-[#EBEBEB]"
+                    ? "bg-ink text-white shadow-xs"
+                    : "text-mute hover:text-ink hover:bg-[#F5F4F0] bg-[#FAFAFA] border border-hairline"
                 }`}
               >
                 {cat.label}
@@ -61,14 +61,14 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
           </div>
 
           <div className="relative max-w-xs w-full">
-            <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#717171]" aria-hidden="true" />
+            <Search className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-mute" aria-hidden="true" />
             <input
               type="search"
               aria-label="Search insights"
               placeholder="Search insights..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-4 py-1.5 rounded-full bg-[#FAFAFA] border border-[#EBEBEB] text-xs focus:outline-none focus:border-[#222222] transition-colors"
+              className="w-full pl-8 pr-4 py-1.5 rounded-full bg-[#FAFAFA] border border-hairline text-xs focus:outline-none focus:border-ink transition-colors"
             />
           </div>
         </div>
@@ -79,7 +79,7 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
         <section className="py-16">
           <div className="mx-auto max-w-7xl px-6 lg:px-12">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="font-serif text-2xl text-[#222222]">Featured Article</h2>
+              <h2 className="font-serif text-2xl text-ink">Featured Article</h2>
               <span className="text-xs text-[#6F6659] uppercase tracking-wider font-medium">Editor&apos;s Pick</span>
             </div>
             <div className="space-y-6">
@@ -95,10 +95,10 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
       <section className="pb-24 bg-[#FAFAFA]">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 pt-16">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="font-serif text-2xl text-[#222222]">
+            <h2 className="font-serif text-2xl text-ink">
               {selectedCategory === "all" && !searchQuery ? "All Articles" : "Filtered Articles"}
             </h2>
-            <span className="text-xs text-[#6F6659]">{filteredPosts.length} posts</span>
+            <span role="status" className="text-xs text-[#6F6659]">{filteredPosts.length} posts</span>
           </div>
 
           {filteredPosts.length > 0 ? (
@@ -108,9 +108,9 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-[#EBEBEB] bg-white p-12 text-center space-y-3 shadow-xs">
-              <p className="font-serif text-xl text-[#222222]">No Articles Found</p>
-              <p className="text-xs text-[#717171] max-w-sm mx-auto">
+            <div className="rounded-3xl border border-hairline bg-white p-12 text-center space-y-3 shadow-xs">
+              <p className="font-serif text-xl text-ink">No Articles Found</p>
+              <p className="text-xs text-mute max-w-sm mx-auto">
                 No published articles matched your search query. Try clearing the filter to see all hospitality insights.
               </p>
               <button
@@ -119,7 +119,7 @@ export function BlogIndexClient({ initialPosts }: BlogIndexClientProps) {
                   setSelectedCategory("all")
                   setSearchQuery("")
                 }}
-                className="px-5 py-2 rounded-full bg-[#222222] text-white text-xs font-semibold hover:bg-[#333333] transition-colors cursor-pointer"
+                className="px-5 py-2 rounded-full bg-ink text-white text-xs font-semibold hover:bg-[#333333] transition-colors cursor-pointer"
               >
                 Reset Filters
               </button>

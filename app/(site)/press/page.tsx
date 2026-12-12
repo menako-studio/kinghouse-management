@@ -76,7 +76,7 @@ export default function PressPage() {
   return (
     <main className="min-h-screen bg-[#FAF7F1]">
       {/* 1. Hero Header */}
-      <section className="relative overflow-hidden bg-[#231F1A] text-white pt-28 pb-20 lg:pt-32 lg:pb-24 supergraphic-blueprint-charcoal">
+      <section className="relative overflow-hidden bg-brand-charcoal text-white pt-28 pb-20 lg:pt-32 lg:pb-24 supergraphic-blueprint-charcoal">
         <div className="absolute inset-0 z-0">
           <Image
             src="/properties/versatile-house/new/VersatileHouse_06_Dining_Chandelier.jpg"
@@ -87,11 +87,11 @@ export default function PressPage() {
             loading="eager"
             fetchPriority="high"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#231F1A] via-[#231F1A]/80 to-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-brand-charcoal/80 to-black/60" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="flex items-center space-x-2.5 text-[#DFC58E] text-xs uppercase tracking-[0.2em] font-semibold mb-4">
+          <div className="flex items-center space-x-2.5 text-brand-gold-light text-xs uppercase tracking-[0.2em] font-semibold mb-4">
             <Newspaper className="h-4 w-4" />
             <span>Kinghouse Newsroom & Media</span>
           </div>
@@ -105,7 +105,7 @@ export default function PressPage() {
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#press-releases"
-              className="inline-flex items-center space-x-2 rounded-full bg-[#776B4E] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#665B41] transition-all"
+              className="inline-flex items-center space-x-2 rounded-full bg-nakula-khaki-dark px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#665B41] transition-all"
             >
               <span>View Releases</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -122,16 +122,16 @@ export default function PressPage() {
       </section>
 
       {/* 2. Media Quotes / Social Proof */}
-      <section className="border-b border-[#E8E4DC] bg-white py-14">
+      <section className="border-b border-border-subtle bg-white py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {MEDIA_MENTIONS.map((item, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-[#E8E4DC] bg-[#FAF8F5] p-6 flex flex-col justify-between hover:shadow-md transition-shadow"
+                className="rounded-2xl border border-border-subtle bg-canvas p-6 flex flex-col justify-between hover:shadow-md transition-shadow"
               >
                 <div>
-                  <div className="flex items-center space-x-2 text-[#75694B] mb-3">
+                  <div className="flex items-center space-x-2 text-bronze mb-3">
                     <Sparkles className="h-4 w-4" />
                     <span className="font-semibold text-xs tracking-wider uppercase">{item.outlet}</span>
                   </div>
@@ -151,12 +151,12 @@ export default function PressPage() {
       {/* 3. Official Press Releases */}
       <section id="press-releases" className="py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-[#E8E4DC]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-border-subtle">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#75694B]">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">
                 Official Announcements
               </span>
-              <h2 className="font-serif text-2xl sm:text-4xl text-[#222222] uppercase tracking-[0.08em] mt-1 font-normal">
+              <h2 className="font-serif text-2xl sm:text-4xl text-ink uppercase tracking-[0.08em] mt-1 font-normal">
                 Press Releases
               </h2>
             </div>
@@ -169,10 +169,10 @@ export default function PressPage() {
             {PRESS_RELEASES.map((item) => (
               <article
                 key={item.id}
-                className="rounded-2xl border border-[#E8E4DC] bg-white p-7 sm:p-8 transition-all hover:border-[#8C7F5F]/60 hover:shadow-lg"
+                className="rounded-2xl border border-border-subtle bg-white p-7 sm:p-8 transition-all hover:border-[#8C7F5F]/60 hover:shadow-lg"
               >
                 <div className="flex flex-wrap items-center gap-3 text-xs text-[#666666] mb-3">
-                  <span className="rounded-full bg-[#FAF8F3] px-3 py-1 font-medium text-[#75694B] border border-[#8C7F5F]/20">
+                  <span className="rounded-full bg-[#FAF8F3] px-3 py-1 font-medium text-bronze border border-[#8C7F5F]/20">
                     {item.category}
                   </span>
                   <span>&bull;</span>
@@ -181,7 +181,7 @@ export default function PressPage() {
                   <span>{item.readTime}</span>
                 </div>
 
-                <h3 className="font-serif text-xl sm:text-2xl text-[#222222] hover:text-[#776B4E] transition-colors leading-snug">
+                <h3 className="font-serif text-xl sm:text-2xl text-ink hover:text-nakula-khaki-dark transition-colors leading-snug">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm text-[#666666] font-light leading-relaxed">
@@ -189,10 +189,10 @@ export default function PressPage() {
                 </p>
 
                 <div className="mt-5 pt-4 border-t border-[#F5F3EE] flex items-center justify-between">
-                  <span className="text-xs font-medium text-[#717171]">Source: {item.publication}</span>
+                  <span className="text-xs font-medium text-mute">Source: {item.publication}</span>
                   <a
                     href="mailto:info@kinghousemanagement.com?subject=Press%20Inquiry:%20"
-                    className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#75694B] hover:text-[#776B4E]"
+                    className="inline-flex items-center space-x-1.5 text-xs font-semibold text-bronze hover:text-nakula-khaki-dark"
                   >
                     <span>Request Full Media Pack</span>
                     <ExternalLink className="h-3 w-3" />
@@ -205,9 +205,9 @@ export default function PressPage() {
       </section>
 
       {/* 4. Brand Assets & Media Kit */}
-      <section id="media-kit" className="border-t border-[#E8E4DC] bg-white py-16">
+      <section id="media-kit" className="border-t border-border-subtle bg-white py-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="rounded-3xl bg-[#776B4E] text-white p-8 sm:p-12 lg:p-16">
+          <div className="rounded-3xl bg-nakula-khaki-dark text-white p-8 sm:p-12 lg:p-16">
             <div className="max-w-3xl">
               <div className="inline-flex items-center space-x-2 rounded-full bg-black/20 px-4 py-1.5 text-xs font-medium uppercase tracking-wider mb-4">
                 <Award className="h-3.5 w-3.5" />
@@ -223,7 +223,7 @@ export default function PressPage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="mailto:info@kinghousemanagement.com?subject=Media%20Kit%20Request%20-%20Kinghouse"
-                  className="inline-flex items-center space-x-2 rounded-full bg-white text-[#75694B] px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#FAF8F5] transition-all shadow-md"
+                  className="inline-flex items-center space-x-2 rounded-full bg-white text-bronze px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-canvas transition-all shadow-md"
                 >
                   <Mail className="h-4 w-4" />
                   <span>Request Media Kit Access</span>

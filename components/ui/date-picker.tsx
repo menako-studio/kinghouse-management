@@ -216,7 +216,7 @@ export function DatePicker({
           className
         )}
       >
-        {!hideIcon && <Calendar className="h-4 w-4 shrink-0 text-[#75694B]" aria-hidden="true" />}
+        {!hideIcon && <Calendar className="h-4 w-4 shrink-0 text-bronze" aria-hidden="true" />}
         <span id={valueId} className={cn("min-w-0 flex-1 truncate", !selected && "text-[#6B6558]")}>{label}</span>
       </button>
       {name && <input type="hidden" name={name} value={value} />}
@@ -231,7 +231,7 @@ export function DatePicker({
             aria-modal="false"
             aria-label={ariaLabel ?? (isId ? "Pilih tanggal" : "Choose a date")}
             style={position}
-            className="z-[80] rounded-2xl border border-[#E8E4DC] bg-white p-3 font-sans text-[#231F1A] shadow-[0_20px_40px_-12px_rgba(35,31,26,0.25)] animate-kh-pop"
+            className="z-[80] rounded-2xl border border-border-subtle bg-white p-3 font-sans text-brand-charcoal shadow-[0_20px_40px_-12px_rgba(35,31,26,0.25)] animate-kh-pop"
           >
             <div className="mb-2 flex items-center justify-between">
               <button
@@ -290,10 +290,10 @@ export function DatePicker({
                         className={cn(
                           "flex h-11 items-center justify-center rounded-full text-base transition-colors",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#806428]",
-                          inMonth ? "text-[#231F1A]" : "text-[#B5AD9F]",
+                          inMonth ? "text-brand-charcoal" : "text-[#B5AD9F]",
                           !isSelected && !off && "hover:bg-[#FAF7F1]",
-                          iso === todayIso && !isSelected && "font-semibold underline decoration-[#B8934C] underline-offset-4",
-                          isSelected && "bg-[#231F1A] font-semibold text-white",
+                          iso === todayIso && !isSelected && "font-semibold underline decoration-brand-gold underline-offset-4",
+                          isSelected && "bg-brand-charcoal font-semibold text-white",
                           off && "cursor-not-allowed text-[#D5CFC3] line-through"
                         )}
                       >
@@ -305,7 +305,7 @@ export function DatePicker({
               ))}
             </div>
 
-            <div className="mt-2 flex items-center justify-between border-t border-[#E8E4DC] pt-2 text-sm">
+            <div className="mt-2 flex items-center justify-between border-t border-border-subtle pt-2 text-sm">
               {!required && value ? (
                 <button
                   type="button"
@@ -313,7 +313,7 @@ export function DatePicker({
                     commit("")
                     close()
                   }}
-                  className="min-h-10 rounded-full px-3 font-medium text-[#5C5347] hover:bg-[#FAF7F1]"
+                  className="min-h-10 rounded-full px-3 font-medium text-brand-warm-stone hover:bg-[#FAF7F1]"
                 >
                   {isId ? "Hapus" : "Clear"}
                 </button>

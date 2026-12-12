@@ -163,7 +163,7 @@ function NakulaEventCard({ event }: { event: VillaEvent }) {
       {/* Landscape Hero Image with Bottom Overlays */}
       <Link
         href={`/events/${event.slug}`}
-        className="relative aspect-[16/10] sm:aspect-[16/10.5] w-full overflow-hidden rounded-2xl bg-[#F3EFE6] border border-[#E8E4DC] block"
+        className="relative aspect-[16/10] sm:aspect-[16/10.5] w-full overflow-hidden rounded-2xl bg-[#F3EFE6] border border-border-subtle block"
       >
         <Image
           src={event.heroImage}
@@ -199,13 +199,13 @@ function NakulaEventCard({ event }: { event: VillaEvent }) {
       <div className="space-y-3">
         {/* Meta Row: Location & Reviews + DOWNLOAD BROCHURE button matching events.png */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center space-x-2 text-xs text-[#6B6862]">
-            <span className="font-medium text-[#222225]">Jagakarsa, Jakarta Selatan</span>
+          <div className="flex items-center space-x-2 text-xs text-mute">
+            <span className="font-medium text-ink">Jagakarsa, Jakarta Selatan</span>
             <span>&bull;</span>
             <div className="flex items-center space-x-1">
-              <Star className="h-3.5 w-3.5 fill-[#B8934C] text-[#B8934C]" />
-              <span className="font-semibold text-[#222225]">5.0</span>
-              <span className="text-[#6B6862]">({tc("{count} Reviews", { count: 10 })})</span>
+              <Star className="h-3.5 w-3.5 fill-brand-gold text-brand-gold" />
+              <span className="font-semibold text-ink">5.0</span>
+              <span className="text-mute">({tc("{count} Reviews", { count: 10 })})</span>
             </div>
           </div>
 
@@ -226,7 +226,7 @@ function NakulaEventCard({ event }: { event: VillaEvent }) {
                 value: startingPriceIdr,
               })
             }}
-            className="inline-flex min-h-11 items-center space-x-1 px-3 py-1 bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors shadow-2xs shrink-0 cursor-pointer"
+            className="inline-flex min-h-11 items-center space-x-1 px-3 py-1 bg-nakula-khaki-dark hover:bg-[#665B41] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors shadow-2xs shrink-0 cursor-pointer"
           >
             <Download className="h-2.5 w-2.5" />
             <span>{tc("DOWNLOAD BROCHURE")}</span>
@@ -235,29 +235,29 @@ function NakulaEventCard({ event }: { event: VillaEvent }) {
 
         {/* Venue / Event Title */}
         <Link href={`/events/${event.slug}`}>
-          <h2 className="font-serif text-xl sm:text-2xl text-[#222225] font-normal leading-snug group-hover:text-[#75694B] transition-colors line-clamp-1 py-2.5 -my-2.5">
+          <h2 className="font-serif text-xl sm:text-2xl text-ink font-normal leading-snug group-hover:text-bronze transition-colors line-clamp-1 py-2.5 -my-2.5">
             {tc(event.title)}
           </h2>
         </Link>
 
         {/* Specs Row with Seating, Standing, Area */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#6B6862] pt-0.5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-mute pt-0.5">
           <span className="flex items-center space-x-1.5">
-            <Users className="h-3.5 w-3.5 text-[#75694B]" />
+            <Users className="h-3.5 w-3.5 text-bronze" />
             <span>{seatingPax} {tc("Seating")}</span>
           </span>
           <span className="flex items-center space-x-1.5">
-            <Users className="h-3.5 w-3.5 text-[#75694B]" />
+            <Users className="h-3.5 w-3.5 text-bronze" />
             <span>{standingPax} {tc("Standing")}</span>
           </span>
           <span className="flex items-center space-x-1.5">
-            <Maximize2 className="h-3.5 w-3.5 text-[#75694B]" />
+            <Maximize2 className="h-3.5 w-3.5 text-bronze" />
             <span>{areaSqm} {tc("m² Garden")}</span>
           </span>
         </div>
 
         {/* Suitable for Event / Features Flag */}
-        <div className="flex items-center space-x-1.5 text-xs font-semibold text-[#75694B]">
+        <div className="flex items-center space-x-1.5 text-xs font-semibold text-bronze">
           <Sparkles className="h-3.5 w-3.5" />
           <span>{tc("Suitable for Private Event & Ceremonies")}</span>
         </div>
@@ -267,12 +267,12 @@ function NakulaEventCard({ event }: { event: VillaEvent }) {
           {event.highlights.slice(0, 4).map((h) => (
             <span
               key={h}
-              className="px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF8F5] text-[#6B6862] border border-[#E8E4DC]"
+              className="px-2.5 py-1 rounded-full text-xs font-medium bg-canvas text-mute border border-border-subtle"
             >
               {tc(h)}
             </span>
           ))}
-          <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF8F5] text-[#6B6862] border border-[#E8E4DC]">
+          <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-canvas text-mute border border-border-subtle">
             {tc("0% Vendor Corkage")}
           </span>
         </div>
@@ -375,7 +375,7 @@ export default function EventsPage() {
   const currentPricelistTier = VERSATILE_HOUSE_EVENT_PRICELIST.find((t) => t.category === activePriceTab)
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] text-[#222225]">
+    <main className="min-h-screen bg-[#FFFFFF] text-ink">
       {/* 1. Hero Banner Matching events.png */}
       <section className="relative h-[52vh] sm:h-[62vh] flex items-center justify-center text-center overflow-hidden">
         <Image
@@ -395,22 +395,22 @@ export default function EventsPage() {
             <br />
             {tc("WEDDING & PRIVATE EVENTS")}
             <br />
-            <span className="text-[#DFC58E] tracking-widest text-2xl sm:text-4xl">KINGHOUSE</span>
+            <span className="text-brand-gold-light tracking-widest text-2xl sm:text-4xl">KINGHOUSE</span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs & Subtitle Introduction */}
-      <section className="border-b border-[#E8E4DC] bg-[#FAF8F5] py-6 text-center">
+      <section className="border-b border-border-subtle bg-canvas py-6 text-center">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-2.5">
-          <nav className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs uppercase tracking-widest text-[#6B6862]">
-            <Link href="/" className="inline-flex min-h-11 items-center hover:text-[#222225] transition-colors">
+          <nav className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs uppercase tracking-widest text-mute">
+            <Link href="/" className="inline-flex min-h-11 items-center hover:text-ink transition-colors">
               {tc("HOME")}
             </Link>
             <span>/</span>
-            <span className="text-[#75694B] font-semibold">{tc("EVENTS & VENUES")}</span>
+            <span className="text-bronze font-semibold">{tc("EVENTS & VENUES")}</span>
           </nav>
-          <p className="text-xs sm:text-sm text-[#6B6862] max-w-3xl mx-auto font-light leading-relaxed">
+          <p className="text-xs sm:text-sm text-mute max-w-3xl mx-auto font-light leading-relaxed">
             {tc("At Kinghouse, we've curated a collection of private villa venues across Greater Jakarta — each one a beautiful, intimate setting where your celebration can unfold with total privacy, zero vendor markup, and dedicated staff.")}
           </p>
         </div>
@@ -426,14 +426,14 @@ export default function EventsPage() {
           <button
             type="button"
             onClick={() => setShowMobileFilters(!showMobileFilters)}
-            className="w-full py-3 px-4 rounded-xl border border-[#E8E4DC] bg-[#FAF8F5] flex items-center justify-between text-xs font-semibold text-[#222225] shadow-xs cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl border border-border-subtle bg-canvas flex items-center justify-between text-xs font-semibold text-ink shadow-xs cursor-pointer"
           >
             <div className="flex items-center space-x-2">
-              <SlidersHorizontal className="h-4 w-4 text-[#75694B]" />
+              <SlidersHorizontal className="h-4 w-4 text-bronze" />
               <span>{tc(showMobileFilters ? "Hide Filter Options" : "Show Filter Options")}</span>
             </div>
             {isFilterActive && (
-              <span className="bg-[#776B4E] text-white px-2 py-0.5 rounded-full text-xs">
+              <span className="bg-nakula-khaki-dark text-white px-2 py-0.5 rounded-full text-xs">
                 {tc("Active Filters")}
               </span>
             )}
@@ -449,15 +449,15 @@ export default function EventsPage() {
             }`}
           >
             {/* Sidebar Title */}
-            <div className="pb-3 border-b border-[#222225]">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-[#222225]">
+            <div className="pb-3 border-b border-ink">
+              <h2 className="text-sm font-bold uppercase tracking-widest text-ink">
                 {tc("FILTERS")}
               </h2>
             </div>
 
             {/* 1. Property / Event Type Checkboxes */}
             <div className="space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#6B6862] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-mute block">
                 {tc("PROPERTY / EVENT TYPE")}
               </span>
               <div className="space-y-2.5">
@@ -473,13 +473,13 @@ export default function EventsPage() {
                   return (
                     <label
                       key={item.id}
-                      className="flex items-center space-x-2.5 text-xs text-[#222225] hover:text-[#776B4E] cursor-pointer select-none transition-colors"
+                      className="flex items-center space-x-2.5 text-xs text-ink hover:text-nakula-khaki-dark cursor-pointer select-none transition-colors"
                     >
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleEventType(item.id)}
-                        className="h-4 w-4 rounded border-[#D5CFC3] text-[#75694B] focus:ring-0 focus:ring-offset-0 accent-[#8C7F5F]"
+                        className="h-4 w-4 rounded border-[#D5CFC3] text-bronze focus:ring-0 focus:ring-offset-0 accent-[#8C7F5F]"
                       />
                       <span>{tc(item.label)}</span>
                     </label>
@@ -490,7 +490,7 @@ export default function EventsPage() {
 
             {/* 2. Availability Date Selector */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#6B6862] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-mute block">
                 {tc("AVAILABILITY")}
               </span>
               <div className="relative">
@@ -498,14 +498,14 @@ export default function EventsPage() {
                   value={availabilityDate}
                   min={todayIso()}
                   onChange={(e) => setAvailabilityDate(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F]"
+                  className="w-full px-3 py-2 text-xs border border-border-subtle rounded-md bg-canvas text-ink focus:outline-none focus:border-[#8C7F5F]"
                 />
               </div>
             </div>
 
             {/* 3. Destination Dropdown */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#6B6862] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-mute block">
                 {tc("DESTINATION")}
               </span>
               <div className="relative">
@@ -513,7 +513,7 @@ export default function EventsPage() {
                   aria-label={tc("DESTINATION")}
                   value={selectedDestination}
                   onChange={(e) => setSelectedDestination(e.target.value)}
-                  className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
+                  className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-border-subtle rounded-md bg-canvas text-ink focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
                 >
                   <option value="all">{tc("All Destinations")}</option>
                   <option value="jagakarsa">Jagakarsa, Jakarta Selatan</option>
@@ -526,7 +526,7 @@ export default function EventsPage() {
 
             {/* 4. Event Capacity (Pax) Dropdown */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#6B6862] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-mute block">
                 {tc("EVENT CAPACITY (PAX)")}
               </span>
               <div className="relative">
@@ -534,7 +534,7 @@ export default function EventsPage() {
                   aria-label={tc("EVENT CAPACITY (PAX)")}
                   value={selectedPax}
                   onChange={(e) => setSelectedPax(e.target.value)}
-                  className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
+                  className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-border-subtle rounded-md bg-canvas text-ink focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
                 >
                   <option value="all">{tc("Any Capacity")}</option>
                   <option value="20">{tc("Up to 20 Pax")}</option>
@@ -547,16 +547,16 @@ export default function EventsPage() {
 
             {/* Divider */}
             <div className="flex items-center my-4">
-              <div className="flex-1 border-t border-[#E8E4DC]" />
-              <span className="px-3 text-xs font-bold uppercase tracking-wider text-[#6B6862]">
+              <div className="flex-1 border-t border-border-subtle" />
+              <span className="px-3 text-xs font-bold uppercase tracking-wider text-mute">
                 OR
               </span>
-              <div className="flex-1 border-t border-[#E8E4DC]" />
+              <div className="flex-1 border-t border-border-subtle" />
             </div>
 
             {/* 5. Have a Venue in Mind Search */}
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#6B6862] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-mute block">
                 {tc("HAVE A VENUE IN MIND?")}
               </span>
               <div className="relative">
@@ -566,9 +566,9 @@ export default function EventsPage() {
                   placeholder={tc("Search...")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-3 pr-8 py-2 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] placeholder-[#7A6F55] focus:outline-none focus:border-[#8C7F5F]"
+                  className="w-full pl-3 pr-8 py-2 text-xs border border-border-subtle rounded-md bg-canvas text-ink placeholder-[#7A6F55] focus:outline-none focus:border-[#8C7F5F]"
                 />
-                <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#6B6862]" />
+                <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-mute" />
               </div>
             </div>
 
@@ -577,14 +577,14 @@ export default function EventsPage() {
               <button
                 type="button"
                 onClick={() => setShowMobileFilters(false)}
-                className="w-full py-2.5 px-3 bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer shadow-xs"
+                className="w-full py-2.5 px-3 bg-nakula-khaki-dark hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer shadow-xs"
               >
                 {tc("APPLY")}
               </button>
               <button
                 type="button"
                 onClick={handleClear}
-                className="w-full py-2.5 px-3 bg-white hover:bg-[#FAF8F5] border border-[#D5CFC3] text-[#222225] text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer"
+                className="w-full py-2.5 px-3 bg-white hover:bg-canvas border border-[#D5CFC3] text-ink text-xs font-semibold uppercase tracking-widest rounded-md transition-colors text-center cursor-pointer"
               >
                 {tc("CLEAR")}
               </button>
@@ -594,8 +594,8 @@ export default function EventsPage() {
           {/* ================= RIGHT CONTENT AREA ================= */}
           <div className="flex-1 min-w-0 space-y-8">
             {/* Top Bar above grid matching events.png */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E8E4DC]">
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#222225] uppercase tracking-wide">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border-subtle">
+              <h2 className="font-serif text-2xl sm:text-3xl text-ink uppercase tracking-wide">
                 {tc("FIND YOUR VENUE")}
               </h2>
 
@@ -608,9 +608,9 @@ export default function EventsPage() {
                     placeholder={tc("PROPERTY NAME")}
                     value={gridSearchQuery}
                     onChange={(e) => setGridSearchQuery(e.target.value)}
-                    className="min-h-11 w-36 sm:w-44 pl-3 pr-7 py-1.5 text-xs font-medium uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] placeholder-[#6B6862] focus:outline-none focus:border-[#8C7F5F]"
+                    className="min-h-11 w-36 sm:w-44 pl-3 pr-7 py-1.5 text-xs font-medium uppercase tracking-wider border border-border-subtle rounded-full bg-canvas text-ink placeholder-mute focus:outline-none focus:border-[#8C7F5F]"
                   />
-                  <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-[#6B6862]" />
+                  <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-mute" />
                 </div>
 
                 {/* Sort Dropdown */}
@@ -619,7 +619,7 @@ export default function EventsPage() {
                     aria-label={tc("SORT BY")}
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
-                    className="appearance-none pl-3 pr-7 py-1.5 text-xs font-semibold uppercase tracking-wider border border-[#E8E4DC] rounded-full bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
+                    className="appearance-none pl-3 pr-7 py-1.5 text-xs font-semibold uppercase tracking-wider border border-border-subtle rounded-full bg-canvas text-ink focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
                   >
                     <option value="recommended">{tc("SORT BY")}</option>
                     <option value="price-asc">{tc("PRICE: LOW TO HIGH")}</option>
@@ -638,14 +638,14 @@ export default function EventsPage() {
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl border border-[#E8E4DC] bg-[#FAF8F5] py-16 px-6 text-center space-y-4">
-                <p className="font-serif text-2xl text-[#222225]">{tc("No Events Found")}</p>
-                <p className="text-xs text-[#6B6862] max-w-sm mx-auto">
+              <div className="rounded-2xl border border-border-subtle bg-canvas py-16 px-6 text-center space-y-4">
+                <p className="font-serif text-2xl text-ink">{tc("No Events Found")}</p>
+                <p className="text-xs text-mute max-w-sm mx-auto">
                   {tc("Try clearing your filters or changing your event category to explore our packages.")}
                 </p>
                 <button
                   onClick={handleClear}
-                  className="px-5 py-2 bg-[#776B4E] text-white text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#665B41] transition-colors cursor-pointer"
+                  className="px-5 py-2 bg-nakula-khaki-dark text-white text-xs font-semibold uppercase tracking-wider rounded-md hover:bg-[#665B41] transition-colors cursor-pointer"
                 >
                   {tc("Clear All Filters")}
                 </button>
@@ -656,19 +656,19 @@ export default function EventsPage() {
       </section>
 
       {/* 4. REAL CELEBRATIONS & VENUE INSPIRATION GALLERY (Matching Nakula Event Imagery Focus) */}
-      <section className="border-t border-[#E8E4DC] bg-[#FAF8F5] py-16 lg:py-20">
+      <section className="border-t border-border-subtle bg-canvas py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#75694B]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-bronze">
                 <Camera className="h-3.5 w-3.5" />
                 <span>{tc("REAL OCCASIONS & VENUE INSPIRATION")}</span>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#222225] font-normal leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl text-ink font-normal leading-tight">
                 {tc("Moments of Celebration at Kinghouse")}
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6862] leading-relaxed">
+              <p className="text-xs sm:text-sm text-mute leading-relaxed">
                 {tc("Explore real wedding setups, open-air lawn ceremonies, intimate banquets, and bridal sanctuaries across our 500m² private enclave in Jagakarsa.")}
               </p>
             </div>
@@ -689,8 +689,8 @@ export default function EventsPage() {
                     onClick={() => setActiveGalleryFilter(tab.id)}
                     className={`min-h-11 px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all cursor-pointer ${
                       isActive
-                        ? "bg-[#776B4E] text-white shadow-xs"
-                        : "bg-white text-[#6B6862] hover:text-[#222225] hover:bg-[#F3EFE6] border border-[#E8E4DC]"
+                        ? "bg-nakula-khaki-dark text-white shadow-xs"
+                        : "bg-white text-mute hover:text-ink hover:bg-[#F3EFE6] border border-border-subtle"
                     }`}
                   >
                     {tc(tab.label)}
@@ -705,7 +705,7 @@ export default function EventsPage() {
             {filteredGalleryPhotos.map((photo) => (
               <div
                 key={photo.id}
-                className="group relative overflow-hidden rounded-2xl bg-white border border-[#E8E4DC] shadow-xs cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+                className="group relative overflow-hidden rounded-2xl bg-white border border-border-subtle shadow-xs cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               >
                 {/* Image Container with 4:3 Aspect */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F0ECE1]">
@@ -721,7 +721,7 @@ export default function EventsPage() {
 
                   {/* Top Badge: Category */}
                   <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/90 text-[#222225] backdrop-blur-md shadow-xs">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-white/90 text-ink backdrop-blur-md shadow-xs">
                       {tc(photo.categoryLabel)}
                     </span>
                   </div>
@@ -744,14 +744,14 @@ export default function EventsPage() {
 
                 {/* Card Description */}
                 <div className="p-4 space-y-2">
-                  <p className="text-xs text-[#6B6862] leading-relaxed line-clamp-2">
+                  <p className="text-xs text-mute leading-relaxed line-clamp-2">
                     {tc(photo.caption)}
                   </p>
                   {/* The button's ::after covers the whole card, so the card stays one click/tap target. */}
                   <button
                     type="button"
                     onClick={() => setLightboxPhoto(photo)}
-                    className="flex w-full items-center justify-between pt-1 text-xs font-semibold text-[#75694B] cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#806428]"
+                    className="flex w-full items-center justify-between pt-1 text-xs font-semibold text-bronze cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#806428]"
                   >
                     <span>
                       {tc("View Setup Details")}
@@ -765,16 +765,16 @@ export default function EventsPage() {
           </div>
 
           {/* Quick Value Props Banner matching Nakula Standard */}
-          <div className="mt-12 rounded-2xl border border-[#E8E4DC] bg-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xs">
+          <div className="mt-12 rounded-2xl border border-border-subtle bg-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xs">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-left">
-              <div className="h-12 w-12 rounded-full bg-[#FAF8F5] border border-[#E8E4DC] flex items-center justify-center shrink-0 text-[#75694B]">
+              <div className="h-12 w-12 rounded-full bg-canvas border border-border-subtle flex items-center justify-center shrink-0 text-bronze">
                 <Sparkles className="h-6 w-6" />
               </div>
               <div className="space-y-1">
-                <h4 className="font-serif text-lg text-[#222225]">
+                <h4 className="font-serif text-lg text-ink">
                   {tc("0% Vendor Corkage & Total Flexibility")}
                 </h4>
-                <p className="text-xs text-[#6B6862]">
+                <p className="text-xs text-mute">
                   {tc("Bring your preferred catering, florist, wedding planner, and MUA with zero surcharge or corkage fees.")}
                 </p>
               </div>
@@ -784,7 +784,7 @@ export default function EventsPage() {
               href={`${whatsappBase("EVENT")}?text=${encodeURIComponent("Hello Kinghouse Concierge! I am interested in viewing more wedding & event venue photos and checking date availability.")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors shadow-sm cursor-pointer shrink-0"
+              className="px-6 py-3 rounded-full bg-nakula-khaki-dark hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors shadow-sm cursor-pointer shrink-0"
             >
               {tc("Request Venue Tour")}
             </a>
@@ -799,7 +799,7 @@ export default function EventsPage() {
           aria-labelledby={lightboxTitleId}
           className="flex items-center justify-center bg-black/85 p-4 sm:p-6 backdrop-blur-sm"
         >
-          <div className="relative max-w-3xl w-full rounded-2xl bg-white overflow-hidden shadow-2xl border border-[#E8E4DC]">
+          <div className="relative max-w-3xl w-full rounded-2xl bg-white overflow-hidden shadow-2xl border border-border-subtle">
             {/* Close Button */}
             <button
               onClick={() => setLightboxPhoto(null)}
@@ -824,31 +824,31 @@ export default function EventsPage() {
             <div className="p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#F0ECE1] pb-3">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#75694B]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-bronze">
                     {tc(lightboxPhoto.categoryLabel)} &bull; {tc(lightboxPhoto.area)}
                   </span>
-                  <h2 id={lightboxTitleId} className="font-serif text-xl sm:text-2xl text-[#222225] font-normal">
+                  <h2 id={lightboxTitleId} className="font-serif text-xl sm:text-2xl text-ink font-normal">
                     {tc(lightboxPhoto.title)}
                   </h2>
                 </div>
-                <span className="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF8F5] text-[#75694B] border border-[#E8E4DC] self-start sm:self-auto">
+                <span className="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-canvas text-bronze border border-border-subtle self-start sm:self-auto">
                   {tc(lightboxPhoto.capacity)}
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#6B6862] leading-relaxed">
+              <p className="text-xs sm:text-sm text-mute leading-relaxed">
                 {tc(lightboxPhoto.caption)}
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                <span className="text-xs text-[#717171]">
+                <span className="text-xs text-mute">
                   {tc("Kinghouse Curated Residences • Jagakarsa, South Jakarta")}
                 </span>
                 <a
                   href={`${whatsappBase("EVENT")}?text=${encodeURIComponent(`Hello Kinghouse! I saw the "${lightboxPhoto.title}" setup in your events gallery and would like to inquire about date availability and package rates.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-xl bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-xl bg-nakula-khaki-dark hover:bg-[#665B41] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>{tc("Inquire This Setup on WhatsApp")}</span>
@@ -860,22 +860,22 @@ export default function EventsPage() {
       )}
 
       {/* 5. OFFICIAL EVENT PRICE LIST MATRIX (Direct from pricelist-villa.pdf) */}
-      <section id="pricelist" className="mx-auto max-w-7xl px-6 lg:px-12 pt-16 pb-12 border-t border-[#E8E4DC]">
-        <div className="rounded-3xl border border-[#E8E4DC] bg-[#FAF8F5] p-6 sm:p-10 shadow-xs">
+      <section id="pricelist" className="mx-auto max-w-7xl px-6 lg:px-12 pt-16 pb-12 border-t border-border-subtle">
+        <div className="rounded-3xl border border-border-subtle bg-canvas p-6 sm:p-10 shadow-xs">
           <div className="max-w-3xl mb-8">
-            <span className="text-xs uppercase tracking-widest font-bold text-[#75694B]">
+            <span className="text-xs uppercase tracking-widest font-bold text-bronze">
               {tc("OFFICIAL PRICE MATRIX 2026")}
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#222225] mt-1 font-normal">
+            <h2 className="font-serif text-3xl sm:text-4xl text-ink mt-1 font-normal">
               {tc("Versatile House Event Package Price List")}
             </h2>
-            <p className="text-xs sm:text-sm text-[#6B6862] mt-2 leading-relaxed">
+            <p className="text-xs sm:text-sm text-mute mt-2 leading-relaxed">
               {tc("Transparent rate card for private events at Jagakarsa residence. Choose your session duration and guest capacity.")}
             </p>
           </div>
 
           {/* Package Duration Switcher Tabs */}
-          <div className="flex flex-wrap gap-2 pb-6 border-b border-[#E8E4DC]">
+          <div className="flex flex-wrap gap-2 pb-6 border-b border-border-subtle">
             {VERSATILE_HOUSE_EVENT_PRICELIST.map((tab) => {
               const isActive = activePriceTab === tab.category
               return (
@@ -884,8 +884,8 @@ export default function EventsPage() {
                   onClick={() => setActivePriceTab(tab.category)}
                   className={`min-h-11 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#222225] text-white shadow-sm"
-                      : "bg-white text-[#6B6862] hover:bg-[#F3EFE6] hover:text-[#222225] border border-[#E8E4DC]"
+                      ? "bg-ink text-white shadow-sm"
+                      : "bg-white text-mute hover:bg-[#F3EFE6] hover:text-ink border border-border-subtle"
                   }`}
                 >
                   {tc(tab.categoryLabel)} ({tc(tab.durationText)})
@@ -897,23 +897,23 @@ export default function EventsPage() {
           {/* Tab Description & Rate Toggle */}
           {currentPricelistTier && (
             <div className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <p className="text-xs sm:text-sm text-[#222225] max-w-xl">
+              <p className="text-xs sm:text-sm text-ink max-w-xl">
                 {tc(currentPricelistTier.description)}
                 {currentPricelistTier.overnightStayMax && (
-                  <strong className="block text-[#75694B] mt-1">
+                  <strong className="block text-bronze mt-1">
                     * Includes overnight stay for up to {currentPricelistTier.overnightStayMax} guests in 5–6 bedrooms.
                   </strong>
                 )}
               </p>
 
               {/* Weekday vs Weekend Toggle */}
-              <div className="inline-flex rounded-xl bg-white p-1 border border-[#E8E4DC] self-start md:self-auto">
+              <div className="inline-flex rounded-xl bg-white p-1 border border-border-subtle self-start md:self-auto">
                 <button
                   onClick={() => setActiveRateType("weekday")}
                   className={`min-h-11 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     activeRateType === "weekday"
-                      ? "bg-[#222225] text-white shadow-xs"
-                      : "text-[#6B6862] hover:text-[#222225]"
+                      ? "bg-ink text-white shadow-xs"
+                      : "text-mute hover:text-ink"
                   }`}
                 >
                   {t("weekdayRateHeader")}
@@ -922,8 +922,8 @@ export default function EventsPage() {
                   onClick={() => setActiveRateType("weekend")}
                   className={`min-h-11 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     activeRateType === "weekend"
-                      ? "bg-[#222225] text-white shadow-xs"
-                      : "text-[#6B6862] hover:text-[#222225]"
+                      ? "bg-ink text-white shadow-xs"
+                      : "text-mute hover:text-ink"
                   }`}
                 >
                   {t("weekendRateHeader")}
@@ -937,10 +937,10 @@ export default function EventsPage() {
             tabIndex={0}
             role="region"
             aria-label={`${t("weekdayRateHeader")} / ${t("weekendRateHeader")}`}
-            className="overflow-x-auto rounded-2xl border border-[#E8E4DC] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75694B]"
+            className="overflow-x-auto rounded-2xl border border-border-subtle bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
           >
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF8F5] text-[#222225] font-serif uppercase tracking-wider text-xs border-b border-[#E8E4DC]">
+              <thead className="bg-canvas text-ink font-serif uppercase tracking-wider text-xs border-b border-border-subtle">
                 <tr>
                   <th className="px-5 py-4 font-semibold">{t("packageTierHeader")}</th>
                   <th className="px-5 py-4 font-semibold">{t("capacityHeader")}</th>
@@ -950,24 +950,24 @@ export default function EventsPage() {
                   <th className="px-5 py-4 font-semibold text-right">{tc("Inquiry")}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8E4DC]">
+              <tbody className="divide-y divide-border-subtle">
                 {currentPricelistTier?.tiers.map((tier) => {
                   const message = encodeURIComponent(
                     `Hello Kinghouse! I would like to book the "${tier.name} (${currentPricelistTier.categoryLabel} - ${tier.pax} Pax)" package at Versatile House Jagakarsa.`
                   )
                   return (
-                    <tr key={tier.name} className="hover:bg-[#FAF8F5] transition-colors">
-                      <td className="px-5 py-4 font-semibold text-[#222225]">{tc(tier.name)}</td>
-                      <td className="px-5 py-4 text-[#6B6862]">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FAF8F5] text-[#75694B] border border-[#E8E4DC]">
+                    <tr key={tier.name} className="hover:bg-canvas transition-colors">
+                      <td className="px-5 py-4 font-semibold text-ink">{tc(tier.name)}</td>
+                      <td className="px-5 py-4 text-mute">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-canvas text-bronze border border-border-subtle">
                           {tier.pax} Pax
                         </span>
                       </td>
-                      <td className="px-5 py-4 text-[#6B6862]">{tc(tier.duration)}</td>
-                      <td className={`px-5 py-4 font-semibold ${activeRateType === "weekday" ? "text-[#222225] text-sm" : "text-[#6B6862]"}`}>
+                      <td className="px-5 py-4 text-mute">{tc(tier.duration)}</td>
+                      <td className={`px-5 py-4 font-semibold ${activeRateType === "weekday" ? "text-ink text-sm" : "text-mute"}`}>
                         {formatPrice(tier.weekdayPriceIdr)}
                       </td>
-                      <td className={`px-5 py-4 font-semibold ${activeRateType === "weekend" ? "text-[#222225] text-sm" : "text-[#6B6862]"}`}>
+                      <td className={`px-5 py-4 font-semibold ${activeRateType === "weekend" ? "text-ink text-sm" : "text-mute"}`}>
                         {formatPrice(tier.weekendPriceIdr)}
                       </td>
                       <td className="px-5 py-4 text-right">
@@ -975,7 +975,7 @@ export default function EventsPage() {
                           href={`${whatsappBase("EVENT")}?text=${message}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center space-x-1 px-3 py-1.5 rounded-md bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold transition-colors"
+                          className="inline-flex min-h-11 items-center space-x-1 px-3 py-1.5 rounded-md bg-nakula-khaki-dark hover:bg-[#665B41] text-white text-xs font-semibold transition-colors"
                         >
                           <MessageCircle className="h-3 w-3 text-white" />
                           <span>{t("reserveButton")}</span>
@@ -988,7 +988,7 @@ export default function EventsPage() {
             </table>
           </div>
 
-          <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-[#6B6862] gap-2">
+          <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-mute gap-2">
             <span>{tc("* Zero vendor corkage fee. Outside catering, florist, & photographer welcome.")}</span>
             <span>{tc("Official commercial invoice & tax receipts provided for corporate bookings.")}</span>
           </div>
@@ -1000,12 +1000,12 @@ export default function EventsPage() {
 
       {/* 5. INTERNATIONAL & EXPAT WEDDING CONCIERGE (Foreigner-Friendly Direct Desk) */}
       <section className="mx-auto max-w-7xl px-6 lg:px-12 pt-8 pb-16">
-        <div className="relative overflow-hidden rounded-3xl border border-[#DFC58E]/40 bg-gradient-to-br from-[#222225] via-[#1E1E22] to-[#141416] p-8 sm:p-12 text-white shadow-xl">
+        <div className="relative overflow-hidden rounded-3xl border border-brand-gold-light/40 bg-gradient-to-br from-ink via-[#1E1E22] to-[#141416] p-8 sm:p-12 text-white shadow-xl">
           {/* Ambient Gold Glow */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#DFC58E]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-gold-light/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl mb-10 space-y-3">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-[#DFC58E]/30 text-xs font-semibold text-[#DFC58E]">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-brand-gold-light/30 text-xs font-semibold text-brand-gold-light">
               <Globe className="h-3.5 w-3.5" />
               <span className="uppercase tracking-widest text-xs">{tc("International & Destination Wedding Desk")}</span>
             </div>
@@ -1020,7 +1020,7 @@ export default function EventsPage() {
           {/* 6 Key Guarantees for Foreign Clients */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10 mb-10">
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
-              <div className="flex items-center space-x-2.5 text-[#DFC58E]">
+              <div className="flex items-center space-x-2.5 text-brand-gold-light">
                 <UtensilsCrossed className="h-5 w-5" />
                 <h3 className="font-semibold text-sm text-white">{tc("0% Vendor Corkage")}</h3>
               </div>
@@ -1030,7 +1030,7 @@ export default function EventsPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
-              <div className="flex items-center space-x-2.5 text-[#DFC58E]">
+              <div className="flex items-center space-x-2.5 text-brand-gold-light">
                 <Plane className="h-5 w-5" />
                 <h3 className="font-semibold text-sm text-white">{tc("Airport & Hotel Proximity")}</h3>
               </div>
@@ -1040,7 +1040,7 @@ export default function EventsPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
-              <div className="flex items-center space-x-2.5 text-[#DFC58E]">
+              <div className="flex items-center space-x-2.5 text-brand-gold-light">
                 <CloudSun className="h-5 w-5" />
                 <h3 className="font-semibold text-sm text-white">{tc("100% Weather Backup Plan")}</h3>
               </div>
@@ -1050,7 +1050,7 @@ export default function EventsPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
-              <div className="flex items-center space-x-2.5 text-[#DFC58E]">
+              <div className="flex items-center space-x-2.5 text-brand-gold-light">
                 <ShieldCheck className="h-5 w-5" />
                 <h3 className="font-semibold text-sm text-white">{tc("Any Ceremony Style Welcomed")}</h3>
               </div>
@@ -1060,7 +1060,7 @@ export default function EventsPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
-              <div className="flex items-center space-x-2.5 text-[#DFC58E]">
+              <div className="flex items-center space-x-2.5 text-brand-gold-light">
                 <Users className="h-5 w-5" />
                 <h3 className="font-semibold text-sm text-white">{tc("15 Pax Family Accommodation")}</h3>
               </div>
@@ -1070,7 +1070,7 @@ export default function EventsPage() {
             </div>
 
             <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-2">
-              <div className="flex items-center space-x-2.5 text-[#DFC58E]">
+              <div className="flex items-center space-x-2.5 text-brand-gold-light">
                 <Globe className="h-5 w-5" />
                 <h3 className="font-semibold text-sm text-white">{tc("Multi-Currency & Virtual Tours")}</h3>
               </div>
@@ -1098,7 +1098,7 @@ export default function EventsPage() {
                     context: "International Expat Wedding Desk",
                   })
                 }}
-                className="inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-2xl bg-[#DFC58E] hover:bg-[#C9A96E] text-[#19191B] text-xs font-bold uppercase tracking-wider transition-all shadow-md hover:scale-[1.02] cursor-pointer"
+                className="inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-2xl bg-brand-gold-light hover:bg-[#C9A96E] text-[#19191B] text-xs font-bold uppercase tracking-wider transition-all shadow-md hover:scale-[1.02] cursor-pointer"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>{tc("Chat with International Concierge")}</span>
@@ -1127,15 +1127,15 @@ export default function EventsPage() {
       {/* 5. Versatile House Room Stay Configuration Table */}
       {versatileHouse?.stayConfigurations && (
         <section className="mx-auto max-w-7xl px-6 lg:px-12 pb-20">
-          <div className="rounded-3xl border border-[#E8E4DC] bg-[#FAF8F5] p-6 sm:p-10 shadow-xs">
+          <div className="rounded-3xl border border-border-subtle bg-canvas p-6 sm:p-10 shadow-xs">
             <div className="max-w-3xl mb-8">
-              <span className="text-xs uppercase tracking-widest font-bold text-[#75694B]">
+              <span className="text-xs uppercase tracking-widest font-bold text-bronze">
                 {t("overnightStayHeader")}
               </span>
-              <h2 className="font-serif text-3xl text-[#222225] mt-1 font-normal">
+              <h2 className="font-serif text-3xl text-ink mt-1 font-normal">
                 {t("roomConfigurationHeader")}
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6862] mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-mute mt-2 leading-relaxed">
                 {t("roomConfigurationDesc")}
               </p>
             </div>
@@ -1144,10 +1144,10 @@ export default function EventsPage() {
               tabIndex={0}
               role="region"
               aria-label={t("roomConfigurationHeader")}
-              className="overflow-x-auto rounded-2xl border border-[#E8E4DC] bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#75694B]"
+              className="overflow-x-auto rounded-2xl border border-border-subtle bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bronze"
             >
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FAF8F5] text-[#222225] font-serif uppercase tracking-wider text-xs border-b border-[#E8E4DC]">
+                <thead className="bg-canvas text-ink font-serif uppercase tracking-wider text-xs border-b border-border-subtle">
                   <tr>
                     <th className="px-5 py-4 font-semibold">{tc("Room Configuration")}</th>
                     <th className="px-5 py-4 font-semibold">{tc("Maximum Guests")}</th>
@@ -1157,21 +1157,21 @@ export default function EventsPage() {
                     <th className="px-5 py-4 font-semibold">{tc("Extra Guest")}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E8E4DC]">
+                <tbody className="divide-y divide-border-subtle">
                   {versatileHouse.stayConfigurations.map((stay) => (
-                    <tr key={stay.bedrooms} className="hover:bg-[#FAF8F5] transition-colors">
-                      <td className="px-5 py-4 font-semibold text-[#222225]">{stay.bedrooms} {tc("Bedroom")}</td>
-                      <td className="px-5 py-4 text-[#6B6862]">{tc("Max {count} Guests", { count: stay.maxGuests })}</td>
-                      <td className="px-5 py-4 font-semibold text-[#222225]">
+                    <tr key={stay.bedrooms} className="hover:bg-canvas transition-colors">
+                      <td className="px-5 py-4 font-semibold text-ink">{stay.bedrooms} {tc("Bedroom")}</td>
+                      <td className="px-5 py-4 text-mute">{tc("Max {count} Guests", { count: stay.maxGuests })}</td>
+                      <td className="px-5 py-4 font-semibold text-ink">
                         {formatPrice(stay.weekdayPriceIdr)}
                       </td>
-                      <td className="px-5 py-4 font-semibold text-[#222225]">
+                      <td className="px-5 py-4 font-semibold text-ink">
                         {formatPrice(stay.weekendPriceIdr)}
                       </td>
-                      <td className="px-5 py-4 text-[#6B6862]">
+                      <td className="px-5 py-4 text-mute">
                         {formatPrice(stay.peakSeasonPriceIdr)}
                       </td>
-                      <td className="px-5 py-4 text-[#75694B]">
+                      <td className="px-5 py-4 text-bronze">
                         {formatPrice(stay.extraGuestPriceIdr)}{tc("/pax")}
                       </td>
                     </tr>
@@ -1180,15 +1180,15 @@ export default function EventsPage() {
               </table>
             </div>
 
-            <div className="mt-4 flex items-center justify-between text-xs text-[#6B6862] border-t border-[#E8E4DC] pt-3">
-              <span className="font-semibold text-[#222225]">
+            <div className="mt-4 flex items-center justify-between text-xs text-mute border-t border-border-subtle pt-3">
+              <span className="font-semibold text-ink">
                 {tc("One-time Cleaning Fee:")} {formatPrice(versatileHouse.price.cleaningFeeIdr)}
               </span>
               <a
                 href={`${whatsappBase("EVENT")}?text=${encodeURIComponent("Hello Kinghouse! I would like to inquire about room stay configurations at Versatile House Jagakarsa.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center space-x-1 text-[#75694B] hover:text-[#222225] font-semibold"
+                className="inline-flex min-h-11 items-center space-x-1 text-bronze hover:text-ink font-semibold"
               >
                 <span>{tc("Inquire Custom Stay via WhatsApp")}</span>
                 <ChevronRight className="h-3.5 w-3.5" />

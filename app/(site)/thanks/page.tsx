@@ -12,7 +12,7 @@ import { CURATED_VILLAS } from "@/lib/data"
 
 const FUNNEL_OF: Record<LeadTarget, FunnelName> = { OWNER: "owner", EVENT: "event", STAY: "stay" }
 
-const linkClass = "inline-flex items-center gap-1.5 text-base font-semibold text-[#75694B] hover:underline"
+const linkClass = "inline-flex items-center gap-1.5 text-base font-semibold text-bronze hover:underline"
 
 /** Next step per funnel: price list for events, the property for stays, the income simulator for owners. */
 function NextStep({ payload }: { payload: ThanksPayload }) {
@@ -54,21 +54,21 @@ export default function ThanksPage() {
   return (
     <main className="min-h-screen bg-[#FAF7F1] pb-20 pt-16 sm:pt-24">
       <div className="mx-auto max-w-2xl px-6">
-        <div className="rounded-3xl border border-[#E8E4DC] bg-white p-6 text-center shadow-sm sm:p-12">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#231F1A]">
+        <div className="rounded-3xl border border-border-subtle bg-white p-6 text-center shadow-sm sm:p-12">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-charcoal">
             {unsent ? (
-              <MessageCircle className="h-8 w-8 text-[#DFC58E]" aria-hidden="true" />
+              <MessageCircle className="h-8 w-8 text-brand-gold-light" aria-hidden="true" />
             ) : (
-              <CheckCircle2 className="h-8 w-8 text-[#DFC58E]" aria-hidden="true" />
+              <CheckCircle2 className="h-8 w-8 text-brand-gold-light" aria-hidden="true" />
             )}
           </div>
 
-          <h1 className="mt-6 font-serif text-3xl text-[#222222] sm:text-4xl">
+          <h1 className="mt-6 font-serif text-3xl text-ink sm:text-4xl">
             {lead
               ? t(unsent ? "f.thanks.titleUnsent" : "f.thanks.title", { name: lead.name.trim().split(/\s+/)[0] })
               : t("f.thanks.titleGeneric")}
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-[#5C5347]">
+          <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-brand-warm-stone">
             {lead
               ? unsent
                 ? t("f.thanks.replyUnsent", { team: t(`f.thanks.team.${lead.target}`) })
@@ -81,16 +81,16 @@ export default function ThanksPage() {
 
           {payload && lead && (
             <>
-              <dl className="mt-8 divide-y divide-[#F0ECE1] rounded-2xl border border-[#E8E4DC] bg-[#FAF8F5] text-left text-base">
+              <dl className="mt-8 divide-y divide-[#F0ECE1] rounded-2xl border border-border-subtle bg-canvas text-left text-base">
                 {summarizeLead(lead, locale).map((row) => (
                   <div key={row.label} className="flex justify-between gap-4 px-5 py-3">
-                    <dt className="text-[#5C5347]">{row.label}</dt>
-                    <dd className="text-right font-medium text-[#222222]">{row.value}</dd>
+                    <dt className="text-brand-warm-stone">{row.label}</dt>
+                    <dd className="text-right font-medium text-ink">{row.value}</dd>
                   </div>
                 ))}
                 <div className="flex justify-between gap-4 px-5 py-3">
-                  <dt className="text-[#5C5347]">{t("f.thanks.reference")}</dt>
-                  <dd className="font-mono text-sm text-[#222222]">{payload.leadId}</dd>
+                  <dt className="text-brand-warm-stone">{t("f.thanks.reference")}</dt>
+                  <dd className="font-mono text-sm text-ink">{payload.leadId}</dd>
                 </div>
               </dl>
 
@@ -105,7 +105,7 @@ export default function ThanksPage() {
               >
                 <MessageCircle className="h-5 w-5 fill-white" /> {t("f.thanks.sendWhatsapp")}
               </a>
-              <p className="mt-2 text-sm text-[#5C5347]">{t(unsent ? "f.thanks.sendHintUnsent" : "f.thanks.sendHint")}</p>
+              <p className="mt-2 text-sm text-brand-warm-stone">{t(unsent ? "f.thanks.sendHintUnsent" : "f.thanks.sendHint")}</p>
 
               <div className="mt-6">
                 <NextStep payload={payload} />
@@ -127,7 +127,7 @@ export default function ThanksPage() {
             </div>
           )}
 
-          <p className="mt-10 flex flex-col items-center justify-center gap-1 text-sm text-[#5C5347] sm:flex-row sm:gap-1.5">
+          <p className="mt-10 flex flex-col items-center justify-center gap-1 text-sm text-brand-warm-stone sm:flex-row sm:gap-1.5">
             <Clock className="h-4 w-4" /> {t("f.officeHours")}. {t("f.conciergeNote")}
           </p>
         </div>

@@ -22,14 +22,14 @@ export function TieredPricingTable() {
   const { setService } = useOwnerService()
 
   return (
-    <section id="pricing" className="section-macro-spacing bg-[#FAFAFA] border-y border-[#EBEBEB]">
+    <section id="pricing" className="section-macro-spacing bg-[#FAFAFA] border-y border-hairline">
       <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-16">
         {/* Section Header */}
         <div className="max-w-3xl space-y-4 text-center mx-auto">
-          <span className="text-sm uppercase tracking-[0.18em] font-semibold text-[#75694B]">
+          <span className="text-sm uppercase tracking-[0.18em] font-semibold text-bronze">
             {tc("Fees")}
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl text-[#222222]">
+          <h2 className="font-serif text-4xl sm:text-5xl text-ink">
             {tc("No fixed costs. We earn when you earn.")}
           </h2>
         </div>
@@ -44,8 +44,8 @@ export function TieredPricingTable() {
                 key={tier.id}
                 className={`relative flex flex-col justify-between rounded-3xl p-8 sm:p-12 transition-all ${
                   isPopular
-                    ? "border-2 border-[#222222] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
-                    : "border border-[#EBEBEB] bg-white shadow-xs"
+                    ? "border-2 border-ink bg-white shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
+                    : "border border-hairline bg-white shadow-xs"
                 }`}
               >
                 {/* Popular Badge */}
@@ -59,37 +59,37 @@ export function TieredPricingTable() {
 
                 <div className="space-y-8">
                   {/* Title & Fee Header */}
-                  <div className="space-y-4 pb-6 border-b border-[#EBEBEB]">
+                  <div className="space-y-4 pb-6 border-b border-hairline">
                     <div className="space-y-1">
-                      <h3 className="font-serif text-2xl sm:text-3xl text-[#222222]">
+                      <h3 className="font-serif text-2xl sm:text-3xl text-ink">
                         {tier.name}
                       </h3>
-                      <p className="text-base text-[#5C5347] leading-relaxed">
+                      <p className="text-base text-brand-warm-stone leading-relaxed">
                         {tc(tier.subtitle)}
                       </p>
                     </div>
 
                     {tier.feeKind === "by-property" ? (
                       <div className="space-y-2 pt-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[#5C5347]">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-brand-warm-stone">
                           {t("f.fee.title")} · {t("f.fee.ofRevenue")}
                         </span>
-                        <div className="flex items-baseline justify-between gap-4 border-b border-[#EBEBEB] pb-2">
-                          <span className="text-base text-[#222222]">{t("f.fee.apartment")}</span>
-                          <span className="font-serif text-4xl text-[#222222]">{apartmentPercent}%</span>
+                        <div className="flex items-baseline justify-between gap-4 border-b border-hairline pb-2">
+                          <span className="text-base text-ink">{t("f.fee.apartment")}</span>
+                          <span className="font-serif text-4xl text-ink">{apartmentPercent}%</span>
                         </div>
                         <div className="flex items-baseline justify-between gap-4">
-                          <span className="text-base text-[#222222]">{t("f.fee.villa", { beds: villaMinBedrooms })}</span>
-                          <span className="font-serif text-4xl text-[#222222] whitespace-nowrap">
+                          <span className="text-base text-ink">{t("f.fee.villa", { beds: villaMinBedrooms })}</span>
+                          <span className="font-serif text-4xl text-ink whitespace-nowrap">
                             {villaMinPercent}–{villaMaxPercent}%
                           </span>
                         </div>
-                        <p className="text-sm text-[#5C5347]">{t("f.fee.note")}</p>
+                        <p className="text-sm text-brand-warm-stone">{t("f.fee.note")}</p>
                       </div>
                     ) : (
                       <div className="space-y-1 pt-2">
-                        <span className="font-serif text-3xl sm:text-4xl text-[#222222]">{t("f.fee.onRequest")}</span>
-                        <p className="text-sm text-[#5C5347]">{t("f.fee.onRequestNote")}</p>
+                        <span className="font-serif text-3xl sm:text-4xl text-ink">{t("f.fee.onRequest")}</span>
+                        <p className="text-sm text-brand-warm-stone">{t("f.fee.onRequestNote")}</p>
                       </div>
                     )}
 
@@ -97,18 +97,18 @@ export function TieredPricingTable() {
 
                   {/* Feature Checklist */}
                   <div className="space-y-3.5">
-                    <span className="text-sm font-bold uppercase tracking-wider text-[#222222]">
+                    <span className="text-sm font-bold uppercase tracking-wider text-ink">
                       {tc("What's included")}
                     </span>
                     <ul className="space-y-3">
                       {tier.features.map((feature, fIdx) => (
                         <li key={fIdx} className="flex items-start gap-3 text-base">
                           {feature.included ? (
-                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FAFAFA] border border-[#EBEBEB] text-[#222222] mt-0.5">
-                              <Check className="h-3 w-3 text-[#222222]" />
+                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FAFAFA] border border-hairline text-ink mt-0.5">
+                              <Check className="h-3 w-3 text-ink" />
                             </div>
                           ) : (
-                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5F5F5] text-[#717171] mt-0.5">
+                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5F5F5] text-mute mt-0.5">
                               <X className="h-3 w-3" />
                             </div>
                           )}
@@ -116,7 +116,7 @@ export function TieredPricingTable() {
                             className={`leading-snug ${
                               feature.included
                                 ? feature.highlight
-                                  ? "font-semibold text-[#222222]"
+                                  ? "font-semibold text-ink"
                                   : "text-[#444444]"
                                 : "text-[#6B6558] line-through decoration-[#6B6558]/70"
                             }`}
@@ -130,8 +130,8 @@ export function TieredPricingTable() {
                 </div>
 
                 {/* Card CTA */}
-                <div className="mt-10 pt-6 border-t border-[#EBEBEB] space-y-3">
-                  <p className="text-base text-[#5C5347]">
+                <div className="mt-10 pt-6 border-t border-hairline space-y-3">
+                  <p className="text-base text-brand-warm-stone">
                     {tc("Ideal for:")} {tc(tier.idealFor)}
                   </p>
                   <Button

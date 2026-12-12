@@ -77,13 +77,13 @@ export function PhotoLightboxModal({
     <ModalDialog
       onClose={onClose}
       aria-labelledby={titleId}
-      className="flex flex-col bg-white text-[#222222] animate-kh-fade"
+      className="flex flex-col bg-white text-ink animate-kh-fade"
     >
       {/* Top Bar */}
-      <div className="flex h-16 items-center justify-between border-b border-[#EBEBEB] px-6 lg:px-12 bg-white">
+      <div className="flex h-16 items-center justify-between border-b border-hairline px-6 lg:px-12 bg-white">
         <button
           onClick={onClose}
-          className="flex items-center space-x-2 rounded-full p-2 text-[#222222] hover:bg-[#F5F5F5] transition-colors"
+          className="flex items-center space-x-2 rounded-full p-2 text-ink hover:bg-[#F5F5F5] transition-colors"
           aria-label="Close photo gallery"
         >
           <X className="h-5 w-5" />
@@ -93,14 +93,14 @@ export function PhotoLightboxModal({
         </button>
 
         <div className="text-center">
-          <h2 id={titleId} className="font-serif text-sm text-[#222222] font-medium">{propertyName}</h2>
-          <p className="text-xs text-[#717171]">
+          <h2 id={titleId} className="font-serif text-sm text-ink font-medium">{propertyName}</h2>
+          <p className="text-xs text-mute">
             {currentIndex + 1} / {images.length}
           </p>
         </div>
 
         <div className="flex items-center space-x-2">
-          <span className="text-xs uppercase tracking-wider text-[#6F6659] font-medium px-2 py-1 bg-[#FAFAFA] rounded-md border border-[#EBEBEB]">
+          <span className="text-xs uppercase tracking-wider text-[#6F6659] font-medium px-2 py-1 bg-[#FAFAFA] rounded-md border border-hairline">
             {current.category}
           </span>
         </div>
@@ -111,7 +111,7 @@ export function PhotoLightboxModal({
         {/* Navigation Buttons */}
         <button
           onClick={prevPhoto}
-          className="absolute left-6 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-md text-[#222222] hover:bg-white hover:scale-105 transition-all border border-[#EBEBEB]"
+          className="absolute left-6 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-md text-ink hover:bg-white hover:scale-105 transition-all border border-hairline"
           aria-label="Previous photo"
         >
           <ChevronLeft className="h-6 w-6" />
@@ -119,7 +119,7 @@ export function PhotoLightboxModal({
 
         <button
           onClick={nextPhoto}
-          className="absolute right-6 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-md text-[#222222] hover:bg-white hover:scale-105 transition-all border border-[#EBEBEB]"
+          className="absolute right-6 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-md text-ink hover:bg-white hover:scale-105 transition-all border border-hairline"
           aria-label="Next photo"
         >
           <ChevronRight className="h-6 w-6" />
@@ -127,7 +127,7 @@ export function PhotoLightboxModal({
 
         {/* Hero Photo Display */}
         <div
-          className="relative overflow-hidden rounded-lg shadow-sm border border-[#EBEBEB] bg-black"
+          className="relative overflow-hidden rounded-lg shadow-sm border border-hairline bg-black"
           style={frameStyle(ratios[current.url] ?? 1.6)}
         >
           <Image
@@ -148,9 +148,9 @@ export function PhotoLightboxModal({
       </div>
 
       {/* Caption & Thumbnail Strip */}
-      <div className="border-t border-[#EBEBEB] bg-white p-4">
+      <div className="border-t border-hairline bg-white p-4">
         <div className="mx-auto max-w-5xl flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-[#717171] italic text-center md:text-left">
+          <p className="text-xs text-mute italic text-center md:text-left">
             &ldquo;{current.caption}&rdquo;
           </p>
 
@@ -162,7 +162,7 @@ export function PhotoLightboxModal({
                 onClick={() => setCurrentIndex(idx)}
                 className={`relative h-12 w-16 shrink-0 overflow-hidden rounded border transition-all ${
                   idx === currentIndex
-                    ? "border-[#222222] ring-2 ring-[#222222]"
+                    ? "border-ink ring-2 ring-ink"
                     : "border-transparent opacity-60 hover:opacity-100"
                 }`}
               >

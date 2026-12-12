@@ -135,12 +135,12 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
 
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-xs text-[#717171] py-6 border-b border-[#EBEBEB]">
-          <Link href="/" className="hover:text-[#222222]">{tx("Home")}</Link>
+        <nav className="flex items-center space-x-2 text-xs text-mute py-6 border-b border-hairline">
+          <Link href="/" className="hover:text-ink">{tx("Home")}</Link>
           <span>/</span>
-          <Link href="/events" className="hover:text-[#222222]">{tx("Events")}</Link>
+          <Link href="/events" className="hover:text-ink">{tx("Events")}</Link>
           <span>/</span>
-          <span className="text-[#222222] font-medium">{tx(event.title)}</span>
+          <span className="text-ink font-medium">{tx(event.title)}</span>
         </nav>
 
         {/* Main Grid */}
@@ -149,18 +149,18 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
           <div className="lg:col-span-7 space-y-10">
             {/* Description */}
             <div>
-              <h2 className="font-serif text-2xl text-[#222222] mb-4">{tx("About This Event")}</h2>
-              <p className="text-[#717171] text-sm leading-relaxed">{tx(event.description)}</p>
+              <h2 className="font-serif text-2xl text-ink mb-4">{tx("About This Event")}</h2>
+              <p className="text-mute text-sm leading-relaxed">{tx(event.description)}</p>
             </div>
 
             {/* Highlights */}
             <div>
-              <h2 className="font-serif text-2xl text-[#222222] mb-4">{tx("Venue Highlights")}</h2>
+              <h2 className="font-serif text-2xl text-ink mb-4">{tx("Venue Highlights")}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {event.highlights.map((h) => (
-                  <div key={h} className="flex items-start space-x-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-[#EBEBEB]">
+                  <div key={h} className="flex items-start space-x-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-hairline">
                     <CheckCircle2 className="h-4 w-4 text-[#6F6659] mt-0.5 flex-shrink-0" />
-                    <span className="text-xs text-[#717171] leading-relaxed">{tx(h)}</span>
+                    <span className="text-xs text-mute leading-relaxed">{tx(h)}</span>
                   </div>
                 ))}
               </div>
@@ -169,7 +169,7 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
             {/* Gallery */}
             {event.gallery.length > 1 && (
               <div>
-                <h2 className="font-serif text-2xl text-[#222222] mb-4">{tx("Gallery")}</h2>
+                <h2 className="font-serif text-2xl text-ink mb-4">{tx("Gallery")}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {event.gallery.map((img, i) => (
                     <div key={i} className="relative aspect-[4/3] rounded-2xl overflow-hidden">
@@ -182,22 +182,22 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
 
             {/* Property Link */}
             {property && (
-              <div className="rounded-2xl border border-[#EBEBEB] bg-[#FAFAFA] p-6">
-                <h3 className="font-serif text-lg text-[#222222] mb-2">{tx("Venue Property")}</h3>
+              <div className="rounded-2xl border border-hairline bg-[#FAFAFA] p-6">
+                <h3 className="font-serif text-lg text-ink mb-2">{tx("Venue Property")}</h3>
                 <div className="flex items-center space-x-4">
                   <div className="relative h-16 w-16 rounded-xl overflow-hidden flex-shrink-0">
                     <Image src={property.heroImage} alt={tx(property.name)} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-sm font-semibold text-[#222222]">{tx(property.name)}</p>
-                    <p className="text-xs text-[#717171]">{tx(property.location)}</p>
+                    <p className="text-sm font-semibold text-ink">{tx(property.name)}</p>
+                    <p className="text-xs text-mute">{tx(property.location)}</p>
                     <p className="text-xs text-[#6F6659] mt-1">
                       {property.capacity.guests} {tx("guests")} &bull; {property.capacity.bedrooms} {tx("bedrooms")} &bull; {property.capacity.bathrooms} {tx("baths")}
                     </p>
                   </div>
                   <Link
                     href={`/locations/${property.areaSlug}/villas/${property.slug}`}
-                    className="text-xs font-medium text-[#222225] hover:underline flex-shrink-0"
+                    className="text-xs font-medium text-ink hover:underline flex-shrink-0"
                   >
                     {tx("View Villa →")}
                   </Link>
@@ -207,17 +207,17 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
 
             {/* International / Expat Couples Concierge Box */}
             {event.category === "wedding" && (
-              <div className="rounded-2xl border border-[#DFC58E]/40 bg-[#FAF8F5] p-6 space-y-4">
-                <div className="flex items-center space-x-2 text-[#75694B]">
+              <div className="rounded-2xl border border-brand-gold-light/40 bg-canvas p-6 space-y-4">
+                <div className="flex items-center space-x-2 text-bronze">
                   <Globe className="h-4 w-4" />
                   <span className="text-xs uppercase tracking-widest font-bold">
                     {tx("International & Destination Couples Desk")}
                   </span>
                 </div>
-                <h4 className="font-serif text-lg text-[#222222]">
+                <h4 className="font-serif text-lg text-ink">
                   {tx("Planning from Overseas or Hosting International Guests?")}
                 </h4>
-                <p className="text-xs text-[#6B6862] leading-relaxed">
+                <p className="text-xs text-mute leading-relaxed">
                   {tx("We specialize in private Jakarta villa celebrations for international and multicultural couples. Enjoy")} <strong>{tx("100% vendor freedom with 0% corkage fees")}</strong>{tx(", 35-min airport highway connectivity, overnight stay for 15 family members, and multi-currency pricing (USD, EUR, AUD, SGD).")}
                 </p>
                 <div className="pt-2">
@@ -225,9 +225,9 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
                     href={`${whatsappBase("EVENT")}?text=${encodeURIComponent(`Hello Kinghouse Concierge! We are an international couple interested in hosting our wedding ceremony at ${event.propertyName}. Could you please share the international lookbook and availability?`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-[#222225] text-white hover:bg-[#333333] text-xs font-semibold transition-colors"
+                    className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-ink text-white hover:bg-[#333333] text-xs font-semibold transition-colors"
                   >
-                    <MessageSquare className="h-3.5 w-3.5 text-[#DFC58E]" />
+                    <MessageSquare className="h-3.5 w-3.5 text-brand-gold-light" />
                     <span>{tx("Inquire with International Concierge")}</span>
                   </a>
                 </div>
@@ -240,38 +240,38 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
             <div className="sticky top-28 space-y-4">
               <div className="flex items-center space-x-2 mb-2">
                 <Users className="h-4 w-4 text-[#6F6659]" />
-                <span className="text-xs text-[#717171]">{tx("Max.")} {event.maxCapacity} {tx("guests")}</span>
+                <span className="text-xs text-mute">{tx("Max.")} {event.maxCapacity} {tx("guests")}</span>
               </div>
-              <h3 className="font-serif text-xl text-[#222222]">{tx("Select Package")}</h3>
+              <h3 className="font-serif text-xl text-ink">{tx("Select Package")}</h3>
               {event.packages.map((pkg, i) => (
                 <div
                   key={i}
-                  className={`rounded-2xl border p-6 ${i === 1 ? "border-[#222222] bg-[#FAFAFA]" : "border-[#EBEBEB] bg-white"}`}
+                  className={`rounded-2xl border p-6 ${i === 1 ? "border-ink bg-[#FAFAFA]" : "border-hairline bg-white"}`}
                 >
                   {i === 1 && (
-                    <div className="inline-block text-xs font-bold uppercase tracking-widest bg-[#222222] text-white px-3 py-1 rounded-full mb-3">
+                    <div className="inline-block text-xs font-bold uppercase tracking-widest bg-ink text-white px-3 py-1 rounded-full mb-3">
                       {tx("Most Popular")}
                     </div>
                   )}
-                  <h4 className="font-semibold text-[#222222] text-sm mb-1">{tx(pkg.name)}</h4>
-                  <p className="text-xs text-[#717171] mb-3">{tx(pkg.description)}</p>
+                  <h4 className="font-semibold text-ink text-sm mb-1">{tx(pkg.name)}</h4>
+                  <p className="text-xs text-mute mb-3">{tx(pkg.description)}</p>
                   <div className="mb-2">
-                    <p className="font-serif text-2xl text-[#222222]">
+                    <p className="font-serif text-2xl text-ink">
                       {formatCurrency(pkg.priceIdr, "IDR")}
-                      <span className="text-xs font-normal text-[#717171]"> ({tx("Weekday")})</span>
+                      <span className="text-xs font-normal text-mute"> ({tx("Weekday")})</span>
                     </p>
                     {pkg.weekendPriceIdr && (
-                      <p className="text-xs text-[#75694B] font-semibold mt-0.5">
+                      <p className="text-xs text-bronze font-semibold mt-0.5">
                         {tx("Weekend Rate:")} {formatCurrency(pkg.weekendPriceIdr, "IDR")}
                       </p>
                     )}
                   </div>
                   <p className="text-xs text-[#6F6659] mb-4">{tx(pkg.priceNote)}</p>
-                  <div className="space-y-1.5 mb-5 border-t border-[#EBEBEB] pt-4">
+                  <div className="space-y-1.5 mb-5 border-t border-hairline pt-4">
                     {pkg.includes.map((item) => (
                       <div key={item} className="flex items-start space-x-2">
                         <CheckCircle2 className="h-3 w-3 text-[#6F6659] mt-0.5 flex-shrink-0" />
-                        <span className="text-xs text-[#717171] leading-relaxed">{tx(item)}</span>
+                        <span className="text-xs text-mute leading-relaxed">{tx(item)}</span>
                       </div>
                     ))}
                   </div>
@@ -281,8 +281,8 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
                     rel="noopener noreferrer"
                     className={`flex items-center justify-center space-x-2 w-full py-3 rounded-xl text-sm font-semibold transition-colors ${
                       i === 1
-                        ? "bg-[#222222] text-white hover:bg-[#333333]"
-                        : "bg-[#F5F4F0] text-[#222222] hover:bg-[#EBEBEB]"
+                        ? "bg-ink text-white hover:bg-[#333333]"
+                        : "bg-[#F5F4F0] text-ink hover:bg-hairline"
                     }`}
                   >
                     <MessageSquare className="h-4 w-4" />
@@ -298,10 +298,10 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
         </div>
 
         {/* Back link */}
-        <div className="pb-12 border-t border-[#EBEBEB] pt-8">
+        <div className="pb-12 border-t border-hairline pt-8">
           <Link
             href="/events"
-            className="inline-flex items-center space-x-2 text-sm text-[#717171] hover:text-[#222222] transition-colors"
+            className="inline-flex items-center space-x-2 text-sm text-mute hover:text-ink transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>{tx("Back to All Events")}</span>

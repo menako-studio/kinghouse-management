@@ -109,18 +109,18 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
   }
 
   return (
-    <div className="rounded-3xl border border-[#E8E4DC] bg-white p-6 sm:p-8 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] overflow-hidden text-[#222225]">
+    <div className="rounded-3xl border border-border-subtle bg-white p-6 sm:p-8 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] overflow-hidden text-ink">
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E4DC] pb-5 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-5 mb-6">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5] px-3 py-1 text-xs font-semibold text-[#776B4E] border border-[#E8E4DC] mb-2">
-            <Calendar className="h-3.5 w-3.5 text-[#B8934C]" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-canvas px-3 py-1 text-xs font-semibold text-nakula-khaki-dark border border-border-subtle mb-2">
+            <Calendar className="h-3.5 w-3.5 text-brand-gold" />
             <span>Front-Desk Calendar Timeline</span>
           </div>
-          <h3 className="text-xl font-semibold text-[#222225]">
+          <h3 className="text-xl font-semibold text-ink">
             Visual Room Turnover & Occupancy Gantt
           </h3>
-          <p className="text-xs text-[#6B6862] mt-1 font-light">
+          <p className="text-xs text-mute mt-1 font-light">
             Pantau jadwal check-in, turnover kamar, dan ketersediaan unit antar seluruh properti Jabodetabek secara visual.
           </p>
         </div>
@@ -131,25 +131,25 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
             type="button"
             onClick={handlePrevMonth}
             aria-label="Bulan sebelumnya"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8E4DC] bg-white text-[#222225] hover:bg-[#FAF8F5] transition-colors active:scale-95 cursor-pointer shadow-xs"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-white text-ink hover:bg-canvas transition-colors active:scale-95 cursor-pointer shadow-xs"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <span aria-live="polite" className="min-w-[140px] text-center text-xs font-bold text-[#222225] font-mono">
+          <span aria-live="polite" className="min-w-[140px] text-center text-xs font-bold text-ink font-mono">
             {monthLabel}
           </span>
           <button
             type="button"
             onClick={handleNextMonth}
             aria-label="Bulan berikutnya"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8E4DC] bg-white text-[#222225] hover:bg-[#FAF8F5] transition-colors active:scale-95 cursor-pointer shadow-xs"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-white text-ink hover:bg-canvas transition-colors active:scale-95 cursor-pointer shadow-xs"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={handleToday}
-            className="rounded-xl border border-[#E8E4DC] bg-[#FAF8F5] px-3 py-2 text-xs font-semibold text-[#222225] hover:bg-[#F3EFE6] transition-colors cursor-pointer"
+            className="rounded-xl border border-border-subtle bg-canvas px-3 py-2 text-xs font-semibold text-ink hover:bg-[#F3EFE6] transition-colors cursor-pointer"
           >
             Bulan Ini
           </button>
@@ -160,8 +160,8 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
       <div className="overflow-x-auto pb-4">
         <div className="min-w-[960px]">
           {/* Header Row: Days */}
-          <div className="grid grid-cols-[220px_repeat(31,minmax(28px,1fr))] gap-1 border-b border-[#E8E4DC] pb-3 mb-2 text-center text-[11px]">
-            <div className="text-left font-semibold text-[#6B6862] pl-2 uppercase tracking-wider text-[11px]">
+          <div className="grid grid-cols-[220px_repeat(31,minmax(28px,1fr))] gap-1 border-b border-border-subtle pb-3 mb-2 text-center text-[11px]">
+            <div className="text-left font-semibold text-mute pl-2 uppercase tracking-wider text-[11px]">
               Properti / Unit
             </div>
             {daysArray.map((d) => (
@@ -169,11 +169,11 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
                 key={d.dayNumber}
                 className={`flex flex-col items-center justify-center rounded-lg py-1 ${
                   d.isWeekend
-                    ? "bg-[#FAF8F5] text-[#776B4E] font-bold"
-                    : "text-[#6B6862]"
+                    ? "bg-canvas text-nakula-khaki-dark font-bold"
+                    : "text-mute"
                 }`}
               >
-                <span className="text-[11px] text-[#6B6862]">{d.dayOfWeek}</span>
+                <span className="text-[11px] text-mute">{d.dayOfWeek}</span>
                 <span className="text-xs font-semibold">{d.dayNumber}</span>
               </div>
             ))}
@@ -191,14 +191,14 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
               return (
                 <div
                   key={villa.id}
-                  className="relative grid grid-cols-[220px_repeat(31,minmax(28px,1fr))] gap-1 items-center rounded-2xl border border-[#E8E4DC] bg-[#FAF8F5]/40 p-2 hover:bg-[#FAF8F5]/80 transition-colors"
+                  className="relative grid grid-cols-[220px_repeat(31,minmax(28px,1fr))] gap-1 items-center rounded-2xl border border-border-subtle bg-canvas/40 p-2 hover:bg-canvas/80 transition-colors"
                 >
                   {/* Property Title Column */}
                   <div className="pr-3 pl-1">
-                    <div className="text-xs font-semibold text-[#222225] truncate" title={villa.name}>
+                    <div className="text-xs font-semibold text-ink truncate" title={villa.name}>
                       {villa.name}
                     </div>
-                    <div className="text-[11px] text-[#776B4E] truncate">
+                    <div className="text-[11px] text-nakula-khaki-dark truncate">
                       {villa.location} &bull; {villa.capacity.guests} Tamu
                     </div>
                   </div>
@@ -207,8 +207,8 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
                   {daysArray.map((d) => (
                     <div
                       key={d.dayNumber}
-                      className={`h-11 rounded-lg border border-dashed border-[#E8E4DC]/60 ${
-                        d.isWeekend ? "bg-[#FAF8F5]" : "bg-transparent"
+                      className={`h-11 rounded-lg border border-dashed border-border-subtle/60 ${
+                        d.isWeekend ? "bg-canvas" : "bg-transparent"
                       }`}
                     />
                   ))}
@@ -267,9 +267,9 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
       </div>
 
       {/* Legend & Summary */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E8E4DC] pt-4 text-xs text-[#6B6862]">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4 text-xs text-mute">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-semibold text-[#222225]">Saluran OTA:</span>
+          <span className="font-semibold text-ink">Saluran OTA:</span>
           {Object.entries(CHANNEL_STYLES).map(([channel, val]) => (
             <div key={channel} className="flex items-center gap-1.5">
               <span className={`h-2.5 w-2.5 rounded-full ${val.dot}`} />
@@ -277,7 +277,7 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
             </div>
           ))}
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-[#776B4E]">
+        <div className="flex items-center gap-1.5 text-[11px] text-nakula-khaki-dark">
           <Info className="h-3.5 w-3.5" />
           <span>Klik bar reservasi untuk memeriksa rincian tamu & bagi hasil komisi.</span>
         </div>
@@ -286,11 +286,11 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
       {/* Selected Reservation Detail Modal (via Portal) */}
       {mounted && selectedRes && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-md animate-kh-fade">
-          <div className="relative w-full max-w-md rounded-3xl border border-[#E8E4DC] bg-white p-6 sm:p-7 shadow-2xl text-[#222225]">
+          <div className="relative w-full max-w-md rounded-3xl border border-border-subtle bg-white p-6 sm:p-7 shadow-2xl text-ink">
             <button
               type="button"
               onClick={() => setSelectedRes(null)}
-              className="absolute right-4 top-4 rounded-full bg-[#FAF8F5] border border-[#E8E4DC] p-1.5 text-[#6B6862] hover:text-[#222225] transition-colors cursor-pointer"
+              className="absolute right-4 top-4 rounded-full bg-canvas border border-border-subtle p-1.5 text-mute hover:text-ink transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -311,53 +311,53 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
                   />
                   {selectedRes.channel}
                 </span>
-                <span className="text-xs text-[#6B6862] font-mono">
+                <span className="text-xs text-mute font-mono">
                   {selectedRes.id}
                 </span>
               </div>
-              <h4 className="text-lg font-semibold text-[#222225]">
+              <h4 className="text-lg font-semibold text-ink">
                 {selectedRes.guestName}
               </h4>
-              <p className="text-xs text-[#6B6862]">{selectedRes.propertyName}</p>
+              <p className="text-xs text-mute">{selectedRes.propertyName}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 mb-4 text-xs">
-              <div className="rounded-2xl border border-[#E8E4DC] bg-[#FAF8F5] p-3">
-                <div className="text-[11px] uppercase font-semibold text-[#6B6862]">Jadwal Menginap</div>
-                <div className="font-semibold text-[#222225] mt-0.5">
+              <div className="rounded-2xl border border-border-subtle bg-canvas p-3">
+                <div className="text-[11px] uppercase font-semibold text-mute">Jadwal Menginap</div>
+                <div className="font-semibold text-ink mt-0.5">
                   {selectedRes.checkIn} &rarr; {selectedRes.checkOut}
                 </div>
-                <div className="text-[11px] text-[#776B4E] mt-0.5 font-medium">
+                <div className="text-[11px] text-nakula-khaki-dark mt-0.5 font-medium">
                   {selectedRes.nights} Malam &bull; {selectedRes.guests} Tamu
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E8E4DC] bg-[#FAF8F5] p-3">
-                <div className="text-[11px] uppercase font-semibold text-[#6B6862]">Status Reservasi</div>
+              <div className="rounded-2xl border border-border-subtle bg-canvas p-3">
+                <div className="text-[11px] uppercase font-semibold text-mute">Status Reservasi</div>
                 <div className="font-bold text-emerald-700 mt-0.5">
                   {selectedRes.status}
                 </div>
-                <div className="text-[11px] text-[#6B6862] mt-0.5">
+                <div className="text-[11px] text-mute mt-0.5">
                   Tier: {selectedRes.feeTier === "premium" ? "20% Premium" : "15% Standard"}
                 </div>
               </div>
             </div>
 
             {/* Financial Breakdown */}
-            <div className="rounded-2xl border border-[#E8E4DC] bg-[#FAF8F5]/80 p-4 mb-4 text-xs space-y-2">
-              <div className="flex justify-between text-[#222225]">
+            <div className="rounded-2xl border border-border-subtle bg-canvas/80 p-4 mb-4 text-xs space-y-2">
+              <div className="flex justify-between text-ink">
                 <span>Gross Payout (Nilai Sewa)</span>
                 <span className="font-semibold font-mono">
                   {formatCurrency(selectedRes.grossPayoutIdr)}
                 </span>
               </div>
-              <div className="flex justify-between text-[#6B6862]">
+              <div className="flex justify-between text-mute">
                 <span>Komisi Kinghouse ({selectedRes.managementFeePercent}%)</span>
-                <span className="font-mono text-[#776B4E]">
+                <span className="font-mono text-nakula-khaki-dark">
                   - {formatCurrency(selectedRes.managementFeeIdr)}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-[#E8E4DC] pt-2 text-[#222225] font-bold">
+              <div className="flex justify-between border-t border-border-subtle pt-2 text-ink font-bold">
                 <span>Bagi Hasil Pemilik (Net Payout)</span>
                 <span className="font-mono text-emerald-700 text-sm">
                   {formatCurrency(selectedRes.netOwnerPayoutIdr)}
@@ -366,8 +366,8 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
             </div>
 
             {selectedRes.notes && (
-              <div className="text-xs text-[#6B6862] mb-4 bg-[#FAF8F5] p-3 rounded-2xl border border-[#E8E4DC]">
-                <strong className="text-[#222225]">Catatan: </strong>
+              <div className="text-xs text-mute mb-4 bg-canvas p-3 rounded-2xl border border-border-subtle">
+                <strong className="text-ink">Catatan: </strong>
                 {selectedRes.notes}
               </div>
             )}
@@ -375,7 +375,7 @@ export function BookingsGanttChart({ reservations }: BookingsGanttChartProps) {
             <button
               type="button"
               onClick={() => setSelectedRes(null)}
-              className="w-full rounded-2xl bg-[#222225] py-2.5 text-xs font-semibold text-white hover:bg-[#19191B] transition-colors cursor-pointer shadow-xs"
+              className="w-full rounded-2xl bg-ink py-2.5 text-xs font-semibold text-white hover:bg-[#19191B] transition-colors cursor-pointer shadow-xs"
             >
               Tutup Rincian
             </button>

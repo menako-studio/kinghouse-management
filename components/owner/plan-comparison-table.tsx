@@ -28,17 +28,17 @@ export function PlanComparisonTable() {
   return (
     <section id="plan-comparison" className="bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-5xl space-y-8 px-6 lg:px-12">
-        <h2 className="text-center font-serif text-3xl text-[#222222] sm:text-4xl">
+        <h2 className="text-center font-serif text-3xl text-ink sm:text-4xl">
           {isId ? "Bandingkan paket" : "Compare the packages"}
         </h2>
-        <div className="overflow-x-auto rounded-2xl border border-[#EBEBEB]">
+        <div className="overflow-x-auto rounded-2xl border border-hairline">
           <table className="w-full min-w-[640px] border-collapse text-left text-sm sm:text-base">
             <caption className="sr-only">{isId ? "Perbandingan paket pengelolaan" : "Management package comparison"}</caption>
             <thead className="bg-[#FAFAFA]">
               <tr>
-                <th scope="col" className="p-4 font-semibold text-[#5C5347]" />
+                <th scope="col" className="p-4 font-semibold text-brand-warm-stone" />
                 {PLAN_IDS.map((id) => (
-                  <th key={id} scope="col" className="p-4 font-serif text-lg text-[#222222]">
+                  <th key={id} scope="col" className="p-4 font-serif text-lg text-ink">
                     {PLAN_NAMES[id]}
                   </th>
                 ))}
@@ -46,8 +46,8 @@ export function PlanComparisonTable() {
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.key} className="border-t border-[#EBEBEB] align-top">
-                  <th scope="row" className="p-4 font-semibold text-[#222222]">
+                <tr key={row.key} className="border-t border-hairline align-top">
+                  <th scope="row" className="p-4 font-semibold text-ink">
                     {isId ? row.label.id : row.label.en}
                   </th>
                   {PLAN_IDS.map((id) => {

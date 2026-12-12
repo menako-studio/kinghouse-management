@@ -52,25 +52,25 @@ export function MobileBookingBar({ priceIdr }: MobileBookingBarProps) {
     <div
       aria-hidden={hidden}
       inert={hidden}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#E8E4DC] bg-white/95 px-4 pt-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur-md transition-transform duration-300 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden print:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-white/95 px-4 pt-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur-md transition-transform duration-300 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden print:hidden ${
         hidden ? "translate-y-full" : "translate-y-0"
       }`}
     >
       <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
         <div className="min-w-0">
           {priceIdr > 0 ? (
-            <p className="whitespace-nowrap text-[#222222]">
+            <p className="whitespace-nowrap text-ink">
               <span className="font-serif text-lg font-semibold">{formatPrice(priceIdr)}</span>{" "}
-              <span className="text-xs text-[#5C5347]">{t("perNight")}</span>
+              <span className="text-xs text-brand-warm-stone">{t("perNight")}</span>
             </p>
           ) : (
-            <p className="text-sm font-semibold text-[#222222]">{t("contactForPrice")}</p>
+            <p className="text-sm font-semibold text-ink">{t("contactForPrice")}</p>
           )}
         </div>
         <button
           type="button"
           onClick={goToBooking}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#231F1A] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#3A332B] active:scale-95"
+          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-charcoal px-4 text-sm font-semibold text-white transition-colors hover:bg-[#3A332B] active:scale-95"
         >
           <CalendarCheck className="h-4 w-4" aria-hidden="true" />
           {t("f.stay.check")}

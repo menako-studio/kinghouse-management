@@ -675,16 +675,16 @@ export default function DashboardBlogPage() {
   return (
     <div className="space-y-8 animate-sana-fade-in">
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E4DC] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
         <div>
-          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-[#222225] bg-[#FAF8F5] px-3 py-1 rounded-full border border-[#E8E4DC] mb-3">
-            <BookOpen className="h-3.5 w-3.5 text-[#B8934C]" />
+          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-ink bg-canvas px-3 py-1 rounded-full border border-border-subtle mb-3">
+            <BookOpen className="h-3.5 w-3.5 text-brand-gold" />
             <span>ARTIKEL &amp; BLOG EDUKASI</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl text-[#222225] font-semibold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
             Kelola Artikel Blog
           </h1>
-          <p className="text-sm text-[#717171] mt-1 font-light leading-relaxed">
+          <p className="text-sm text-mute mt-1 font-light leading-relaxed">
             Tulis, edit, dan publikasikan artikel panduan sewa villa untuk menarik calon tamu dari pencarian Google.
           </p>
         </div>
@@ -693,7 +693,7 @@ export default function DashboardBlogPage() {
           <button
             type="button"
             onClick={fetchArticlesFromApi}
-            className="p-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] text-[#717171] hover:text-[#222225] hover:bg-[#EAE7E0] transition-colors cursor-pointer"
+            className="p-2.5 rounded-2xl bg-canvas border border-border-subtle text-mute hover:text-ink hover:bg-[#EAE7E0] transition-colors cursor-pointer"
             title="Refresh data dari database"
           >
             <RefreshCw className="h-4 w-4" />
@@ -701,9 +701,9 @@ export default function DashboardBlogPage() {
           <button
             type="button"
             onClick={handleOpenCreateModal}
-            className="inline-flex items-center space-x-2 bg-[#222225] text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
           >
-            <Plus className="h-4 w-4 text-[#B8934C]" />
+            <Plus className="h-4 w-4 text-brand-gold" />
             <span>Buat Artikel Baru</span>
           </button>
         </div>
@@ -711,18 +711,18 @@ export default function DashboardBlogPage() {
 
       {/* Dynamic Stats Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-5">
-        <div className="p-6 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
-          <span className="text-xs font-semibold text-[#717171] uppercase tracking-wider">
+        <div className="p-6 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
+          <span className="text-xs font-semibold text-mute uppercase tracking-wider">
             Total Artikel Aktif
           </span>
-          <p className="text-3xl font-bold text-[#222225] tracking-tight">{activeArticles.length}</p>
-          <span className="inline-block text-[11px] font-semibold text-[#717171] bg-[#FAF8F5] px-2 py-0.5 rounded-full border border-[#E8E4DC]">
+          <p className="text-3xl font-bold text-ink tracking-tight">{activeArticles.length}</p>
+          <span className="inline-block text-[11px] font-semibold text-mute bg-canvas px-2 py-0.5 rounded-full border border-border-subtle">
             {publishedCount} Terbit &bull; {scheduledCount} Terjadwal &bull; {draftCount} Draft
           </span>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
-          <span className="text-xs font-semibold text-[#717171] uppercase tracking-wider">
+        <div className="p-6 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
+          <span className="text-xs font-semibold text-mute uppercase tracking-wider">
             Artikel Tayang (Live)
           </span>
           <p className="text-3xl font-bold text-emerald-700 tracking-tight">{publishedCount} Live</p>
@@ -731,21 +731,21 @@ export default function DashboardBlogPage() {
           </span>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
-          <span className="text-xs font-semibold text-[#717171] uppercase tracking-wider">
+        <div className="p-6 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
+          <span className="text-xs font-semibold text-mute uppercase tracking-wider">
             Rata-Rata Skor SEO
           </span>
-          <p className="text-3xl font-bold text-[#222225] tracking-tight">{avgSeo} / 100</p>
-          <span className="inline-block text-[11px] font-semibold text-[#B8934C] bg-[#FAF8F5] px-2 py-0.5 rounded-full border border-[#E8E4DC]">
+          <p className="text-3xl font-bold text-ink tracking-tight">{avgSeo} / 100</p>
+          <span className="inline-block text-[11px] font-semibold text-bronze bg-canvas px-2 py-0.5 rounded-full border border-border-subtle">
             Standar Kualitas Google
           </span>
         </div>
 
-        <div className="p-6 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
-          <span className="text-xs font-semibold text-[#717171] uppercase tracking-wider">
+        <div className="p-6 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
+          <span className="text-xs font-semibold text-mute uppercase tracking-wider">
             Arsip &amp; Sampah
           </span>
-          <p className="text-3xl font-bold text-[#717171] tracking-tight">{archivedCount}</p>
+          <p className="text-3xl font-bold text-mute tracking-tight">{archivedCount}</p>
           <span className="inline-block text-[11px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
             Dapat dipulihkan kapan saja
           </span>
@@ -753,21 +753,21 @@ export default function DashboardBlogPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-3xl border border-[#E8E4DC] bg-white p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+      <div className="rounded-3xl border border-border-subtle bg-white p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <div className="relative flex-1 max-w-md">
-          <Search className="h-3.5 w-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#717171]" />
+          <Search className="h-3.5 w-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-mute" />
           <input
             type="text"
             placeholder="Cari judul artikel, topik, atau kata kunci SEO..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] text-xs focus:outline-none focus:border-[#B8934C] transition-all"
+            className="w-full pl-9 pr-4 py-2 rounded-2xl bg-canvas border border-border-subtle text-xs focus:outline-none focus:border-brand-gold transition-all"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Status Tabs (Including Soft-Delete Trash) */}
-          <div className="flex items-center space-x-1 bg-[#FAF8F5] p-1 rounded-2xl border border-[#E8E4DC]">
+          <div className="flex items-center space-x-1 bg-canvas p-1 rounded-2xl border border-border-subtle">
             {[
               { key: "all", label: "Semua" },
               { key: "Published", label: "Published" },
@@ -781,8 +781,8 @@ export default function DashboardBlogPage() {
                 onClick={() => setStatusFilter(st.key as "all" | "Published" | "Scheduled" | "Draft" | "Archived")}
                 className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   statusFilter === st.key
-                    ? "bg-[#222225] text-white shadow-xs"
-                    : "text-[#717171] hover:text-[#222225]"
+                    ? "bg-ink text-white shadow-xs"
+                    : "text-mute hover:text-ink"
                 }`}
               >
                 {st.label}
@@ -793,9 +793,10 @@ export default function DashboardBlogPage() {
 
           {/* Category Dropdown */}
           <Select
+            aria-label="Filter kategori"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] text-xs font-medium text-[#222225] focus:outline-none focus:border-[#B8934C] cursor-pointer"
+            className="px-3 py-1.5 rounded-2xl bg-canvas border border-border-subtle text-xs font-medium text-ink focus:outline-none focus:border-brand-gold cursor-pointer"
           >
             <option value="all">Semua Kategori</option>
             {CATEGORY_OPTIONS.map((cat) => (
@@ -808,7 +809,7 @@ export default function DashboardBlogPage() {
           <Link
             href="/blog"
             target="_blank"
-            className="inline-flex items-center space-x-1 text-xs font-semibold text-[#222225] hover:text-[#B8934C] px-3 py-1.5 rounded-2xl hover:bg-[#FAF8F5] transition-colors"
+            className="inline-flex items-center space-x-1 text-xs font-semibold text-ink hover:text-bronze px-3 py-1.5 rounded-2xl hover:bg-canvas transition-colors"
           >
             <span>Public Blog</span>
             <ExternalLink className="h-3 w-3" />
@@ -817,13 +818,13 @@ export default function DashboardBlogPage() {
       </div>
 
       {/* Article Table */}
-      <div className="rounded-3xl border border-[#E8E4DC] bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
-        <div className="p-6 sm:p-8 border-b border-[#E8E4DC] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-[#FAF8F5]">
+      <div className="rounded-3xl border border-border-subtle bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
+        <div className="p-6 sm:p-8 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-canvas">
           <div>
-            <h3 className="text-xl text-[#222225] font-semibold">
+            <h3 className="text-xl text-ink font-semibold">
               Daftar Artikel {statusFilter === "Archived" ? "Sampah (Archived)" : "Aktif"} ({filteredArticles.length})
             </h3>
-            <p className="text-xs text-[#717171] mt-0.5">
+            <p className="text-xs text-mute mt-0.5">
               {statusFilter === "Archived"
                 ? "Artikel yang dihapus tersimpan di sini agar Google tidak mengalami broken link 404. Anda dapat memulihkannya kapan saja."
                 : "Klik judul untuk preview, tombol edit untuk mengubah konten, atau tombol status untuk switch draft/publish."}
@@ -834,7 +835,7 @@ export default function DashboardBlogPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#E8E4DC] bg-[#FAFAF8] text-[11px] font-bold uppercase tracking-wider text-[#717171]">
+              <tr className="border-b border-border-subtle bg-[#FAFAF8] text-[11px] font-bold uppercase tracking-wider text-mute">
                 <th className="py-4 px-6">Judul & Kategori</th>
                 <th className="py-4 px-6">Status Publikasi</th>
                 <th className="py-4 px-6">SEO Score</th>
@@ -843,21 +844,21 @@ export default function DashboardBlogPage() {
                 <th className="py-4 px-6 text-right">Aksi Manajemen</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#FAF8F5] text-xs">
+            <tbody className="divide-y divide-canvas text-xs">
               {filteredArticles.length > 0 ? (
                 filteredArticles.map((article) => (
                   <tr key={article.id} className="hover:bg-[#FAFAF8]/90 transition-colors group">
                     <td className="py-4 px-6 max-w-sm">
                       <div className="flex items-center space-x-3">
-                        <div className="relative h-10 w-14 rounded-xl overflow-hidden flex-shrink-0 bg-[#FAF8F5] border border-[#E8E4DC]">
+                        <div className="relative h-10 w-14 rounded-xl overflow-hidden flex-shrink-0 bg-canvas border border-border-subtle">
                           <Image src={article.heroImage || IMAGE_PRESETS[0].url} alt={article.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#222225] line-clamp-1 group-hover:text-[#B8934C] transition-colors">
+                          <p className="font-semibold text-ink line-clamp-1 group-hover:text-bronze transition-colors">
                             {article.title}
                           </p>
-                          <div className="flex items-center space-x-2 text-xs text-[#717171] mt-0.5">
-                            <span className="font-medium text-[#B8934C]">{article.category}</span>
+                          <div className="flex items-center space-x-2 text-xs text-mute mt-0.5">
+                            <span className="font-medium text-bronze">{article.category}</span>
                             <span>&bull;</span>
                             <span className="font-mono text-[11px]">/blog/{article.slug}</span>
                           </div>
@@ -877,7 +878,7 @@ export default function DashboardBlogPage() {
                           title="Klik untuk mengubah status Publikasi"
                           className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
                             article.status === "Published" && isScheduled({ status: article.status, publishedAt: article.date })
-                              ? "bg-[#EFE2CE] text-[#6B4B2A] border-[#CBBEA0] hover:bg-[#E8D8BF]"
+                              ? "bg-[#EFE2CE] text-[#6B4B2A] border-brand-sandstone hover:bg-[#E8D8BF]"
                               : article.status === "Published"
                               ? "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
                               : "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100"
@@ -890,12 +891,12 @@ export default function DashboardBlogPage() {
                             </>
                           ) : article.status === "Published" ? (
                             <>
-                              <CheckCircle className="h-3 w-3 text-emerald-600" />
+                              <CheckCircle className="h-3 w-3 text-emerald-700" />
                               <span>Published</span>
                             </>
                           ) : (
                             <>
-                              <Clock className="h-3 w-3 text-amber-600" />
+                              <Clock className="h-3 w-3 text-amber-700" />
                               <span>Draft</span>
                             </>
                           )}
@@ -904,15 +905,15 @@ export default function DashboardBlogPage() {
                     </td>
 
                     <td className="py-4 px-6">
-                      <div className="flex items-center space-x-1.5 font-mono font-semibold text-[#222225]">
-                        <Sparkles className={`h-3.5 w-3.5 ${article.seoScore >= 90 ? "text-[#B8934C]" : "text-amber-600"}`} />
+                      <div className="flex items-center space-x-1.5 font-mono font-semibold text-ink">
+                        <Sparkles className={`h-3.5 w-3.5 ${article.seoScore >= 90 ? "text-brand-gold" : "text-amber-700"}`} />
                         <span>{article.seoScore || 85}/100</span>
                       </div>
                     </td>
 
-                    <td className="py-4 px-6 text-[#717171] whitespace-nowrap">{formatPublishWib(article.date)}</td>
+                    <td className="py-4 px-6 text-mute whitespace-nowrap">{formatPublishWib(article.date)}</td>
 
-                    <td className="py-4 px-6 font-semibold text-[#222225]">
+                    <td className="py-4 px-6 font-semibold text-ink">
                       {article.views} reads
                     </td>
 
@@ -943,7 +944,7 @@ export default function DashboardBlogPage() {
                             <button
                               type="button"
                               onClick={() => handleOpenEditModal(article)}
-                              className="p-2 rounded-xl text-[#717171] hover:text-[#222225] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+                              className="p-2 rounded-xl text-mute hover:text-ink hover:bg-canvas transition-colors cursor-pointer"
                               title="Edit Artikel & SEO"
                             >
                               <Edit3 className="h-4 w-4" />
@@ -952,7 +953,7 @@ export default function DashboardBlogPage() {
                             <Link
                               href={`/blog/${article.slug}`}
                               target="_blank"
-                              className="p-2 rounded-xl text-[#717171] hover:text-[#222225] hover:bg-[#FAF8F5] transition-colors"
+                              className="p-2 rounded-xl text-mute hover:text-ink hover:bg-canvas transition-colors"
                               title="Lihat Pratinjau Public"
                             >
                               <Eye className="h-4 w-4" />
@@ -974,8 +975,8 @@ export default function DashboardBlogPage() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-xs text-[#717171] space-y-2">
-                    <p className="font-semibold text-[#222225]">Tidak ada artikel yang cocok dengan filter ini.</p>
+                  <td colSpan={6} className="py-12 text-center text-xs text-mute space-y-2">
+                    <p className="font-semibold text-ink">Tidak ada artikel yang cocok dengan filter ini.</p>
                     <button
                       type="button"
                       onClick={() => {
@@ -983,7 +984,7 @@ export default function DashboardBlogPage() {
                         setStatusFilter("all")
                         setCategoryFilter("all")
                       }}
-                      className="text-[#B8934C] hover:underline font-semibold cursor-pointer"
+                      className="text-bronze hover:underline font-semibold cursor-pointer"
                     >
                       Reset Filter Pencarian
                     </button>
@@ -1005,27 +1006,27 @@ export default function DashboardBlogPage() {
               if (e.target === e.currentTarget) setIsModalOpen(false)
             }}
           >
-            <div className="bg-white rounded-3xl max-w-4xl w-full flex flex-col shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-[#E8E4DC] max-h-[92vh] overflow-hidden">
+            <div className="bg-white rounded-3xl max-w-4xl w-full flex flex-col shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle max-h-[92vh] overflow-hidden">
               {/* Modal Header (Fixed) */}
-              <div className="p-6 pb-4 border-b border-[#E8E4DC] flex items-center justify-between flex-shrink-0 bg-white">
+              <div className="p-6 pb-4 border-b border-border-subtle flex items-center justify-between flex-shrink-0 bg-white">
                 <div>
-                  <h3 className="text-2xl text-[#222225] font-semibold">
+                  <h3 className="text-2xl text-ink font-semibold">
                     {modalMode === "create" ? "Buat Artikel Blog & SEO Baru" : "Edit Konten & SEO Artikel"}
                   </h3>
-                  <p className="text-xs text-[#717171] mt-0.5">
+                  <p className="text-xs text-mute mt-0.5">
                     Editor ramah pengguna dengan live visual alt-tag inserter dan SEO scorecard untuk ranking 1 Google.
                   </p>
                 </div>
                 <div className="flex items-center space-x-3">
                   {/* Live SEO Score Badge */}
-                  <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E8E4DC] font-mono text-xs font-bold text-[#222225]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#B8934C]" />
+                  <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-canvas border border-border-subtle font-mono text-xs font-bold text-ink">
+                    <Sparkles className="h-3.5 w-3.5 text-brand-gold" />
                     <span>SEO {seoChecklist.score}/100</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="h-9 w-9 rounded-full bg-[#FAF8F5] flex items-center justify-center text-[#717171] hover:text-[#222225] transition-colors cursor-pointer flex-shrink-0"
+                    className="h-9 w-9 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer flex-shrink-0"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -1033,14 +1034,14 @@ export default function DashboardBlogPage() {
               </div>
 
               {/* Tab Selector */}
-              <div className="flex items-center space-x-2 px-6 pt-3 border-b border-[#FAF8F5] bg-white flex-shrink-0">
+              <div className="flex items-center space-x-2 px-6 pt-3 border-b border-canvas bg-white flex-shrink-0">
                 <button
                   type="button"
                   onClick={() => setActiveTab("form")}
                   className={`px-4 py-2 border-b-2 text-xs font-semibold transition-all cursor-pointer ${
                     activeTab === "form"
-                      ? "border-[#222225] text-[#222225]"
-                      : "border-transparent text-[#717171] hover:text-[#222225]"
+                      ? "border-ink text-ink"
+                      : "border-transparent text-mute hover:text-ink"
                   }`}
                 >
                   📝 Form & Markdown Editor
@@ -1050,11 +1051,11 @@ export default function DashboardBlogPage() {
                   onClick={() => setActiveTab("seo")}
                   className={`px-4 py-2 border-b-2 text-xs font-semibold transition-all cursor-pointer flex items-center space-x-1.5 ${
                     activeTab === "seo"
-                      ? "border-[#222225] text-[#222225]"
-                      : "border-transparent text-[#717171] hover:text-[#222225]"
+                      ? "border-ink text-ink"
+                      : "border-transparent text-mute hover:text-ink"
                   }`}
                 >
-                  <BarChart2 className="h-3.5 w-3.5 text-[#B8934C]" />
+                  <BarChart2 className="h-3.5 w-3.5 text-brand-gold" />
                   <span>🎯 Live SEO Inspector ({seoChecklist.score}/100)</span>
                 </button>
                 <button
@@ -1062,8 +1063,8 @@ export default function DashboardBlogPage() {
                   onClick={() => setActiveTab("preview")}
                   className={`px-4 py-2 border-b-2 text-xs font-semibold transition-all cursor-pointer ${
                     activeTab === "preview"
-                      ? "border-[#222225] text-[#222225]"
-                      : "border-transparent text-[#717171] hover:text-[#222225]"
+                      ? "border-ink text-ink"
+                      : "border-transparent text-mute hover:text-ink"
                   }`}
                 >
                   👁️ Pratinjau Tampilan Live
@@ -1096,7 +1097,7 @@ export default function DashboardBlogPage() {
                               setFormSlug(slugify(e.target.value))
                             }
                           }}
-                          className="w-full px-4 py-3 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-semibold text-[#222225] focus:outline-none focus:border-[#B8934C] text-sm shadow-xs"
+                          className="w-full px-4 py-3 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold text-sm shadow-xs"
                         />
                       </div>
 
@@ -1111,7 +1112,7 @@ export default function DashboardBlogPage() {
                             placeholder="sewa villa jagakarsa"
                             value={formFocusKeyword}
                             onChange={(e) => setFormFocusKeyword(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                            className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                           />
                         </div>
 
@@ -1125,7 +1126,7 @@ export default function DashboardBlogPage() {
                             placeholder="cara-meningkatkan-okupansi-villa"
                             value={formSlug}
                             onChange={(e) => setFormSlug(slugify(e.target.value))}
-                            className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-mono text-xs text-[#555] focus:outline-none focus:border-[#B8934C]"
+                            className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-mono text-xs text-[#555] focus:outline-none focus:border-brand-gold"
                           />
                         </div>
 
@@ -1136,7 +1137,7 @@ export default function DashboardBlogPage() {
                           <Select
                             value={formCategory}
                             onChange={(e) => setFormCategory(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                            className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                           >
                             {CATEGORY_OPTIONS.map((cat) => (
                               <option key={cat} value={cat}>
@@ -1164,7 +1165,7 @@ export default function DashboardBlogPage() {
                         placeholder="Tulis 1-2 kalimat ringkasan yang menarik minat pembaca dan mengandung target keyword untuk cuplikan Google SERP..."
                         value={formExcerpt}
                         onChange={(e) => setFormExcerpt(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C] leading-relaxed resize-none"
+                        className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold leading-relaxed resize-none"
                       />
                     </div>
 
@@ -1174,35 +1175,35 @@ export default function DashboardBlogPage() {
                         <label className="font-semibold text-[#555] uppercase tracking-wider">
                           Isi Konten Artikel (Markdown) *
                         </label>
-                        <span className="text-xs text-[#717171] font-mono">
+                        <span className="text-xs text-mute font-mono">
                           {seoChecklist.wordCount} kata &bull; Est. {Math.max(1, Math.ceil(seoChecklist.wordCount / 200))} menit baca
                         </span>
                       </div>
 
                       {/* FORMATTING TOOLBAR */}
-                      <div className="flex flex-wrap items-center gap-1.5 p-2 bg-[#FAF8F5] border border-[#E8E4DC] rounded-2xl">
+                      <div className="flex flex-wrap items-center gap-1.5 p-2 bg-canvas border border-border-subtle rounded-2xl">
                         <button
                           type="button"
                           onClick={() => insertMarkdownSyntax("## ")}
-                          className="px-2.5 py-1 rounded-xl bg-white border border-[#E8E4DC] text-[#222225] hover:bg-[#EAE7E0] font-bold text-xs flex items-center space-x-1 cursor-pointer"
+                          className="px-2.5 py-1 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] font-bold text-xs flex items-center space-x-1 cursor-pointer"
                           title="Tambahkan Subheading H2"
                         >
-                          <Heading className="h-3.5 w-3.5 text-[#B8934C]" />
+                          <Heading className="h-3.5 w-3.5 text-brand-gold" />
                           <span>H2</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => insertMarkdownSyntax("### ")}
-                          className="px-2.5 py-1 rounded-xl bg-white border border-[#E8E4DC] text-[#222225] hover:bg-[#EAE7E0] font-bold text-xs flex items-center space-x-1 cursor-pointer"
+                          className="px-2.5 py-1 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] font-bold text-xs flex items-center space-x-1 cursor-pointer"
                           title="Tambahkan Subheading H3"
                         >
-                          <Heading className="h-3 w-3 text-[#B8934C]" />
+                          <Heading className="h-3 w-3 text-brand-gold" />
                           <span>H3</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => insertMarkdownSyntax("**", "**")}
-                          className="p-1.5 rounded-xl bg-white border border-[#E8E4DC] text-[#222225] hover:bg-[#EAE7E0] cursor-pointer"
+                          className="p-1.5 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] cursor-pointer"
                           title="Teks Tebal (Bold)"
                         >
                           <Bold className="h-3.5 w-3.5" />
@@ -1210,7 +1211,7 @@ export default function DashboardBlogPage() {
                         <button
                           type="button"
                           onClick={() => insertMarkdownSyntax("*", "*")}
-                          className="p-1.5 rounded-xl bg-white border border-[#E8E4DC] text-[#222225] hover:bg-[#EAE7E0] cursor-pointer"
+                          className="p-1.5 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] cursor-pointer"
                           title="Teks Miring (Italic)"
                         >
                           <Italic className="h-3.5 w-3.5" />
@@ -1218,7 +1219,7 @@ export default function DashboardBlogPage() {
                         <button
                           type="button"
                           onClick={() => insertMarkdownSyntax("- ")}
-                          className="p-1.5 rounded-xl bg-white border border-[#E8E4DC] text-[#222225] hover:bg-[#EAE7E0] cursor-pointer"
+                          className="p-1.5 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] cursor-pointer"
                           title="Daftar Poin (List)"
                         >
                           <List className="h-3.5 w-3.5" />
@@ -1226,7 +1227,7 @@ export default function DashboardBlogPage() {
                         <button
                           type="button"
                           onClick={() => insertMarkdownSyntax("> ")}
-                          className="p-1.5 rounded-xl bg-white border border-[#E8E4DC] text-[#222225] hover:bg-[#EAE7E0] cursor-pointer"
+                          className="p-1.5 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] cursor-pointer"
                           title="Kutipan (Blockquote)"
                         >
                           <Quote className="h-3.5 w-3.5" />
@@ -1238,10 +1239,10 @@ export default function DashboardBlogPage() {
                         <button
                           type="button"
                           onClick={() => setIsImagePickerOpen(true)}
-                          className="px-3 py-1 rounded-xl bg-[#222225] text-white hover:bg-[#2B2A30] font-semibold text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs"
+                          className="px-3 py-1 rounded-xl bg-ink text-white hover:bg-[#2B2A30] font-semibold text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs"
                           title="Sisipkan foto berkualitas tinggi dengan Alt Tag SEO ke artikel"
                         >
-                          <ImageIcon className="h-3.5 w-3.5 text-[#B8934C]" />
+                          <ImageIcon className="h-3.5 w-3.5 text-brand-gold" />
                           <span>+ Sisipkan Foto (Alt SEO)</span>
                         </button>
 
@@ -1254,7 +1255,7 @@ export default function DashboardBlogPage() {
                               e.target.value = ""
                             }
                           }}
-                          className="px-2.5 py-1 rounded-xl bg-white border border-[#E8E4DC] text-xs font-medium text-[#222225] cursor-pointer"
+                          className="px-2.5 py-1 rounded-xl bg-white border border-border-subtle text-xs font-medium text-ink cursor-pointer"
                         >
                           <option value="">🔗 Sisipkan Link Villa...</option>
                           {CURATED_VILLAS.map((v) => (
@@ -1272,7 +1273,7 @@ export default function DashboardBlogPage() {
                         placeholder="Tulis isi artikel secara lengkap di sini. Gunakan tombol toolbar di atas untuk menyisipkan subjudul, gambar, atau link..."
                         value={formContent}
                         onChange={(e) => setFormContent(e.target.value)}
-                        className="w-full px-4 py-3 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-mono text-xs text-[#222225] focus:outline-none focus:border-[#B8934C] leading-relaxed resize-y"
+                        className="w-full px-4 py-3 rounded-2xl bg-canvas border border-border-subtle font-mono text-xs text-ink focus:outline-none focus:border-brand-gold leading-relaxed resize-y"
                       />
                     </div>
 
@@ -1288,7 +1289,7 @@ export default function DashboardBlogPage() {
                             onClick={() => setFormHeroImage(preset.url)}
                             className={`relative aspect-[16/10] rounded-2xl overflow-hidden cursor-pointer border-2 transition-all ${
                               formHeroImage === preset.url
-                                ? "border-[#B8934C] ring-2 ring-[#B8934C]/20 scale-[1.02]"
+                                ? "border-brand-gold ring-2 ring-brand-gold/20 scale-[1.02]"
                                 : "border-transparent opacity-75 hover:opacity-100"
                             }`}
                           >
@@ -1302,7 +1303,7 @@ export default function DashboardBlogPage() {
                     </div>
 
                     {/* Status & Read Time */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#FAF8F5]">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-canvas">
                       <div>
                         <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1.5">
                           Status Publikasi
@@ -1310,7 +1311,7 @@ export default function DashboardBlogPage() {
                         <Select
                           value={formStatus}
                           onChange={(e) => setFormStatus(e.target.value as "Published" | "Draft" | "Archived")}
-                          className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-semibold text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                          className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
                         >
                           <option value="Published">Published (Tayang di Web & Terindeks)</option>
                           <option value="Draft">Draft (Disimpan Internal)</option>
@@ -1319,7 +1320,7 @@ export default function DashboardBlogPage() {
                       </div>
 
                       {/* Scheduled publishing */}
-                      <div className="sm:col-span-2 rounded-2xl border border-[#E8E4DC] bg-[#FAF8F5] p-4 space-y-3">
+                      <div className="sm:col-span-2 rounded-2xl border border-border-subtle bg-canvas p-4 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="font-semibold text-[#555] uppercase tracking-wider">Jadwal Tayang (WIB)</span>
                           {formStatus === "Published" &&
@@ -1335,13 +1336,13 @@ export default function DashboardBlogPage() {
                             onValueChange={(v) => setFormPublishDate(v || todayIso())}
                             required
                             aria-label="Tanggal tayang"
-                            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#E8E4DC] font-medium text-[#222225]"
+                            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-border-subtle font-medium text-ink"
                           />
                           <Select
                             value={formPublishTime}
                             onValueChange={setFormPublishTime}
                             aria-label="Jam tayang"
-                            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#E8E4DC] font-medium text-[#222225]"
+                            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-border-subtle font-medium text-ink"
                           >
                             {PUBLISH_TIMES.map((time) => (
                               <option key={time} value={time}>
@@ -1350,7 +1351,7 @@ export default function DashboardBlogPage() {
                             ))}
                           </Select>
                         </div>
-                        <p className="text-xs leading-relaxed text-[#717171]">
+                        <p className="text-xs leading-relaxed text-mute">
                           Pilih tanggal ke depan untuk menjadwalkan: artikel tetap tersembunyi (tidak muncul di /blog,
                           sitemap, dan URL-nya 404) lalu tayang otomatis pada waktu tersebut. Status harus Published.
                         </p>
@@ -1365,7 +1366,7 @@ export default function DashboardBlogPage() {
                           placeholder="sewa villa jagakarsa, airbnb jakarta, tips properti"
                           value={formKeywords}
                           onChange={(e) => setFormKeywords(e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                          className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                         />
                       </div>
                     </div>
@@ -1374,16 +1375,16 @@ export default function DashboardBlogPage() {
                   /* LIVE SEO INSPECTOR & SCORECARD TAB */
                   <div className="space-y-6 animate-sana-fade-in text-xs">
                     {/* Meter Gauge Card */}
-                    <div className="p-6 rounded-3xl bg-[#FAF8F5] border border-[#E8E4DC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="p-6 rounded-3xl bg-canvas border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#717171]">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-mute">
                           TOTAL SEO QUALITY SCORE
                         </span>
                         <div className="flex items-baseline space-x-2 mt-1">
-                          <span className="text-4xl font-bold text-[#222225] font-mono">{seoChecklist.score}</span>
-                          <span className="text-sm text-[#717171]">/ 100</span>
+                          <span className="text-4xl font-bold text-ink font-mono">{seoChecklist.score}</span>
+                          <span className="text-sm text-mute">/ 100</span>
                         </div>
-                        <p className="text-xs text-[#717171] mt-1">
+                        <p className="text-xs text-mute mt-1">
                           {seoChecklist.score >= 90
                             ? "🌟 Luar Biasa! Artikel ini memenuhi seluruh standar optimasi mesin pencari Google & Rank #1 Ready."
                             : seoChecklist.score >= 70
@@ -1393,9 +1394,9 @@ export default function DashboardBlogPage() {
                       </div>
 
                       {/* Google SERP Preview Card */}
-                      <div className="p-4 rounded-2xl bg-white border border-[#E8E4DC] max-w-sm w-full space-y-1 shadow-xs">
-                        <div className="flex items-center space-x-1.5 text-xs text-[#717171]">
-                          <span className="h-3.5 w-3.5 rounded-full bg-[#222225] text-white flex items-center justify-center text-[11px] font-bold">K</span>
+                      <div className="p-4 rounded-2xl bg-white border border-border-subtle max-w-sm w-full space-y-1 shadow-xs">
+                        <div className="flex items-center space-x-1.5 text-xs text-mute">
+                          <span className="h-3.5 w-3.5 rounded-full bg-ink text-white flex items-center justify-center text-[11px] font-bold">K</span>
                           <span className="truncate">https://www.kinghousemanagement.com/blog/{formSlug || "artikel"}</span>
                         </div>
                         <p className="font-semibold text-blue-700 text-sm hover:underline line-clamp-1">
@@ -1409,13 +1410,13 @@ export default function DashboardBlogPage() {
 
                     {/* Checklist Grid */}
                     <div className="space-y-3">
-                      <h4 className="font-bold uppercase tracking-wider text-[#222225]">
+                      <h4 className="font-bold uppercase tracking-wider text-ink">
                         Daftar Periksa Optimasi Mesin Pencari (SEO Checklist)
                       </h4>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasTitleKw ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900"}`}>
-                          {seoChecklist.hasTitleKw ? <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" /> : <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />}
+                          {seoChecklist.hasTitleKw ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />}
                           <div>
                             <strong className="block font-semibold">Focus Keyword di Judul H1</strong>
                             <span className="text-xs opacity-85">Keyword &quot;{formFocusKeyword}&quot; harus ada di headline utama.</span>
@@ -1423,7 +1424,7 @@ export default function DashboardBlogPage() {
                         </div>
 
                         <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasExcerptKw ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900"}`}>
-                          {seoChecklist.hasExcerptKw ? <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" /> : <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />}
+                          {seoChecklist.hasExcerptKw ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />}
                           <div>
                             <strong className="block font-semibold">Keyword di Paragraf Pembuka / Excerpt</strong>
                             <span className="text-xs opacity-85">Muncul di lead teks atau 100 kata pertama.</span>
@@ -1431,7 +1432,7 @@ export default function DashboardBlogPage() {
                         </div>
 
                         <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasH2 ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"}`}>
-                          {seoChecklist.hasH2 ? <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-600 shrink-0" />}
+                          {seoChecklist.hasH2 ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-700 shrink-0" />}
                           <div>
                             <strong className="block font-semibold">Struktur Subheading (H2 / H3)</strong>
                             <span className="text-xs opacity-85">Gunakan tombol H2 pada toolbar untuk membagi topik.</span>
@@ -1439,7 +1440,7 @@ export default function DashboardBlogPage() {
                         </div>
 
                         <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasImage ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"}`}>
-                          {seoChecklist.hasImage ? <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-600 shrink-0" />}
+                          {seoChecklist.hasImage ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-700 shrink-0" />}
                           <div>
                             <strong className="block font-semibold">Gambar In-Content dengan Alt Tag</strong>
                             <span className="text-xs opacity-85">Gunakan tombol &quot;+ Sisipkan Foto&quot; di toolbar.</span>
@@ -1447,7 +1448,7 @@ export default function DashboardBlogPage() {
                         </div>
 
                         <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasInternalLink ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"}`}>
-                          {seoChecklist.hasInternalLink ? <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-600 shrink-0" />}
+                          {seoChecklist.hasInternalLink ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-700 shrink-0" />}
                           <div>
                             <strong className="block font-semibold">Tautan Internal (Internal Link)</strong>
                             <span className="text-xs opacity-85">Tautkan ke salah satu listing properti Kinghouse.</span>
@@ -1455,7 +1456,7 @@ export default function DashboardBlogPage() {
                         </div>
 
                         <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.wordCountOk ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"}`}>
-                          {seoChecklist.wordCountOk ? <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-600 shrink-0" />}
+                          {seoChecklist.wordCountOk ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-700 shrink-0" />}
                           <div>
                             <strong className="block font-semibold">Kedalaman Konten ({seoChecklist.wordCount} Kata)</strong>
                             <span className="text-xs opacity-85">Minimal 300 kata untuk otoritas mesin pencari.</span>
@@ -1467,21 +1468,21 @@ export default function DashboardBlogPage() {
                 ) : (
                   /* LIVE CARD PREVIEW TAB */
                   <div className="space-y-6 animate-sana-fade-in">
-                    <div className="max-w-md mx-auto rounded-3xl overflow-hidden border border-[#E8E4DC] bg-white shadow-lg space-y-4 p-4">
-                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#FAF8F5]">
+                    <div className="max-w-md mx-auto rounded-3xl overflow-hidden border border-border-subtle bg-white shadow-lg space-y-4 p-4">
+                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-canvas">
                         <Image src={formHeroImage} alt={formTitle || "Cover"} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
-                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-[#222225]">
+                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-ink">
                           {formCategory}
                         </span>
                       </div>
                       <div className="space-y-2">
-                        <h3 className="text-lg font-serif text-[#222225] font-normal leading-snug">
+                        <h3 className="text-lg font-serif text-ink font-normal leading-snug">
                           {formTitle || "Judul Artikel Akan Muncul Di Sini"}
                         </h3>
-                        <p className="text-xs text-[#717171] line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-mute line-clamp-2 leading-relaxed">
                           {formExcerpt || "Ringkasan artikel akan tampil di kartu pratinjau publik..."}
                         </p>
-                        <div className="flex items-center justify-between text-xs text-[#717171] pt-2 border-t border-[#FAF8F5]">
+                        <div className="flex items-center justify-between text-xs text-mute pt-2 border-t border-canvas">
                           <span>{formAuthorName}</span>
                           <span>{formReadTime} min read</span>
                         </div>
@@ -1492,20 +1493,20 @@ export default function DashboardBlogPage() {
               </div>
 
               {/* Modal Footer (Sticky) */}
-              <div className="p-4 sm:p-6 border-t border-[#E8E4DC] flex items-center justify-between flex-shrink-0 bg-[#FAF8F5]">
+              <div className="p-4 sm:p-6 border-t border-border-subtle flex items-center justify-between flex-shrink-0 bg-canvas">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-2xl border border-[#E8E4DC] text-[#717171] hover:text-[#222225] hover:bg-white text-xs font-semibold transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-white text-xs font-semibold transition-all cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveArticle}
-                  className="inline-flex items-center space-x-2 px-7 py-2.5 rounded-2xl bg-[#222225] text-white hover:bg-[#2B2A30] text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center space-x-2 px-7 py-2.5 rounded-2xl bg-ink text-white hover:bg-[#2B2A30] text-xs font-semibold transition-all shadow-xs cursor-pointer"
                 >
-                  <Check className="h-4 w-4 text-[#B8934C]" />
+                  <Check className="h-4 w-4 text-brand-gold" />
                   <span>{modalMode === "create" ? "Simpan & Publikasikan" : "Simpan Pembaruan"}</span>
                 </button>
               </div>
@@ -1524,33 +1525,33 @@ export default function DashboardBlogPage() {
               if (e.target === e.currentTarget) setIsImagePickerOpen(false)
             }}
           >
-            <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-[#E8E4DC] space-y-5 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E8E4DC]">
+            <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-border-subtle space-y-5 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
                 <div className="flex items-center space-x-2">
-                  <div className="h-8 w-8 rounded-xl bg-[#FAF8F5] flex items-center justify-center text-[#B8934C]">
+                  <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-bronze">
                     <ImageIcon className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-[#222225]">Sisipkan Foto ke Artikel</h3>
-                    <p className="text-xs text-[#717171]">Pilih foto properti beresolusi tinggi dan tentukan Alt-Text untuk Google Image SEO.</p>
+                    <h3 className="text-xl font-semibold text-ink">Sisipkan Foto ke Artikel</h3>
+                    <p className="text-xs text-mute">Pilih foto properti beresolusi tinggi dan tentukan Alt-Text untuk Google Image SEO.</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsImagePickerOpen(false)}
-                  className="h-8 w-8 rounded-full bg-[#FAF8F5] flex items-center justify-center text-[#717171] hover:text-[#222225] transition-colors cursor-pointer"
+                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               {/* Tab Selector */}
-              <div className="flex items-center space-x-2 border-b border-[#FAF8F5] pb-2 text-xs">
+              <div className="flex items-center space-x-2 border-b border-canvas pb-2 text-xs">
                 <button
                   type="button"
                   onClick={() => setImagePickerTab("presets")}
                   className={`px-3 py-1.5 rounded-xl font-semibold transition-all cursor-pointer ${
-                    imagePickerTab === "presets" ? "bg-[#222225] text-white" : "bg-[#FAF8F5] text-[#717171] hover:text-[#222225]"
+                    imagePickerTab === "presets" ? "bg-ink text-white" : "bg-canvas text-mute hover:text-ink"
                   }`}
                 >
                   📸 Galeri Properti Terverifikasi
@@ -1559,7 +1560,7 @@ export default function DashboardBlogPage() {
                   type="button"
                   onClick={() => setImagePickerTab("custom")}
                   className={`px-3 py-1.5 rounded-xl font-semibold transition-all cursor-pointer ${
-                    imagePickerTab === "custom" ? "bg-[#222225] text-white" : "bg-[#FAF8F5] text-[#717171] hover:text-[#222225]"
+                    imagePickerTab === "custom" ? "bg-ink text-white" : "bg-canvas text-mute hover:text-ink"
                   }`}
                 >
                   🌐 Custom Image URL
@@ -1582,8 +1583,8 @@ export default function DashboardBlogPage() {
                         }}
                         className={`relative aspect-[16/10] rounded-xl overflow-hidden cursor-pointer border-2 transition-all ${
                           selectedPresetImage === preset.url
-                            ? "border-[#B8934C] ring-2 ring-[#B8934C]/20 scale-[1.02]"
-                            : "border-[#E8E4DC] opacity-75 hover:opacity-100"
+                            ? "border-brand-gold ring-2 ring-brand-gold/20 scale-[1.02]"
+                            : "border-border-subtle opacity-75 hover:opacity-100"
                         }`}
                       >
                         <Image src={preset.url} alt={preset.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
@@ -1604,18 +1605,18 @@ export default function DashboardBlogPage() {
                     placeholder="https://example.com/foto-villa-kolam-renang.webp"
                     value={customImageUrl}
                     onChange={(e) => setCustomImageUrl(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-mono text-xs text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-mono text-xs text-ink focus:outline-none focus:border-brand-gold"
                   />
                 </div>
               )}
 
               {/* Alt Text Input (Mandatory for Google SEO) */}
-              <div className="space-y-1.5 text-xs pt-2 border-t border-[#FAF8F5]">
+              <div className="space-y-1.5 text-xs pt-2 border-t border-canvas">
                 <div className="flex items-center justify-between">
                   <label className="font-semibold text-[#555] uppercase tracking-wider">
                     Image Alt-Text (Deskripsi Kata Kunci SEO) *
                   </label>
-                  <span className="text-[11px] text-[#B8934C] font-semibold">Wajib untuk Google Image Index</span>
+                  <span className="text-[11px] text-bronze font-semibold">Wajib untuk Google Image Index</span>
                 </div>
                 <input
                   type="text"
@@ -1623,23 +1624,23 @@ export default function DashboardBlogPage() {
                   placeholder="Contoh: Kolam renang private dan taman luas villa Jagakarsa"
                   value={imageAltText}
                   onChange={(e) => setImageAltText(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                  className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                 />
               </div>
 
               {/* Action */}
-              <div className="flex items-center justify-end space-x-3 pt-3 border-t border-[#E8E4DC]">
+              <div className="flex items-center justify-end space-x-3 pt-3 border-t border-border-subtle">
                 <button
                   type="button"
                   onClick={() => setIsImagePickerOpen(false)}
-                  className="px-4 py-2 rounded-2xl border border-[#E8E4DC] text-[#717171] hover:text-[#222225] text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-2xl border border-border-subtle text-mute hover:text-ink text-xs font-semibold cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="button"
                   onClick={handleInsertImageToContent}
-                  className="px-6 py-2 rounded-2xl bg-[#222225] text-white hover:bg-[#2B2A30] text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                  className="px-6 py-2 rounded-2xl bg-ink text-white hover:bg-[#2B2A30] text-xs font-semibold transition-all shadow-xs cursor-pointer"
                 >
                   Sisipkan ke Teks Artikel
                 </button>
@@ -1665,17 +1666,17 @@ export default function DashboardBlogPage() {
               </div>
 
               <div className="text-center space-y-1.5">
-                <h3 className="text-xl text-[#222225] font-semibold">
+                <h3 className="text-xl text-ink font-semibold">
                   {deleteConfirmArticle.permanent ? "Hapus Artikel Permanen?" : "Pindahkan ke Sampah?"}
                 </h3>
-                <p className="text-xs text-[#717171] leading-relaxed">
+                <p className="text-xs text-mute leading-relaxed">
                   {deleteConfirmArticle.permanent ? (
                     <>
-                      Artikel <strong className="text-[#222225]">&quot;{deleteConfirmArticle.title}&quot;</strong> akan dihapus permanen dari database Supabase dan tidak dapat dikembalikan.
+                      Artikel <strong className="text-ink">&quot;{deleteConfirmArticle.title}&quot;</strong> akan dihapus permanen dari database Supabase dan tidak dapat dikembalikan.
                     </>
                   ) : (
                     <>
-                      Artikel <strong className="text-[#222225]">&quot;{deleteConfirmArticle.title}&quot;</strong> akan diarsipkan (Soft Delete). Peringkat Google tetap terlindungi dan artikel dapat dipulihkan kapan saja.
+                      Artikel <strong className="text-ink">&quot;{deleteConfirmArticle.title}&quot;</strong> akan diarsipkan (Soft Delete). Peringkat Google tetap terlindungi dan artikel dapat dipulihkan kapan saja.
                     </>
                   )}
                 </p>
@@ -1685,7 +1686,7 @@ export default function DashboardBlogPage() {
                 <button
                   type="button"
                   onClick={() => setDeleteConfirmArticle(null)}
-                  className="flex-1 py-2.5 rounded-2xl border border-[#E8E4DC] text-[#717171] hover:text-[#222225] hover:bg-[#FAF8F5] text-xs font-semibold transition-all cursor-pointer"
+                  className="flex-1 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-canvas text-xs font-semibold transition-all cursor-pointer"
                 >
                   Batal
                 </button>

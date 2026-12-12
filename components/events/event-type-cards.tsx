@@ -20,12 +20,12 @@ export function EventTypeCards({ selected, onSelect }: EventTypeCardsProps) {
   }
 
   return (
-    <section id="jenis-acara" className="scroll-mt-24 border-b border-[#E8E4DC] bg-white py-14">
+    <section id="jenis-acara" className="scroll-mt-24 border-b border-border-subtle bg-white py-14">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <div className="mb-8 max-w-2xl">
-          <span className="text-sm font-bold uppercase tracking-[0.15em] text-[#75694B]">{t("f.evt.eyebrow")}</span>
-          <h2 className="mt-1 font-serif text-3xl text-[#222225] sm:text-4xl">{t("f.evt.title")}</h2>
-          <p className="mt-2 text-base leading-relaxed text-[#5C5347]">{t("f.evt.subtitle")}</p>
+          <span className="text-sm font-bold uppercase tracking-[0.15em] text-bronze">{t("f.evt.eyebrow")}</span>
+          <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">{t("f.evt.title")}</h2>
+          <p className="mt-2 text-base leading-relaxed text-brand-warm-stone">{t("f.evt.subtitle")}</p>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -39,8 +39,8 @@ export function EventTypeCards({ selected, onSelect }: EventTypeCardsProps) {
                 type="button"
                 onClick={() => choose(type.id)}
                 aria-pressed={isSelected}
-                className={`group flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-[#FAF8F5] text-left transition-shadow hover:shadow-lg ${
-                  isSelected ? "border-[#8C7F5F] ring-1 ring-[#8C7F5F]" : "border-[#E8E4DC]"
+                className={`group flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-canvas text-left transition-shadow hover:shadow-lg ${
+                  isSelected ? "border-[#8C7F5F] ring-1 ring-[#8C7F5F]" : "border-border-subtle"
                 }`}
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -53,17 +53,17 @@ export function EventTypeCards({ selected, onSelect }: EventTypeCardsProps) {
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-6">
-                  <h3 className="font-serif text-2xl text-[#222225]">{name}</h3>
-                  <p className="text-base leading-relaxed text-[#5C5347]">{t(`f.evt.${type.id}.text`)}</p>
+                  <h3 className="font-serif text-2xl text-ink">{name}</h3>
+                  <p className="text-base leading-relaxed text-brand-warm-stone">{t(`f.evt.${type.id}.text`)}</p>
                   <ul className="flex-1 space-y-2">
                     {highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2 text-base text-[#222225]">
-                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#75694B]" />
+                      <li key={h} className="flex items-start gap-2 text-base text-ink">
+                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-bronze" />
                         {h}
                       </li>
                     ))}
                   </ul>
-                  <span className="inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-[#75694B]">
+                  <span className="inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-bronze">
                     {t("f.evt.cta")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>

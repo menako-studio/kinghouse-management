@@ -260,34 +260,34 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
       }
 
   return (
-    <main className="min-h-screen bg-[#FAF7F1] text-[#231F1A] pb-24 selection:bg-[#CBBEA0] selection:text-[#231F1A]">
+    <main className="min-h-screen bg-[#FAF7F1] text-brand-charcoal pb-24 selection:bg-brand-sandstone selection:text-brand-charcoal">
       {/* 1. EDITORIAL HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#231F1A] text-[#FAF7F1] pt-20 sm:pt-28 pb-20 border-b border-[#3D352E] supergraphic-blueprint-charcoal">
+      <section className="relative overflow-hidden bg-brand-charcoal text-[#FAF7F1] pt-20 sm:pt-28 pb-20 border-b border-[#3D352E] supergraphic-blueprint-charcoal">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(203,190,160,0.18),transparent_65%)] pointer-events-none" />
         
         <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs text-xs tracking-wider uppercase text-[#DFC58E]">
-              <span className="h-2 w-2 rounded-full bg-[#DFC58E]" />
+            <div className="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs text-xs tracking-wider uppercase text-brand-gold-light">
+              <span className="h-2 w-2 rounded-full bg-brand-gold-light" />
               <span>{content.heroBadge}</span>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl text-white font-normal leading-[1.1] tracking-tight">
               {content.heroTitleStart} <br />
-              <span className="italic text-[#CBBEA0]">{content.heroTitleHighlight}</span>
+              <span className="italic text-brand-sandstone">{content.heroTitleHighlight}</span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#D6CEBE] font-light leading-relaxed">
               {content.heroDesc}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-[#CBBEA0]">
+            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-brand-sandstone">
               <div className="flex items-center space-x-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
-                <Building2 className="h-3.5 w-3.5 text-[#DFC58E]" />
+                <Building2 className="h-3.5 w-3.5 text-brand-gold-light" />
                 <span>{content.legalEntity}</span>
               </div>
               <div className="flex items-center space-x-1.5 bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg">
-                <MapPin className="h-3.5 w-3.5 text-[#DFC58E]" />
+                <MapPin className="h-3.5 w-3.5 text-brand-gold-light" />
                 <span>{content.locationBadge}</span>
               </div>
             </div>
@@ -299,22 +299,22 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
       <div className="supergraphic-divider" />
 
       {/* 2. THE EXPANDED VISION: KINGHOUSE MANAGEMENT */}
-      <section className="py-20 bg-white border-b border-[#E8E4DC]">
+      <section className="py-20 bg-white border-b border-border-subtle">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
-                <span className="text-xs uppercase tracking-[0.22em] font-semibold text-[#75694B]">
+                <span className="text-xs uppercase tracking-[0.22em] font-semibold text-bronze">
                   {content.visionEyebrow}
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#231F1A] font-normal leading-tight">
+                <h2 className="font-serif text-3xl sm:text-4xl text-brand-charcoal font-normal leading-tight">
                   {content.visionTitle}
                 </h2>
               </div>
 
-              <div className="space-y-4 text-sm sm:text-base text-[#5C5347] font-light leading-relaxed">
-                <p className="bg-[#FAF7F1] p-5 rounded-xl border-l-4 border-[#8C7F5F] text-[#231F1A] font-normal leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-brand-warm-stone font-light leading-relaxed">
+                <p className="bg-[#FAF7F1] p-5 rounded-xl border-l-4 border-[#8C7F5F] text-brand-charcoal font-normal leading-relaxed">
                   {content.visionHighlight}
                 </p>
                 <p>
@@ -323,12 +323,12 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
               </div>
 
               <div className="pt-2 flex flex-wrap gap-4">
-                <Button size="lg" asChild className="bg-[#231F1A] hover:bg-[#3D352E] text-white shadow-xs">
+                <Button size="lg" asChild className="bg-brand-charcoal hover:bg-[#3D352E] text-white shadow-xs">
                   <Link href="/owner-services">
                     {content.btnFeeSplit} <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
-                <Button size="lg" variant="outline" asChild className="border-[#CBBEA0] text-[#231F1A] hover:bg-[#FAF7F1]">
+                <Button size="lg" variant="outline" asChild className="border-brand-sandstone text-brand-charcoal hover:bg-[#FAF7F1]">
                   <Link href="/villas">
                     {content.btnViewPortfolio}
                   </Link>
@@ -338,7 +338,7 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
 
             {/* Photo Illustration */}
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-[#E8E4DC] shadow-md group">
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border-subtle shadow-md group">
                 <Image
                   src="/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg"
                   alt="Versatile House Jagakarsa managed by Kinghouse Management"
@@ -347,7 +347,7 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 text-white">
-                  <span className="text-xs uppercase tracking-wider text-[#DFC58E] font-semibold">
+                  <span className="text-xs uppercase tracking-wider text-brand-gold-light font-semibold">
                     {content.photoTag}
                   </span>
                   <p className="font-serif text-xl font-normal">
@@ -369,15 +369,15 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
               return (
                 <div
                   key={idx}
-                  className="p-6 rounded-xl bg-[#FAF7F1] border border-[#E8E4DC] hover:border-[#8C7F5F] hover:shadow-subtle transition-all duration-300 space-y-3"
+                  className="p-6 rounded-xl bg-[#FAF7F1] border border-border-subtle hover:border-[#8C7F5F] hover:shadow-subtle transition-all duration-300 space-y-3"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#776B4E] text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-nakula-khaki-dark text-white">
                     <Icon className="h-5 w-5 text-[#FAF7F1]" />
                   </div>
-                  <h3 className="font-serif text-lg text-[#231F1A] font-semibold">
+                  <h3 className="font-serif text-lg text-brand-charcoal font-semibold">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs text-[#5C5347] font-light leading-relaxed">
+                  <p className="text-xs text-brand-warm-stone font-light leading-relaxed">
                     {pillar.desc}
                   </p>
                 </div>
@@ -391,23 +391,23 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
       <div className="supergraphic-divider" />
 
       {/* 3. THE FOUNDATIONAL ROOTS: KINGHOUSE CLEANING (EST. 2020) */}
-      <section className="py-20 bg-white border-b border-[#E8E4DC]">
+      <section className="py-20 bg-white border-b border-border-subtle">
         <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-12">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
-                <div className="inline-flex items-center space-x-2 text-xs uppercase tracking-widest text-[#75694B] font-semibold">
-                  <HeartHandshake className="h-4 w-4 text-[#75694B]" />
+                <div className="inline-flex items-center space-x-2 text-xs uppercase tracking-widest text-bronze font-semibold">
+                  <HeartHandshake className="h-4 w-4 text-bronze" />
                   <span>{content.heritageEyebrow}</span>
                 </div>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#231F1A] font-normal leading-tight">
+                <h2 className="font-serif text-3xl sm:text-4xl text-brand-charcoal font-normal leading-tight">
                   {content.heritageTitle} <br />
-                  <span className="italic text-[#5C5347]">{content.heritageQuote}</span>
+                  <span className="italic text-brand-warm-stone">{content.heritageQuote}</span>
                 </h2>
               </div>
 
-              <div className="space-y-4 text-sm sm:text-base text-[#5C5347] font-light leading-relaxed">
+              <div className="space-y-4 text-sm sm:text-base text-brand-warm-stone font-light leading-relaxed">
                 <p>
                   {content.heritageBio1}
                 </p>
@@ -421,7 +421,7 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
                   href="https://www.kinghousecleaning.id/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 px-5 py-3 rounded-full bg-[#776B4E] hover:bg-[#665B41] text-white text-xs font-semibold transition-colors shadow-xs"
+                  className="inline-flex items-center space-x-2 px-5 py-3 rounded-full bg-nakula-khaki-dark hover:bg-[#665B41] text-white text-xs font-semibold transition-colors shadow-xs"
                 >
                   <span>{content.heritageBtn}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -431,38 +431,38 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
 
             {/* Social Impact Metric Card */}
             <div className="lg:col-span-5">
-              <div className="p-8 rounded-3xl bg-[#FAF7F1] border border-[#E8E4DC] space-y-6 supergraphic-blueprint-bone">
+              <div className="p-8 rounded-3xl bg-[#FAF7F1] border border-border-subtle space-y-6 supergraphic-blueprint-bone">
                 <div className="flex items-center space-x-3">
-                  <div className="h-10 w-10 rounded-xl bg-[#231F1A] flex items-center justify-center text-white">
-                    <Users className="h-5 w-5 text-[#DFC58E]" />
+                  <div className="h-10 w-10 rounded-xl bg-brand-charcoal flex items-center justify-center text-white">
+                    <Users className="h-5 w-5 text-brand-gold-light" />
                   </div>
                   <div>
-                    <h3 className="font-serif text-xl text-[#231F1A] font-semibold">
+                    <h3 className="font-serif text-xl text-brand-charcoal font-semibold">
                       {content.impactTitle}
                     </h3>
-                    <p className="text-xs text-[#5C5347]">{content.impactSubtitle}</p>
+                    <p className="text-xs text-brand-warm-stone">{content.impactSubtitle}</p>
                   </div>
                 </div>
 
-                <div className="space-y-4 text-xs text-[#5C5347] leading-relaxed">
+                <div className="space-y-4 text-xs text-brand-warm-stone leading-relaxed">
                   <div className="flex items-start space-x-3">
-                    <CheckCircle2 className="h-4 w-4 text-[#75694B] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-bronze shrink-0 mt-0.5" />
                     <p>
-                      <strong className="text-[#231F1A]">{content.impactCheck1Title}</strong>
+                      <strong className="text-brand-charcoal">{content.impactCheck1Title}</strong>
                       {content.impactCheck1Desc}
                     </p>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <CheckCircle2 className="h-4 w-4 text-[#75694B] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-bronze shrink-0 mt-0.5" />
                     <p>
-                      <strong className="text-[#231F1A]">{content.impactCheck2Title}</strong>
+                      <strong className="text-brand-charcoal">{content.impactCheck2Title}</strong>
                       {content.impactCheck2Desc}
                     </p>
                   </div>
                   <div className="flex items-start space-x-3">
-                    <CheckCircle2 className="h-4 w-4 text-[#75694B] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-bronze shrink-0 mt-0.5" />
                     <p>
-                      <strong className="text-[#231F1A]">{content.impactCheck3Title}</strong>
+                      <strong className="text-brand-charcoal">{content.impactCheck3Title}</strong>
                       {content.impactCheck3Desc}
                     </p>
                   </div>
@@ -472,27 +472,27 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
           </div>
 
           {/* 5. SERVICES & INDUSTRIES SERVED BREAKDOWN */}
-          <div className="pt-8 border-t border-[#E8E4DC] space-y-10">
+          <div className="pt-8 border-t border-border-subtle space-y-10">
             
             {/* Services List */}
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <h3 className="font-serif text-2xl text-[#231F1A]">
+                <h3 className="font-serif text-2xl text-brand-charcoal">
                   {content.servicesTitle}
                 </h3>
-                <span className="text-xs text-[#5C5347]">{content.servicesSubtitle}</span>
+                <span className="text-xs text-brand-warm-stone">{content.servicesSubtitle}</span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {content.cleaningServices.map((service, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-[#FAF7F1] border border-[#E8E4DC] hover:border-[#8C7F5F] transition-all duration-200 space-y-1"
+                    className="p-4 rounded-xl bg-[#FAF7F1] border border-border-subtle hover:border-[#8C7F5F] transition-all duration-200 space-y-1"
                   >
-                    <span className="text-xs font-semibold text-[#231F1A] block">
+                    <span className="text-xs font-semibold text-brand-charcoal block">
                       {service.name}
                     </span>
-                    <span className="text-xs text-[#5C5347] block font-light">
+                    <span className="text-xs text-brand-warm-stone block font-light">
                       {service.desc}
                     </span>
                   </div>
@@ -503,17 +503,17 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
             {/* Industries Served */}
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <h3 className="font-serif text-2xl text-[#231F1A]">
+                <h3 className="font-serif text-2xl text-brand-charcoal">
                   {content.industriesTitle}
                 </h3>
-                <span className="text-xs text-[#5C5347]">{content.industriesSubtitle}</span>
+                <span className="text-xs text-brand-warm-stone">{content.industriesSubtitle}</span>
               </div>
 
               <div className="flex flex-wrap gap-2.5">
                 {content.industriesServed.map((industry, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#FAF7F1] border border-[#E8E4DC] text-xs font-medium text-[#5C5347] shadow-2xs hover:border-[#8C7F5F] transition-colors"
+                    className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#FAF7F1] border border-border-subtle text-xs font-medium text-brand-warm-stone shadow-2xs hover:border-[#8C7F5F] transition-colors"
                   >
                     &bull; {industry}
                   </span>
@@ -530,22 +530,22 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
       <div className="supergraphic-divider" />
 
       {/* 6. CORPORATE TRANSPARENCY & CREDENTIALS */}
-      <section className="py-16 bg-[#FAF7F1] border-b border-[#E8E4DC]">
+      <section className="py-16 bg-[#FAF7F1] border-b border-border-subtle">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="p-8 sm:p-10 rounded-3xl bg-white border border-[#E8E4DC] shadow-xs">
+          <div className="p-8 sm:p-10 rounded-3xl bg-white border border-border-subtle shadow-xs">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-center">
               
               <div className="lg:col-span-7 space-y-3">
-                <div className="inline-flex items-center space-x-2 text-xs uppercase tracking-wider text-[#75694B] font-semibold">
+                <div className="inline-flex items-center space-x-2 text-xs uppercase tracking-wider text-bronze font-semibold">
                   <Building2 className="h-4 w-4" />
                   <span>{content.corpEyebrow}</span>
                 </div>
-                <h3 className="font-serif text-2xl text-[#231F1A] font-semibold">
+                <h3 className="font-serif text-2xl text-brand-charcoal font-semibold">
                   {content.corpCompany}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#5C5347] font-light leading-relaxed">
+                <p className="text-xs sm:text-sm text-brand-warm-stone font-light leading-relaxed">
                   {content.corpAddressLabel} <br />
-                  <span className="font-medium text-[#231F1A]">
+                  <span className="font-medium text-brand-charcoal">
                     {content.corpAddress}
                   </span>
                 </p>
@@ -556,9 +556,9 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
                   href="https://share.google/WHLcKlmJf8zZo27gO"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#FAF7F1] hover:bg-white border border-[#CBBEA0] text-xs font-medium text-[#231F1A] transition-all group"
+                  className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#FAF7F1] hover:bg-white border border-brand-sandstone text-xs font-medium text-brand-charcoal transition-all group"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-[#75694B]" />
+                  <MapPin className="h-3.5 w-3.5 text-bronze" />
                   <span>{content.btnGbp}</span>
                   <ExternalLink className="h-3 w-3 opacity-60 group-hover:opacity-100" />
                 </a>
@@ -567,9 +567,9 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
                   href="https://glints.com/id/en/companies/pt-kreasi-usman-gosse/351bd7d6-fff5-4a77-a91b-f69918d3b2fe"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-[#231F1A] hover:bg-[#3D352E] text-white text-xs font-semibold transition-all shadow-xs"
+                  className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-brand-charcoal hover:bg-[#3D352E] text-white text-xs font-semibold transition-all shadow-xs"
                 >
-                  <Briefcase className="h-3.5 w-3.5 text-[#DFC58E]" />
+                  <Briefcase className="h-3.5 w-3.5 text-brand-gold-light" />
                   <span>{content.btnCareers}</span>
                   <ExternalLink className="h-3 w-3 opacity-80" />
                 </a>
@@ -583,19 +583,19 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
       {/* 7. BOTTOM CTA */}
       <section className="pt-20">
         <div className="mx-auto max-w-5xl px-6 text-center space-y-6">
-          <h2 className="font-serif text-3xl sm:text-5xl text-[#231F1A] font-normal leading-tight">
+          <h2 className="font-serif text-3xl sm:text-5xl text-brand-charcoal font-normal leading-tight">
             {content.ctaTitle}
           </h2>
-          <p className="text-sm sm:text-base text-[#5C5347] font-light max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-brand-warm-stone font-light max-w-2xl mx-auto leading-relaxed">
             {content.ctaDesc}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Button size="lg" asChild className="bg-[#231F1A] hover:bg-[#3D352E] text-white shadow-xs">
+            <Button size="lg" asChild className="bg-brand-charcoal hover:bg-[#3D352E] text-white shadow-xs">
               <Link href="/management-inquiry">
                 {content.ctaBtnPrimary} <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-            <Button size="lg" variant="outline" asChild className="border-[#CBBEA0] text-[#231F1A] hover:bg-white">
+            <Button size="lg" variant="outline" asChild className="border-brand-sandstone text-brand-charcoal hover:bg-white">
               <Link href="/contact">
                 {content.ctaBtnSecondary}
               </Link>

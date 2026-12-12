@@ -33,9 +33,9 @@ export function PerformanceMetrics() {
     <section id="case-studies" className="section-macro-spacing bg-white">
       <div className="mx-auto max-w-7xl space-y-12 px-6 lg:px-12">
         <div className="max-w-3xl space-y-3">
-          <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[#75694B]">{tc("Results")}</span>
-          <h2 className="font-serif text-4xl text-[#222222] sm:text-5xl">{tc("Real numbers from properties we manage")}</h2>
-          <p className="text-base leading-relaxed text-[#5C5347] sm:text-lg">
+          <span className="text-sm font-semibold uppercase tracking-[0.18em] text-bronze">{tc("Results")}</span>
+          <h2 className="font-serif text-4xl text-ink sm:text-5xl">{tc("Real numbers from properties we manage")}</h2>
+          <p className="text-base leading-relaxed text-brand-warm-stone sm:text-lg">
             {tc("Payouts exactly as reported by Airbnb, after Airbnb's host fee.")}
           </p>
         </div>
@@ -45,7 +45,7 @@ export function PerformanceMetrics() {
             const first = payouts.months[0]
             const last = payouts.months[payouts.months.length - 1]
             return (
-              <article key={cs.id} className="overflow-hidden rounded-3xl border border-[#E8E4DC] bg-[#FAF7F1]">
+              <article key={cs.id} className="overflow-hidden rounded-3xl border border-border-subtle bg-[#FAF7F1]">
                 <div className="relative aspect-[16/9]">
                   <Image
                     src={cs.image}
@@ -60,32 +60,32 @@ export function PerformanceMetrics() {
                 </div>
                 <div className="space-y-6 p-6 sm:p-8">
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-semibold leading-snug text-[#222222]">{cs.propertyName}</h3>
-                    <p className="text-base leading-relaxed text-[#5C5347]">{tc(cs.summary)}</p>
+                    <h3 className="text-2xl font-semibold leading-snug text-ink">{cs.propertyName}</h3>
+                    <p className="text-base leading-relaxed text-brand-warm-stone">{tc(cs.summary)}</p>
                   </div>
                   <dl className="grid grid-cols-2 gap-3">
-                    <div className="col-span-2 rounded-xl border border-[#E8E4DC] bg-white p-4">
-                      <dt className="text-sm text-[#5C5347]">
+                    <div className="col-span-2 rounded-xl border border-border-subtle bg-white p-4">
+                      <dt className="text-sm text-brand-warm-stone">
                         {tc("Avg. monthly payout")} · {monthLabel(first, false)}–{monthLabel(last)}
                       </dt>
-                      <dd className="mt-1 whitespace-nowrap font-serif text-3xl text-[#222222]">{formatPrice(payouts.averageIdr)}</dd>
+                      <dd className="mt-1 whitespace-nowrap font-serif text-3xl text-ink">{formatPrice(payouts.averageIdr)}</dd>
                     </div>
-                    <div className="rounded-xl border border-[#E8E4DC] bg-white p-4">
-                      <dt className="text-sm text-[#5C5347]">
+                    <div className="rounded-xl border border-border-subtle bg-white p-4">
+                      <dt className="text-sm text-brand-warm-stone">
                         {tc("Best month")}
                         <span className="block text-xs">{monthLabel(payouts.best.month)}</span>
                       </dt>
-                      <dd className="mt-1 whitespace-nowrap text-xl font-bold text-[#222222]">{formatPrice(payouts.best.idr)}</dd>
+                      <dd className="mt-1 whitespace-nowrap text-xl font-bold text-ink">{formatPrice(payouts.best.idr)}</dd>
                     </div>
-                    <div className="rounded-xl border border-[#E8E4DC] bg-white p-4">
-                      <dt className="text-sm text-[#5C5347]">
+                    <div className="rounded-xl border border-border-subtle bg-white p-4">
+                      <dt className="text-sm text-brand-warm-stone">
                         {tc("Guest rating")}
                         <span className="block text-xs">
                           {cs.reviewsCount} {tc("reviews")}
                         </span>
                       </dt>
-                      <dd className="mt-1 flex items-center gap-1 text-xl font-bold text-[#222222]">
-                        <Star className="h-4 w-4 fill-[#B8934C] text-[#B8934C]" aria-hidden="true" />
+                      <dd className="mt-1 flex items-center gap-1 text-xl font-bold text-ink">
+                        <Star className="h-4 w-4 fill-brand-gold text-brand-gold" aria-hidden="true" />
                         {cs.rating.toFixed(2)}
                       </dd>
                     </div>
@@ -97,7 +97,7 @@ export function PerformanceMetrics() {
         </div>
 
         {exportedAt && (
-          <p className="text-sm text-[#5C5347]">
+          <p className="text-sm text-brand-warm-stone">
             {tc("Source: Airbnb host earnings export, {date}. Past results do not guarantee future income.", {
               date: dateLabel(exportedAt),
             })}

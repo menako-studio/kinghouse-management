@@ -30,7 +30,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
         {/* 4:5 Aspect Ratio Image Card with Hidden Overflow & 1.03x Hover Zoom */}
         <Link
           href={`/locations/${villa.areaSlug}/villas/${villa.slug}`}
-          className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#FAFAFA] border border-[#EBEBEB] block"
+          className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#FAFAFA] border border-hairline block"
         >
           <Image
             src={villa.heroImage}
@@ -45,7 +45,7 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
           {/* Top Badges */}
           <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between pointer-events-none">
             {villa.guestFavorite ? (
-              <Badge variant="superhost" className="text-xs font-medium tracking-tight bg-[#776B4E] text-white">
+              <Badge variant="superhost" className="text-xs font-medium tracking-tight bg-nakula-khaki-dark text-white">
                 {t("guestFavorite")}
               </Badge>
             ) : (
@@ -54,14 +54,14 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
               </Badge>
             )}
 
-            <div className="flex items-center space-x-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#222222] shadow-xs backdrop-blur-xs">
+            <div className="flex items-center space-x-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-ink shadow-xs backdrop-blur-xs">
               {villa.rating > 0 ? (
                 <>
-                  <Star className="h-3 w-3 fill-[#B8934C] text-[#B8934C]" />
+                  <Star className="h-3 w-3 fill-brand-gold text-brand-gold" />
                   <span>{villa.rating.toFixed(2)}</span>
                 </>
               ) : (
-                <span className="text-xs text-[#75694B]">{tc("New")}</span>
+                <span className="text-xs text-bronze">{tc("New")}</span>
               )}
             </div>
           </div>
@@ -83,29 +83,29 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
               <div className="py-2.5 -my-2.5">
                 <Link
                   href={`/locations/${villa.areaSlug}/villas/${villa.slug}`}
-                  className="block text-base font-semibold tracking-tight text-[#222222] hover:text-[#75694B] line-clamp-1 transition-colors"
+                  className="block text-base font-semibold tracking-tight text-ink hover:text-bronze line-clamp-1 transition-colors"
                 >
                   {villa.name}
                 </Link>
               </div>
-              <p className="text-xs text-[#717171] line-clamp-1">{tc(villa.tagline)}</p>
+              <p className="text-xs text-mute line-clamp-1">{tc(villa.tagline)}</p>
             </div>
           </div>
 
           {/* Spec Icons */}
-          <div className="flex items-center space-x-3 text-xs text-[#717171] pt-0.5">
+          <div className="flex items-center space-x-3 text-xs text-mute pt-0.5">
             <span className="flex items-center space-x-1">
-              <Users className="h-3.5 w-3.5 text-[#75694B]" />
+              <Users className="h-3.5 w-3.5 text-bronze" />
               <span>{villa.capacity.guests} {t("guests")}</span>
             </span>
             <span>&bull;</span>
             <span className="flex items-center space-x-1">
-              <Bed className="h-3.5 w-3.5 text-[#75694B]" />
+              <Bed className="h-3.5 w-3.5 text-bronze" />
               <span>{villa.capacity.bedrooms} {t("bedrooms")}</span>
             </span>
             <span>&bull;</span>
             <span className="flex items-center space-x-1">
-              <Bath className="h-3.5 w-3.5 text-[#75694B]" />
+              <Bath className="h-3.5 w-3.5 text-bronze" />
               <span>{villa.capacity.bathrooms} {t("baths")}</span>
             </span>
           </div>
@@ -114,15 +114,15 @@ export function VillaCard({ villa, priority = false }: VillaCardProps) {
           <div className="flex items-center justify-between pt-2 border-t border-[#F0ECE1]">
             <div>
               {villa.priceOnRequest ? (
-                <span className="font-semibold text-base text-[#222222]">{tc("Contact for price")}</span>
+                <span className="font-semibold text-base text-ink">{tc("Contact for price")}</span>
               ) : (
                 <>
-                  <span className="font-semibold text-base text-[#222222]">
+                  <span className="font-semibold text-base text-ink">
                     {formatPrice(villa.price.idr)}
                   </span>
-                  <span className="text-xs text-[#717171]"> {t("perNight")}</span>
+                  <span className="text-xs text-mute"> {t("perNight")}</span>
                   {currency !== "IDR" && (
-                    <span className="block text-xs text-[#75694B]">
+                    <span className="block text-xs text-bronze">
                       ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
                     </span>
                   )}

@@ -47,17 +47,17 @@ const ONBOARDING_STEPS = [
 export function OnboardingTimeline({ locale }: { locale: SiteLocale }) {
   const tc = contentTranslator(locale)
   return (
-    <section id="onboarding" className="section-macro-spacing bg-[#FAFAFA] border-y border-[#EBEBEB]">
+    <section id="onboarding" className="section-macro-spacing bg-[#FAFAFA] border-y border-hairline">
       <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-16">
         {/* Header */}
         <div className="max-w-3xl space-y-4">
           <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#6F6659]">
             {tc("Rapid 14-Day Deployment")}
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#222222]">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ink">
             {tc("The 3-Step Onboarding Process")}
           </h2>
-          <p className="text-sm sm:text-base text-[#717171] leading-relaxed">
+          <p className="text-sm sm:text-base text-mute leading-relaxed">
             {tc("From initial asset evaluation to generating high-yielding bookings in less than two weeks.")}
           </p>
         </div>
@@ -70,7 +70,7 @@ export function OnboardingTimeline({ locale }: { locale: SiteLocale }) {
             return (
               <div
                 key={index}
-                className="relative flex flex-col justify-between rounded-2xl border border-[#EBEBEB] bg-white p-8 shadow-xs space-y-6"
+                className="relative flex flex-col justify-between rounded-2xl border border-hairline bg-white p-8 shadow-xs space-y-6"
               >
                 <div className="space-y-6">
                   {/* Step Monogram & Duration */}
@@ -78,24 +78,24 @@ export function OnboardingTimeline({ locale }: { locale: SiteLocale }) {
                     <span className="font-serif text-4xl text-[#6F6659] font-normal">
                       {item.step}
                     </span>
-                    <span className="rounded-full bg-[#FAFAFA] border border-[#EBEBEB] px-3 py-1 text-xs font-semibold text-[#222222]">
+                    <span className="rounded-full bg-[#FAFAFA] border border-hairline px-3 py-1 text-xs font-semibold text-ink">
                       {tc(item.duration)}
                     </span>
                   </div>
 
                   <div className="space-y-2">
                     <div className="flex items-center space-x-2">
-                      <Icon className="h-5 w-5 text-[#222222]" />
-                      <h3 className="text-base font-semibold text-[#222222]">{tc(item.title)}</h3>
+                      <Icon className="h-5 w-5 text-ink" />
+                      <h3 className="text-base font-semibold text-ink">{tc(item.title)}</h3>
                     </div>
-                    <p className="text-xs text-[#717171] leading-relaxed">
+                    <p className="text-xs text-mute leading-relaxed">
                       {tc(item.description)}
                     </p>
                   </div>
 
                   {/* Deliverables List */}
-                  <div className="space-y-2 pt-2 border-t border-[#EBEBEB]">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#222222] block">
+                  <div className="space-y-2 pt-2 border-t border-hairline">
+                    <span className="text-xs font-bold uppercase tracking-wider text-ink block">
                       {tc("Key Deliverables:")}
                     </span>
                     <ul className="space-y-1.5">

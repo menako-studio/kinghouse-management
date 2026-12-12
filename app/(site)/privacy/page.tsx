@@ -26,9 +26,9 @@ export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-[#FAF7F1]">
       {/* Header */}
-      <section className="bg-[#231F1A] text-white pt-28 pb-16 lg:pt-32 lg:pb-20 supergraphic-blueprint-charcoal">
+      <section className="bg-brand-charcoal text-white pt-28 pb-16 lg:pt-32 lg:pb-20 supergraphic-blueprint-charcoal">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center space-x-2 text-[#DFC58E] text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+          <div className="inline-flex items-center space-x-2 text-brand-gold-light text-xs uppercase tracking-[0.2em] font-semibold mb-3">
             <Shield className="h-4 w-4" />
             <span>Privacy &amp; Data Protection</span>
           </div>
@@ -44,11 +44,11 @@ export default function PrivacyPolicyPage() {
       {/* Main Content Body */}
       <section className="py-14 lg:py-20">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <div className="rounded-3xl border border-[#E8E4DC] bg-white p-8 sm:p-12 shadow-xs space-y-10 text-[#333333] font-light leading-relaxed">
+          <div className="rounded-3xl border border-border-subtle bg-white p-8 sm:p-12 shadow-xs space-y-10 text-[#333333] font-light leading-relaxed">
             
             {/* Overview */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 1. Overview &amp; Commitment to Privacy
               </h2>
               <p className="text-sm">
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Information Collected */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 2. Information We Collect
               </h2>
               <p className="text-sm mb-3">Depending on whether you are a guest, property owner, or web visitor, we may collect:</p>
@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage() {
 
             {/* How We Use Information */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 3. Purpose of Data Processing
               </h2>
               <p className="text-sm mb-3">Your personal data is strictly utilized for legitimate hospitality and business purposes:</p>
@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Data Sharing & Third Parties */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 4. Data Sharing &amp; Third-Party Disclosures
               </h2>
               <p className="text-sm mb-3">We do not sell, rent, or trade your personal data. Data is shared solely with trusted parties under strict confidentiality agreements:</p>
@@ -110,7 +110,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Data Security & Retention */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 5. Security Measures &amp; Data Retention
               </h2>
               <p className="text-sm">
@@ -120,7 +120,7 @@ export default function PrivacyPolicyPage() {
 
             {/* User Rights */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 6. Your Rights Under UU PDP
               </h2>
               <p className="text-sm mb-3">Under Indonesian law, you maintain the right to:</p>
@@ -134,7 +134,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Cookies Policy */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 7. Cookies &amp; Tracking Technologies
               </h2>
               <p className="text-sm">
@@ -143,15 +143,15 @@ export default function PrivacyPolicyPage() {
             </div>
 
             {/* Contact Information */}
-            <div className="pt-6 border-t border-[#E8E4DC]">
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-2">
+            <div className="pt-6 border-t border-border-subtle">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-2">
                 8. Contact Our Data Protection Officer (DPO)
               </h2>
               <p className="text-sm mb-4">
                 To exercise your privacy rights or submit questions regarding data handling, please contact:
               </p>
-              <div className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E8E4DC] text-xs space-y-1 text-[#555555]">
-                <p className="font-semibold text-[#222222]">Kinghouse Data Privacy Desk</p>
+              <div className="bg-canvas p-5 rounded-xl border border-border-subtle text-xs space-y-1 text-[#555555]">
+                <p className="font-semibold text-ink">Kinghouse Data Privacy Desk</p>
                 <p>PT Kreasi Usman Gosse</p>
                 <p>Email: info@kinghousemanagement.com</p>
                 <p>Phone / WhatsApp: +62 821 2393 3218</p>
@@ -163,11 +163,11 @@ export default function PrivacyPolicyPage() {
 
           {/* Quick links footer */}
           <div className="mt-8 flex items-center justify-between text-xs text-[#666666]">
-            <Link href="/terms" className="hover:text-[#776B4E] transition-colors flex items-center space-x-1">
+            <Link href="/terms" className="hover:text-nakula-khaki-dark transition-colors flex items-center space-x-1">
               <Lock className="h-3.5 w-3.5" />
               <span>Read Terms &amp; Conditions</span>
             </Link>
-            <Link href="/contact" className="hover:text-[#776B4E] transition-colors flex items-center space-x-1">
+            <Link href="/contact" className="hover:text-nakula-khaki-dark transition-colors flex items-center space-x-1">
               <span>Contact Concierge</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
