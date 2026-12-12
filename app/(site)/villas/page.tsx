@@ -25,6 +25,10 @@ import { BookingChannelModal } from "@/components/villas/booking-channel-modal"
 import { trackSearchFilter } from "@/lib/analytics"
 import { Select } from "@/components/ui/select"
 import { DatePicker, todayIso } from "@/components/ui/date-picker"
+import { parseVillaSearch } from "@/lib/villas/search"
+import { addDays } from "@/lib/funnel/availability"
+
+const GUEST_OPTIONS = [2, 4, 6, 10, 20]
 
 type SortOption = "recommended" | "price-asc" | "price-desc" | "rating"
 
@@ -205,12 +209,48 @@ function VillasCatalogContent() {
   const [sortBy, setSortBy] = useState<SortOption>("recommended")
   const [showMobileFilters, setShowMobileFilters] = useState<boolean>(false)
 
-  // Read ?area= after hydration so the catalog stays statically rendered (crawlable)
+  const [minGuests, setMinGuests] = useState(0)
+  // Check-out from the home search; when only a date is picked here, one night is checked.
+  const [availabilityCheckOut, setAvailabilityCheckOut] = useState("")
+  // Slugs booked on the chosen dates (null = no date or still checking).
+  const [bookedSlugs, setBookedSlugs] = useState<Set<string> | null>(null)
+
+  // Read the search after hydration so the catalog stays statically rendered (crawlable)
   useEffect(() => {
-    const area = new URLSearchParams(window.location.search).get("area")
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL
-    if (area) setSelectedArea(area)
+    const search = parseVillaSearch(window.location.search)
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time sync from the URL */
+    if (search.area) setSelectedArea(search.area)
+    if (search.guests) setMinGuests(search.guests)
+    if (search.checkIn) setAvailabilityDate(search.checkIn)
+    if (search.checkOut) setAvailabilityCheckOut(search.checkOut)
+    if (search.propertyTypes.length) setPropertyTypes(search.propertyTypes)
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
+
+  // Hide villas booked on the chosen dates, using the same live calendar check as the villa page.
+  useEffect(() => {
+    if (!availabilityDate) return
+    const checkOut = availabilityCheckOut > availabilityDate ? availabilityCheckOut : addDays(availabilityDate, 1)
+    let cancelled = false
+    Promise.all(
+      CURATED_VILLAS.map(async (villa) => {
+        const params = new URLSearchParams({ villa: villa.slug, checkIn: availabilityDate, checkOut })
+        try {
+          const res = await fetch(`/api/availability?${params}`)
+          const data = (await res.json()) as { available?: boolean }
+          return res.ok && data.available === false ? villa.slug : null
+        } catch {
+          return null // Unknown stays listed; the villa page confirms the dates.
+        }
+      })
+    ).then((slugs) => {
+      if (!cancelled) setBookedSlugs(new Set(slugs.filter((s): s is string => s !== null)))
+    })
+    return () => {
+      cancelled = true
+      setBookedSlugs(null)
+    }
+  }, [availabilityDate, availabilityCheckOut])
 
   // Accordion state for FAQ
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -236,6 +276,8 @@ function VillasCatalogContent() {
     setSelectedArea("all")
     setSelectedRooms("all")
     setAvailabilityDate("")
+    setAvailabilityCheckOut("")
+    setMinGuests(0)
     setSearchQuery("")
     setGridSearchQuery("")
     setSortBy("recommended")
@@ -248,10 +290,11 @@ function VillasCatalogContent() {
       selectedArea !== "all" ||
       selectedRooms !== "all" ||
       availabilityDate !== "" ||
+      minGuests > 0 ||
       searchQuery.trim() !== "" ||
       gridSearchQuery.trim() !== ""
     )
-  }, [propertyTypes, selectedArea, selectedRooms, availabilityDate, searchQuery, gridSearchQuery])
+  }, [propertyTypes, selectedArea, selectedRooms, availabilityDate, minGuests, searchQuery, gridSearchQuery])
 
   // Filtered Villas
   const filteredVillas = useMemo(() => {
@@ -267,6 +310,9 @@ function VillasCatalogContent() {
 
       // Area Filter
       if (selectedArea !== "all" && villa.areaSlug !== selectedArea) return false
+
+      if (minGuests && villa.capacity.guests < minGuests) return false
+      if (bookedSlugs?.has(villa.slug)) return false
 
       // Rooms Filter
       if (selectedRooms === "1" && villa.capacity.bedrooms !== 1) return false
@@ -300,7 +346,7 @@ function VillasCatalogContent() {
       if (sortBy === "rating") return b.rating - a.rating
       return 0
     })
-  }, [searchQuery, gridSearchQuery, selectedArea, selectedRooms, propertyTypes, sortBy])
+  }, [searchQuery, gridSearchQuery, selectedArea, selectedRooms, minGuests, bookedSlugs, propertyTypes, sortBy])
 
   const faqs = [
     {
@@ -449,10 +495,37 @@ function VillasCatalogContent() {
                 <DatePicker
                   value={availabilityDate}
                   min={todayIso()}
-                  onChange={(e) => setAvailabilityDate(e.target.value)}
+                  onChange={(e) => {
+                    setAvailabilityDate(e.target.value)
+                    setAvailabilityCheckOut("")
+                  }}
                   className="w-full px-3 py-2 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F]"
                 />
               </div>
+              {availabilityDate && (
+                <p role="status" className="text-xs text-[#5C5347]">
+                  {bookedSlugs ? tc("Showing only villas free on this date.") : tc("Checking live availability…")}
+                </p>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#6B6862] block">{tc("Guests")}</span>
+              <Select
+                aria-label={tc("Guests")}
+                value={String(minGuests)}
+                onChange={(e) => setMinGuests(Number(e.target.value))}
+                className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-[#E8E4DC] rounded-md bg-[#FAF8F5] text-[#222225] focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
+              >
+                <option value="0">{tc("Any number of guests")}</option>
+                {[...new Set([...GUEST_OPTIONS, minGuests].filter(Boolean))]
+                  .sort((a, b) => a - b)
+                  .map((n) => (
+                    <option key={n} value={n}>
+                      {n}+
+                    </option>
+                  ))}
+              </Select>
             </div>
 
             {/* 3. Destination Dropdown */}

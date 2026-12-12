@@ -1,8 +1,9 @@
 "use client"
 
-import { useEffect, useState, useCallback } from "react"
+import { useEffect, useId, useState, useCallback } from "react"
 import Image from "next/image"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
+import { ModalDialog } from "@/components/ui/modal-dialog"
 
 /**
  * Frame that matches a photo's aspect ratio. Capped by the viewport height (75vh)
@@ -39,6 +40,7 @@ export function PhotoLightboxModal({
   // Natural width/height per photo, learned on load. The frame takes each photo's
   // own shape so it fills completely: no black bars, no cropping.
   const [ratios, setRatios] = useState<Record<string, number>>({})
+  const titleId = useId()
 
   // Reset to the requested photo when the modal is reopened at a new index.
   // Adjusting state during render (React's recommended pattern) avoids a
@@ -59,20 +61,24 @@ export function PhotoLightboxModal({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return
-      if (e.key === "Escape") onClose()
+      // Esc is handled by the native dialog.
       if (e.key === "ArrowRight") nextPhoto()
       if (e.key === "ArrowLeft") prevPhoto()
     }
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [isOpen, nextPhoto, prevPhoto, onClose])
+  }, [isOpen, nextPhoto, prevPhoto])
 
   if (!isOpen) return null
 
   const current = images[currentIndex]
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col bg-white text-[#222222] animate-kh-fade">
+    <ModalDialog
+      onClose={onClose}
+      aria-labelledby={titleId}
+      className="flex flex-col bg-white text-[#222222] animate-kh-fade"
+    >
       {/* Top Bar */}
       <div className="flex h-16 items-center justify-between border-b border-[#EBEBEB] px-6 lg:px-12 bg-white">
         <button
@@ -87,7 +93,7 @@ export function PhotoLightboxModal({
         </button>
 
         <div className="text-center">
-          <p className="font-serif text-sm text-[#222222] font-medium">{propertyName}</p>
+          <h2 id={titleId} className="font-serif text-sm text-[#222222] font-medium">{propertyName}</h2>
           <p className="text-xs text-[#717171]">
             {currentIndex + 1} / {images.length}
           </p>
@@ -172,6 +178,6 @@ export function PhotoLightboxModal({
           </div>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   )
 }

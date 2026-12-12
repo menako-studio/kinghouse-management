@@ -16,11 +16,15 @@ export interface ThanksPayload {
   leadId: string
   lead: LeadInput
   propertySlug?: string
+  /** False when the server did not record the lead: WhatsApp is then the only way it reaches us. */
+  stored: boolean
 }
 
 export interface SubmitLeadResult {
   ok: boolean
   leadId: string
+  /** See ThanksPayload.stored. */
+  stored?: boolean
   /** i18n key of the message to show when ok is false */
   errorKey?: LeadErrorKey
 }
@@ -39,18 +43,20 @@ export async function submitLead(
   const lead = { ...draft, language: opts.language, source: getLeadSource() } as LeadInput
 
   let leadId: string | undefined
+  let stored = false
   try {
     const res = await fetch("/api/leads", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(lead),
     })
-    const data = (await res.json().catch(() => ({}))) as { leadId?: string }
+    const data = (await res.json().catch(() => ({}))) as { leadId?: string; stored?: boolean }
     if (res.status === 429) return { ok: false, leadId: "", errorKey: "f.errorRateLimited" }
     if (res.status === 400) return { ok: false, leadId: "", errorKey: "f.errorInvalid" }
     leadId = data.leadId
+    stored = res.ok && data.stored !== false
   } catch {
-    // Network failure — the WhatsApp button on /thanks still carries the full summary.
+    // Network failure: /thanks makes the WhatsApp summary the required step instead.
   }
 
   const finalId = leadId || generateLeadId(lead.target)
@@ -70,6 +76,7 @@ export async function submitLead(
     leadId: finalId,
     lead: leadForThanks as LeadInput,
     propertySlug: opts.propertySlug,
+    stored,
   }
   try {
     window.sessionStorage.setItem(THANKS_KEY, JSON.stringify(payload))
@@ -77,7 +84,7 @@ export async function submitLead(
     // Storage blocked — /thanks falls back to its generic confirmation.
   }
 
-  return { ok: true, leadId: finalId }
+  return { ok: true, leadId: finalId, stored }
 }
 
 export function readThanksPayload(): ThanksPayload | null {

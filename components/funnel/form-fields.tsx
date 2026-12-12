@@ -72,7 +72,7 @@ export function ChoiceChip({ checked, onChange, label, type = "checkbox", name }
     <label
       className={cn(
         "inline-flex cursor-pointer select-none items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
-        "focus-within:ring-2 focus-within:ring-[#8C7F5F]/40",
+        "focus-within:ring-2 focus-within:ring-[#806428]",
         checked
           ? "border-[#776B4E] bg-[#776B4E] text-white"
           : "border-[#E8E4DC] bg-white text-[#222222] hover:border-[#8C7F5F]"

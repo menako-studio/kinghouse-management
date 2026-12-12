@@ -6,11 +6,20 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { useLocalization } from "@/lib/context/localization-context"
 import { MANAGEMENT_FEES } from "@/lib/constants"
+import type { OwnerServiceId } from "@/lib/funnel/config"
+import { useOwnerService } from "./owner-service-context"
+
+/** Which owner-form service each fee card applies for, so the lead is tagged with the plan picked. */
+const TIER_SERVICE: Record<string, OwnerServiceId> = {
+  "exclusive-marketing": "co-hosting",
+  "full-management": "full-management",
+}
 
 const { apartmentPercent, villaMinPercent, villaMaxPercent, villaMinBedrooms } = MANAGEMENT_FEES
 
 export function TieredPricingTable() {
   const { t, tc } = useLocalization()
+  const { setService } = useOwnerService()
 
   return (
     <section id="pricing" className="section-macro-spacing bg-[#FAFAFA] border-y border-[#EBEBEB]">
@@ -131,7 +140,7 @@ export function TieredPricingTable() {
                     variant={isPopular ? "default" : "outline"}
                     className="h-14 w-full text-base font-semibold"
                   >
-                    <a href="#owner-form">
+                    <a href="#owner-form" onClick={() => setService(TIER_SERVICE[tier.id] ?? "undecided")}>
                       {tc("Apply for")} {tier.name} <ArrowRight className="ml-2 h-4 w-4" />
                     </a>
                   </Button>

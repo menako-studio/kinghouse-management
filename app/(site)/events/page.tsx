@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useId, useState, useMemo } from "react"
 import Image from "next/image"
 import Link from "@/components/ui/localized-link"
 import {
@@ -33,6 +33,7 @@ import { whatsappBase } from "@/lib/funnel/whatsapp"
 import type { EventTypeId } from "@/lib/funnel/config"
 import { Select } from "@/components/ui/select"
 import { DatePicker, todayIso } from "@/components/ui/date-picker"
+import { ModalDialog } from "@/components/ui/modal-dialog"
 
 type SortOption = "recommended" | "price-asc" | "price-desc" | "capacity"
 
@@ -297,6 +298,7 @@ export default function EventsPage() {
   // Gallery showcase state
   const [activeGalleryFilter, setActiveGalleryFilter] = useState<string>("all")
   const [lightboxPhoto, setLightboxPhoto] = useState<EventShowcasePhoto | null>(null)
+  const lightboxTitleId = useId()
 
   const filteredGalleryPhotos = useMemo(() => {
     if (activeGalleryFilter === "all") return EVENT_SHOWCASE_PHOTOS
@@ -703,7 +705,6 @@ export default function EventsPage() {
             {filteredGalleryPhotos.map((photo) => (
               <div
                 key={photo.id}
-                onClick={() => setLightboxPhoto(photo)}
                 className="group relative overflow-hidden rounded-2xl bg-white border border-[#E8E4DC] shadow-xs cursor-pointer transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
               >
                 {/* Image Container with 4:3 Aspect */}
@@ -746,10 +747,18 @@ export default function EventsPage() {
                   <p className="text-xs text-[#6B6862] leading-relaxed line-clamp-2">
                     {tc(photo.caption)}
                   </p>
-                  <div className="flex items-center justify-between pt-1 text-xs font-semibold text-[#75694B]">
-                    <span>{tc("View Setup Details")}</span>
-                    <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                  </div>
+                  {/* The button's ::after covers the whole card, so the card stays one click/tap target. */}
+                  <button
+                    type="button"
+                    onClick={() => setLightboxPhoto(photo)}
+                    className="flex w-full items-center justify-between pt-1 text-xs font-semibold text-[#75694B] cursor-pointer after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#806428]"
+                  >
+                    <span>
+                      {tc("View Setup Details")}
+                      <span className="sr-only">: {tc(photo.title)}</span>
+                    </span>
+                    <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             ))}
@@ -785,16 +794,12 @@ export default function EventsPage() {
 
       {/* Interactive Lightbox Modal */}
       {lightboxPhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-6 backdrop-blur-sm"
-          onClick={() => setLightboxPhoto(null)}
+        <ModalDialog
+          onClose={() => setLightboxPhoto(null)}
+          aria-labelledby={lightboxTitleId}
+          className="flex items-center justify-center bg-black/85 p-4 sm:p-6 backdrop-blur-sm"
         >
-          <div
-            className="relative max-w-3xl w-full rounded-2xl bg-white overflow-hidden shadow-2xl border border-[#E8E4DC]"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative max-w-3xl w-full rounded-2xl bg-white overflow-hidden shadow-2xl border border-[#E8E4DC]">
             {/* Close Button */}
             <button
               onClick={() => setLightboxPhoto(null)}
@@ -822,9 +827,9 @@ export default function EventsPage() {
                   <span className="text-xs font-bold uppercase tracking-wider text-[#75694B]">
                     {tc(lightboxPhoto.categoryLabel)} &bull; {tc(lightboxPhoto.area)}
                   </span>
-                  <h3 className="font-serif text-xl sm:text-2xl text-[#222225] font-normal">
+                  <h2 id={lightboxTitleId} className="font-serif text-xl sm:text-2xl text-[#222225] font-normal">
                     {tc(lightboxPhoto.title)}
-                  </h3>
+                  </h2>
                 </div>
                 <span className="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF8F5] text-[#75694B] border border-[#E8E4DC] self-start sm:self-auto">
                   {tc(lightboxPhoto.capacity)}
@@ -851,7 +856,7 @@ export default function EventsPage() {
               </div>
             </div>
           </div>
-        </div>
+        </ModalDialog>
       )}
 
       {/* 5. OFFICIAL EVENT PRICE LIST MATRIX (Direct from pricelist-villa.pdf) */}

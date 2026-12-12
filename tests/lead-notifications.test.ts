@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
 import { NextRequest } from "next/server"
 import { EventLeadSchema, OwnerLeadSchema, StayLeadSchema } from "@/lib/validations"
-import { addBusinessMinutes, formatWib } from "@/lib/funnel/config"
+import { addBusinessMinutes, formatWib, isWithinOfficeHours } from "@/lib/funnel/config"
 import { buildLeadRecord, firstReplyMessage, normalizeWhatsAppNumber, summarizeLead } from "@/lib/funnel/lead"
 import { buildLeadNotification, notifyTeamOfLead } from "@/lib/funnel/notify"
 import { getLiveBookedRanges } from "@/lib/ical/live-calendar"
@@ -37,6 +37,14 @@ const event = EventLeadSchema.parse({
 const wib = (iso: string) => new Date(`${iso}+07:00`)
 
 describe("Business-hours deadlines (Mon–Fri 08–18 WIB)", () => {
+  it("knows when the concierge is actually online", () => {
+    expect(isWithinOfficeHours(wib("2026-10-21T08:00:00"))).toBe(true) // Wed
+    expect(isWithinOfficeHours(wib("2026-10-21T17:59:00"))).toBe(true)
+    expect(isWithinOfficeHours(wib("2026-10-21T18:00:00"))).toBe(false)
+    expect(isWithinOfficeHours(wib("2026-10-21T07:59:00"))).toBe(false)
+    expect(isWithinOfficeHours(wib("2026-10-24T10:00:00"))).toBe(false) // Sat
+  })
+
   it("counts only office minutes", () => {
     expect(addBusinessMinutes(wib("2026-10-21T10:00:00"), 60)).toEqual(wib("2026-10-21T11:00:00")) // Wed
     expect(addBusinessMinutes(wib("2026-10-21T17:50:00"), 30)).toEqual(wib("2026-10-22T08:20:00")) // spills to Thu

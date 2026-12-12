@@ -7,6 +7,7 @@ import { useWhatsAppChooser } from "@/components/funnel/whatsapp-chooser"
 import { useLocalization } from "@/lib/context/localization-context"
 import { MANAGED_AREAS } from "@/lib/constants"
 import { trackEmailClick } from "@/lib/analytics"
+import { useMounted } from "@/lib/hooks/use-mounted"
 
 const EMAIL = "info@kinghousemanagement.com"
 const MAPS_URL =
@@ -34,7 +35,8 @@ interface FooterLink {
  * link columns, all contact routes in one column, legal links in the bottom bar.
  */
 export function Footer() {
-  const currentYear = new Date().getFullYear()
+  // Read on the client: a build-time year would mismatch hydration from New Year onwards.
+  const currentYear = useMounted() ? new Date().getFullYear() : null
   const { t, localizeHref } = useLocalization()
   const { open: openChooser } = useWhatsAppChooser()
 
@@ -72,7 +74,7 @@ export function Footer() {
   const headingClass = "text-sm font-semibold uppercase tracking-[0.14em] text-[#FBF6EC]"
 
   return (
-    <footer className="w-full bg-[#62583F] text-white print:hidden">
+    <footer className="focus-on-dark w-full bg-[#62583F] text-white print:hidden">
       <div className="mx-auto max-w-7xl px-6 pb-24 pt-14 sm:pb-10 lg:px-12 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}

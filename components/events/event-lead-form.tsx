@@ -17,14 +17,13 @@ import {
 import { buildWhatsAppUrl, eventWhatsAppMessage } from "@/lib/funnel/whatsapp"
 import { submitLead, type LeadErrorKey } from "@/lib/funnel/client"
 import { trackWhatsAppClick } from "@/lib/analytics"
-import { isValidWhatsAppNumber } from "@/lib/validations"
+import { isValidWhatsAppNumber } from "@/lib/validations/phone"
 import { useLocalization } from "@/lib/context/localization-context"
 import type { EventLeadInput } from "@/lib/validations"
 import { Select } from "@/components/ui/select"
 import { DatePicker, todayIso } from "@/components/ui/date-picker"
 
 type SpecialNeed = EventLeadInput["specialNeeds"][number]
-type FormErrorKey = LeadErrorKey | "f.ef.endBeforeStart"
 
 interface EventLeadFormProps {
   eventType: EventTypeId
@@ -39,7 +38,7 @@ const inputClass = "h-12 text-base"
  */
 export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormProps) {
   const router = useRouter()
-  const { t, language } = useLocalization()
+  const { t, tc, language } = useLocalization()
   const [form, setForm] = useState({
     name: "",
     whatsapp: "",
@@ -59,9 +58,13 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
     website: "",
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [errorKey, setErrorKey] = useState<FormErrorKey | null>(null)
+  const [errorKey, setErrorKey] = useState<LeadErrorKey | null>(null)
   const [phoneTouched, setPhoneTouched] = useState(false)
+  // Checks the browser's own `required` cannot do (custom date picker, end after start); shown after a submit attempt.
+  const [submitted, setSubmitted] = useState(false)
   const phoneError = phoneTouched && !isValidWhatsAppNumber(form.whatsapp) ? t("whatsappInvalid") : undefined
+  const dateError = submitted && !form.eventDate ? tc("Choose the event date.") : undefined
+  const endError = submitted && form.endTime <= form.startTime ? t("f.ef.endBeforeStart") : undefined
 
   const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -81,16 +84,19 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (form.endTime <= form.startTime) {
-      setErrorKey("f.ef.endBeforeStart")
+    setPhoneTouched(true)
+    setSubmitted(true)
+    // Field ids in page order, so focus lands on the first problem.
+    const firstInvalid = [
+      !isValidWhatsAppNumber(form.whatsapp) && "event-wa",
+      !form.eventDate && "event-date",
+      form.endTime <= form.startTime && "event-end",
+    ].find(Boolean)
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus()
       return
     }
     setErrorKey(null)
-    if (!isValidWhatsAppNumber(form.whatsapp)) {
-      setPhoneTouched(true)
-      document.getElementById("event-wa")?.focus()
-      return
-    }
     setIsSubmitting(true)
 
     const result = await submitLead(
@@ -210,8 +216,16 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <Field label={t("f.ef.date")} htmlFor="event-date" required>
-                <DatePicker id="event-date" required min={todayIso()} className={selectClassName} value={form.eventDate} onChange={(e) => update("eventDate", e.target.value)} />
+              <Field label={t("f.ef.date")} htmlFor="event-date" required error={dateError}>
+                <DatePicker
+                  id="event-date"
+                  required
+                  aria-describedby={dateError ? "event-date-error" : undefined}
+                  min={todayIso()}
+                  className={selectClassName}
+                  value={form.eventDate}
+                  onChange={(e) => update("eventDate", e.target.value)}
+                />
               </Field>
               <Field label={t("f.ef.backupDate")} htmlFor="event-backup" hint={t("f.ef.backupHint")}>
                 <DatePicker id="event-backup" min={form.eventDate || todayIso()} className={selectClassName} value={form.backupDate} onChange={(e) => update("backupDate", e.target.value)} />
@@ -222,8 +236,17 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
               <Field label={t("f.ef.start")} htmlFor="event-start" required>
                 <Input id="event-start" type="time" required className={inputClass} value={form.startTime} onChange={(e) => update("startTime", e.target.value)} />
               </Field>
-              <Field label={t("f.ef.end")} htmlFor="event-end" required>
-                <Input id="event-end" type="time" required className={inputClass} value={form.endTime} onChange={(e) => update("endTime", e.target.value)} />
+              <Field label={t("f.ef.end")} htmlFor="event-end" required error={endError}>
+                <Input
+                  id="event-end"
+                  type="time"
+                  required
+                  aria-invalid={endError ? true : undefined}
+                  aria-describedby={endError ? "event-end-error" : undefined}
+                  className={inputClass}
+                  value={form.endTime}
+                  onChange={(e) => update("endTime", e.target.value)}
+                />
               </Field>
               <Field label={t(eventType === "shooting" ? "f.ef.crew" : "f.ef.guests")} htmlFor="event-guests" required>
                 <Input

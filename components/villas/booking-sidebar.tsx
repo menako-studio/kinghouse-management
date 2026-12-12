@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ArrowUpRight, BellRing, CalendarCheck, CalendarX, MessageSquare, ShieldCheck, Sparkles } from "lucide-react"
 import { Villa } from "@/lib/types"
 import { Button } from "@/components/ui/button"
@@ -44,8 +44,14 @@ interface BookingSidebarProps {
 
 export function BookingSidebar({ villa }: BookingSidebarProps) {
   const { formatPrice, currency, t, language, tc } = useLocalization()
-  const [checkIn, setCheckIn] = useState(() => localIsoDate(14))
-  const [checkOut, setCheckOut] = useState(() => localIsoDate(16))
+  // Empty on the server: dates computed at build time went stale daily and broke hydration.
+  const [checkIn, setCheckIn] = useState("")
+  const [checkOut, setCheckOut] = useState("")
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time default relative to the visitor's today
+    setCheckIn((d) => d || localIsoDate(14))
+    setCheckOut((d) => d || localIsoDate(16))
+  }, [])
   const [guestCount, setGuestCount] = useState("2")
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [availability, setAvailability] = useState<AvailabilityState>({ status: "idle" })
@@ -53,12 +59,14 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
   const [notifyState, setNotifyState] = useState<"idle" | "sending" | "sent" | "error">("idle")
 
   // Calculate nights & fees (IDR primary) from the selected dates
-  const nights = Math.max(0, nightsBetween(checkIn, checkOut))
+  const nights = checkIn && checkOut ? Math.max(0, nightsBetween(checkIn, checkOut)) : 0
   const hasValidDates = nights >= 1
   // Villas with a room-configuration price list use the seasonal, guest-based total;
   // others keep the flat nightly rate.
   const hasStayPricing = Boolean(villa.stayConfigurations?.length)
-  const baseTotal = hasStayPricing
+  const baseTotal = !hasValidDates
+    ? 0
+    : hasStayPricing
     ? stayTotalIdr(
         checkIn,
         checkOut,
@@ -184,10 +192,11 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
       <div className="my-6 overflow-hidden rounded-xl border border-[#E8E4DC] divide-y divide-[#E8E4DC]">
         <div className="grid grid-cols-2 divide-x divide-[#E8E4DC] bg-[#FAF8F5]">
           <div className="p-3">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#222222]">
+            <span id="booking-checkin-label" className="block text-xs font-bold uppercase tracking-wider text-[#222222]">
               {tc("Check-in")}
-            </label>
+            </span>
             <DatePicker
+              aria-labelledby="booking-checkin-label"
               hideIcon
               value={checkIn}
               min={todayIso()}
@@ -197,10 +206,11 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
             />
           </div>
           <div className="p-3">
-            <label className="block text-xs font-bold uppercase tracking-wider text-[#222222]">
+            <span id="booking-checkout-label" className="block text-xs font-bold uppercase tracking-wider text-[#222222]">
               {tc("Check-out")}
-            </label>
+            </span>
             <DatePicker
+              aria-labelledby="booking-checkout-label"
               hideIcon
               value={checkOut}
               placeholder={tc("Add date")}
@@ -450,6 +460,10 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
           villa={villa}
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
+          // Carry what the guest already entered so "Book Direct" doesn't ask again (WCAG 3.3.7).
+          checkIn={hasValidDates ? checkIn : undefined}
+          checkOut={hasValidDates ? checkOut : undefined}
+          guests={Number(guestCount)}
         />
 
       {/* Pricing Breakdown */}

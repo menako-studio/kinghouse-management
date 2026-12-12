@@ -60,6 +60,14 @@ const WIB_OFFSET_MS = 7 * 60 * 60 * 1000
 const HOUR_MS = 60 * 60 * 1000
 const DAY_MS = 24 * HOUR_MS
 
+/** True inside office hours (Mon–Fri 08–18 WIB); public holidays are not excluded. */
+export function isWithinOfficeHours(at: Date): boolean {
+  const wib = new Date(at.getTime() + WIB_OFFSET_MS)
+  const day = wib.getUTCDay()
+  const hour = wib.getUTCHours()
+  return day >= 1 && day <= 5 && hour >= OFFICE_HOURS.openHour && hour < OFFICE_HOURS.closeHour
+}
+
 /**
  * Adds working minutes counted only inside office hours (Mon–Fri 08–18 WIB),
  * so a lead sent Friday 17:50 with a 1-hour target is due Monday 08:50 WIB.

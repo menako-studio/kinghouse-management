@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { WHATSAPP_NUMBER_PATTERN } from "./phone"
 
 /**
  * IDs and slugs that end up inside a PostgREST filter string (`.or("id.eq.X")`)
@@ -83,12 +84,7 @@ export const SeoUpdateSchema = z.object({
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal harus YYYY-MM-DD")
 const timeOfDay = z.string().regex(/^\d{2}:\d{2}$/, "Format jam harus HH:MM")
 
-/** WhatsApp number as accepted by the lead forms: optional +, digits, spaces and dashes (8–20 characters). */
-export const WHATSAPP_NUMBER_PATTERN = /^\+?[0-9][0-9\s-]{7,19}$/
-
-export function isValidWhatsAppNumber(value: string): boolean {
-  return WHATSAPP_NUMBER_PATTERN.test(value.trim())
-}
+export { WHATSAPP_NUMBER_PATTERN, isValidWhatsAppNumber } from "./phone"
 
 const LeadContactFields = {
   name: z.string().trim().min(2, "Nama minimal 2 karakter").max(80, "Nama maksimal 80 karakter"),

@@ -122,18 +122,6 @@ export interface PartnerLogo {
   badgeText?: string
 }
 
-export interface Testimonial {
-  id: string
-  type: "guest" | "owner"
-  author: string
-  roleOrLocation: string
-  avatar: string
-  rating: number
-  quote: string
-  propertyName?: string
-  metricLift?: string
-}
-
 export interface ManagementTier {
   id: string
   name: string

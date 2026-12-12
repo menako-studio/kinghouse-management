@@ -119,7 +119,8 @@ export default async function BlogPage() {
       </section>
 
       {/* Interactive Blog Index & Filters */}
-      <BlogIndexClient initialPosts={posts} />
+      {/* Cards need no article body; sending it made this page (and its prefetch from every footer) ~360 KB. */}
+      <BlogIndexClient initialPosts={posts.map((post) => ({ ...post, content: "" }))} />
 
       {/* CTA Banner */}
       <section className="bg-[#222222] py-16">

@@ -81,4 +81,7 @@ export const villas: Record<string, string> = {
   Billiards: "Billiard",
   "Shared Pool": "Kolam Renang Bersama",
   "15+ Guests": "15+ Tamu",
+  "Showing only villas free on this date.": "Hanya villa yang kosong di tanggal ini yang ditampilkan.",
+  "Checking live availability…": "Mengecek ketersediaan langsung…",
+  "Any number of guests": "Berapa pun tamu",
 }

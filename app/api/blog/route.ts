@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from "next/server"
+import { revalidatePath } from "next/cache"
 import { getBlogPosts, getBlogPostBySlug, saveBlogPost, deleteBlogPost, restoreBlogPost } from "@/lib/blog/service"
 import { BlogPost } from "@/lib/types"
 import { verifyAdminRequest } from "@/lib/auth-server"
 import { isSafeIdentifier } from "@/lib/validations"
+
+/** Articles are cached (ISR), so a dashboard change must refresh the list and every article page. */
+function refreshBlogPages() {
+  revalidatePath("/blog")
+  revalidatePath("/blog/[slug]", "page")
+}
 
 /** Accepts `YYYY-MM-DD` or an ISO timestamp; a future value schedules the post. */
 function parsePublishedAt(value: unknown): string | undefined {
@@ -58,6 +65,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: "ID atau slug artikel tidak valid." }, { status: 400 })
       }
       await restoreBlogPost(id || slug)
+      refreshBlogPages()
       return NextResponse.json({ success: true, message: "Artikel berhasil dipulihkan (Restored)." })
     }
 
@@ -104,6 +112,8 @@ export async function POST(request: NextRequest) {
     }
 
     const saved = await saveBlogPost(newPost, status || "Published", seoScore || 85)
+
+    refreshBlogPages()
 
     return NextResponse.json({
       success: true,
@@ -156,6 +166,8 @@ export async function PUT(request: NextRequest) {
 
     const saved = await saveBlogPost(updatedPost, status || existing?.status || "Published", seoScore || existing?.seoScore || 85)
 
+    refreshBlogPages()
+
     return NextResponse.json({
       success: true,
       message: "Artikel berhasil diperbarui.",
@@ -189,6 +201,8 @@ export async function DELETE(request: NextRequest) {
     }
 
     await deleteBlogPost(target, permanent)
+
+    refreshBlogPages()
 
     return NextResponse.json({
       success: true,

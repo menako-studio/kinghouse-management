@@ -170,4 +170,5 @@ export const events: Record<string, string> = {
     "Akses seharian untuk resepsi pernikahan, offsite kantor sehari penuh, dan perayaan spesial.",
   "The complete luxury experience: full event venue access during the day plus overnight stay for up to 15 guests in the private villa.":
     "Pengalaman lengkap: akses venue acara seharian plus menginap untuk hingga 15 tamu di villa pribadi.",
+  "Choose the event date.": "Pilih tanggal acara.",
 }
