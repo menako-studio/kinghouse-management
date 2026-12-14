@@ -289,7 +289,7 @@ export function Select({
         </span>
         <ChevronDown
           aria-hidden="true"
-          className={cn("h-4 w-4 shrink-0 text-[#75694B] transition-transform duration-200", open && "rotate-180")}
+          className={cn("h-4 w-4 shrink-0 text-bronze transition-transform duration-200", open && "rotate-180")}
         />
       </button>
       {name && <input type="hidden" name={name} value={current} />}
@@ -306,7 +306,7 @@ export function Select({
             tabIndex={-1}
             style={position}
             className={cn(
-              "z-[80] overflow-y-auto overscroll-contain rounded-xl border border-[#E8E4DC] bg-white p-1.5 font-sans text-base text-[#231F1A] shadow-[0_20px_40px_-12px_rgba(35,31,26,0.25)] animate-kh-pop",
+              "z-[80] overflow-y-auto overscroll-contain rounded-xl border border-border-subtle bg-white p-1.5 font-sans text-base text-brand-charcoal shadow-[0_20px_40px_-12px_rgba(35,31,26,0.25)] animate-kh-pop",
               menuClassName
             )}
           >
@@ -334,7 +334,7 @@ export function Select({
                   )}
                 >
                   <span className="min-w-0">{option.label}</span>
-                  {isSelected && <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-[#75694B]" />}
+                  {isSelected && <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-bronze" />}
                 </li>
               )
             })}

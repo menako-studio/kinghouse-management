@@ -347,7 +347,7 @@ export function RootDocument({ lang, children }: { lang: "en" | "id"; children: 
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
-      <body suppressHydrationWarning className="min-h-screen bg-[var(--bg-main)] font-sans text-[var(--text-primary)] antialiased selection:bg-[#CBBEA0] selection:text-[#231F1A]">
+      <body suppressHydrationWarning className="min-h-screen bg-[var(--bg-main)] font-sans text-[var(--text-primary)] antialiased selection:bg-brand-sandstone selection:text-brand-charcoal">
         {/* Google Analytics 4 & Google Tag Manager */}
         <AnalyticsGate>
           <GoogleAnalytics />

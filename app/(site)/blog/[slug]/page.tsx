@@ -88,7 +88,7 @@ function renderContent(content: string) {
     // 1. Heading 2
     if (line.startsWith("## ")) {
       elements.push(
-        <h2 key={`h2-${i}`} className="font-serif text-2xl sm:text-3xl text-[#222222] mt-10 mb-4 font-normal tracking-tight">
+        <h2 key={`h2-${i}`} className="font-serif text-2xl sm:text-3xl text-ink mt-10 mb-4 font-normal tracking-tight">
           {line.slice(3)}
         </h2>
       )
@@ -96,7 +96,7 @@ function renderContent(content: string) {
     // 2. Heading 3
     else if (line.startsWith("### ")) {
       elements.push(
-        <h3 key={`h3-${i}`} className="font-serif text-xl sm:text-2xl text-[#222222] mt-8 mb-3 font-normal">
+        <h3 key={`h3-${i}`} className="font-serif text-xl sm:text-2xl text-ink mt-8 mb-3 font-normal">
           {line.slice(4)}
         </h3>
       )
@@ -115,12 +115,12 @@ function renderContent(content: string) {
           continue
         }
         elements.push(
-          <figure key={`img-${i}`} className="my-8 rounded-3xl overflow-hidden border border-[#E8E4DC] bg-[#FAF8F5] p-2 space-y-2 shadow-xs">
+          <figure key={`img-${i}`} className="my-8 rounded-3xl overflow-hidden border border-border-subtle bg-canvas p-2 space-y-2 shadow-xs">
             <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#EAE7E0]">
               <Image src={imageUrl} alt={altText} fill sizes="100vw" className="object-cover hover:scale-105 transition-transform duration-700" />
             </div>
             {altText && (
-              <figcaption className="text-center text-xs text-[#717171] font-light py-1 px-4 italic">
+              <figcaption className="text-center text-xs text-mute font-light py-1 px-4 italic">
                 {altText}
               </figcaption>
             )}
@@ -131,7 +131,7 @@ function renderContent(content: string) {
     // 4. Blockquote: > Callout text
     else if (line.startsWith("> ")) {
       elements.push(
-        <blockquote key={`quote-${i}`} className="border-l-4 border-[#B8934C] bg-[#FAF8F5] px-6 py-4 rounded-r-2xl my-6 text-sm sm:text-base text-[#222225] font-serif italic shadow-xs">
+        <blockquote key={`quote-${i}`} className="border-l-4 border-brand-gold bg-canvas px-6 py-4 rounded-r-2xl my-6 text-sm sm:text-base text-ink font-serif italic shadow-xs">
           {line.slice(2)}
         </blockquote>
       )
@@ -149,7 +149,7 @@ function renderContent(content: string) {
             const formatted = formatInlineMarkdown(item)
             return (
               <li key={idx} className="flex items-start space-x-3 text-sm sm:text-base text-[#555] leading-relaxed">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B8934C] flex-shrink-0" />
+                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-gold flex-shrink-0" />
                 <span dangerouslySetInnerHTML={{ __html: formatted }} />
               </li>
             )
@@ -161,7 +161,7 @@ function renderContent(content: string) {
     // 6. Italic single line
     else if (line.startsWith("*") && line.endsWith("*") && !line.startsWith("**")) {
       elements.push(
-        <p key={`it-${i}`} className="text-xs text-[#75694B] italic border-l-2 border-[#E8E4DC] pl-4 my-4">
+        <p key={`it-${i}`} className="text-xs text-bronze italic border-l-2 border-border-subtle pl-4 my-4">
           {line.slice(1, -1)}
         </p>
       )
@@ -293,13 +293,13 @@ export default async function BlogPostPage({ params }: PageProps) {
       {/* Article Body */}
       <div className="mx-auto max-w-4xl px-6 lg:px-12">
         {/* Meta Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 py-6 border-b border-[#EBEBEB]">
+        <div className="flex flex-wrap items-center justify-between gap-4 py-6 border-b border-hairline">
           <div className="flex items-center space-x-3">
             <div className="relative h-9 w-9 rounded-full overflow-hidden">
               <Image src={post.author.avatar} alt={post.author.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-[#222222]">{post.author.name}</p>
+              <p className="text-sm font-semibold text-ink">{post.author.name}</p>
               <p className="text-xs text-[#6F6659]">{post.author.role}</p>
             </div>
           </div>
@@ -316,8 +316,8 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
 
         {/* Lead / Excerpt */}
-        <div className="py-8 border-b border-[#EBEBEB]">
-          <p className="text-lg sm:text-xl text-[#222222] font-light leading-relaxed font-serif italic">
+        <div className="py-8 border-b border-hairline">
+          <p className="text-lg sm:text-xl text-ink font-light leading-relaxed font-serif italic">
             {post.excerpt}
           </p>
         </div>
@@ -328,11 +328,11 @@ export default async function BlogPostPage({ params }: PageProps) {
         </article>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-2 py-8 border-t border-[#EBEBEB]">
+        <div className="flex flex-wrap gap-2 py-8 border-t border-hairline">
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="flex items-center space-x-1 text-xs text-[#6F6659] bg-[#F5F4F0] border border-[#EBEBEB] px-3 py-1 rounded-full"
+              className="flex items-center space-x-1 text-xs text-[#6F6659] bg-[#F5F4F0] border border-hairline px-3 py-1 rounded-full"
             >
               <Tag className="h-2.5 w-2.5" />
               <span>{tag}</span>
@@ -344,7 +344,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="pb-8">
           <Link
             href="/blog"
-            className="inline-flex items-center space-x-2 text-sm text-[#717171] hover:text-[#222222] transition-colors"
+            className="inline-flex items-center space-x-2 text-sm text-mute hover:text-ink transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Blog</span>
@@ -353,9 +353,9 @@ export default async function BlogPostPage({ params }: PageProps) {
       </div>
 
       {/* CTA Banner */}
-      <section className="bg-[#F5F4F0] border-t border-[#EBEBEB] py-16 mt-8">
+      <section className="bg-[#F5F4F0] border-t border-hairline py-16 mt-8">
         <div className="mx-auto max-w-4xl px-6 lg:px-12">
-          <div className="rounded-3xl bg-[#222222] p-10 sm:p-14 text-center">
+          <div className="rounded-3xl bg-ink p-10 sm:p-14 text-center">
             <h2 className="font-serif text-3xl sm:text-4xl text-white mb-3">
               Optimize Your Property with Kinghouse
             </h2>
@@ -365,7 +365,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {/* Owner intent: send to the owner page, not the owner WhatsApp line (see blog index). */}
             <Link
               href="/owner-services"
-              className="inline-flex items-center space-x-2 bg-white text-[#222222] px-8 py-3 rounded-full text-sm font-semibold hover:bg-[#F5F4F0] transition-colors"
+              className="inline-flex items-center space-x-2 bg-white text-ink px-8 py-3 rounded-full text-sm font-semibold hover:bg-[#F5F4F0] transition-colors"
             >
               <span>Explore Owner Services</span>
               <ArrowRight className="h-4 w-4" />
@@ -378,7 +378,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       {relatedPosts.length > 0 && (
         <section className="py-16 bg-[#FAFAFA]">
           <div className="mx-auto max-w-7xl px-6 lg:px-12">
-            <h2 className="font-serif text-2xl text-[#222222] mb-8">Related Articles</h2>
+            <h2 className="font-serif text-2xl text-ink mb-8">Related Articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedPosts.map((related) => {
                 const relCategoryLabel = CATEGORY_LABELS[related.category] ?? related.category
@@ -386,7 +386,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   CATEGORY_COLORS[related.category] ?? "bg-gray-50 text-gray-700 border-gray-200"
                 return (
                   <Link key={related.id} href={`/blog/${related.slug}`} className="group block">
-                    <div className="rounded-2xl overflow-hidden border border-[#EBEBEB] bg-white hover:shadow-md transition-shadow">
+                    <div className="rounded-2xl overflow-hidden border border-hairline bg-white hover:shadow-md transition-shadow">
                       <div className="relative aspect-[16/9] overflow-hidden">
                         <Image
                           src={related.heroImage}
@@ -402,10 +402,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                         </span>
                       </div>
                       <div className="p-5">
-                        <h3 className="font-serif text-base text-[#222222] leading-snug group-hover:text-[#736A5E] transition-colors">
+                        <h3 className="font-serif text-base text-ink leading-snug group-hover:text-[#736A5E] transition-colors">
                           {related.title}
                         </h3>
-                        <p className="text-xs text-[#717171] mt-2 line-clamp-2">{related.excerpt}</p>
+                        <p className="text-xs text-mute mt-2 line-clamp-2">{related.excerpt}</p>
                       </div>
                     </div>
                   </Link>

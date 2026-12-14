@@ -15,7 +15,7 @@ export function HeroCopy() {
           href="https://www.airbnb.com/users/profile/1470743715397835749"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#DFC58E]/50 bg-black/45 px-4 text-sm font-semibold text-[#DFC58E] backdrop-blur-md transition-colors hover:bg-black/70"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-brand-gold-light/50 bg-black/45 px-4 text-sm font-semibold text-brand-gold-light backdrop-blur-md transition-colors hover:bg-black/70"
         >
           <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
           {tc("Official Airbnb Superhost")}
@@ -36,16 +36,16 @@ export function HeroCopy() {
         <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:items-center sm:gap-4 sm:pt-2">
           <Link
             href="/villas"
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-8 text-base font-semibold text-[#19191B] shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition-colors hover:bg-[#FAF8F5] sm:min-h-14"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-8 text-base font-semibold text-[#19191B] shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition-colors hover:bg-canvas sm:min-h-14"
           >
-            <Compass className="h-5 w-5 text-[#75694B]" aria-hidden="true" />
+            <Compass className="h-5 w-5 text-bronze" aria-hidden="true" />
             {t("exploreVillasB2C")}
           </Link>
           <Link
             href="/owner-services"
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/40 bg-black/35 px-8 text-base font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/15 sm:min-h-14"
           >
-            <Building2 className="h-5 w-5 text-[#DFC58E]" aria-hidden="true" />
+            <Building2 className="h-5 w-5 text-brand-gold-light" aria-hidden="true" />
             {t("partnerWithUsB2B")}
           </Link>
         </div>

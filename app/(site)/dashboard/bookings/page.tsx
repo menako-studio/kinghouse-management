@@ -295,30 +295,30 @@ export default function DashboardBookingsPage() {
   return (
     <div className="space-y-8 animate-sana-fade-in">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E4DC] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
         <div>
-          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-[#222225] bg-[#FAF8F5] px-3 py-1 rounded-full border border-[#E8E4DC] mb-3">
-            <CalendarDays className="h-3.5 w-3.5 text-[#B8934C]" />
+          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-ink bg-canvas px-3 py-1 rounded-full border border-border-subtle mb-3">
+            <CalendarDays className="h-3.5 w-3.5 text-brand-gold" />
             <span>KALENDER & JADWAL RESERVASI</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl text-[#222225] font-semibold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
             Kalender & Data Reservasi
           </h1>
-          <p className="text-sm text-[#717171] mt-1 font-light leading-relaxed">
+          <p className="text-sm text-mute mt-1 font-light leading-relaxed">
             Kelola jadwal booking masuk dari Airbnb dan WhatsApp, dengan rincian pendapatan dan bagi hasil pemilik yang rapi.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           {/* View Switcher (Gantt vs Table) */}
-          <div className="flex items-center rounded-2xl bg-[#FAF8F5] p-1 border border-[#E8E4DC]">
+          <div className="flex items-center rounded-2xl bg-canvas p-1 border border-border-subtle">
             <button
               type="button"
               onClick={() => setViewMode("gantt")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 viewMode === "gantt"
-                  ? "bg-[#222225] text-white shadow-xs"
-                  : "text-[#717171] hover:text-[#222225]"
+                  ? "bg-ink text-white shadow-xs"
+                  : "text-mute hover:text-ink"
               }`}
             >
               <CalendarDays className="h-3.5 w-3.5" />
@@ -329,8 +329,8 @@ export default function DashboardBookingsPage() {
               onClick={() => setViewMode("table")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 viewMode === "table"
-                  ? "bg-[#222225] text-white shadow-xs"
-                  : "text-[#717171] hover:text-[#222225]"
+                  ? "bg-ink text-white shadow-xs"
+                  : "text-mute hover:text-ink"
               }`}
             >
               <Layers className="h-3.5 w-3.5" />
@@ -341,19 +341,19 @@ export default function DashboardBookingsPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center space-x-2 bg-white border border-[#E8E4DC] text-[#222225] px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#FAF8F5] hover:border-[#DAD5CC] transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-canvas hover:border-[#DAD5CC] transition-all shadow-xs cursor-pointer"
             title="Download file spreadsheet Excel/CSV untuk pembukuan"
           >
-            <Download className="h-3.5 w-3.5 text-[#B8934C]" />
+            <Download className="h-3.5 w-3.5 text-brand-gold" />
             <span>Unduh Excel (CSV)</span>
           </button>
 
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center space-x-2 bg-[#222225] text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
           >
-            <Plus className="h-3.5 w-3.5 text-[#B8934C]" />
+            <Plus className="h-3.5 w-3.5 text-brand-gold" />
             <span>Tambah Reservasi</span>
           </button>
         </div>
@@ -367,19 +367,19 @@ export default function DashboardBookingsPage() {
       )}
 
       {/* Sync Status Banner */}
-      <div className="p-5 rounded-3xl bg-white border border-[#E8E4DC] shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center space-x-3.5">
           <div className="h-3 w-3 rounded-full bg-emerald-500 animate-pulse ring-4 ring-emerald-100" />
           <div>
-            <p className="text-xs font-semibold text-[#222225]">Sinkronisasi Otomatis iCal 2-Arah Aktif</p>
-            <p className="text-xs text-[#717171] font-light">{syncStatus}. Menjaga agar kalender Airbnb dan WhatsApp tidak bentrok (Zero Double-Booking).</p>
+            <p className="text-xs font-semibold text-ink">Sinkronisasi Otomatis iCal 2-Arah Aktif</p>
+            <p className="text-xs text-mute font-light">{syncStatus}. Menjaga agar kalender Airbnb dan WhatsApp tidak bentrok (Zero Double-Booking).</p>
           </div>
         </div>
         <div className="flex items-center space-x-2.5 self-start md:self-auto">
           <button
             type="button"
             onClick={() => setIsSyncModalOpen(true)}
-            className="inline-flex items-center space-x-1.5 text-xs text-[#222225] bg-amber-50 hover:bg-amber-100 px-3.5 py-1.5 rounded-full transition-all border border-amber-200 cursor-pointer font-medium"
+            className="inline-flex items-center space-x-1.5 text-xs text-ink bg-amber-50 hover:bg-amber-100 px-3.5 py-1.5 rounded-full transition-all border border-amber-200 cursor-pointer font-medium"
           >
             <Sparkles className="h-3 w-3 text-amber-600" />
             <span>Impor URL Airbnb</span>
@@ -388,29 +388,29 @@ export default function DashboardBookingsPage() {
             type="button"
             onClick={handleForceSync}
             disabled={isSyncing}
-            className="inline-flex items-center space-x-1.5 text-xs text-[#717171] hover:text-[#222225] bg-[#FAF8F5] hover:bg-[#E8E4DC] px-3.5 py-1.5 rounded-full transition-all border border-[#E8E4DC] cursor-pointer"
+            className="inline-flex items-center space-x-1.5 text-xs text-mute hover:text-ink bg-canvas hover:bg-border-subtle px-3.5 py-1.5 rounded-full transition-all border border-border-subtle cursor-pointer"
           >
-            <RefreshCw className={`h-3 w-3 ${isSyncing ? "animate-spin text-[#B8934C]" : ""}`} />
+            <RefreshCw className={`h-3 w-3 ${isSyncing ? "animate-spin text-brand-gold" : ""}`} />
             <span>{isSyncing ? "Menyinkronkan..." : "Sinkronkan Sekarang"}</span>
           </button>
         </div>
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center bg-white p-4 rounded-3xl border border-[#E8E4DC]">
+      <div className="flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center bg-white p-4 rounded-3xl border border-border-subtle">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#717171]" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-mute" />
           <input
             type="text"
             placeholder="Cari nama tamu, nomor booking, atau properti..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] text-xs focus:outline-none focus:border-[#B8934C] transition-all"
+            className="w-full pl-9 pr-4 py-2 rounded-2xl bg-canvas border border-border-subtle text-xs focus:outline-none focus:border-brand-gold transition-all"
           />
         </div>
 
         <div className="flex items-center space-x-2 overflow-x-auto pb-1 sm:pb-0">
-          <span className="text-xs text-[#717171] font-semibold flex items-center space-x-1">
+          <span className="text-xs text-mute font-semibold flex items-center space-x-1">
             <Filter className="h-3 w-3" />
             <span>Channel:</span>
           </span>
@@ -421,8 +421,8 @@ export default function DashboardBookingsPage() {
               onClick={() => setSelectedChannel(ch)}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 selectedChannel === ch
-                  ? "bg-[#222225] text-white"
-                  : "bg-[#FAF8F5] text-[#717171] hover:text-[#222225] border border-[#E8E4DC]"
+                  ? "bg-ink text-white"
+                  : "bg-canvas text-mute hover:text-ink border border-border-subtle"
               }`}
             >
               {ch === "all" ? "Semua Saluran" : ch}
@@ -435,18 +435,18 @@ export default function DashboardBookingsPage() {
       {viewMode === "gantt" ? (
         <BookingsGanttChart reservations={filteredReservations} />
       ) : (
-        <div className="rounded-3xl border border-[#E8E4DC] bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
-          <div className="p-6 sm:p-8 border-b border-[#E8E4DC] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-[#FAF8F5]">
+        <div className="rounded-3xl border border-border-subtle bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
+          <div className="p-6 sm:p-8 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-canvas">
             <div className="space-y-1">
-              <h3 className="text-xl text-[#222225] font-semibold">Daftar Reservasi Aktif ({filteredReservations.length})</h3>
-              <p className="text-xs text-[#717171]">Transparansi lengkap bagi hasil pemilik dan status kedatangan tamu</p>
+              <h3 className="text-xl text-ink font-semibold">Daftar Reservasi Aktif ({filteredReservations.length})</h3>
+              <p className="text-xs text-mute">Transparansi lengkap bagi hasil pemilik dan status kedatangan tamu</p>
             </div>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E8E4DC] bg-[#FAFAF8] text-[11px] font-bold uppercase tracking-wider text-[#717171]">
+                <tr className="border-b border-border-subtle bg-[#FAFAF8] text-[11px] font-bold uppercase tracking-wider text-mute">
                   <th className="py-4 px-6">ID & Tamu</th>
                   <th className="py-4 px-6">Properti</th>
                   <th className="py-4 px-6">Saluran Booking</th>
@@ -457,21 +457,21 @@ export default function DashboardBookingsPage() {
                   <th className="py-4 px-6 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#FAF8F5] text-xs">
+              <tbody className="divide-y divide-canvas text-xs">
                 {filteredReservations.map((res) => {
                   const isDirect = res.channel === "Direct WhatsApp"
                   return (
                     <tr key={res.id} className="hover:bg-[#FAFAF8]/90 transition-colors">
                       <td className="py-4 px-6">
-                        <p className="font-semibold text-[#222225]">{res.guestName}</p>
-                        <span className="text-[11px] text-[#717171] font-mono">{res.id}</span>
+                        <p className="font-semibold text-ink">{res.guestName}</p>
+                        <span className="text-[11px] text-mute font-mono">{res.id}</span>
                         {res.guestPhone && (
-                          <p className="text-[11px] text-[#717171] mt-0.5">{res.guestPhone}</p>
+                          <p className="text-[11px] text-mute mt-0.5">{res.guestPhone}</p>
                         )}
                       </td>
                       <td className="py-4 px-6">
-                        <p className="font-medium text-[#222225] max-w-[220px] truncate">{res.propertyName}</p>
-                        <span className="text-xs text-[#717171]">{res.guests} Tamu &bull; {res.nights} Malam</span>
+                        <p className="font-medium text-ink max-w-[220px] truncate">{res.propertyName}</p>
+                        <span className="text-xs text-mute">{res.guests} Tamu &bull; {res.nights} Malam</span>
                       </td>
                       <td className="py-4 px-6">
                         <span
@@ -485,15 +485,15 @@ export default function DashboardBookingsPage() {
                         </span>
                       </td>
                       <td className="py-4 px-6">
-                        <p className="font-medium text-[#222225]">{res.checkIn} &rarr; {res.checkOut}</p>
-                        <span className="text-[11px] text-[#B8934C] font-medium">{res.nights} malam menginap</span>
+                        <p className="font-medium text-ink">{res.checkIn} &rarr; {res.checkOut}</p>
+                        <span className="text-[11px] text-bronze font-medium">{res.nights} malam menginap</span>
                       </td>
-                      <td className="py-4 px-6 font-semibold text-[#222225]">
+                      <td className="py-4 px-6 font-semibold text-ink">
                         {formatCurrency(res.grossPayoutIdr, "IDR")}
                       </td>
                       <td className="py-4 px-6">
                         <p className="font-bold text-emerald-700">{formatCurrency(res.netOwnerPayoutIdr, "IDR")}</p>
-                        <span className="text-[11px] text-[#717171]">
+                        <span className="text-[11px] text-mute">
                           Komisi: {formatCurrency(res.managementFeeIdr, "IDR")} ({res.managementFeePercent}%)
                         </span>
                       </td>
@@ -532,21 +532,21 @@ export default function DashboardBookingsPage() {
               if (e.target === e.currentTarget) setIsSyncModalOpen(false)
             }}
           >
-            <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-[#E8E4DC]">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E8E4DC]">
+            <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle">
+              <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 border border-amber-500/20">
                     <Sparkles className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="text-xl text-[#222225] font-semibold">Impor Feed iCal Airbnb / OTA</h3>
-                    <p className="text-xs text-[#717171]">Tarik jadwal booking eksternal untuk auto-block tanggal</p>
+                    <h3 className="text-xl text-ink font-semibold">Impor Feed iCal Airbnb / OTA</h3>
+                    <p className="text-xs text-mute">Tarik jadwal booking eksternal untuk auto-block tanggal</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsSyncModalOpen(false)}
-                  className="h-8 w-8 rounded-full bg-[#FAF8F5] flex items-center justify-center text-[#717171] hover:text-[#222225] transition-colors cursor-pointer"
+                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -560,7 +560,7 @@ export default function DashboardBookingsPage() {
                   <Select
                     value={syncVillaSlug}
                     onChange={(e) => setSyncVillaSlug(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-semibold text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
                   >
                     {CURATED_VILLAS.map((villa) => (
                       <option key={villa.slug} value={villa.slug}>
@@ -580,9 +580,9 @@ export default function DashboardBookingsPage() {
                     placeholder="https://www.airbnb.com/calendar/ical/1234567.ics?s=abcdef"
                     value={inboundSyncUrl}
                     onChange={(e) => setInboundSyncUrl(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-mono text-xs text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-mono text-xs text-ink focus:outline-none focus:border-brand-gold"
                   />
-                  <p className="text-xs text-[#717171] mt-1.5 leading-relaxed">
+                  <p className="text-xs text-mute mt-1.5 leading-relaxed">
                     Salin URL dari menu <em>Airbnb Host Dashboard &rarr; Pricing and availability &rarr; Calendar sync &rarr; Export calendar</em>.
                   </p>
                 </div>
@@ -591,16 +591,16 @@ export default function DashboardBookingsPage() {
                   <button
                     type="button"
                     onClick={() => setIsSyncModalOpen(false)}
-                    className="px-5 py-2.5 rounded-2xl border border-[#E8E4DC] text-[#717171] hover:text-[#222225] hover:bg-[#FAF8F5] transition-all cursor-pointer font-semibold"
+                    className="px-5 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-canvas transition-all cursor-pointer font-semibold"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
                     disabled={isSyncing}
-                    className="flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-[#222225] text-white font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                    className="flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-ink text-white font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer disabled:opacity-50"
                   >
-                    <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin text-[#B8934C]" : ""}`} />
+                    <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin text-brand-gold" : ""}`} />
                     <span>{isSyncing ? "Mengimpor..." : "Mulai Sinkronisasi"}</span>
                   </button>
                 </div>
@@ -620,18 +620,18 @@ export default function DashboardBookingsPage() {
               if (e.target === e.currentTarget) setIsModalOpen(false)
             }}
           >
-            <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-[#E8E4DC] max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-4 border-b border-[#E8E4DC]">
+            <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
                 <div>
-                  <h3 className="text-2xl text-[#222225] font-semibold">Tambah Reservasi Manual / Direct</h3>
-                  <p className="text-xs text-[#717171] mt-0.5">
+                  <h3 className="text-2xl text-ink font-semibold">Tambah Reservasi Manual / Direct</h3>
+                  <p className="text-xs text-mute mt-0.5">
                     Entri booking WhatsApp atau walk-in. Sistem otomatis menghitung komisi dan bagi hasil pemilik.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="h-8 w-8 rounded-full bg-[#FAF8F5] flex items-center justify-center text-[#717171] hover:text-[#222225] transition-colors cursor-pointer"
+                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -645,7 +645,7 @@ export default function DashboardBookingsPage() {
                   <Select
                     value={formPropertyId}
                     onChange={(e) => setFormPropertyId(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-semibold text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
                   >
                     {CURATED_VILLAS.map((villa) => (
                       <option key={villa.id} value={villa.id}>
@@ -666,7 +666,7 @@ export default function DashboardBookingsPage() {
                       placeholder="Contoh: Bpk. Hendra Gunawan"
                       value={formGuestName}
                       onChange={(e) => setFormGuestName(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                     />
                   </div>
 
@@ -679,7 +679,7 @@ export default function DashboardBookingsPage() {
                       placeholder="08123456789"
                       value={formGuestPhone}
                       onChange={(e) => setFormGuestPhone(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                     />
                   </div>
                 </div>
@@ -693,7 +693,7 @@ export default function DashboardBookingsPage() {
                       required
                       value={formCheckIn}
                       onChange={(e) => setFormCheckIn(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                     />
                   </div>
 
@@ -705,7 +705,7 @@ export default function DashboardBookingsPage() {
                       required
                       value={formCheckOut}
                       onChange={(e) => setFormCheckOut(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                     />
                   </div>
 
@@ -716,7 +716,7 @@ export default function DashboardBookingsPage() {
                     <Select
                       value={formChannel}
                       onChange={(e) => setFormChannel(e.target.value as ChannelType)}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                     >
                       <option value="Direct WhatsApp">Direct WhatsApp</option>
                       <option value="Airbnb">Airbnb (Manual)</option>
@@ -739,7 +739,7 @@ export default function DashboardBookingsPage() {
                       step={50000}
                       value={formGrossPayout}
                       onChange={(e) => setFormGrossPayout(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-semibold text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
                     />
                   </div>
 
@@ -753,7 +753,7 @@ export default function DashboardBookingsPage() {
                       step={10000}
                       value={formCleaningFee}
                       onChange={(e) => setFormCleaningFee(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                     />
                   </div>
 
@@ -764,7 +764,7 @@ export default function DashboardBookingsPage() {
                     <Select
                       value={formFeeTier}
                       onChange={(e) => setFormFeeTier(e.target.value as FeeTier)}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                     >
                       <option value="standard">15% Standard</option>
                       <option value="premium">20% Premium</option>
@@ -773,22 +773,22 @@ export default function DashboardBookingsPage() {
                 </div>
 
                 {/* Automatic Calculation Preview Box for Non-Tech Users */}
-                <div className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] space-y-2">
-                  <div className="flex items-center space-x-1.5 font-semibold text-[#222225]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#B8934C]" />
+                <div className="p-4 rounded-2xl bg-canvas border border-border-subtle space-y-2">
+                  <div className="flex items-center space-x-1.5 font-semibold text-ink">
+                    <Sparkles className="h-3.5 w-3.5 text-brand-gold" />
                     <span>Kalkulasi Otomatis Sistem ERP:</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-xs pt-1">
                     <div>
-                      <span className="text-[#717171] block">Lama Menginap:</span>
-                      <strong className="text-[#222225]">{nightsCount} Malam</strong>
+                      <span className="text-mute block">Lama Menginap:</span>
+                      <strong className="text-ink">{nightsCount} Malam</strong>
                     </div>
                     <div>
-                      <span className="text-[#717171] block">Komisi Mgmt ({payoutCalc.managementFeePercent}%):</span>
+                      <span className="text-mute block">Komisi Mgmt ({payoutCalc.managementFeePercent}%):</span>
                       <strong className="text-amber-700">{formatCurrency(payoutCalc.managementFeeIdr, "IDR")}</strong>
                     </div>
                     <div>
-                      <span className="text-[#717171] block">Bagi Hasil Pemilik:</span>
+                      <span className="text-mute block">Bagi Hasil Pemilik:</span>
                       <strong className="text-emerald-700">{formatCurrency(payoutCalc.netOwnerPayoutIdr, "IDR")}</strong>
                     </div>
                   </div>
@@ -803,7 +803,7 @@ export default function DashboardBookingsPage() {
                     placeholder="Contoh: Tamu butuh extra bed dan early check-in jam 13:00"
                     value={formNotes}
                     onChange={(e) => setFormNotes(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E4DC] font-medium text-[#222225] focus:outline-none focus:border-[#B8934C]"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
                   />
                 </div>
 
@@ -811,13 +811,13 @@ export default function DashboardBookingsPage() {
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-5 py-2.5 rounded-2xl border border-[#E8E4DC] text-[#717171] hover:text-[#222225] hover:bg-[#FAF8F5] transition-all cursor-pointer font-semibold"
+                    className="px-5 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-canvas transition-all cursor-pointer font-semibold"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-2xl bg-[#222225] text-white font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
+                    className="px-6 py-2.5 rounded-2xl bg-ink text-white font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
                   >
                     Simpan Reservasi
                   </button>
@@ -844,9 +844,9 @@ export default function DashboardBookingsPage() {
               </div>
 
               <div className="text-center space-y-1.5">
-                <h3 className="text-xl text-[#222225] font-semibold">Batalkan / Hapus Reservasi?</h3>
-                <p className="text-xs text-[#717171] leading-relaxed">
-                  Anda yakin ingin menghapus reservasi <strong className="text-[#222225]">#{deleteConfirmRes.id}</strong> atas nama <strong className="text-[#222225]">{deleteConfirmRes.guestName}</strong> ({deleteConfirmRes.propertyName})?
+                <h3 className="text-xl text-ink font-semibold">Batalkan / Hapus Reservasi?</h3>
+                <p className="text-xs text-mute leading-relaxed">
+                  Anda yakin ingin menghapus reservasi <strong className="text-ink">#{deleteConfirmRes.id}</strong> atas nama <strong className="text-ink">{deleteConfirmRes.guestName}</strong> ({deleteConfirmRes.propertyName})?
                 </p>
               </div>
 
@@ -854,7 +854,7 @@ export default function DashboardBookingsPage() {
                 <button
                   type="button"
                   onClick={() => setDeleteConfirmRes(null)}
-                  className="flex-1 py-2.5 rounded-2xl border border-[#E8E4DC] text-[#717171] hover:text-[#222225] hover:bg-[#FAF8F5] text-xs font-semibold transition-all cursor-pointer"
+                  className="flex-1 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-canvas text-xs font-semibold transition-all cursor-pointer"
                 >
                   Kembali
                 </button>

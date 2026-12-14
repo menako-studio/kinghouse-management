@@ -163,12 +163,12 @@ export function WhatsAppChooserProvider({ children }: { children: React.ReactNod
             className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-[#FAF7F1] shadow-[0_30px_80px_-20px_rgba(25,23,20,0.6)] animate-kh-sheet sm:max-w-lg sm:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative bg-[#231F1A] px-6 pb-7 pt-8 text-center sm:px-10">
+            <div className="relative bg-brand-charcoal px-6 pb-7 pt-8 text-center sm:px-10">
               <span aria-hidden="true" className="absolute left-1/2 top-2.5 h-1 w-10 -translate-x-1/2 rounded-full bg-white/25 sm:hidden" />
               <button
                 type="button"
                 onClick={close}
-                className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-[#CBBEA0] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC58E]"
+                className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-brand-sandstone transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-light"
                 aria-label={t("close")}
               >
                 <X className="h-5 w-5" />
@@ -179,7 +179,7 @@ export function WhatsAppChooserProvider({ children }: { children: React.ReactNod
               <h2 id="wa-chooser-title" className="mt-4 font-serif text-[2rem] leading-tight text-[#FAF7F1]">
                 {t("waChooserTitle")}
               </h2>
-              <p id="wa-chooser-desc" className="mt-1.5 text-base text-[#CBBEA0]">
+              <p id="wa-chooser-desc" className="mt-1.5 text-base text-brand-sandstone">
                 {t("waChooserAsk")}
               </p>
             </div>
@@ -202,28 +202,28 @@ export function WhatsAppChooserProvider({ children }: { children: React.ReactNod
                       close()
                     }}
                     className={`group flex min-h-[88px] items-center gap-4 rounded-2xl border-2 bg-white p-4 text-left transition-all hover:border-[#8C7F5F] hover:shadow-md focus-visible:border-[#8C7F5F] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#8C7F5F]/20 sm:p-5 ${
-                      isSuggested ? "border-[#8C7F5F]" : "border-[#E8E4DC]"
+                      isSuggested ? "border-[#8C7F5F]" : "border-border-subtle"
                     }`}
                   >
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#231F1A] text-[#DFC58E]">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-charcoal text-brand-gold-light">
                       <choice.icon className="h-6 w-6" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="text-lg font-semibold leading-snug text-[#231F1A]">{choice.title}</span>
+                        <span className="text-lg font-semibold leading-snug text-brand-charcoal">{choice.title}</span>
                         {isSuggested && (
                           <span className="rounded-full bg-[#EFE2CE] px-2.5 py-0.5 text-xs font-semibold text-[#6B4B2A]">
                             {t("waSuggested")}
                           </span>
                         )}
                       </span>
-                      <span className="mt-0.5 block text-base leading-snug text-[#5C5347]">{choice.text}</span>
+                      <span className="mt-0.5 block text-base leading-snug text-brand-warm-stone">{choice.text}</span>
                     </span>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-[#75694B] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="h-5 w-5 shrink-0 text-bronze transition-transform group-hover:translate-x-1" />
                   </a>
                 )
               })}
-              <p className="flex items-center justify-center gap-2 pt-2 text-sm text-[#5C5347]">
+              <p className="flex items-center justify-center gap-2 pt-2 text-sm text-brand-warm-stone">
                 <span className="h-2 w-2 rounded-full bg-[#25D366]" aria-hidden="true" />
                 {t("waReplies")}
               </p>

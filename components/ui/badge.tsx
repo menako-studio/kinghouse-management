@@ -8,13 +8,13 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#222222] text-white",
+          "bg-ink text-white",
         secondary:
-          "bg-[#F5F5F5] text-[#222222] border border-[#EBEBEB]",
+          "bg-[#F5F5F5] text-ink border border-hairline",
         outline:
-          "border border-[#EBEBEB] text-[#717171] bg-white",
+          "border border-hairline text-mute bg-white",
         superhost:
-          "bg-white/95 text-[#222222] border border-[#EBEBEB] shadow-xs backdrop-blur-sm",
+          "bg-white/95 text-ink border border-hairline shadow-xs backdrop-blur-sm",
         accent:
           "bg-[#A69C8E]/15 text-[#6D6356] border border-[#A69C8E]/30",
         dark:

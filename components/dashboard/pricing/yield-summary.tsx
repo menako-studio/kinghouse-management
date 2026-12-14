@@ -10,7 +10,7 @@ function SourceBadge({ kind }: { kind: "airbnb" | "calendar" | "estimate" }) {
   const styles = {
     airbnb: "bg-rose-50 text-rose-700 border-rose-200",
     calendar: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    estimate: "bg-[#B8934C]/25 text-[#DFC58E] border-[#B8934C]/40",
+    estimate: "bg-brand-gold/25 text-brand-gold-light border-brand-gold/40",
   }
   const labels = { airbnb: "Data Airbnb", calendar: "Kalender Airbnb", estimate: "Estimasi sistem" }
   return (
@@ -34,14 +34,14 @@ function Card({
   caption: React.ReactNode
 }) {
   return (
-    <div className="p-5 rounded-3xl bg-white border border-[#E8E4DC] shadow-xs flex flex-col gap-3">
+    <div className="p-5 rounded-3xl bg-white border border-border-subtle shadow-xs flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         {icon}
         {badge}
       </div>
-      <span className="text-sm font-semibold text-[#222225]">{title}</span>
-      <div className="text-2xl font-bold text-[#222225] tracking-tight">{value}</div>
-      <p className="text-xs text-[#5C5347] leading-relaxed">{caption}</p>
+      <span className="text-sm font-semibold text-ink">{title}</span>
+      <div className="text-2xl font-bold text-ink tracking-tight">{value}</div>
+      <p className="text-xs text-brand-warm-stone leading-relaxed">{caption}</p>
     </div>
   )
 }
@@ -55,13 +55,13 @@ export function YieldSummary({ outlook, propertyName }: { outlook: YieldOutlook;
   return (
     <section className="space-y-4" aria-labelledby="yield-summary-title">
       <div>
-        <h2 id="yield-summary-title" className="text-xl font-semibold text-[#222225]">
+        <h2 id="yield-summary-title" className="text-xl font-semibold text-ink">
           Ringkasan {outlook.horizonDays} Hari ke Depan
         </h2>
-        <p className="text-xs text-[#717171] mt-0.5">
+        <p className="text-xs text-mute mt-0.5">
           {propertyName}. Label <strong className="text-rose-700">Data Airbnb</strong> = angka persis dari laporan
           Earnings Airbnb{a ? ` (diekspor ${new Date(a.exportedAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })})` : ""}.
-          Label <strong className="text-[#776B4E]">Estimasi sistem</strong> = hasil perhitungan, bukan uang yang sudah pasti.
+          Label <strong className="text-nakula-khaki-dark">Estimasi sistem</strong> = hasil perhitungan, bukan uang yang sudah pasti.
         </p>
       </div>
 
@@ -107,28 +107,28 @@ export function YieldSummary({ outlook, propertyName }: { outlook: YieldOutlook;
           badge={<SourceBadge kind="calendar" />}
           value={
             <>
-              {outlook.bookedNights} <span className="text-sm font-medium text-[#717171]">malam terisi</span> ·{" "}
-              {outlook.openNights} <span className="text-sm font-medium text-[#717171]">kosong</span>
+              {outlook.bookedNights} <span className="text-sm font-medium text-mute">malam terisi</span> ·{" "}
+              {outlook.openNights} <span className="text-sm font-medium text-mute">kosong</span>
             </>
           }
           caption="Malam kosong inilah yang dioptimalkan oleh harga pintar. Malam yang sudah terisi tidak diubah harganya."
         />
 
-        <div className="p-5 rounded-3xl bg-[#231F1A] border border-[#352F27] text-white shadow-md flex flex-col gap-3">
+        <div className="p-5 rounded-3xl bg-brand-charcoal border border-[#352F27] text-white shadow-md flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
-            <Sparkles className="h-4 w-4 text-[#B8934C]" />
+            <Sparkles className="h-4 w-4 text-brand-gold" />
             <SourceBadge kind="estimate" />
           </div>
-          <span className="text-sm font-semibold text-[#DFC58E]">Potensi tambahan harga pintar</span>
+          <span className="text-sm font-semibold text-brand-gold-light">Potensi tambahan harga pintar</span>
           {a && outlook.yieldLiftIdr !== null ? (
             <>
               <div className="text-2xl font-bold tracking-tight">
                 +{idr(outlook.yieldLiftIdr)}{" "}
-                <span className="text-sm font-semibold text-[#DFC58E]">(+{outlook.yieldLiftPercent}%)</span>
+                <span className="text-sm font-semibold text-brand-gold-light">(+{outlook.yieldLiftPercent}%)</span>
               </div>
               <p className="text-xs text-white/75 leading-relaxed">
                 Proyeksi {outlook.horizonDays} hari jadi{" "}
-                <strong className="text-[#DFC58E]">{idr(outlook.projectedHorizonIdr ?? 0)}</strong>, dibanding{" "}
+                <strong className="text-brand-gold-light">{idr(outlook.projectedHorizonIdr ?? 0)}</strong>, dibanding{" "}
                 {idr(a.baselineHorizonIdr)} kalau tarif tetap.
               </p>
             </>
@@ -147,15 +147,15 @@ export function YieldSummary({ outlook, propertyName }: { outlook: YieldOutlook;
       </div>
 
       {a && outlook.yieldLiftIdr !== null && (
-        <details className="group rounded-2xl border border-[#E8E4DC] bg-[#FAF8F5] open:bg-white">
-          <summary className="cursor-pointer list-none p-4 flex items-center justify-between text-sm font-semibold text-[#222225]">
+        <details className="group rounded-2xl border border-border-subtle bg-canvas open:bg-white">
+          <summary className="cursor-pointer list-none p-4 flex items-center justify-between text-sm font-semibold text-ink">
             <span className="flex items-center gap-2">
-              <Info className="h-4 w-4 text-[#B8934C]" />
+              <Info className="h-4 w-4 text-brand-gold" />
               Bagaimana angka ini dihitung?
             </span>
-            <ChevronDown className="h-4 w-4 text-[#717171] transition-transform group-open:rotate-180" />
+            <ChevronDown className="h-4 w-4 text-mute transition-transform group-open:rotate-180" />
           </summary>
-          <ol className="px-4 pb-4 space-y-3 text-xs text-[#5C5347] leading-relaxed list-decimal list-inside">
+          <ol className="px-4 pb-4 space-y-3 text-xs text-brand-warm-stone leading-relaxed list-decimal list-inside">
             <li>
               Rata-rata pendapatan Airbnb {months(a.runRateMonths)} adalah <strong>{idr(a.avgMonthlyIdr)}</strong> per bulan.
               Untuk {outlook.horizonDays} hari, itu sekitar <strong>{idr(a.baselineHorizonIdr)}</strong> kalau tarif dibiarkan tetap.

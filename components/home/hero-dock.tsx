@@ -67,7 +67,7 @@ export function HeroDock({ villaName, villaHref }: { villaName: string; villaHre
 
       <div className="hidden lg:flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white/70">
         <span>{t("scrollToDiscover")}</span>
-        <ChevronDown className="h-3.5 w-3.5 text-[#DFC58E]" aria-hidden="true" />
+        <ChevronDown className="h-3.5 w-3.5 text-brand-gold-light" aria-hidden="true" />
       </div>
 
       {/* Featured villa (hidden on phones: the hero already carries both calls to action) */}
@@ -75,7 +75,7 @@ export function HeroDock({ villaName, villaHref }: { villaName: string; villaHre
         <div className="flex flex-col text-left md:text-right">
           <Link
             href={villaHref}
-            className="group flex items-center gap-1.5 font-serif text-sm text-white hover:text-[#DFC58E] transition-colors"
+            className="group flex items-center gap-1.5 font-serif text-sm text-white hover:text-brand-gold-light transition-colors"
           >
             <span>{villaName}</span>
             <ArrowUpRight className="h-3.5 w-3.5 opacity-70 group-hover:opacity-100 transition-opacity" aria-hidden="true" />

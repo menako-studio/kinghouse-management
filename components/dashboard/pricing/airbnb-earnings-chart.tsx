@@ -16,18 +16,18 @@ export function AirbnbEarningsChart({ data }: { data: AirbnbRunRate }) {
   const year = data.months[0]?.month.slice(0, 4)
 
   return (
-    <section className="p-5 sm:p-6 rounded-3xl bg-white border border-[#E8E4DC] shadow-xs space-y-4" aria-labelledby="airbnb-chart-title">
+    <section className="p-5 sm:p-6 rounded-3xl bg-white border border-border-subtle shadow-xs space-y-4" aria-labelledby="airbnb-chart-title">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <h2 id="airbnb-chart-title" className="text-base font-semibold text-[#222225]">
+          <h2 id="airbnb-chart-title" className="text-base font-semibold text-ink">
             Pendapatan Bulanan dari Airbnb ({year})
           </h2>
-          <p className="text-xs text-[#717171] mt-0.5">
+          <p className="text-xs text-mute mt-0.5">
             Sama persis dengan laporan Earnings Airbnb{data.listings.length > 1 ? ` (gabungan ${data.listings.join(" + ")})` : ""}.
             {data.fxRateIdr ? ` Dikonversi dari JPY dengan kurs Rp ${data.fxRateIdr}/¥.` : ""}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs text-[#5C5347]">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-brand-warm-stone">
           <span className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-sm bg-rose-500" /> Sudah dibayar
           </span>
@@ -35,7 +35,7 @@ export function AirbnbEarningsChart({ data }: { data: AirbnbRunRate }) {
             <span className="h-2.5 w-2.5 rounded-sm bg-rose-200" /> Booking terkonfirmasi
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm border-2 border-[#B8934C]" /> Dipakai untuk rata-rata
+            <span className="h-2.5 w-2.5 rounded-sm border-2 border-brand-gold" /> Dipakai untuk rata-rata
           </span>
         </div>
       </div>
@@ -47,14 +47,14 @@ export function AirbnbEarningsChart({ data }: { data: AirbnbRunRate }) {
             const barPct = (p.totalIdr / max) * 100
             return (
               <div key={p.month} className="flex flex-col items-center h-full justify-end gap-1">
-                <span className="text-[11px] font-semibold text-[#222225] whitespace-nowrap">{shortIdr(p.totalIdr)}</span>
+                <span className="text-[11px] font-semibold text-ink whitespace-nowrap">{shortIdr(p.totalIdr)}</span>
                 <div
                   className="w-full flex-1 flex flex-col justify-end"
                   title={`${p.label}: dibayar ${formatCurrency(p.paidIdr, "IDR")}, terkonfirmasi ${formatCurrency(p.upcomingIdr, "IDR")}`}
                 >
                   {p.totalIdr > 0 && (
                     <div
-                      className={`w-full flex flex-col rounded-md overflow-hidden ${inRunRate ? "ring-2 ring-[#B8934C] ring-offset-2" : ""}`}
+                      className={`w-full flex flex-col rounded-md overflow-hidden ${inRunRate ? "ring-2 ring-brand-gold ring-offset-2" : ""}`}
                       style={{ height: `${barPct}%` }}
                     >
                       {p.upcomingIdr > 0 && <div className="w-full bg-rose-200" style={{ flexGrow: p.upcomingIdr }} />}
@@ -62,7 +62,7 @@ export function AirbnbEarningsChart({ data }: { data: AirbnbRunRate }) {
                     </div>
                   )}
                 </div>
-                <span className="text-xs text-[#717171]">{p.label}</span>
+                <span className="text-xs text-mute">{p.label}</span>
               </div>
             )
           })}

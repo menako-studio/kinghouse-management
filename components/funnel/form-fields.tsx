@@ -2,10 +2,10 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 export const selectClassName =
-  "flex h-12 w-full rounded-lg border border-[#D9D3C7] bg-white px-3.5 py-2 text-base text-[#222222] focus:border-[#222222] focus:outline-none cursor-pointer"
+  "flex h-12 w-full rounded-lg border border-[#D9D3C7] bg-white px-3.5 py-2 text-base text-ink focus:border-ink focus:outline-none cursor-pointer"
 
 export const textareaClassName =
-  "flex min-h-[96px] w-full rounded-lg border border-[#D9D3C7] bg-white px-3.5 py-2.5 text-base text-[#222222] placeholder:text-[#717171] focus-visible:border-[#222222] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#222222]"
+  "flex min-h-[96px] w-full rounded-lg border border-[#D9D3C7] bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-mute focus-visible:border-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink"
 
 interface FieldProps {
   label: string
@@ -23,10 +23,10 @@ export function Field({ label, htmlFor, required, hint, error, className, childr
   const text = (
     <>
       {label}
-      {required && <span className="text-[#75694B]"> *</span>}
+      {required && <span className="text-bronze"> *</span>}
     </>
   )
-  const labelClass = "block text-sm font-semibold text-[#222222]"
+  const labelClass = "block text-sm font-semibold text-ink"
   const hintEl = (
     <>
       {error && (
@@ -34,7 +34,7 @@ export function Field({ label, htmlFor, required, hint, error, className, childr
           {error}
         </p>
       )}
-      {hint && <p className="text-sm text-[#5C5347]">{hint}</p>}
+      {hint && <p className="text-sm text-brand-warm-stone">{hint}</p>}
     </>
   )
   if (!htmlFor) {
@@ -74,8 +74,8 @@ export function ChoiceChip({ checked, onChange, label, type = "checkbox", name }
         "inline-flex cursor-pointer select-none items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
         "focus-within:ring-2 focus-within:ring-[#806428]",
         checked
-          ? "border-[#776B4E] bg-[#776B4E] text-white"
-          : "border-[#E8E4DC] bg-white text-[#222222] hover:border-[#8C7F5F]"
+          ? "border-nakula-khaki-dark bg-nakula-khaki-dark text-white"
+          : "border-border-subtle bg-white text-ink hover:border-[#8C7F5F]"
       )}
     >
       <input type={type} name={name} checked={checked} onChange={onChange} className="sr-only" />

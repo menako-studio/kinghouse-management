@@ -63,7 +63,7 @@ export function DashboardSidebar({ adminUser }: { adminUser?: AdminUser | null }
       <div className="flex items-center justify-between p-4 border-b border-white/[0.08] h-16 relative">
         {!collapsed ? (
           <Link href="/dashboard" className="flex items-center space-x-3 group">
-            <div className="h-9 w-9 rounded-xl bg-[#231F1A] border border-[#CBBEA0]/30 flex items-center justify-center p-1.5 shadow-[0_0_15px_rgba(203,190,160,0.15)] transition-transform group-hover:scale-105">
+            <div className="h-9 w-9 rounded-xl bg-brand-charcoal border border-brand-sandstone/30 flex items-center justify-center p-1.5 shadow-[0_0_15px_rgba(203,190,160,0.15)] transition-transform group-hover:scale-105">
               <Image
                 src="/brand/icon-bone.svg"
                 alt="Kinghouse Icon"
@@ -73,10 +73,10 @@ export function DashboardSidebar({ adminUser }: { adminUser?: AdminUser | null }
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-sm font-semibold text-white tracking-tight leading-tight group-hover:text-[#CBBEA0] transition-colors">
+              <span className="text-sm font-semibold text-white tracking-tight leading-tight group-hover:text-brand-sandstone transition-colors">
                 Kinghouse
               </span>
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#CBBEA0] font-medium leading-none mt-0.5">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-brand-sandstone font-medium leading-none mt-0.5">
                 Hospitality CMS
               </span>
             </div>
@@ -84,7 +84,7 @@ export function DashboardSidebar({ adminUser }: { adminUser?: AdminUser | null }
         ) : (
           <Link
             href="/dashboard"
-            className="h-9 w-9 rounded-xl bg-[#231F1A] border border-[#CBBEA0]/30 flex items-center justify-center p-1.5 mx-auto hover:scale-105 transition-transform shadow-[0_0_15px_rgba(203,190,160,0.15)]"
+            className="h-9 w-9 rounded-xl bg-brand-charcoal border border-brand-sandstone/30 flex items-center justify-center p-1.5 mx-auto hover:scale-105 transition-transform shadow-[0_0_15px_rgba(203,190,160,0.15)]"
             title="Kinghouse CMS"
           >
             <Image
@@ -100,10 +100,10 @@ export function DashboardSidebar({ adminUser }: { adminUser?: AdminUser | null }
 
       {/* Primary CMS Navigation Links */}
       <nav className="flex-1 p-3 space-y-1.5 overflow-y-auto">
-        <div className="text-[11px] uppercase font-mono tracking-widest text-white/40 px-3 py-1 mb-1 flex items-center justify-between">
+        <div className="text-[11px] uppercase font-mono tracking-widest text-white/60 px-3 py-1 mb-1 flex items-center justify-between">
           <span>{!collapsed ? "Management Suite" : "•"}</span>
           {!collapsed && (
-            <span className="text-[11px] text-[#DFC58E]/90 font-sans tracking-normal font-semibold">2026</span>
+            <span className="text-[11px] text-brand-gold-light/90 font-sans tracking-normal font-semibold">2026</span>
           )}
         </div>
         {NAV_ITEMS.map((item) => {
@@ -126,21 +126,21 @@ export function DashboardSidebar({ adminUser }: { adminUser?: AdminUser | null }
             >
               <Icon
                 className={`h-4 w-4 flex-shrink-0 transition-colors ${
-                  isActive ? "text-[#DFC58E]" : "text-white/50 group-hover:text-white"
+                  isActive ? "text-brand-gold-light" : "text-white/50 group-hover:text-white"
                 }`}
               />
               {!collapsed && (
                 <>
                   <span className="flex-1 truncate">{item.label}</span>
                   {item.badge && (
-                    <span className="text-[11px] font-bold bg-[#B8934C] text-[#19191B] px-2 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+                    <span className="text-[11px] font-bold bg-brand-gold text-[#19191B] px-2 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
                       {item.badge}
                     </span>
                   )}
                 </>
               )}
               {isActive && (
-                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-gradient-to-b from-[#B8934C] to-[#8C7F5F] rounded-r-full" />
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-gradient-to-b from-brand-gold to-[#8C7F5F] rounded-r-full" />
               )}
             </Link>
           )
@@ -148,7 +148,7 @@ export function DashboardSidebar({ adminUser }: { adminUser?: AdminUser | null }
 
         {/* Public Website Preview Link */}
         <div className="pt-4 mt-4 border-t border-white/[0.08]">
-          <div className="text-[11px] uppercase font-mono tracking-widest text-white/40 px-3 py-1 mb-1">
+          <div className="text-[11px] uppercase font-mono tracking-widest text-white/60 px-3 py-1 mb-1">
             {!collapsed ? "Halaman Tamu" : "•"}
           </div>
           <a
@@ -158,7 +158,7 @@ export function DashboardSidebar({ adminUser }: { adminUser?: AdminUser | null }
             title={collapsed ? "Buka Website Publik" : undefined}
             className="flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-xs font-medium text-white/60 hover:text-white hover:bg-white/[0.05] transition-all group"
           >
-            <Globe className="h-4 w-4 flex-shrink-0 group-hover:text-[#DFC58E] transition-colors" />
+            <Globe className="h-4 w-4 flex-shrink-0 group-hover:text-brand-gold-light transition-colors" />
             {!collapsed && <span className="flex-1">Buka Website Tamu ↗</span>}
           </a>
         </div>
@@ -169,10 +169,10 @@ export function DashboardSidebar({ adminUser }: { adminUser?: AdminUser | null }
         {adminUser && !collapsed && (
           <Link
             href="/dashboard/settings"
-            className="block p-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-[#B8934C]/40 hover:bg-white/[0.07] transition-all group cursor-pointer"
+            className="block p-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-brand-gold/40 hover:bg-white/[0.07] transition-all group cursor-pointer"
           >
             <div className="flex items-center space-x-2.5">
-              <div className="h-7 w-7 rounded-xl bg-gradient-to-br from-[#B8934C] to-[#8C7F5F] text-[#19191B] flex items-center justify-center text-xs font-bold flex-shrink-0">
+              <div className="h-7 w-7 rounded-xl bg-gradient-to-br from-brand-gold to-[#8C7F5F] text-[#19191B] flex items-center justify-center text-xs font-bold flex-shrink-0">
                 KH
               </div>
               <div className="flex-1 min-w-0">
@@ -205,7 +205,7 @@ export function DashboardSidebar({ adminUser }: { adminUser?: AdminUser | null }
       {/* Collapse/Expand Toggle Button */}
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="absolute -right-3.5 top-20 h-7 w-7 rounded-full bg-[#28282B] border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-[#B8934C] hover:scale-105 transition-all shadow-lg z-50 cursor-pointer"
+        className="absolute -right-3.5 top-20 h-7 w-7 rounded-full bg-[#28282B] border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-brand-gold hover:scale-105 transition-all shadow-lg z-50 cursor-pointer"
         aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
       >
         {collapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}

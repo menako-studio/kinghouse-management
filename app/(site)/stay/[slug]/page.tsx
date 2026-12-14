@@ -114,7 +114,7 @@ export default async function GuestStayPage({ params }: PageProps) {
 
         <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6">
           <div className="mx-auto max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#CBBEA0]/20 px-3 py-1 text-xs font-semibold text-[#CBBEA0] backdrop-blur-md border border-[#CBBEA0]/30 mb-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-sandstone/20 px-3 py-1 text-xs font-semibold text-brand-sandstone backdrop-blur-md border border-brand-sandstone/30 mb-2">
               <Sparkles className="h-3.5 w-3.5" />
               Digital Guest Compendium & Concierge
             </div>
@@ -122,7 +122,7 @@ export default async function GuestStayPage({ params }: PageProps) {
               {compendium.propertyName}
             </h1>
             <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-300 mt-1">
-              <MapPin className="h-3.5 w-3.5 text-[#CBBEA0] shrink-0" />
+              <MapPin className="h-3.5 w-3.5 text-brand-sandstone shrink-0" />
               <span>{compendium.area}</span>
               <span className="text-stone-600">•</span>
               <span className="text-emerald-400 font-medium flex items-center gap-1">

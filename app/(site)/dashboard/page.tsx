@@ -53,19 +53,19 @@ export default async function DashboardOverviewPage() {
   return (
     <div className="space-y-10 animate-sana-fade-in">
       {/* Header Banner */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-[#E8E4DC]">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-border-subtle">
         <div className="space-y-2">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E8E4DC] text-[11px] font-semibold tracking-wider text-[#222225]">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-canvas border border-border-subtle text-[11px] font-semibold tracking-wider text-ink">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[#776B4E] uppercase">KINGHOUSE MANAGEMENT</span>
+            <span className="text-nakula-khaki-dark uppercase">KINGHOUSE MANAGEMENT</span>
             <span className="text-[#D5CFC3]">&bull;</span>
             <span>PORTAL BISNIS</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl text-[#222225] font-semibold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
             Ringkasan Bisnis &amp; Performa Properti
           </h1>
-          <p className="text-sm text-[#6B6862] max-w-2xl font-light leading-relaxed">
+          <p className="text-sm text-mute max-w-2xl font-light leading-relaxed">
             Selamat datang kembali. Pantau pendapatan, tingkat keterisian villa (okupansi), dan kalender booking tamu Anda secara otomatis.
           </p>
         </div>
@@ -73,19 +73,19 @@ export default async function DashboardOverviewPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/dashboard/bookings"
-            className="inline-flex items-center space-x-2 bg-[#222225] text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#19191B] transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#19191B] transition-all shadow-xs cursor-pointer"
           >
-            <Search className="h-3.5 w-3.5 text-[#DFC58E]" />
+            <Search className="h-3.5 w-3.5 text-brand-gold-light" />
             <span>Kelola Booking &amp; Kalender</span>
           </Link>
           <a
             href="https://www.airbnb.com/users/profile/1470743715397835749"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 bg-white border border-[#E8E4DC] text-[#222225] px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#FAF8F5] hover:border-[#D5CFC3] transition-all shadow-xs"
+            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-canvas hover:border-[#D5CFC3] transition-all shadow-xs"
           >
             <span>Buka Profil Airbnb Host</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[#6B6862]" />
+            <ExternalLink className="h-3.5 w-3.5 text-mute" />
           </a>
         </div>
       </div>
@@ -173,20 +173,20 @@ export default async function DashboardOverviewPage() {
       )}
 
       {/* Multi-Channel Distribution Section */}
-      <div className="rounded-3xl border border-[#E8E4DC] bg-white p-6 sm:p-8 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-[#B8934C]/[0.06] to-transparent rounded-bl-full pointer-events-none" />
+      <div className="rounded-3xl border border-border-subtle bg-white p-6 sm:p-8 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-6 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-brand-gold/[0.06] to-transparent rounded-bl-full pointer-events-none" />
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#FAF8F5] pb-6 relative z-10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-canvas pb-6 relative z-10">
           <div className="space-y-1">
             <div className="flex items-center space-x-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#FAF8F5] border border-[#E8E4DC] text-[#222225]">
-                <Layers className="h-3.5 w-3.5 text-[#776B4E]" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-canvas border border-border-subtle text-ink">
+                <Layers className="h-3.5 w-3.5 text-nakula-khaki-dark" />
               </div>
-              <h3 className="text-xl text-[#222225] font-semibold">
+              <h3 className="text-xl text-ink font-semibold">
                 Sinkronisasi Kalender Otomatis
               </h3>
             </div>
-            <p className="text-xs text-[#6B6862] leading-relaxed">
+            <p className="text-xs text-mute leading-relaxed">
               Kalender properti Anda terhubung otomatis dengan Airbnb dan reservasi langsung untuk mencegah booking ganda (double-booking).
             </p>
           </div>
@@ -215,17 +215,17 @@ export default async function DashboardOverviewPage() {
       </div>
 
       {/* Managed Properties Table */}
-      <div className="rounded-3xl border border-[#E8E4DC] bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
-        <div className="p-6 sm:p-8 border-b border-[#E8E4DC] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-[#FAF8F5]">
+      <div className="rounded-3xl border border-border-subtle bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
+        <div className="p-6 sm:p-8 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-canvas">
           <div className="space-y-1">
-            <h3 className="text-xl text-[#222225] font-semibold">Daftar Properti Aktif</h3>
-            <p className="text-xs text-[#6B6862]">
+            <h3 className="text-xl text-ink font-semibold">Daftar Properti Aktif</h3>
+            <p className="text-xs text-mute">
               Daftar villa dan apartemen yang sedang dikelola beserta tarif per malam dan ulasan tamu
             </p>
           </div>
           <Link
             href="/dashboard/properties"
-            className="text-xs font-semibold text-[#776B4E] hover:text-[#222225] flex items-center space-x-1.5 transition-colors"
+            className="text-xs font-semibold text-nakula-khaki-dark hover:text-ink flex items-center space-x-1.5 transition-colors"
           >
             <span>Lihat Semua Properti</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -235,7 +235,7 @@ export default async function DashboardOverviewPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#E8E4DC] bg-[#FAF8F5] text-[11px] font-bold uppercase tracking-wider text-[#6B6862]">
+              <tr className="border-b border-border-subtle bg-canvas text-[11px] font-bold uppercase tracking-wider text-mute">
                 <th className="py-4 px-6">Properti & Lokasi</th>
                 <th className="py-4 px-6">Kategori</th>
                 <th className="py-4 px-6">Tarif per Malam</th>
@@ -244,27 +244,27 @@ export default async function DashboardOverviewPage() {
                 <th className="py-4 px-6 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#FAF8F5] text-xs">
+            <tbody className="divide-y divide-canvas text-xs">
               {CURATED_VILLAS.map((villa) => (
-                <tr key={villa.id} className="hover:bg-[#FAF8F5]/90 transition-colors group">
+                <tr key={villa.id} className="hover:bg-canvas/90 transition-colors group">
                   {/* Property Name & Thumb */}
                   <td className="py-4 px-6">
                     <div className="flex items-center space-x-3.5">
-                      <div className="relative h-12 w-16 rounded-2xl overflow-hidden flex-shrink-0 bg-[#FAF8F5] border border-[#E8E4DC] shadow-xs group-hover:scale-105 transition-transform">
+                      <div className="relative h-12 w-16 rounded-2xl overflow-hidden flex-shrink-0 bg-canvas border border-border-subtle shadow-xs group-hover:scale-105 transition-transform">
                         <Image src={villa.heroImage} alt={villa.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
                       </div>
                       <div>
-                        <p className="font-semibold text-[#222225] hover:text-[#776B4E] transition-colors line-clamp-1 max-w-[200px] sm:max-w-[260px]">
+                        <p className="font-semibold text-ink hover:text-nakula-khaki-dark transition-colors line-clamp-1 max-w-[200px] sm:max-w-[260px]">
                           {villa.name}
                         </p>
-                        <p className="text-xs text-[#776B4E] font-medium">{villa.location}</p>
+                        <p className="text-xs text-nakula-khaki-dark font-medium">{villa.location}</p>
                       </div>
                     </div>
                   </td>
 
                   {/* Type */}
                   <td className="py-4 px-6">
-                    <span className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-[#FAF8F5] text-[#222225] border border-[#E8E4DC]">
+                    <span className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-canvas text-ink border border-border-subtle">
                       {villa.propertyType === "entire-home"
                         ? "5BR Sanctuary Villa"
                         : villa.propertyType === "private-room"
@@ -274,22 +274,22 @@ export default async function DashboardOverviewPage() {
                   </td>
 
                   {/* Price */}
-                  <td className="py-4 px-6 font-semibold text-[#222225]">
+                  <td className="py-4 px-6 font-semibold text-ink">
                     {villa.priceOnRequest ? "Belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
                   </td>
 
                   {/* Capacity */}
-                  <td className="py-4 px-6 text-[#6B6862]">
+                  <td className="py-4 px-6 text-mute">
                     {villa.capacity.guests} Tamu &bull; {villa.capacity.beds} Bed
                   </td>
 
                   {/* Rating */}
                   <td className="py-4 px-6">
                     {villa.rating > 0 ? (
-                      <div className="flex items-center space-x-1 font-semibold text-[#222225]">
-                        <Star className="h-3.5 w-3.5 fill-[#B8934C] text-[#B8934C]" />
+                      <div className="flex items-center space-x-1 font-semibold text-ink">
+                        <Star className="h-3.5 w-3.5 fill-brand-gold text-brand-gold" />
                         <span>{villa.rating.toFixed(2)}</span>
-                        <span className="text-[#6B6862] font-normal">({villa.reviewsCount})</span>
+                        <span className="text-mute font-normal">({villa.reviewsCount})</span>
                       </div>
                     ) : (
                       <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
@@ -303,7 +303,7 @@ export default async function DashboardOverviewPage() {
                     <div className="inline-flex items-center space-x-2">
                       <Link
                         href="/dashboard/seo"
-                        className="px-3 py-1.5 rounded-xl border border-[#E8E4DC] hover:border-[#222225] text-xs font-semibold transition-colors bg-white hover:bg-[#FAF8F5]"
+                        className="px-3 py-1.5 rounded-xl border border-border-subtle hover:border-ink text-xs font-semibold transition-colors bg-white hover:bg-canvas"
                       >
                         SEO
                       </Link>
@@ -312,7 +312,7 @@ export default async function DashboardOverviewPage() {
                           href={villa.airbnbUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 rounded-xl text-[#6B6862] hover:text-[#222225] hover:bg-[#FAF8F5] transition-colors"
+                          className="p-1.5 rounded-xl text-mute hover:text-ink hover:bg-canvas transition-colors"
                           title="Lihat di Airbnb"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />

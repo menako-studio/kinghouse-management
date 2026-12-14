@@ -85,11 +85,11 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
   return (
     <section id="owner-form" className="scroll-mt-24 bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-4xl px-6 lg:px-12">
-        <div className="rounded-3xl border border-[#E8E4DC] bg-[#FAFAFA] p-6 shadow-[0_10px_50px_rgba(0,0,0,0.03)] sm:p-12">
+        <div className="rounded-3xl border border-border-subtle bg-[#FAFAFA] p-6 shadow-[0_10px_50px_rgba(0,0,0,0.03)] sm:p-12">
           <div className="mb-8 space-y-2">
-            <span className="text-sm font-semibold uppercase tracking-[0.15em] text-[#75694B]">{t("f.owner.eyebrow")}</span>
-            <h2 className="font-serif text-3xl text-[#222222] sm:text-4xl">{t("f.owner.title")}</h2>
-            <p className="max-w-xl text-base leading-relaxed text-[#5C5347]">{t("f.owner.subtitle")}</p>
+            <span className="text-sm font-semibold uppercase tracking-[0.15em] text-bronze">{t("f.owner.eyebrow")}</span>
+            <h2 className="font-serif text-3xl text-ink sm:text-4xl">{t("f.owner.title")}</h2>
+            <p className="max-w-xl text-base leading-relaxed text-brand-warm-stone">{t("f.owner.subtitle")}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="relative space-y-5">
@@ -193,7 +193,7 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
               type="submit"
               size="lg"
               disabled={isSubmitting}
-              className="h-14 w-full bg-[#222222] text-base font-semibold text-white shadow-md hover:bg-black"
+              className="h-14 w-full bg-ink text-base font-semibold text-white shadow-md hover:bg-black"
             >
               {isSubmitting ? (
                 t("f.sending")
@@ -203,7 +203,7 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
                 </span>
               )}
             </Button>
-            <p className="text-center text-xs text-[#5C5347]">
+            <p className="text-center text-xs text-brand-warm-stone">
               {t("f.privacyNote")}{" "}
               <Link href="/privacy" className="font-semibold underline">
                 {t("f.privacyLink")}
@@ -212,13 +212,13 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
           </form>
 
 
-          <div className="mt-6 flex flex-col gap-4 border-t border-[#E8E4DC] pt-5 text-sm text-[#5C5347] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-4 border-t border-border-subtle pt-5 text-sm text-brand-warm-stone sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <p className="flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-[#75694B]" /> {t("f.confidential")}
+                <ShieldCheck className="h-4 w-4 text-bronze" /> {t("f.confidential")}
               </p>
               <p className="flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-[#75694B]" /> {t("f.officeHours")}
+                <Clock className="h-4 w-4 text-bronze" /> {t("f.officeHours")}
               </p>
             </div>
             <a

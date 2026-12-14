@@ -26,9 +26,9 @@ export default function TermsPage() {
   return (
     <main className="min-h-screen bg-[#FAF7F1]">
       {/* Header */}
-      <section className="bg-[#231F1A] text-white pt-28 pb-16 lg:pt-32 lg:pb-20 supergraphic-blueprint-charcoal">
+      <section className="bg-brand-charcoal text-white pt-28 pb-16 lg:pt-32 lg:pb-20 supergraphic-blueprint-charcoal">
         <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center space-x-2 text-[#DFC58E] text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+          <div className="inline-flex items-center space-x-2 text-brand-gold-light text-xs uppercase tracking-[0.2em] font-semibold mb-3">
             <FileText className="h-4 w-4" />
             <span>Legal Documentation</span>
           </div>
@@ -44,11 +44,11 @@ export default function TermsPage() {
       {/* Main Content Body */}
       <section className="py-14 lg:py-20">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <div className="rounded-3xl border border-[#E8E4DC] bg-white p-8 sm:p-12 shadow-xs space-y-10 text-[#333333] font-light leading-relaxed">
+          <div className="rounded-3xl border border-border-subtle bg-white p-8 sm:p-12 shadow-xs space-y-10 text-[#333333] font-light leading-relaxed">
             
             {/* Introduction */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 1. Acceptance of Terms & Scope of Services
               </h2>
               <p className="text-sm">
@@ -58,7 +58,7 @@ export default function TermsPage() {
 
             {/* Guest Reservations & Bookings */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 2. Guest Reservations & Payment Policies
               </h2>
               <ul className="list-disc pl-5 text-sm space-y-2">
@@ -76,7 +76,7 @@ export default function TermsPage() {
 
             {/* House Rules & Guest Conduct */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 3. House Rules, Maximum Capacity & Security Deposits
               </h2>
               <p className="text-sm mb-3">
@@ -97,7 +97,7 @@ export default function TermsPage() {
 
             {/* Cancellations & Refunds */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 4. Cancellation, Alterations & Refunds
               </h2>
               <p className="text-sm">
@@ -107,7 +107,7 @@ export default function TermsPage() {
 
             {/* Owner Asset Management Agreement */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 5. Property Owner Asset Management Provisions
               </h2>
               <p className="text-sm mb-3">
@@ -128,7 +128,7 @@ export default function TermsPage() {
 
             {/* Limitation of Liability */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 6. Limitation of Liability & Force Majeure
               </h2>
               <p className="text-sm">
@@ -138,7 +138,7 @@ export default function TermsPage() {
 
             {/* Governing Law */}
             <div>
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-3">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-3">
                 7. Governing Law & Dispute Resolution
               </h2>
               <p className="text-sm">
@@ -147,15 +147,15 @@ export default function TermsPage() {
             </div>
 
             {/* Contact Information */}
-            <div className="pt-6 border-t border-[#E8E4DC]">
-              <h2 className="font-serif text-xl sm:text-2xl text-[#222222] uppercase tracking-wider mb-2">
+            <div className="pt-6 border-t border-border-subtle">
+              <h2 className="font-serif text-xl sm:text-2xl text-ink uppercase tracking-wider mb-2">
                 8. Contact & Legal Notices
               </h2>
               <p className="text-sm mb-4">
                 If you have questions regarding these Terms &amp; Conditions or require formal legal correspondence, please contact:
               </p>
-              <div className="bg-[#FAF8F5] p-5 rounded-xl border border-[#E8E4DC] text-xs space-y-1 text-[#555555]">
-                <p className="font-semibold text-[#222222]">PT Kreasi Usman Gosse / Kinghouse Management</p>
+              <div className="bg-canvas p-5 rounded-xl border border-border-subtle text-xs space-y-1 text-[#555555]">
+                <p className="font-semibold text-ink">PT Kreasi Usman Gosse / Kinghouse Management</p>
                 <p>Legal &amp; Compliance Department</p>
                 <p>Email: info@kinghousemanagement.com</p>
                 <p>WhatsApp Hotline: +62 821 2393 3218</p>
@@ -167,11 +167,11 @@ export default function TermsPage() {
 
           {/* Quick links footer */}
           <div className="mt-8 flex items-center justify-between text-xs text-[#666666]">
-            <Link href="/privacy" className="hover:text-[#776B4E] transition-colors flex items-center space-x-1">
+            <Link href="/privacy" className="hover:text-nakula-khaki-dark transition-colors flex items-center space-x-1">
               <Shield className="h-3.5 w-3.5" />
               <span>Read Privacy Policy</span>
             </Link>
-            <Link href="/contact" className="hover:text-[#776B4E] transition-colors flex items-center space-x-1">
+            <Link href="/contact" className="hover:text-nakula-khaki-dark transition-colors flex items-center space-x-1">
               <span>Contact Concierge</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>

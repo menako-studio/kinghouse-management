@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useId, useState } from "react"
 import Image from "next/image"
 import {
   CheckCircle2,
@@ -17,6 +17,7 @@ import { useNotifications } from "@/components/dashboard/notification-context"
 
 export function SeoEditor() {
   const { addAlert, showToast } = useNotifications()
+  const uid = useId()
   const [selectedVillaId, setSelectedVillaId] = useState<string>(CURATED_VILLAS[0].id)
   const currentVilla = CURATED_VILLAS.find((v) => v.id === selectedVillaId) || CURATED_VILLAS[0]
 
@@ -91,22 +92,22 @@ export function SeoEditor() {
   return (
     <div className="space-y-8">
       {/* Property Selector Tabs */}
-      <div className="flex flex-wrap gap-2 p-1.5 bg-[#FAFAFA] border border-[#EBEBEB] rounded-2xl">
+      <div className="flex flex-wrap gap-2 p-1.5 bg-[#FAFAFA] border border-hairline rounded-2xl">
         {CURATED_VILLAS.map((villa) => (
           <button
             key={villa.id}
             onClick={() => handleSelectProperty(villa)}
             className={`flex items-center space-x-2.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
               selectedVillaId === villa.id
-                ? "bg-[#222222] text-white shadow-sm"
-                : "text-[#717171] hover:text-[#222222] hover:bg-white"
+                ? "bg-ink text-white shadow-sm"
+                : "text-mute hover:text-ink hover:bg-white"
             }`}
           >
             <div className="relative h-4 w-4 rounded-full overflow-hidden flex-shrink-0">
               <Image src={villa.heroImage} alt={villa.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
             </div>
             <span className="truncate max-w-[140px] sm:max-w-[200px]">{villa.name}</span>
-            <span className="text-[11px] opacity-70">({villa.area})</span>
+            <span className="text-[11px]">({villa.area})</span>
           </button>
         ))}
       </div>
@@ -114,17 +115,17 @@ export function SeoEditor() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Editor Fields */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="rounded-2xl border border-[#EBEBEB] bg-white p-6 sm:p-8 space-y-6 shadow-sm">
+          <div className="rounded-2xl border border-hairline bg-white p-6 sm:p-8 space-y-6 shadow-sm">
             <div className="flex items-center justify-between border-b border-[#F5F4F0] pb-4">
               <div>
-                <h3 className="text-xl text-[#222222] font-semibold">Pengaturan Tampilan Google (SEO)</h3>
-                <p className="text-xs text-[#717171]">
+                <h3 className="text-xl text-ink font-semibold">Pengaturan Tampilan Google (SEO)</h3>
+                <p className="text-xs text-mute">
                   Atur judul, deskripsi, dan kata kunci yang muncul di pencarian Google &amp; Airbnb
                 </p>
               </div>
               <button
                 onClick={handleSave}
-                className="inline-flex items-center space-x-2 bg-[#222222] text-white px-5 py-2.5 rounded-xl text-xs font-semibold hover:bg-[#333333] transition-colors cursor-pointer"
+                className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-xl text-xs font-semibold hover:bg-[#333333] transition-colors cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>{isSaved ? "Tersimpan! ✓" : "Simpan Perubahan"}</span>
@@ -134,7 +135,7 @@ export function SeoEditor() {
             {/* Focus Keyword */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#222222] uppercase tracking-wider">
+                <label htmlFor={`${uid}-keyword`} className="text-xs font-bold text-ink uppercase tracking-wider">
                   Kata Kunci Sasaran (Target Keyword)
                 </label>
                 <span className="text-xs text-[#736A5E]">Frasa pencarian yang dicari tamu</span>
@@ -142,11 +143,12 @@ export function SeoEditor() {
               <div className="relative">
                 <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#736A5E]" />
                 <input
+                  id={`${uid}-keyword`}
                   type="text"
                   value={focusKeyword}
                   onChange={(e) => setFocusKeyword(e.target.value)}
                   placeholder="e.g. rent villa jagakarsa south jakarta"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#EBEBEB] text-xs font-medium text-[#222222] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink"
                 />
               </div>
             </div>
@@ -154,51 +156,53 @@ export function SeoEditor() {
             {/* Meta Title */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#222222] uppercase tracking-wider">
+                <label htmlFor={`${uid}-title`} className="text-xs font-bold text-ink uppercase tracking-wider">
                   Judul di Google (Meta Title)
                 </label>
                 <span
                   className={`text-xs font-mono font-medium ${
-                    isTitleOptimal ? "text-emerald-600" : "text-amber-600"
+                    isTitleOptimal ? "text-emerald-700" : "text-amber-700"
                   }`}
                 >
                   {titleLength}/60 karakter {isTitleOptimal ? "✓" : "(Ideal: 40-60)"}
                 </span>
               </div>
               <input
+                  id={`${uid}-title`}
                 type="text"
                 value={metaTitle}
                 onChange={(e) => setMetaTitle(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#EBEBEB] text-xs font-medium text-[#222222] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222]"
+                className="w-full px-4 py-2.5 rounded-xl border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink"
               />
             </div>
 
             {/* Meta Description */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#222222] uppercase tracking-wider">
+                <label htmlFor={`${uid}-description`} className="text-xs font-bold text-ink uppercase tracking-wider">
                   Deskripsi di Google (Meta Description)
                 </label>
                 <span
                   className={`text-xs font-mono font-medium ${
-                    isDescOptimal ? "text-emerald-600" : "text-amber-600"
+                    isDescOptimal ? "text-emerald-700" : "text-amber-700"
                   }`}
                 >
                   {descLength}/160 karakter {isDescOptimal ? "✓" : "(Ideal: 120-160)"}
                 </span>
               </div>
               <textarea
+                  id={`${uid}-description`}
                 rows={3}
                 value={metaDescription}
                 onChange={(e) => setMetaDescription(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#EBEBEB] text-xs font-medium text-[#222222] focus:outline-none focus:border-[#222222] focus:ring-1 focus:ring-[#222222] leading-relaxed resize-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-hairline text-xs font-medium text-ink focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink leading-relaxed resize-none"
               />
             </div>
 
             {/* Canonical URL */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#222222] uppercase tracking-wider">
+                <label htmlFor={`${uid}-canonical`} className="text-xs font-bold text-ink uppercase tracking-wider">
                   Alamat Web Resmi (Canonical URL)
                 </label>
                 <span className="text-xs text-[#736A5E]">Alamat Utama</span>
@@ -206,10 +210,11 @@ export function SeoEditor() {
               <div className="relative">
                 <Globe className="absolute left-3.5 top-3 h-4 w-4 text-[#736A5E]" />
                 <input
+                  id={`${uid}-canonical`}
                   type="text"
                   value={canonicalUrl}
                   onChange={(e) => setCanonicalUrl(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#EBEBEB] text-xs font-mono text-[#717171] focus:outline-none focus:border-[#222222]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-hairline text-xs font-mono text-mute focus:outline-none focus:border-ink"
                 />
               </div>
             </div>
@@ -217,12 +222,12 @@ export function SeoEditor() {
             {/* OpenGraph & Social Image Preview */}
             <div className="space-y-2 pt-2 border-t border-[#F5F4F0]">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#222222] uppercase tracking-wider">
+                <label className="text-xs font-bold text-ink uppercase tracking-wider">
                   Pratinjau Saat Link Dibagikan (WhatsApp / Medsos)
                 </label>
-                <span className="text-xs text-emerald-600 font-semibold">1200 x 630px Otomatis Dioptimalkan</span>
+                <span className="text-xs text-emerald-700 font-semibold">1200 x 630px Otomatis Dioptimalkan</span>
               </div>
-              <div className="relative aspect-[1200/630] rounded-xl overflow-hidden border border-[#EBEBEB] group">
+              <div className="relative aspect-[1200/630] rounded-xl overflow-hidden border border-hairline group">
                 <Image
                   src={currentVilla.heroImage}
                   alt={currentVilla.name}
@@ -246,11 +251,11 @@ export function SeoEditor() {
         {/* Right Column: SERP Previews & SEO Health Score */}
         <div className="lg:col-span-5 space-y-6">
           {/* SEO Health Score Card */}
-          <div className="rounded-2xl border border-[#EBEBEB] bg-white p-6 shadow-sm space-y-5">
+          <div className="rounded-2xl border border-hairline bg-white p-6 shadow-sm space-y-5">
             <div className="flex items-center justify-between">
               <div>
-                <h4 className="text-lg text-[#222222] font-semibold">Skor Kesiapan SEO</h4>
-                <p className="text-xs text-[#717171]">Standar optimasi kata kunci Google</p>
+                <h4 className="text-lg text-ink font-semibold">Skor Kesiapan SEO</h4>
+                <p className="text-xs text-mute">Standar optimasi kata kunci Google</p>
               </div>
               <div
                 className={`flex items-center justify-center h-14 w-14 rounded-2xl text-xl font-bold ${
@@ -270,11 +275,11 @@ export function SeoEditor() {
               {checks.map((item, idx) => (
                 <div key={idx} className="flex items-start space-x-2.5 text-xs">
                   {item.passed ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-700 mt-0.5 flex-shrink-0" />
                   ) : (
                     <AlertCircle className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
                   )}
-                  <span className={item.passed ? "text-[#222222]" : "text-[#717171]"}>
+                  <span className={item.passed ? "text-ink" : "text-mute"}>
                     {item.label}
                   </span>
                 </div>
@@ -283,16 +288,16 @@ export function SeoEditor() {
           </div>
 
           {/* Google SERP Live Preview */}
-          <div className="rounded-2xl border border-[#EBEBEB] bg-white p-6 shadow-sm space-y-3">
+          <div className="rounded-2xl border border-hairline bg-white p-6 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#717171]">
+              <span className="text-xs font-bold uppercase tracking-wider text-mute">
                 Pratinjau Hasil Pencarian Google
               </span>
               <span className="text-[11px] text-[#736A5E]">Tampilan Desktop</span>
             </div>
-            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-[#EBEBEB] space-y-1.5 font-sans">
+            <div className="p-4 rounded-xl bg-[#FAFAFA] border border-hairline space-y-1.5 font-sans">
               <div className="flex items-center space-x-2 text-xs text-[#202124]">
-                <div className="h-4 w-4 rounded-full bg-[#EBEBEB] flex items-center justify-center text-[11px] font-bold">
+                <div className="h-4 w-4 rounded-full bg-hairline flex items-center justify-center text-[11px] font-bold">
                   K
                 </div>
                 <span className="text-[#202124] font-medium">kinghousemanagement.com</span>
@@ -310,14 +315,14 @@ export function SeoEditor() {
           </div>
 
           {/* Airbnb Conversion Algorithm Highlights */}
-          <div className="rounded-2xl border border-[#EBEBEB] bg-[#F5F4F0] p-6 space-y-3">
+          <div className="rounded-2xl border border-hairline bg-[#F5F4F0] p-6 space-y-3">
             <div className="flex items-center space-x-2">
               <Sparkles className="h-4 w-4 text-[#736A5E]" />
-              <h4 className="font-semibold text-xs text-[#222222] uppercase tracking-wider">
+              <h4 className="font-semibold text-xs text-ink uppercase tracking-wider">
                 Pengaruh Judul Menarik pada Okupansi
               </h4>
             </div>
-            <p className="text-xs text-[#717171] leading-relaxed">
+            <p className="text-xs text-mute leading-relaxed">
               Listing properti dengan foto menarik dan judul deskriptif yang rapi terbukti membantu menaikkan impresi pencarian dan meningkatkan konversi booking hingga 3x lipat.
             </p>
             {currentVilla.airbnbUrl && (
@@ -326,7 +331,7 @@ export function SeoEditor() {
                   href={currentVilla.airbnbUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#222222] hover:underline"
+                  className="inline-flex items-center space-x-1.5 text-xs font-semibold text-ink hover:underline"
                 >
                   <span>Buka Listing di Airbnb</span>
                   <ExternalLink className="h-3 w-3" />

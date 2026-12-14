@@ -32,12 +32,12 @@ export function safeHref(rawHref: string): string | null {
 
 export function formatInlineMarkdown(text: string): string {
   return escapeHtml(text)
-    .replace(/\*\*([^*]+)\*\*/g, "<strong class='text-[#222222] font-semibold'>$1</strong>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong class='text-ink font-semibold'>$1</strong>")
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_match, label: string, href: string) => {
       const safe = safeHref(href)
       if (!safe) return label
       const external = /^https?:\/\//i.test(safe)
       const rel = external ? " target='_blank' rel='noopener noreferrer nofollow'" : ""
-      return `<a href='${safe}' class='text-[#75694B] hover:underline font-semibold'${rel}>${label}</a>`
+      return `<a href='${safe}' class='text-bronze hover:underline font-semibold'${rel}>${label}</a>`
     })
 }
