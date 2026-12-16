@@ -11,7 +11,7 @@ export const common: Record<string, string> = {
   "4 Guests": "4 Tamu",
   "6 Guests": "6 Tamu",
   "8+ Guests": "8+ Tamu",
-  "Filter by destination in Greater Jakarta": "Filter lokasi di Jabodetabek",
+  "Filter by destination": "Filter lokasi",
   "Check-in Date": "Tanggal check-in",
   "Check-out Date": "Tanggal check-out",
   "Filter by number of guests": "Filter jumlah tamu",

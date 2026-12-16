@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { CURATED_VILLAS } from "@/lib/data"
@@ -10,6 +11,7 @@ import { ID_CONTENT } from "@/lib/i18n/content/id"
 
 const santorini = CURATED_VILLAS.find((v) => v.slug === "santorini-private-pool-bandung")!
 const nature = CURATED_VILLAS.find((v) => v.slug === "villa-nature-ciwidey")!
+const putih = CURATED_VILLAS.find((v) => v.slug === "villa-putih-ciwidey")!
 
 describe("Bandung villas", () => {
   it("registers both villas under the bandung area", () => {
@@ -40,13 +42,22 @@ describe("Bandung villas", () => {
     expect(nature.price.idr).toBe(6_000_000)
   })
 
+  it("matches the owner's Villa Putih details and price list", () => {
+    expect(putih.capacity).toMatchObject({ guests: 12, bedrooms: 2, bathrooms: 2 })
+    expect(putih.price.idr).toBe(4_800_000)
+    expect(putih.checkInTime).toBe("14:00")
+    expect(putih.checkOutTime).toBe("12:00")
+    expect(putih.areaSlug).toBe("bandung")
+  })
+
   it("has no Airbnb listing, so no booking path points at one", () => {
     expect(santorini.airbnbUrl).toBeUndefined()
     expect(nature.airbnbUrl).toBeUndefined()
+    expect(putih.airbnbUrl).toBeUndefined()
   })
 
   it("ships every referenced photo", () => {
-    for (const villa of [santorini, nature]) {
+    for (const villa of [santorini, nature, putih]) {
       const urls = [villa.heroImage, ...villa.gallery.map((g) => g.url), villa.seoMeta!.ogImage!]
       for (const url of urls) {
         expect(existsSync(join(process.cwd(), "public", url)), url).toBe(true)
@@ -54,9 +65,21 @@ describe("Bandung villas", () => {
     }
   })
 
+  it("never reuses the same photo file across or within villas", () => {
+    const seen = new Map<string, string>()
+    for (const villa of [santorini, nature, putih]) {
+      for (const g of villa.gallery) {
+        const hash = createHash("md5").update(readFileSync(join(process.cwd(), "public", g.url))).digest("hex")
+        expect(seen.get(hash), `${g.url} duplicates ${seen.get(hash)}`).toBeUndefined()
+        seen.set(hash, g.url)
+      }
+    }
+  })
+
   it("resolves by slug and id for iCal and reservations", () => {
     expect(findVillaBySlug("villa-5")?.slug).toBe(santorini.slug)
     expect(findVillaBySlug("villa-nature-ciwidey")?.id).toBe("villa-6")
+    expect(findVillaBySlug("villa-putih-ciwidey")?.id).toBe("villa-7")
   })
 
   it("keeps the card payload in sync with priceOnRequest", () => {
@@ -87,7 +110,7 @@ describe("Bandung villas", () => {
     const area = MANAGED_AREAS.find((a) => a.slug === "bandung")!
     expect(ID_CONTENT[area.description]).toBeTruthy()
     expect(ID_CONTENT[area.highlight]).toBeTruthy()
-    for (const villa of [santorini, nature]) {
+    for (const villa of [santorini, nature, putih]) {
       expect(ID_CONTENT[villa.tagline], villa.name).toBeTruthy()
       expect(ID_CONTENT[villa.editorialDescription.lead], villa.name).toBeTruthy()
       for (const g of villa.gallery) expect(ID_CONTENT[g.caption], g.caption).toBeTruthy()

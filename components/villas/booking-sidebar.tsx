@@ -154,18 +154,18 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
       className="sticky top-28 scroll-mt-24 rounded-2xl border border-border-subtle bg-white p-6 outline-none sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
     >
       {/* Price Header */}
-      <div className="flex items-baseline justify-between pb-6 border-b border-[#F0ECE1]">
-        <div>
+      <div className="flex items-baseline justify-between gap-3 pb-6 border-b border-[#F0ECE1]">
+        <div className="shrink-0">
           {villa.priceOnRequest ? (
             <span className="font-serif text-2xl font-normal text-ink">
               {tc("Contact for price")}
             </span>
           ) : (
-            <div className="flex items-baseline space-x-1">
-              <span className="font-serif text-3xl font-normal text-ink">
+            <div className="flex items-baseline gap-1 whitespace-nowrap">
+              <span className="font-serif text-2xl font-normal text-ink">
                 {formatPrice(villa.price.idr)}
               </span>
-              <span className="text-sm text-mute"> {t("perNight")}</span>
+              <span className="text-xs text-mute">{t("perNight")}</span>
             </div>
           )}
           {!villa.priceOnRequest && currency !== "IDR" && (
@@ -175,14 +175,14 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
           )}
         </div>
 
-        <div className="text-right">
+        <div className="min-w-0 text-right">
           {villa.reviewsCount > 0 && (
             <div className="flex items-center space-x-1 text-xs font-semibold text-ink">
               <span>★ {villa.rating.toFixed(2)}</span>
               <span className="text-mute font-normal">({tc("{count} reviews", { count: villa.reviewsCount })})</span>
             </div>
           )}
-          <span className="text-xs uppercase tracking-wider text-nakula-khaki-dark font-semibold block">
+          <span className="text-[0.6875rem] uppercase tracking-wide text-nakula-khaki-dark font-semibold block">
             {villa.airbnbUrl ? "Airbnb Superhost" : tc("Managed by Kinghouse")}
           </span>
         </div>

@@ -70,7 +70,7 @@ export const de: Record<string, string> = {
   searchByNameOrArea: "Nach Name oder Bezirk suchen...",
   applyButton: "ANWENDEN",
   clearButton: "ZURÜCKSETZEN",
-  findStayHeader: "UNTERKUNFT IN JABODETABEK FINDEN",
+  findStayHeader: "UNTERKUNFT IN JAKARTA & BANDUNG FINDEN",
   propertyNamePlaceholder: "NAME DER UNTERKUNFT",
   sortByHeader: "SORTIEREN NACH",
   sortPriceLowHigh: "PREIS: AUFSTEIGEND",

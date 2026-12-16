@@ -70,7 +70,7 @@ export const fr: Record<string, string> = {
   searchByNameOrArea: "Recherche par nom ou quartier...",
   applyButton: "APPLIQUER",
   clearButton: "RÉINITIALISER",
-  findStayHeader: "TROUVER UN SÉJOUR À JABODETABEK",
+  findStayHeader: "TROUVER UN SÉJOUR À JAKARTA ET BANDUNG",
   propertyNamePlaceholder: "NOM DE LA PROPRIÉTÉ",
   sortByHeader: "TRIER PAR",
   sortPriceLowHigh: "PRIX : DU PLUS BAS AU PLUS HAUT",

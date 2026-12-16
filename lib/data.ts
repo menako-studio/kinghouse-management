@@ -691,6 +691,71 @@ export const CURATED_VILLAS: Villa[] = [
       ogImage: "/properties/nature-ciwidey/nature-01-exterior-dusk.webp",
     },
   },
+  {
+    id: "villa-7",
+    name: "Villa Putih Ciwidey",
+    tagline: "Pool-front villa in Ciwidey with billiards and 2 bedrooms for 12 guests or more",
+    slug: "villa-putih-ciwidey",
+    area: "Bandung",
+    areaSlug: "bandung",
+    location: "Ciwidey, Bandung",
+    propertyType: "villa",
+    superhost: false,
+    guestFavorite: false,
+    rating: 0,
+    reviewsCount: 0,
+    // Owner price list (stay 15-18 Dec 2026): Rp 4.800.000 per night, discount for stays over 2 nights.
+    // Consignment listing (titip jual): no Airbnb, so no iCal sync; availability is confirmed on WhatsApp.
+    price: {
+      usd: 303,
+      idr: 4800000,
+      cleaningFeeIdr: 0,
+      serviceFeePercent: 0,
+    },
+    capacity: {
+      guests: 12,
+      bedrooms: 2,
+      beds: 2,
+      bathrooms: 2,
+    },
+    checkInTime: "14:00",
+    checkOutTime: "12:00",
+    heroImage: "/properties/putih-ciwidey/putih-01-pool-dusk.webp",
+    gallery: [
+      {
+        url: "/properties/putih-ciwidey/putih-01-pool-dusk.webp",
+        caption: "White villa glowing at dusk beside a long swimming pool and paved terrace, with the Ciwidey hills behind",
+        category: "pool",
+      },
+    ],
+    editorialDescription: {
+      lead: "A white single-storey villa facing the pool, set in the Ciwidey hills. It sleeps 12 guests, and more on request, with 2 bedrooms and 2 bathrooms, a good fit for a family weekend or a friends' getaway.",
+      architecturalHighlights:
+        "The villa sits at the head of a long rectangular pool, with a wide paved terrace and benches along the water. Warm porch lights and the pool glow after sunset, and the hills rise behind the roofline.",
+      theSpace:
+        "Two bedrooms and two bathrooms, one of them private, with a water heater, a TV and a kitchen. A billiard table and the shared pool cover the entertainment, and there is parking for one car on site. Check-in is at 14:00 and check-out at 12:00.",
+    },
+    amenities: [
+      { name: "Shared Swimming Pool", category: "outdoor", icon: "Waves" },
+      { name: "Billiard Table", category: "luxury", icon: "Zap" },
+      { name: "Kitchen", category: "essentials", icon: "UtensilsCrossed" },
+      { name: "2 Bathrooms (1 Private)", category: "essentials", icon: "Droplets" },
+      { name: "Water Heater", category: "essentials", icon: "Flame" },
+      { name: "TV", category: "essentials", icon: "Tv" },
+      { name: "Parking for 1 Car", category: "essentials", icon: "Car" },
+    ],
+    nearbySpots: [],
+    houseRules: ["Check-in: 2:00 PM • Check-out: 12:00 PM."],
+    featured: false,
+    architecturalStyle: "Highland Pool Villa",
+    seoMeta: {
+      metaTitle: "Villa Putih Ciwidey — Pool Villa for 12 Guests with Billiards | Kinghouse",
+      metaDescription:
+        "Pool-front villa in Ciwidey for 12+ guests: 2 bedrooms, 2 bathrooms, billiards, kitchen and water heater. From Rp 4.800.000 per night. Book on WhatsApp.",
+      focusKeyword: "villa putih ciwidey",
+      ogImage: "/properties/putih-ciwidey/putih-01-pool-dusk.webp",
+    },
+  },
 ]
 
 // ─── MANAGEMENT TIERS · CASE STUDIES · TRUST PARTNERS ─────────

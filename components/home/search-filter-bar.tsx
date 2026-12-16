@@ -43,12 +43,12 @@ export function SearchFilterBar() {
             </span>
             <Select
               id="search-destination-select"
-              aria-label={tc("Filter by destination in Greater Jakarta")}
+              aria-label={tc("Filter by destination")}
               value={destination}
               onChange={(e) => setDestination(e.target.value)}
               className="-my-3 w-full bg-transparent py-3 text-xs sm:text-sm font-normal text-mute focus:text-ink cursor-pointer"
             >
-              <option value="">{t("allGreaterJakarta")}</option>
+              <option value="">{t("allDestinations")}</option>
               <option value="jagakarsa">{tc("Jagakarsa (South Jakarta)")}</option>
               <option value="tangerang">{tc("Tangerang (Banten)")}</option>
               <option value="palmerah">{tc("Palmerah (West Jakarta)")}</option>

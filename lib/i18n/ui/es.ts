@@ -70,7 +70,7 @@ export const es: Record<string, string> = {
   searchByNameOrArea: "Buscar por nombre o zona...",
   applyButton: "APLICAR",
   clearButton: "LIMPIAR",
-  findStayHeader: "ENCUENTRA TU ESTANCIA EN JABODETABEK",
+  findStayHeader: "ENCUENTRA TU ESTANCIA EN YAKARTA Y BANDUNG",
   propertyNamePlaceholder: "NOMBRE DE PROPIEDAD",
   sortByHeader: "ORDENAR POR",
   sortPriceLowHigh: "PRECIO: MENOR A MAYOR",

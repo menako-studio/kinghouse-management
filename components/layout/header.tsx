@@ -475,6 +475,15 @@ export function Header() {
                   </Link>
 
                   <Link
+                    href={localizeHref("/locations/bandung")}
+                    className="group flex items-center justify-between text-white/90 hover:text-white transition-colors"
+                    onClick={() => setPropertiesMenuOpen(false)}
+                  >
+                    <span className="font-light">Bandung (Jawa Barat)</span>
+                    <ArrowRight className="h-3.5 w-3.5 opacity-70 group-hover:translate-x-1 group-hover:opacity-100 transition-all" />
+                  </Link>
+
+                  <Link
                     href={localizeHref("/villas")}
                     className="group flex items-center justify-between text-brand-gold-light font-medium hover:text-white transition-colors sm:col-span-2 pt-2 border-t border-white/10"
                     onClick={() => setPropertiesMenuOpen(false)}
@@ -581,7 +590,7 @@ export function Header() {
 
           <div className="pt-6 border-t border-border-subtle text-xs text-mute space-y-1">
             <p className="font-medium text-ink">Kinghouse Hospitality Concierge</p>
-            <p>Jakarta Selatan, Greater Jakarta, Indonesia</p>
+            <p>Jakarta Selatan, Indonesia</p>
           </div>
         </div>
       )}

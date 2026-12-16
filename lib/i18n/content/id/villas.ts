@@ -1,41 +1,27 @@
 // Villa catalog (/id/villas).
 export const villas: Record<string, string> = {
   "Suitable for Event": "Bisa untuk Acara",
-  "LARGE PRIVATE VILLAS": "VILLA PRIBADI BESAR",
-  "WITH OVER 5 BEDROOMS": "DENGAN LEBIH DARI 5 KAMAR",
   HOME: "BERANDA",
   PROPERTIES: "PROPERTI",
   "PROPERTY TYPE": "TIPE PROPERTI",
-  "STANDALONE VILLAS 5BR PLUS": "VILLA 5 KAMAR ATAU LEBIH",
-  "Expansive private estates designed for large groups, multi-family travel, and celebrations that require scale, dedicated staff, and room for everyone across Jabodetabek.":
-    "Villa pribadi yang luas untuk rombongan besar, liburan beberapa keluarga, dan acara yang butuh ruang lega — di seluruh Jabodetabek.",
   "Active Filters": "Filter Aktif",
   "1 Bedroom": "1 Kamar",
   "2 - 4 Bedrooms": "2 - 4 Kamar",
   "5+ Bedrooms": "5+ Kamar",
   "VIEW ALL PROPERTIES": "LIHAT SEMUA PROPERTI",
   ABOUT: "TENTANG",
-  "MORE THAN 5 BEDROOMS": "LEBIH DARI 5 KAMAR",
   "READ MORE": "BACA SELENGKAPNYA",
   "SUMMARY FOR YOU": "RINGKASAN UNTUK ANDA",
   Accommodation: "Akomodasi",
-  "5+ Bedroom Standalone Villas & Urban Suites": "Villa 5+ Kamar & Apartemen Kota",
   "Popular Areas": "Area Populer",
-  "Jagakarsa (South Jakarta), Tangerang, Palmerah, Cikarang": "Jagakarsa (Jakarta Selatan), Tangerang, Palmerah, Cikarang",
   "Ideal For": "Cocok Untuk",
   "Large Families, Weddings, Corporate Offsites & Retreats": "Keluarga Besar, Pernikahan, Offsite & Retreat Kantor",
   "Price Range": "Kisaran Harga",
-  "Start from IDR 390,000 to IDR 3,500,000 / night": "Mulai Rp 390.000 hingga Rp 3.500.000 / malam",
   Facilities: "Fasilitas",
-  "Private Pool, Garden, Full Kitchen, Fast WiFi, Event Support": "Kolam Renang Pribadi, Taman, Dapur Lengkap, WiFi Cepat, Dukungan Acara",
   "Best Experience": "Pengalaman Terbaik",
-  "Bespoke Hospitality & Total Privacy in Greater Jakarta": "Pelayanan Personal & Privasi Penuh di Jabodetabek",
-  "WHY STAY IN STANDALONE VILLAS 5BR PLUS?": "KENAPA MENGINAP DI VILLA 5 KAMAR ATAU LEBIH?",
-  "When the group is large, the estate needs to match. Kinghouse's large residences in Jabodetabek (with up to 6 bedrooms and 500m² private grounds) are selected specifically for their ability to accommodate extended families, multi-generational groups, and private celebrations without sacrificing the intimacy of a private home.":
-    "Rombongan besar butuh tempat yang sepadan. Villa besar Kinghouse di Jabodetabek (hingga 6 kamar dan lahan pribadi 500m²) dipilih karena mampu menampung keluarga besar, beberapa generasi sekaligus, dan acara pribadi — tetap dengan kehangatan rumah sendiri.",
 
-  "Curated collection of hotel-standard luxury villas and executive apartments in Greater Jakarta.":
-    "Koleksi villa mewah standar hotel dan apartemen eksekutif pilihan di Jabodetabek.",
+  "Curated collection of hotel-standard luxury villas and executive apartments in Jakarta and Bandung.":
+    "Koleksi villa mewah standar hotel dan apartemen eksekutif pilihan di Jakarta dan Bandung.",
 
   // Card tags
   "Private Pool": "Kolam Renang Pribadi",
@@ -55,10 +41,6 @@ export const villas: Record<string, string> = {
   "Smart Lock": "Smart Lock",
 
   // FAQ
-  "Why choose a large private villa in Jabodetabek for group or family stays?":
-    "Kenapa memilih villa pribadi besar di Jabodetabek untuk menginap bersama keluarga atau rombongan?",
-  "Our private villas like Versatile House in Jagakarsa offer 500m² of private garden, swimming pool, and bespoke luxury amenities designed specifically for multi-generational families and intimate gatherings with zero intrusion.":
-    "Villa pribadi kami seperti Versatile House di Jagakarsa memiliki taman pribadi 500m², kolam renang, dan fasilitas premium yang dirancang untuk keluarga besar dan acara intim tanpa gangguan.",
   "What facilities are included in Kinghouse standalone residences?": "Fasilitas apa saja yang tersedia di villa Kinghouse?",
   "Every Kinghouse residence includes high-speed Wi-Fi, fully equipped kitchenettes, air conditioning in all rooms, daily housekeeping, premium linens, parking spaces, and dedicated guest concierge support.":
     "Setiap properti Kinghouse dilengkapi WiFi cepat, dapur lengkap, AC di semua kamar, housekeeping harian, linen premium, area parkir, dan layanan concierge untuk tamu.",
@@ -72,6 +54,30 @@ export const villas: Record<string, string> = {
   "Check your required guest headcount, parking accessibility, and whether you require event hosting permissions. Our WhatsApp concierge is available 24/7 to assist with date verification and personalized requests.":
     "Pastikan jumlah tamu, ketersediaan parkir, dan apakah Anda perlu izin mengadakan acara. Concierge WhatsApp kami siap 24/7 untuk cek tanggal dan permintaan khusus.",
 
+  // /villas catalog: Jakarta + Bandung copy
+  "PRIVATE VILLAS": "VILLA PRIBADI",
+  "& SHORT-STAY APARTMENTS": "& APARTEMEN HARIAN",
+  "Private villas and short-stay apartments in Jakarta and Bandung": "Villa pribadi dan apartemen harian di Jakarta dan Bandung",
+  "From a one-bedroom city stay to a 15-guest highland villa with a pool, across Jabodetabek and Bandung. Filter by area, dates and group size, then confirm on WhatsApp.":
+    "Dari penginapan kota satu kamar sampai villa dataran tinggi berkolam renang untuk 15 tamu, di Jabodetabek dan Bandung. Filter berdasarkan area, tanggal, dan jumlah tamu, lalu konfirmasi lewat WhatsApp.",
+  "A STAY FOR EVERY GROUP": "PENGINAPAN UNTUK SETIAP ROMBONGAN",
+  "Kinghouse homes range from hotel-style suites near business hubs to a 6-bedroom private-pool estate in Jagakarsa (500m² of grounds) and group villas with shared pools in Ciwidey, Bandung. Check the capacity and nightly rate on each listing, then confirm your dates with our WhatsApp concierge.":
+    "Properti Kinghouse mulai dari suite bergaya hotel dekat pusat bisnis, villa 6 kamar dengan kolam renang pribadi di Jagakarsa (lahan 500m²), sampai villa rombongan dengan kolam renang bersama di Ciwidey, Bandung. Cek kapasitas dan tarif per malam di tiap listing, lalu konfirmasi tanggal lewat WhatsApp.",
+  "Villas, Apartments & Group Estates": "Villa, Apartemen & Villa Rombongan",
+  "Jagakarsa, Tangerang, Palmerah, Cikarang, Bandung (Ciwidey)": "Jagakarsa, Tangerang, Palmerah, Cikarang, Bandung (Ciwidey)",
+  "Pool, Garden, Full Kitchen, Fast WiFi, Event Support": "Kolam Renang, Taman, Dapur Lengkap, WiFi Cepat, Dukungan Acara",
+  "Bespoke Hospitality & Total Privacy in Jabodetabek and Bandung": "Pelayanan Personal & Privasi Penuh di Jabodetabek dan Bandung",
+  "Any number of bedrooms": "Berapa pun kamar",
+  "6BR Sanctuary Villa": "Villa 6 Kamar",
+  "Santorini-Style Pool Villa": "Villa Kolam Gaya Santorini",
+  "Highland Group Villa": "Villa Rombongan Dataran Tinggi",
+  "Highland Pool Villa": "Villa Kolam Dataran Tinggi",
+  "PRIVATE VILLA STAYS: QUESTIONS": "PERTANYAAN SEPUTAR MENGINAP DI VILLA PRIBADI",
+  "Why choose a private villa in Jabodetabek or Bandung for group or family stays?":
+    "Kenapa memilih villa pribadi di Jabodetabek atau Bandung untuk menginap bersama keluarga atau rombongan?",
+  "Our private villas like Versatile House in Jagakarsa offer 500m² of private garden, swimming pool, and bespoke luxury amenities for multi-generational families, while the Ciwidey villas near Bandung add cool highland air, shared pools, billiards and karaoke for group getaways.":
+    "Villa pribadi kami seperti Versatile House di Jagakarsa menawarkan taman pribadi 500m², kolam renang, dan fasilitas mewah untuk keluarga lintas generasi, sementara villa Ciwidey dekat Bandung menambahkan udara sejuk dataran tinggi, kolam renang bersama, billiard, dan karaoke untuk liburan rombongan.",
+
   // Card tags: Bandung villas
   Pool: "Kolam Renang",
   "Breakfast for 7": "Sarapan untuk 7 Orang",
@@ -81,6 +87,8 @@ export const villas: Record<string, string> = {
   Billiards: "Billiard",
   "Shared Pool": "Kolam Renang Bersama",
   "15+ Guests": "15+ Tamu",
+  "Pool View": "Menghadap Kolam",
+  "12+ Guests": "12+ Tamu",
   "Showing only villas free on this date.": "Hanya villa yang kosong di tanggal ini yang ditampilkan.",
   "Checking live availability…": "Mengecek ketersediaan langsung…",
   "Any number of guests": "Berapa pun tamu",

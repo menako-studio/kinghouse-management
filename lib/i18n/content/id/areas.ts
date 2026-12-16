@@ -83,6 +83,12 @@ export const areas: Record<string, string> = {
   "What does the Santorini Private Pool villa include?": "Apa saja yang termasuk dalam sewa villa Santorini Private Pool?",
   "The rate is all in at Rp 3,700,000: 3 bedrooms, 3 bathrooms with water heater and shower, breakfast and amenities for 7 guests, mineral water, a pool, 2 gazebos, a kitchen, WiFi, free parking and free BBQ equipment.":
     "Tarif sudah all in Rp 3.700.000: 3 kamar tidur, 3 kamar mandi dengan water heater dan shower, sarapan dan amenities untuk 7 orang, air mineral, kolam renang, 2 gazebo, dapur, WiFi, parkir gratis, dan alat BBQ gratis.",
+  "What does Villa Putih Ciwidey offer?": "Apa saja yang ditawarkan Villa Putih Ciwidey?",
+  "Villa Putih sits beside a long pool and sleeps 12 guests, and more on request, at Rp 4,800,000 per night. It has 2 bedrooms, 2 bathrooms (1 private), a water heater, TV, kitchen, a billiard table and parking for one car. Check-in is at 14:00 and check-out at 12:00.":
+    "Villa Putih berada di samping kolam panjang dan menampung 12 tamu, bisa lebih sesuai permintaan, dengan tarif Rp 4.800.000 per malam. Fasilitasnya 2 kamar tidur, 2 kamar mandi (1 privat), water heater, TV, dapur, meja billiard, dan parkir untuk satu mobil. Check-in pukul 14.00 dan check-out pukul 12.00.",
+  "Is there a discount for longer stays at the Ciwidey villas?": "Apakah ada diskon untuk menginap lebih lama di villa Ciwidey?",
+  "Yes. Stays of more than 2 nights get a discount on the nightly rate. Message the Kinghouse WhatsApp concierge with your dates and we confirm the total.":
+    "Ada. Menginap lebih dari 2 malam mendapat diskon dari tarif per malam. Kirim pesan ke WhatsApp Kinghouse dengan tanggal Anda, dan kami konfirmasikan totalnya.",
   "How many guests can Villa Nature Ciwidey host?": "Berapa kapasitas Villa Nature Ciwidey?",
   "The villa is set for 15 guests, and more on request, with 2 bedrooms, 4 bathrooms, an open upper-floor sleeping hall, karaoke, a billiard table and a shared pool. Check-in is at 14:00 and check-out at 12:00.":
     "Villa ini untuk 15 tamu, bisa lebih sesuai permintaan, dengan 2 kamar tidur, 4 kamar mandi, kamar tidur los di lantai atas, karaoke, meja billiard, dan kolam renang bersama. Check-in pukul 14.00 dan check-out pukul 12.00.",
