@@ -6,7 +6,7 @@ export const home: Record<string, string> = {
   "Official Airbnb Superhost": "Airbnb Superhost Resmi",
   "10 Reviews": "10 Ulasan",
   "12 Guests": "12 Tamu",
-  "5BR Private Pool": "5 Kamar, Kolam Renang Pribadi",
+  "6BR Private Pool": "6 Kamar, Kolam Renang Pribadi",
   "Pause background video": "Jeda video latar",
   "Play background video": "Putar video latar",
 

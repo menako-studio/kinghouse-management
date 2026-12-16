@@ -32,12 +32,12 @@ describe("Bandung villas", () => {
     expect(santorini.priceOnRequest).toBeFalsy()
   })
 
-  it("matches the owner's Ciwidey details and shows no invented rate", () => {
+  it("matches the owner's Ciwidey details and price list", () => {
     expect(nature.capacity).toMatchObject({ guests: 15, bedrooms: 2, bathrooms: 4 })
     expect(nature.checkInTime).toBe("14:00")
     expect(nature.checkOutTime).toBe("12:00")
-    expect(nature.priceOnRequest).toBe(true)
-    expect(nature.price.idr).toBe(0)
+    expect(nature.priceOnRequest).toBeFalsy()
+    expect(nature.price.idr).toBe(6_000_000)
   })
 
   it("has no Airbnb listing, so no booking path points at one", () => {
@@ -60,13 +60,13 @@ describe("Bandung villas", () => {
   })
 
   it("keeps the card payload in sync with priceOnRequest", () => {
-    expect(toVillaCardData(nature).priceOnRequest).toBe(true)
+    expect(toVillaCardData(nature).priceOnRequest).toBeFalsy()
   })
 
   describe("structured data", () => {
-    it("omits the offer when there is no published rate", () => {
+    it("publishes the offer at the owner's rate", () => {
       const schema = generateVacationRentalSchema(nature)
-      expect(schema.offers).toBeUndefined()
+      expect((schema.offers as { price: number }).price).toBe(6_000_000)
       expect(schema.checkinTime).toBe("14:00")
     })
 

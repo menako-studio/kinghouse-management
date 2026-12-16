@@ -3,8 +3,8 @@ export const owner: Record<string, string> = {
   Results: "Hasil",
   "Real numbers from properties we manage": "Angka nyata dari properti yang kami kelola",
   "Payouts exactly as reported by Airbnb, after Airbnb's host fee.": "Payout persis seperti laporan Airbnb, setelah potongan biaya host Airbnb.",
-  "5-bedroom family home with pool and garden, listed for group stays and small events.":
-    "Rumah keluarga 5 kamar dengan kolam dan taman, untuk menginap rombongan dan acara kecil.",
+  "6-bedroom family home with pool and garden, listed for group stays and small events.":
+    "Rumah keluarga 6 kamar dengan kolam dan taman, untuk menginap rombongan dan acara kecil.",
   "1-bedroom apartment positioned as a hotel-style room for short business and IKEA-area stays.":
     "Apartemen 1 kamar bergaya kamar hotel untuk tamu bisnis dan menginap singkat dekat IKEA.",
   "Avg. monthly payout": "Rata-rata payout/bulan",

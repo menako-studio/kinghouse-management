@@ -50,7 +50,7 @@ const AREA_FAQS: Record<string, Array<{ question: string; answer: string }>> = {
   jagakarsa: [
     {
       question: "How many guests does the Jagakarsa villa sleep, and what does it cost?",
-      answer: "Our flagship Versatile House Jagakarsa sleeps up to 12 guests in 5 spacious bedrooms with 9 beds and a private pool. Rates start from Rp 1,900,000 per night with 5-star hotel facilities.",
+      answer: "Our flagship Versatile House Jagakarsa sleeps up to 12 guests in 6 spacious bedrooms with 9 beds and a private pool. Rates start from Rp 1,900,000 per night with 5-star hotel facilities.",
     },
     {
       question: "Can the Jagakarsa villa host an intimate wedding or family gathering?",
@@ -106,7 +106,7 @@ const AREA_FAQS: Record<string, Array<{ question: string; answer: string }>> = {
     },
     {
       question: "How do I book and get rates for the Bandung villas?",
-      answer: "Message the Kinghouse WhatsApp concierge with your dates and group size. We confirm availability and rates directly, and Villa Nature Ciwidey is quoted on request.",
+      answer: "Message the Kinghouse WhatsApp concierge with your dates and group size. We confirm availability and rates directly.",
     },
   ],
 }

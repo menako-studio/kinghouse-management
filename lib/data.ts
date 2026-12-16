@@ -71,7 +71,7 @@ export const CURATED_VILLAS: Villa[] = [
     peakSeasonRanges: [{ from: "12-27", to: "01-03" }],
     capacity: {
       guests: 12,
-      bedrooms: 5,
+      bedrooms: 6,
       beds: 9,
       bathrooms: 3,
     },
@@ -578,11 +578,11 @@ export const CURATED_VILLAS: Villa[] = [
     guestFavorite: false,
     rating: 0,
     reviewsCount: 0,
-    // No rate published yet: the UI shows "contact for price". price.idr stays 0.
-    priceOnRequest: true,
+    // Owner price list (stay 15-18 Dec 2026): Rp 6.000.000 per night, discount for stays over 2 nights.
+    // Consignment listing (titip jual): no Airbnb, so no iCal sync; availability is confirmed on WhatsApp.
     price: {
-      usd: 0,
-      idr: 0,
+      usd: 379,
+      idr: 6000000,
       cleaningFeeIdr: 0,
       serviceFeePercent: 0,
     },

@@ -61,7 +61,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     propertyName: "Versatile House With Beautiful Garden Beyond",
     location: "Jagakarsa, Jakarta Selatan",
     image: "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg",
-    summary: "5-bedroom family home with pool and garden, listed for group stays and small events.",
+    summary: "6-bedroom family home with pool and garden, listed for group stays and small events.",
     rating: 4.9,
     reviewsCount: 68,
   },

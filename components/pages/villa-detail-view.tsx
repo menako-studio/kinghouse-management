@@ -25,7 +25,7 @@ const ID_SEO: Record<string, { title: string; description: string }> = {
   "versatile-house-jagakarsa": {
     title: "Villa Private Pool Jagakarsa, Jakarta Selatan | Kinghouse",
     description:
-      "Villa 5 kamar dengan kolam renang pribadi dan taman 500m² di Jagakarsa, Jakarta Selatan. Muat 12 tamu, cocok untuk keluarga besar, gathering, dan acara.",
+      "Villa 6 kamar dengan kolam renang pribadi dan taman 500m² di Jagakarsa, Jakarta Selatan. Muat 12 tamu, cocok untuk keluarga besar, gathering, dan acara.",
   },
   "sky-house-tangerang": {
     title: "Apartemen Harian Tangerang Dekat IKEA | Kinghouse",
