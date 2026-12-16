@@ -190,7 +190,7 @@ Tanggal Jumat dan Sabtu di pertengahan Desember paling cepat habis. Idealnya, ku
 
 ## Lihat venue-nya
 
-[Versatile House di Jagakarsa](/locations/jagakarsa/villas/versatile-house-jagakarsa) memiliki taman, kolam renang, dan 5 kamar tidur bagi yang ingin menginap. Lihat detail [paket corporate retreat](/events/corporate-retreat-jagakarsa) atau [kirim tanggal acara Anda](/events) untuk cek ketersediaan.`,
+[Versatile House di Jagakarsa](/locations/jagakarsa/villas/versatile-house-jagakarsa) memiliki taman, kolam renang, dan 6 kamar tidur bagi yang ingin menginap. Lihat detail [paket corporate retreat](/events/corporate-retreat-jagakarsa) atau [kirim tanggal acara Anda](/events) untuk cek ketersediaan.`,
   },
 
   // ── 3. New Year's Eve villa (guest intent) ────────────────────────────────
@@ -230,9 +230,11 @@ Tanggal 31 Desember adalah tanggal dengan permintaan tertinggi dalam setahun. Ba
 
 Harga musim ramai lebih tinggi daripada akhir pekan biasa. Sebagai contoh, tarif musim ramai Versatile House di Jagakarsa bergantung pada jumlah kamar yang dibuka:
 
-- **2 kamar tidur:** Rp 3,5 juta per malam
-- **4 kamar tidur:** Rp 5,99 juta per malam
-- **5 kamar tidur:** Rp 6,99 juta per malam
+- **2 kamar tidur (maks. 4 tamu):** Rp 3,5 juta per malam
+- **3 kamar tidur (maks. 6 tamu):** Rp 4,75 juta per malam
+- **4 kamar tidur (maks. 8 tamu):** Rp 5,99 juta per malam
+- **5 kamar tidur (maks. 10 tamu):** Rp 6,99 juta per malam
+- **6 kamar tidur (maks. 12 tamu):** Rp 8,99 juta per malam
 
 Harga di atas belum termasuk biaya kebersihan dan biaya layanan platform. Untuk malam Tahun Baru, banyak villa juga menerapkan minimum 2 malam. Cek harga final dan ketersediaan di halaman [Versatile House](/locations/jagakarsa/villas/versatile-house-jagakarsa).
 

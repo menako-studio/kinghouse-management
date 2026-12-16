@@ -47,7 +47,7 @@ export const areas: Record<string, string> = {
   // FAQs
   "How many guests does the Jagakarsa villa sleep, and what does it cost?": "Berapa kapasitas dan tarif sewa villa di Jagakarsa Jakarta Selatan?",
   "Our flagship Versatile House Jagakarsa sleeps up to 12 guests in 5 spacious bedrooms with 9 beds and a private pool. Rates start from Rp 1,900,000 per night with 5-star hotel facilities.":
-    "Akomodasi unggulan kami, Versatile House Jagakarsa, dapat menampung hingga 12 tamu dengan 5 kamar tidur luas, 9 tempat tidur, dan private pool. Tarif sewa mulai dari Rp 1.900.000 per malam dengan fasilitas hotel bintang 5.",
+    "Akomodasi unggulan kami, Versatile House Jagakarsa, dapat menampung hingga 12 tamu dengan 6 kamar tidur luas, 9 tempat tidur, dan private pool. Tarif sewa mulai dari Rp 1.900.000 per malam dengan fasilitas hotel bintang 5.",
   "Can the Jagakarsa villa host an intimate wedding or family gathering?": "Apakah villa di Jagakarsa bisa digunakan untuk intimate wedding atau family gathering?",
   "Yes. Versatile House has a large tropical lawn, open terraces and semi-outdoor areas that are ideal for intimate weddings, akad nikah, family gatherings and corporate team retreats.":
     "Bisa. Versatile House memiliki halaman rumput tropis luas, teras terbuka, dan area semi-outdoor yang sangat ideal untuk intimate wedding, akad nikah, arisan keluarga, serta corporate team retreat.",
@@ -87,6 +87,6 @@ export const areas: Record<string, string> = {
   "The villa is set for 15 guests, and more on request, with 2 bedrooms, 4 bathrooms, an open upper-floor sleeping hall, karaoke, a billiard table and a shared pool. Check-in is at 14:00 and check-out at 12:00.":
     "Villa ini untuk 15 tamu, bisa lebih sesuai permintaan, dengan 2 kamar tidur, 4 kamar mandi, kamar tidur los di lantai atas, karaoke, meja billiard, dan kolam renang bersama. Check-in pukul 14.00 dan check-out pukul 12.00.",
   "How do I book and get rates for the Bandung villas?": "Bagaimana cara memesan dan menanyakan tarif villa di Bandung?",
-  "Message the Kinghouse WhatsApp concierge with your dates and group size. We confirm availability and rates directly, and Villa Nature Ciwidey is quoted on request.":
-    "Hubungi concierge WhatsApp Kinghouse dengan tanggal dan jumlah rombongan Anda. Kami konfirmasi ketersediaan dan tarif langsung; tarif Villa Nature Ciwidey diberikan sesuai permintaan.",
+  "Message the Kinghouse WhatsApp concierge with your dates and group size. We confirm availability and rates directly.":
+    "Hubungi concierge WhatsApp Kinghouse dengan tanggal dan jumlah rombongan Anda. Kami konfirmasi ketersediaan dan tarif langsung.",
 }

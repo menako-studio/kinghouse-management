@@ -81,7 +81,7 @@ export function HeroDock({ villaName, villaHref }: { villaName: string; villaHre
             <ArrowUpRight className="h-3.5 w-3.5 opacity-70 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
           </Link>
           <span className="text-xs text-white/70 uppercase tracking-wider font-light">
-            Jagakarsa, Jakarta Selatan &bull; {tc("12 Guests")} &bull; {tc("5BR Private Pool")}
+            Jagakarsa, Jakarta Selatan &bull; {tc("12 Guests")} &bull; {tc("6BR Private Pool")}
           </span>
         </div>
       </div>

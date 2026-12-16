@@ -1065,7 +1065,7 @@ export default function EventsPage() {
                 <h3 className="font-semibold text-sm text-white">{tc("15 Pax Family Accommodation")}</h3>
               </div>
               <p className="text-xs text-white/70 leading-relaxed font-light">
-                {tc("The full 5-bedroom residence is exclusively yours. Close family members can stay together overnight with private pool access, hotel-grade linens, and daily housekeeping.")}
+                {tc("The full 6-bedroom residence is exclusively yours. Close family members can stay together overnight with private pool access, hotel-grade linens, and daily housekeeping.")}
               </p>
             </div>
 

@@ -132,8 +132,8 @@ export const events: Record<string, string> = {
   "From intimate Christian or secular vow exchanges to traditional Akad Nikah, tea ceremonies, or vow renewals, our private residence offers complete peace and sacred privacy.":
     "Dari pemberkatan, akad nikah, tea ceremony, hingga pembaruan janji pernikahan — rumah pribadi kami menawarkan suasana tenang dan privasi penuh.",
   "15 Pax Family Accommodation": "Menginap untuk 15 Anggota Keluarga",
-  "The full 5-bedroom residence is exclusively yours. Close family members can stay together overnight with private pool access, hotel-grade linens, and daily housekeeping.":
-    "Seluruh rumah 5 kamar khusus untuk Anda. Keluarga dekat bisa menginap bersama dengan akses kolam renang pribadi, linen standar hotel, dan housekeeping harian.",
+  "The full 6-bedroom residence is exclusively yours. Close family members can stay together overnight with private pool access, hotel-grade linens, and daily housekeeping.":
+    "Seluruh rumah 6 kamar khusus untuk Anda. Keluarga dekat bisa menginap bersama dengan akses kolam renang pribadi, linen standar hotel, dan housekeeping harian.",
   "Transparent quotes and contracts in USD, EUR, AUD, SGD, or IDR. We offer live WhatsApp or FaceTime video walkthroughs for overseas couples before signing.":
     "Penawaran dan kontrak transparan dalam USD, EUR, AUD, SGD, atau IDR. Tersedia tur video via WhatsApp atau FaceTime untuk pasangan dari luar negeri sebelum tanda tangan.",
   "Chat with International Concierge": "Chat dengan Concierge Internasional",

@@ -681,7 +681,7 @@ Harga sangat dipengaruhi lokasi, jumlah kamar, luas taman, dan hari (weekday vs 
 - **Konfirmasi aturan rumah.** Jam check-in, kebijakan tamu tambahan, dan acara perlu jelas di awal.
 - **Pilih pengelola profesional.** Villa yang dikelola tim berpengalaman cenderung lebih konsisten.
 
-Sebagai gambaran, [Versatile House di Jagakarsa](/locations/jagakarsa/villas/versatile-house-jagakarsa) adalah villa 5 kamar dengan kolam renang pribadi dan taman tropis yang luas — contoh properti yang pas untuk keluarga besar maupun acara kecil. Anda bisa menelusuri pilihan lain di [koleksi villa Kinghouse](/villas) atau mengeksplor [area Jagakarsa](/locations/jagakarsa) secara lengkap.
+Sebagai gambaran, [Versatile House di Jagakarsa](/locations/jagakarsa/villas/versatile-house-jagakarsa) adalah villa 6 kamar dengan kolam renang pribadi dan taman tropis yang luas — contoh properti yang pas untuk keluarga besar maupun acara kecil. Anda bisa menelusuri pilihan lain di [koleksi villa Kinghouse](/villas) atau mengeksplor [area Jagakarsa](/locations/jagakarsa) secara lengkap.
 
 > Butuh rekomendasi villa sesuai tanggal dan jumlah tamu? [Chat tim kami](/contact) untuk bantuan memilih.
 
