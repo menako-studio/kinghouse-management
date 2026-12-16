@@ -308,6 +308,21 @@ export const villaDetail: Record<string, string> = {
   "Free WiFi": "WiFi Gratis",
   TV: "TV",
   "Check-in: 2:00 PM • Check-out: 12:00 PM.": "Check-in: 14.00 • Check-out: 12.00.",
+  // Villa Putih Ciwidey
+  "Pool-front villa in Ciwidey with billiards and 2 bedrooms for 12 guests or more":
+    "Villa menghadap kolam di Ciwidey dengan billiard dan 2 kamar tidur untuk 12 tamu atau lebih",
+  "White villa glowing at dusk beside a long swimming pool and paved terrace, with the Ciwidey hills behind":
+    "Villa putih bercahaya di senja hari di samping kolam renang panjang dan teras berpaving, dengan perbukitan Ciwidey di belakangnya",
+  "A white single-storey villa facing the pool, set in the Ciwidey hills. It sleeps 12 guests, and more on request, with 2 bedrooms and 2 bathrooms, a good fit for a family weekend or a friends' getaway.":
+    "Villa putih satu lantai yang menghadap kolam, di perbukitan Ciwidey. Menampung 12 tamu, bisa lebih sesuai permintaan, dengan 2 kamar tidur dan 2 kamar mandi, cocok untuk akhir pekan keluarga atau liburan bersama teman.",
+  "The villa sits at the head of a long rectangular pool, with a wide paved terrace and benches along the water. Warm porch lights and the pool glow after sunset, and the hills rise behind the roofline.":
+    "Villa berada di ujung kolam renang persegi panjang, dengan teras berpaving yang luas dan bangku di tepi kolam. Lampu teras yang hangat dan kolam yang berpendar menyala setelah matahari terbenam, dengan perbukitan di balik atap.",
+  "Two bedrooms and two bathrooms, one of them private, with a water heater, a TV and a kitchen. A billiard table and the shared pool cover the entertainment, and there is parking for one car on site. Check-in is at 14:00 and check-out at 12:00.":
+    "Dua kamar tidur dan dua kamar mandi, salah satunya privat, dengan water heater, TV, dan dapur. Meja billiard dan kolam renang bersama menjadi hiburan, dan tersedia parkir untuk satu mobil. Check-in pukul 14.00 dan check-out pukul 12.00.",
+  "2 Bathrooms (1 Private)": "2 Kamar Mandi (1 Privat)",
+  "Water Heater": "Water Heater",
+  "Parking for 1 Car": "Parkir untuk 1 Mobil",
+  "Highland Pool Villa": "Villa Kolam Dataran Tinggi",
   "Highland Group Villa": "Villa Rombongan Dataran Tinggi",
   "Ciwidey, Bandung": "Ciwidey, Bandung",
   "Bandung, Jawa Barat": "Bandung, Jawa Barat",

@@ -11,7 +11,7 @@ export function VillasSchema({ locale }: { locale: SiteLocale }) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Kinghouse Curated Short-Stay Residences",
-    description: tx("Curated collection of hotel-standard luxury villas and executive apartments in Greater Jakarta."),
+    description: tx("Curated collection of hotel-standard luxury villas and executive apartments in Jakarta and Bandung."),
     numberOfItems: CURATED_VILLAS.length,
     itemListElement: CURATED_VILLAS.map((villa, idx) => ({
       "@type": "ListItem",

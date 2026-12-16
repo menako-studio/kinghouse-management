@@ -30,11 +30,11 @@ const inter = Inter({
 /** Site-wide metadata shared by both root layouts (English and /id). */
 export const rootMetadata: Metadata = {
   title: {
-    default: "Kinghouse Management | Private Villas & Apartments in Jakarta",
+    default: "Kinghouse Management | Private Villas & Apartments in Jakarta & Bandung",
     template: "%s | Kinghouse Management",
   },
   description:
-    "Book private villas and apartments in Greater Jakarta, or let Kinghouse run your property on Airbnb: housekeeping, co-hosting or full management.",
+    "Book private villas and apartments in Jakarta and Bandung, or let Kinghouse run your property on Airbnb: housekeeping, co-hosting or full management.",
   keywords: [
     "Kinghouse Management",
     "King House Management",
@@ -110,7 +110,7 @@ export const rootMetadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Kinghouse Management — Private Villas & Apartments in Greater Jakarta",
+    title: "Kinghouse Management — Private Villas & Apartments in Jakarta & Bandung",
     description:
       "Book villas and apartments in South Jakarta, Tangerang, Palmerah and Cikarang. Own a property? Kinghouse manages it on Airbnb, with a concierge for in-house guests.",
     type: "website",
@@ -154,7 +154,7 @@ const comprehensiveSchema = {
       ],
       url: SITE_CONFIG.baseUrl,
       description:
-        "Kinghouse Management rents villas and apartments in Greater Jakarta (South Jakarta, Tangerang, West Jakarta, Cikarang) and manages short-stay properties for their owners. Operated by PT Kreasi Usman Gosse.",
+        "Kinghouse Management rents villas and apartments in Greater Jakarta (South Jakarta, Tangerang, West Jakarta, Cikarang) and Bandung (Ciwidey), and manages short-stay properties for their owners. Operated by PT Kreasi Usman Gosse.",
       potentialAction: {
         "@type": "SearchAction",
         target: `${SITE_CONFIG.baseUrl}/villas?search={search_term_string}`,

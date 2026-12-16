@@ -57,6 +57,8 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
       tags.push("Pool", "Breakfast for 7", "2 Gazebos", "Free BBQ Gear")
     } else if (villa.id === "villa-6") {
       tags.push("Karaoke", "Billiards", "Shared Pool", "15+ Guests")
+    } else if (villa.id === "villa-7") {
+      tags.push("Pool View", "Billiards", "12+ Guests", "Water Heater")
     }
     return tags
   }, [villa.id])
@@ -197,7 +199,10 @@ function NakulaVillaCard({ villa }: { villa: Villa }) {
 }
 
 function VillasCatalogContent() {
-  const { t, tc } = useLocalization()
+  const { formatPrice, t, tc } = useLocalization()
+  const nightlyRates = CURATED_VILLAS.filter((v) => !v.priceOnRequest && v.price.idr > 0).map((v) => v.price.idr)
+  const lowestRate = Math.min(...nightlyRates)
+  const highestRate = Math.max(...nightlyRates)
 
   // Filter State
   const [propertyTypes, setPropertyTypes] = useState<string[]>([])
@@ -350,8 +355,8 @@ function VillasCatalogContent() {
 
   const faqs = [
     {
-      q: "Why choose a large private villa in Jabodetabek for group or family stays?",
-      a: "Our private villas like Versatile House in Jagakarsa offer 500m² of private garden, swimming pool, and bespoke luxury amenities designed specifically for multi-generational families and intimate gatherings with zero intrusion.",
+      q: "Why choose a private villa in Jabodetabek or Bandung for group or family stays?",
+      a: "Our private villas like Versatile House in Jagakarsa offer 500m² of private garden, swimming pool, and bespoke luxury amenities for multi-generational families, while the Ciwidey villas near Bandung add cool highland air, shared pools, billiards and karaoke for group getaways.",
     },
     {
       q: "What facilities are included in Kinghouse standalone residences?",
@@ -377,7 +382,7 @@ function VillasCatalogContent() {
       <section className="relative h-[48vh] sm:h-[58vh] flex items-center justify-center text-center overflow-hidden">
         <Image
           src="/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg"
-          alt={tc("Large private villas with over 5 bedrooms")}
+          alt={tc("Private villas and short-stay apartments in Jakarta and Bandung")}
           fill
           sizes="100vw"
           className="object-cover"
@@ -388,9 +393,9 @@ function VillasCatalogContent() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-6 space-y-3">
           <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-white font-normal uppercase tracking-wide leading-tight">
-            {tc("LARGE PRIVATE VILLAS")}
+            {tc("PRIVATE VILLAS")}
             <br />
-            {tc("WITH OVER 5 BEDROOMS")}
+            {tc("& SHORT-STAY APARTMENTS")}
             <br />
             <span className="text-brand-gold-light tracking-widest text-2xl sm:text-4xl">KINGHOUSE</span>
           </h1>
@@ -408,13 +413,9 @@ function VillasCatalogContent() {
             <Link href="/villas" className="inline-flex min-h-11 items-center text-bronze font-semibold">
               {tc("PROPERTIES")}
             </Link>
-            <span>/</span>
-            <span>{tc("PROPERTY TYPE")}</span>
-            <span>/</span>
-            <span>{tc("STANDALONE VILLAS 5BR PLUS")}</span>
           </nav>
           <p className="text-xs sm:text-sm text-mute max-w-3xl mx-auto font-light leading-relaxed">
-            {tc("Expansive private estates designed for large groups, multi-family travel, and celebrations that require scale, dedicated staff, and room for everyone across Jabodetabek.")}
+            {tc("From a one-bedroom city stay to a 15-guest highland villa with a pool, across Jabodetabek and Bandung. Filter by area, dates and group size, then confirm on WhatsApp.")}
           </p>
         </div>
       </section>
@@ -565,7 +566,7 @@ function VillasCatalogContent() {
                   onChange={(e) => setSelectedRooms(e.target.value)}
                   className="w-full appearance-none px-3 py-2 pr-8 text-xs border border-border-subtle rounded-md bg-canvas text-ink focus:outline-none focus:border-[#8C7F5F] cursor-pointer"
                 >
-                  <option value="all">{t("allLocations")}</option>
+                  <option value="all">{tc("Any number of bedrooms")}</option>
                   <option value="1">{tc("1 Bedroom")}</option>
                   <option value="2-4">{tc("2 - 4 Bedrooms")}</option>
                   <option value="5+">{tc("5+ Bedrooms")}</option>
@@ -701,10 +702,10 @@ function VillasCatalogContent() {
                 {tc("ABOUT")}
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl text-ink font-normal uppercase tracking-wide">
-                {tc("MORE THAN 5 BEDROOMS")}
+                {tc("A STAY FOR EVERY GROUP")}
               </h3>
               <p className="text-xs sm:text-sm text-mute leading-relaxed font-light">
-                {tc("When the group is large, the estate needs to match. Kinghouse's large residences in Jabodetabek (with up to 6 bedrooms and 500m² private grounds) are selected specifically for their ability to accommodate extended families, multi-generational groups, and private celebrations without sacrificing the intimacy of a private home.")}
+                {tc("Kinghouse homes range from hotel-style suites near business hubs to a 6-bedroom private-pool estate in Jagakarsa (500m² of grounds) and group villas with shared pools in Ciwidey, Bandung. Check the capacity and nightly rate on each listing, then confirm your dates with our WhatsApp concierge.")}
               </p>
               <div className="pt-2">
                 <Link
@@ -726,13 +727,13 @@ function VillasCatalogContent() {
                   <div className="grid grid-cols-3 p-3.5 bg-canvas">
                     <span className="font-medium text-mute">{tc("Accommodation")}</span>
                     <span className="col-span-2 font-semibold text-ink">
-                      {tc("5+ Bedroom Standalone Villas & Urban Suites")}
+                      {tc("Villas, Apartments & Group Estates")}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 p-3.5">
                     <span className="font-medium text-mute">{tc("Popular Areas")}</span>
                     <span className="col-span-2 text-ink">
-                      {tc("Jagakarsa (South Jakarta), Tangerang, Palmerah, Cikarang")}
+                      {tc("Jagakarsa, Tangerang, Palmerah, Cikarang, Bandung (Ciwidey)")}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 p-3.5 bg-canvas">
@@ -744,19 +745,19 @@ function VillasCatalogContent() {
                   <div className="grid grid-cols-3 p-3.5">
                     <span className="font-medium text-mute">{tc("Price Range")}</span>
                     <span className="col-span-2 font-semibold text-bronze">
-                      {tc("Start from IDR 390,000 to IDR 3,500,000 / night")}
+                      {formatPrice(lowestRate)} – {formatPrice(highestRate)} {t("perNight")}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 p-3.5 bg-canvas">
                     <span className="font-medium text-mute">{tc("Facilities")}</span>
                     <span className="col-span-2 text-ink">
-                      {tc("Private Pool, Garden, Full Kitchen, Fast WiFi, Event Support")}
+                      {tc("Pool, Garden, Full Kitchen, Fast WiFi, Event Support")}
                     </span>
                   </div>
                   <div className="grid grid-cols-3 p-3.5">
                     <span className="font-medium text-mute">{tc("Best Experience")}</span>
                     <span className="col-span-2 text-ink">
-                      {tc("Bespoke Hospitality & Total Privacy in Greater Jakarta")}
+                      {tc("Bespoke Hospitality & Total Privacy in Jabodetabek and Bandung")}
                     </span>
                   </div>
                 </div>
@@ -773,12 +774,12 @@ function VillasCatalogContent() {
             {tc("PROPERTY TYPE")}
           </h3>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {[
               {
                 title: "Versatile House Jagakarsa",
                 image: "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg",
-                type: "5BR Sanctuary Villa",
+                type: "6BR Sanctuary Villa",
               },
               {
                 title: "Sky House Tangerang",
@@ -794,6 +795,21 @@ function VillasCatalogContent() {
                 title: "Skyline Luxury Cikarang",
                 image: "/properties/skyline-luxury/SkylineLuxury_OrangeCounty_KamarUtama.webp",
                 type: "Executive Residence",
+              },
+              {
+                title: "Santorini Private Pool",
+                image: "/properties/santorini-private-pool/santorini-01-pool-hero.webp",
+                type: "Santorini-Style Pool Villa",
+              },
+              {
+                title: "Villa Nature Ciwidey",
+                image: "/properties/nature-ciwidey/nature-01-exterior-dusk.webp",
+                type: "Highland Group Villa",
+              },
+              {
+                title: "Villa Putih Ciwidey",
+                image: "/properties/putih-ciwidey/putih-01-pool-dusk.webp",
+                type: "Highland Pool Villa",
               },
             ].map((prop) => (
               <div
@@ -825,7 +841,7 @@ function VillasCatalogContent() {
         <div className="mx-auto max-w-4xl px-6 lg:px-12 space-y-8">
           <div className="text-center space-y-2">
             <h3 className="font-serif text-2xl sm:text-3xl text-ink uppercase tracking-wide font-normal">
-              {tc("WHY STAY IN STANDALONE VILLAS 5BR PLUS?")}
+              {tc("PRIVATE VILLA STAYS: QUESTIONS")}
             </h3>
             <div className="w-12 h-0.5 bg-nakula-khaki-dark mx-auto" />
           </div>

@@ -64,7 +64,7 @@ const INITIAL_ALERTS: SystemAlert[] = [
   {
     id: "alert-2",
     title: "Airbnb iCal Synced",
-    message: "All 4 Jabodetabek listing calendars synced with 0 conflicts detected.",
+    message: "All listing calendars synced with 0 conflicts detected.",
     category: "sync",
     timestamp: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
     timeAgo: "1h ago",

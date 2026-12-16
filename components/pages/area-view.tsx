@@ -105,6 +105,14 @@ const AREA_FAQS: Record<string, Array<{ question: string; answer: string }>> = {
       answer: "The villa is set for 15 guests, and more on request, with 2 bedrooms, 4 bathrooms, an open upper-floor sleeping hall, karaoke, a billiard table and a shared pool. Check-in is at 14:00 and check-out at 12:00.",
     },
     {
+      question: "What does Villa Putih Ciwidey offer?",
+      answer: "Villa Putih sits beside a long pool and sleeps 12 guests, and more on request, at Rp 4,800,000 per night. It has 2 bedrooms, 2 bathrooms (1 private), a water heater, TV, kitchen, a billiard table and parking for one car. Check-in is at 14:00 and check-out at 12:00.",
+    },
+    {
+      question: "Is there a discount for longer stays at the Ciwidey villas?",
+      answer: "Yes. Stays of more than 2 nights get a discount on the nightly rate. Message the Kinghouse WhatsApp concierge with your dates and we confirm the total.",
+    },
+    {
       question: "How do I book and get rates for the Bandung villas?",
       answer: "Message the Kinghouse WhatsApp concierge with your dates and group size. We confirm availability and rates directly.",
     },

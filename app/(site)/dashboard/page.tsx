@@ -126,7 +126,7 @@ export default async function DashboardOverviewPage() {
           trend={metrics.upcomingCount > 0 ? "up" : "neutral"}
           period={`dari ${metrics.confirmedCount} reservasi`}
           icon={Users}
-          subtitle={`${CURATED_VILLAS.length} Unit Aktif Jabodetabek`}
+          subtitle={`${CURATED_VILLAS.length} Unit Aktif`}
         />
       </div>
 

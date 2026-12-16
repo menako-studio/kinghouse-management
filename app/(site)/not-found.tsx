@@ -61,8 +61,8 @@ export default function NotFound() {
         {/* Narrative Description */}
         <p className="text-sm sm:text-base text-brand-warm-stone font-light max-w-xl mx-auto leading-relaxed mb-10">
           {isId
-            ? "Layaknya pintu gerbang villa tersembunyi di Jabodetabek, tautan ini belum terdaftar dalam direktori kami. Mari kami antarkan kembali ke koleksi properti dan layanan resmi Kinghouse Management."
-            : "Like a secluded villa entrance in Greater Jakarta, this path is currently unmapped. Allow our digital concierge to guide you back to our curated residences and services."}
+            ? "Layaknya pintu gerbang villa tersembunyi di perbukitan, tautan ini belum terdaftar dalam direktori kami. Mari kami antarkan kembali ke koleksi properti dan layanan resmi Kinghouse Management."
+            : "Like a secluded villa entrance in the hills, this path is currently unmapped. Allow our digital concierge to guide you back to our curated residences and services."}
         </p>
 
         {/* Primary Action Buttons */}
@@ -102,10 +102,10 @@ export default function NotFound() {
         {/* Quick Location Shortcuts (Nakula/Sana Labs Inspired Bento Cards) */}
         <div className="max-w-3xl mx-auto pt-8 border-t border-border-subtle/80">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze mb-6">
-            {isId ? "DESTINASI UNGGULAN JABODETABEK" : "CURATED JABODETABEK ENCLAVES"}
+            {isId ? "DESTINASI UNGGULAN KAMI" : "OUR DESTINATIONS"}
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-left">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-left">
             {MANAGED_AREAS.map((area) => (
               <Link
                 key={area.slug}

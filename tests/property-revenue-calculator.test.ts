@@ -44,7 +44,7 @@ describe("AirDNA-Grade Property Revenue Simulator Benchmarks", () => {
   })
 
   it("validates all active properties exist in CURATED_VILLAS catalog", () => {
-    expect(CURATED_VILLAS.length).toBe(6)
+    expect(CURATED_VILLAS.length).toBe(7)
     const slugs = CURATED_VILLAS.map((v) => v.slug)
     expect(slugs).toContain("versatile-house-jagakarsa")
     expect(slugs).toContain("sky-house-tangerang")
@@ -52,5 +52,6 @@ describe("AirDNA-Grade Property Revenue Simulator Benchmarks", () => {
     expect(slugs).toContain("skyline-luxury-orange-county-cikarang")
     expect(slugs).toContain("santorini-private-pool-bandung")
     expect(slugs).toContain("villa-nature-ciwidey")
+    expect(slugs).toContain("villa-putih-ciwidey")
   })
 })
