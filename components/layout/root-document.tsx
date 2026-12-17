@@ -290,27 +290,6 @@ const comprehensiveSchema = {
         },
         {
           "@type": "LodgingBusiness",
-          name: "Bright & Airy Apartment Palmerah",
-          description: "Contemporary urban apartment in Palmerah, West Jakarta, 10 min walk to Palmerah KRL Station and close to Senayan.",
-          url: `${SITE_CONFIG.baseUrl}/locations/palmerah/villas/bright-airy-apartment-palmerah`,
-          telephone: GUEST_PHONE,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "Jl. Palmerah Barat, Gelora, Kec. Tanah Abang",
-            addressLocality: "Jakarta Barat",
-            addressRegion: "DKI Jakarta",
-            postalCode: "10270",
-            addressCountry: "ID",
-          },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: -6.2002,
-            longitude: 106.7977,
-          },
-          priceRange: nightlyPriceRange("bright-airy-apartment-palmerah"),
-        },
-        {
-          "@type": "LodgingBusiness",
           name: "Skyline Luxury at Orange County Cikarang",
           description: "Executive high-rise serviced apartment in Orange County Newport Tower, Lippo Cikarang with skyline panorama and pool.",
           url: `${SITE_CONFIG.baseUrl}/locations/cikarang/villas/skyline-luxury-orange-county-cikarang`,
