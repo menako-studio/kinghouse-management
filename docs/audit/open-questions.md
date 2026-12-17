@@ -9,7 +9,7 @@ Current files in `public/properties/versatile-house/web/`: `lifestyle-desktop.mp
 Target: 8–12 s seamless loop, H.264, no audio, `+faststart`, desktop ≤ 1.5 MB (540p–720p), mobile (portrait) ≤ 800 KB.
 
 I did not re-encode because choosing the 10 seconds that loop well is an editorial decision. The originals are in the
-repo (`talent-act-comp.mp4`, `talent-act-vertical.mp4`, `empty.mp4`, `empty-vertical.mp4`). Once you pick a start
+repo under `assets-src/versatile-house/` (`talent-act-comp.mp4`, `talent-act-vertical.mp4`, `empty.mp4`, `empty-vertical.mp4`). Once you pick a start
 time `S` (seconds) per scene, these commands produce the files (an 11 s cut whose last second cross-fades into the
 first, so the loop has no jump):
 
@@ -30,7 +30,9 @@ play each file twice in a row to confirm the seam, then either keep the new name
 
 ## 2. Unused source videos (item 2.5)
 
-Four files in `public/properties/versatile-house/` are referenced nowhere in the code and ship with every deploy:
+**Done (option B):** the four files were moved to `assets-src/versatile-house/`, so they are no longer served or uploaded by deploys (repo size unchanged). They were referenced nowhere in the code. Original situation:
+
+Four files in `public/properties/versatile-house/` were referenced nowhere in the code and shipped with every deploy:
 `empty.mp4` (40 MB), `talent-act-comp.mp4` (40 MB), `talent-act-vertical.mp4` (33 MB), `empty-vertical.mp4` (15 MB), 128 MB in total.
 
 | Option | Effect | Cost |

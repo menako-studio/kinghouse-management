@@ -5,6 +5,7 @@ import type { SiteLocale } from "@/lib/i18n/site"
 import { HeroVideo } from "./hero-video"
 import { HeroCopy } from "./hero-copy"
 import { HeroDock } from "./hero-dock"
+import { BrandLoader } from "@/components/ui/brand-loader"
 
 // The featured villa behind the hero image: its name and URL come from the listing data so they cannot drift.
 // Rendered on the server, so the full villa dataset never ships to the browser for this.
@@ -28,6 +29,8 @@ export function HeroSlider({ locale = "en" }: { locale?: SiteLocale }) {
     <section className="relative w-full overflow-hidden bg-black select-none">
       {/* 1. Optimized hero image (LCP element), server-rendered. The video fades in over it and never replaces it. */}
       <div className="absolute inset-0 z-0">
+        {/* Shown from the first paint on slow networks; the poster paints over it as soon as it arrives. */}
+        <BrandLoader className="justify-start pt-[15svh] max-md:[&>span]:hidden md:items-end md:justify-center md:pt-0 md:pr-[9%]" />
         <Image
           src={POSTER_IMAGE}
           alt={tx("Versatile House Jagakarsa — private pool villa managed by Kinghouse Management")}
@@ -35,7 +38,7 @@ export function HeroSlider({ locale = "en" }: { locale?: SiteLocale }) {
           preload
           fetchPriority="high"
           sizes="100vw"
-          className="object-cover"
+          className="object-cover [animation:none] [background:none]"
         />
       </div>
 

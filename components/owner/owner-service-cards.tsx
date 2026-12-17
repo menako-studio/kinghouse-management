@@ -73,7 +73,7 @@ export function OwnerServiceCards() {
                     href={SERVICE_PAGES[s.id]!}
                     className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-bronze hover:underline"
                   >
-                    {t("f.svc.learnMore")} <ArrowRight className="h-4 w-4" />
+                    {t("f.svc.learnMore")}<span className="sr-only"> {t(`${s.key}.name`)}</span> <ArrowRight className="h-4 w-4" />
                   </Link>
                 )}
                 <button

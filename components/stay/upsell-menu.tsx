@@ -108,9 +108,9 @@ export function UpsellMenu({
             <Sparkles className="h-3.5 w-3.5" />
             In-Stay Add-Ons & Enhancements
           </div>
-          <h3 className="text-xl font-bold text-stone-100 font-serif">
+          <h2 className="text-xl font-bold text-stone-100 font-serif">
             Layanan & Fasilitas Tambahan
-          </h3>
+          </h2>
           <p className="text-sm text-stone-400 mt-1">
             Pesan langsung ke tim operasional Kinghouse via WhatsApp tanpa biaya platform.
           </p>
@@ -146,9 +146,9 @@ export function UpsellMenu({
                       <IconComponent className="h-4 w-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-stone-100">
+                      <h3 className="text-sm font-semibold text-stone-100">
                         {service.title}
-                      </h4>
+                      </h3>
                       <span className="text-xs text-amber-400 font-medium">
                         {formatIdr(service.priceIdr)}{" "}
                         <span className="text-stone-400 font-normal">

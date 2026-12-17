@@ -19,7 +19,7 @@ export default function GuestDirectoryPage() {
   const properties = Object.values(GUEST_COMPENDIUMS)
 
   return (
-    <div className="min-h-screen bg-[#191714] text-stone-100 font-sans py-12 px-4 sm:px-6 selection:bg-brand-sandstone selection:text-brand-charcoal">
+    <main className="min-h-screen bg-[#191714] text-stone-100 font-sans py-12 px-4 sm:px-6 selection:bg-brand-sandstone selection:text-brand-charcoal">
       <div className="mx-auto max-w-3xl">
         {/* Header */}
         <div className="text-center mb-10 flex flex-col items-center">
@@ -98,6 +98,6 @@ export default function GuestDirectoryPage() {
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

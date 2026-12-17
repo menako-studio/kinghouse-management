@@ -11,6 +11,7 @@ export const villas: Record<string, string> = {
   "VIEW ALL PROPERTIES": "LIHAT SEMUA PROPERTI",
   ABOUT: "TENTANG",
   "READ MORE": "BACA SELENGKAPNYA",
+  "about Kinghouse": "tentang Kinghouse",
   "SUMMARY FOR YOU": "RINGKASAN UNTUK ANDA",
   Accommodation: "Akomodasi",
   "Popular Areas": "Area Populer",

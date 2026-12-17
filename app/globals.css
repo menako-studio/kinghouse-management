@@ -305,6 +305,28 @@ h3, h4, h5, h6 {
   animation: sana-shimmer 3s infinite;
 }
 
+/* Brand loader: the Kinghouse mark draws itself while a photo is still downloading. */
+@keyframes kh-mark-draw {
+  0% { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0.35; }
+  60%, 85% { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0.35; }
+}
+@keyframes kh-mark-word {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+.kh-mark path { animation: kh-mark-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.kh-mark-word { animation: kh-mark-word 2.4s ease-in-out infinite; }
+
+/* Every fill photo gets a soft warm shimmer until it paints (zero specificity, so any bg-* class overrides it). */
+@keyframes kh-img-shimmer {
+  to { background-position: -200% 0; }
+}
+:where(img[data-nimg="fill"]) {
+  background: linear-gradient(100deg, var(--brand-bone-warm) 30%, var(--brand-brass-tint) 50%, var(--brand-bone-warm) 70%) 0 0 / 200% 100%;
+  animation: kh-img-shimmer 1.6s linear infinite;
+}
+
 /* Custom Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
