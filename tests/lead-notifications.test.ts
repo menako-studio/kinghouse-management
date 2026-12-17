@@ -188,7 +188,7 @@ describe("Live OTA calendar for availability", () => {
   })
 
   it("is never verified for a villa without an OTA feed", async () => {
-    const palmerah = CURATED_VILLAS.find((v) => v.slug === "bright-airy-apartment-palmerah")!
-    expect(await getLiveBookedRanges(palmerah)).toEqual({ ranges: [], feedCount: 0, complete: false })
+    const putih = CURATED_VILLAS.find((v) => v.slug === "villa-putih-ciwidey")!
+    expect(await getLiveBookedRanges(putih)).toEqual({ ranges: [], feedCount: 0, complete: false })
   })
 })

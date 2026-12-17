@@ -54,7 +54,7 @@ describe("Airbnb monthly earnings (exact CSV figures)", () => {
   })
 
   it("has no export for a property without Airbnb data", () => {
-    expect(getAirbnbEarnings("bright-airy-apartment-palmerah")).toBeNull()
+    expect(getAirbnbEarnings("villa-putih-ciwidey")).toBeNull()
   })
 })
 
@@ -135,7 +135,7 @@ describe("Yield outlook", () => {
     expect(o.projectedHorizonIdr!).toBeGreaterThanOrEqual(o.airbnb!.baselineHorizonIdr)
     expect(o.projectedHorizonIdr!).toBeLessThanOrEqual(o.airbnb!.baselineHorizonIdr * 1.5)
 
-    const palmerah = await generateDynamicPricing("bright-airy-apartment-palmerah", "balanced", 60, AS_OF)
-    expect(palmerah.yieldOutlook.airbnb).toBeNull()
+    const putih = await generateDynamicPricing("villa-putih-ciwidey", "balanced", 60, AS_OF)
+    expect(putih.yieldOutlook.airbnb).toBeNull()
   })
 })

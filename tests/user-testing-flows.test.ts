@@ -16,9 +16,9 @@ import { Reservation, ExpenseRecord } from "@/lib/erp/types"
 import { ReservationSchema, ExpenseSchema } from "@/lib/validations"
 
 describe("End-to-End User Testing Simulation: Discerning Guest Persona", () => {
-  it("allows guest to filter and select luxury properties across 4 Jabodetabek submarkets", () => {
+  it("allows guest to filter and select luxury properties across 3 Jabodetabek submarkets", () => {
     // 1. Guest lands on catalog and searches across regions
-    const submarkets = ["jagakarsa", "tangerang", "palmerah", "cikarang"]
+    const submarkets = ["jagakarsa", "tangerang", "cikarang"]
     submarkets.forEach((area) => {
       const match = CURATED_VILLAS.find((v) => v.areaSlug === area)
       expect(match).toBeDefined()
