@@ -106,7 +106,7 @@ const AREA_FAQS: Record<string, Array<{ question: string; answer: string }>> = {
     },
     {
       question: "What does Villa Putih Ciwidey offer?",
-      answer: "Villa Putih sits beside a long pool and sleeps 12 guests, and more on request, at Rp 4,800,000 per night. It has 2 bedrooms, 2 bathrooms (1 private), a water heater, TV, kitchen, a billiard table and parking for one car. Check-in is at 14:00 and check-out at 12:00.",
+      answer: "Villa Putih sits beside a long pool and sleeps 12 guests, and more on request, at Rp 5,500,000 per night. It has 2 bedrooms, 2 bathrooms (1 private), a water heater, TV, kitchen, a billiard table and parking for one car. Check-in is at 14:00 and check-out at 12:00.",
     },
     {
       question: "Is there a discount for longer stays at the Ciwidey villas?",
