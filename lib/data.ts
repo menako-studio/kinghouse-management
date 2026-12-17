@@ -681,11 +681,6 @@ export const CURATED_VILLAS: Villa[] = [
         category: "bedroom",
       },
       {
-        url: "/properties/putih-ciwidey/putih-12-bedroom-single.webp",
-        caption: "Bedroom with a single bed and trundle, wood-look floor and long curtains",
-        category: "bedroom",
-      },
-      {
         url: "/properties/putih-ciwidey/putih-13-bathroom-vanity.webp",
         caption: "Marble-look bathroom with a vessel sink and mirror",
         category: "bathroom",

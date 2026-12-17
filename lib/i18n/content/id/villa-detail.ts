@@ -333,8 +333,6 @@ export const villaDetail: Record<string, string> = {
     "Kamar tidur dengan tempat tidur double dan kasur tambahan di lantai",
   "Bedroom with a double bed, trundle and a large window":
     "Kamar tidur dengan tempat tidur double, tempat tidur tarik, dan jendela besar",
-  "Bedroom with a single bed and trundle, wood-look floor and long curtains":
-    "Kamar tidur dengan tempat tidur single dan tempat tidur tarik, lantai motif kayu, dan tirai panjang",
   "Marble-look bathroom with a vessel sink and mirror":
     "Kamar mandi bermotif marmer dengan wastafel mangkuk dan cermin",
   "Bathroom with a round basin, glass shower and marble-look walls":
