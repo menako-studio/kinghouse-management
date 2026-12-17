@@ -50,7 +50,7 @@ const ID_SEO: Record<string, { title: string; description: string }> = {
   "villa-putih-ciwidey": {
     title: "Villa Putih Ciwidey Kapasitas 12 Orang, Kolam & Billiard | Kinghouse",
     description:
-      "Villa depan kolam di Ciwidey untuk 12+ tamu: 2 kamar tidur, 2 kamar mandi, billiard, dapur, dan water heater. Rp 4.800.000 per malam. Pesan via WhatsApp.",
+      "Villa depan kolam di Ciwidey untuk 12+ tamu: 2 kamar tidur, 2 kamar mandi, billiard, dapur, dan water heater. Rp 5.500.000 per malam. Pesan via WhatsApp.",
   },
   "bright-airy-apartment-palmerah": {
     title: "Sewa Apartemen Harian Palmerah, Jakarta Barat | Kinghouse",

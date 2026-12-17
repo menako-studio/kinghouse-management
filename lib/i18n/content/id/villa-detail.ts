@@ -313,12 +313,42 @@ export const villaDetail: Record<string, string> = {
     "Villa menghadap kolam di Ciwidey dengan billiard dan 2 kamar tidur untuk 12 tamu atau lebih",
   "White villa glowing at dusk beside a long swimming pool and paved terrace, with the Ciwidey hills behind":
     "Villa putih bercahaya di senja hari di samping kolam renang panjang dan teras berpaving, dengan perbukitan Ciwidey di belakangnya",
+  "Villa front at dusk with a hip roof, white picket fence and pool terrace":
+    "Bagian depan villa di senja hari dengan atap limasan, pagar putih, dan teras kolam",
+  "Villa facade and entrance gate lit by warm porch lights at dusk":
+    "Fasad villa dan gerbang masuk yang diterangi lampu teras hangat di senja hari",
+  "Bright living room with a sofa, TV and a tray ceiling with chandelier":
+    "Ruang tamu terang dengan sofa, TV, dan plafon bertingkat dengan lampu gantung",
+  "Lounge with armchairs, long curtains and a chandelier over a marble floor":
+    "Ruang santai dengan kursi sofa, tirai panjang, dan lampu gantung di atas lantai marmer",
+  "Lounge with floor mattresses laid out for extra guests":
+    "Ruang santai dengan kasur lantai yang disiapkan untuk tamu tambahan",
+  "Kitchen with a gas hob, marble counter and a dining area beyond":
+    "Dapur dengan kompor gas, meja marmer, dan area makan di baliknya",
+  "Bedroom with a double bed and a pull-out trundle by a sunny window":
+    "Kamar tidur dengan tempat tidur double dan tempat tidur tarik di dekat jendela yang cerah",
+  "Bedroom with a checked double bed, trundle and a wardrobe":
+    "Kamar tidur dengan tempat tidur double motif kotak, tempat tidur tarik, dan lemari",
+  "Bedroom with a double bed and an extra mattress on the floor":
+    "Kamar tidur dengan tempat tidur double dan kasur tambahan di lantai",
+  "Bedroom with a double bed, trundle and a large window":
+    "Kamar tidur dengan tempat tidur double, tempat tidur tarik, dan jendela besar",
+  "Bedroom with a single bed and trundle, wood-look floor and long curtains":
+    "Kamar tidur dengan tempat tidur single dan tempat tidur tarik, lantai motif kayu, dan tirai panjang",
+  "Marble-look bathroom with a vessel sink and mirror":
+    "Kamar mandi bermotif marmer dengan wastafel mangkuk dan cermin",
+  "Bathroom with a round basin, glass shower and marble-look walls":
+    "Kamar mandi dengan wastafel bulat, shower kaca, dan dinding bermotif marmer",
+  "Bathroom with a glass-door shower, toilet and a glass-block window":
+    "Kamar mandi dengan shower pintu kaca, toilet, dan jendela glass block",
+  "Covered terrace with a dark stone feature wall and seating, lit at night":
+    "Teras beratap dengan dinding batu gelap dan tempat duduk, diterangi lampu di malam hari",
   "A white single-storey villa facing the pool, set in the Ciwidey hills. It sleeps 12 guests, and more on request, with 2 bedrooms and 2 bathrooms, a good fit for a family weekend or a friends' getaway.":
     "Villa putih satu lantai yang menghadap kolam, di perbukitan Ciwidey. Menampung 12 tamu, bisa lebih sesuai permintaan, dengan 2 kamar tidur dan 2 kamar mandi, cocok untuk akhir pekan keluarga atau liburan bersama teman.",
   "The villa sits at the head of a long rectangular pool, with a wide paved terrace and benches along the water. Warm porch lights and the pool glow after sunset, and the hills rise behind the roofline.":
     "Villa berada di ujung kolam renang persegi panjang, dengan teras berpaving yang luas dan bangku di tepi kolam. Lampu teras yang hangat dan kolam yang berpendar menyala setelah matahari terbenam, dengan perbukitan di balik atap.",
-  "Two bedrooms and two bathrooms, one of them private, with a water heater, a TV and a kitchen. A billiard table and the shared pool cover the entertainment, and there is parking for one car on site. Check-in is at 14:00 and check-out at 12:00.":
-    "Dua kamar tidur dan dua kamar mandi, salah satunya privat, dengan water heater, TV, dan dapur. Meja billiard dan kolam renang bersama menjadi hiburan, dan tersedia parkir untuk satu mobil. Check-in pukul 14.00 dan check-out pukul 12.00.",
+  "Two bedrooms with double beds and pull-out trundles, plus floor mattresses in the lounge for larger groups. Two marble-look bathrooms, one of them private, with a water heater, a living room with a TV and a kitchen. A billiard table and the shared pool cover the entertainment, and there is parking for one car on site. Check-in is at 14:00 and check-out at 12:00.":
+    "Dua kamar tidur dengan tempat tidur double dan tempat tidur tarik, ditambah kasur lantai di ruang santai untuk rombongan besar. Dua kamar mandi bermotif marmer, salah satunya privat, dengan water heater, ruang tamu ber-TV, dan dapur. Meja billiard dan kolam renang bersama menjadi hiburan, dan tersedia parkir untuk satu mobil. Check-in pukul 14.00 dan check-out pukul 12.00.",
   "2 Bathrooms (1 Private)": "2 Kamar Mandi (1 Privat)",
   "Water Heater": "Water Heater",
   "Parking for 1 Car": "Parkir untuk 1 Mobil",

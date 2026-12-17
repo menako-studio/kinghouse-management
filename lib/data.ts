@@ -607,11 +607,11 @@ export const CURATED_VILLAS: Villa[] = [
     guestFavorite: false,
     rating: 0,
     reviewsCount: 0,
-    // Owner price list (stay 15-18 Dec 2026): Rp 4.800.000 per night, discount for stays over 2 nights.
+    // Owner price list (updated Dec 2026): Rp 5.500.000 per night.
     // Consignment listing (titip jual): no Airbnb, so no iCal sync; availability is confirmed on WhatsApp.
     price: {
-      usd: 303,
-      idr: 4800000,
+      usd: 347,
+      idr: 5500000,
       cleaningFeeIdr: 0,
       serviceFeePercent: 0,
     },
@@ -630,13 +630,88 @@ export const CURATED_VILLAS: Villa[] = [
         caption: "White villa glowing at dusk beside a long swimming pool and paved terrace, with the Ciwidey hills behind",
         category: "pool",
       },
+      {
+        url: "/properties/putih-ciwidey/putih-02-exterior-dusk.webp",
+        caption: "Villa front at dusk with a hip roof, white picket fence and pool terrace",
+        category: "exterior",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-03-gate-facade.webp",
+        caption: "Villa facade and entrance gate lit by warm porch lights at dusk",
+        category: "exterior",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-04-living-room.webp",
+        caption: "Bright living room with a sofa, TV and a tray ceiling with chandelier",
+        category: "living",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-05-lounge-chandelier.webp",
+        caption: "Lounge with armchairs, long curtains and a chandelier over a marble floor",
+        category: "living",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-06-lounge-sleeping.webp",
+        caption: "Lounge with floor mattresses laid out for extra guests",
+        category: "living",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-07-kitchen.webp",
+        caption: "Kitchen with a gas hob, marble counter and a dining area beyond",
+        category: "kitchen",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-08-bedroom-double.webp",
+        caption: "Bedroom with a double bed and a pull-out trundle by a sunny window",
+        category: "bedroom",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-09-bedroom-trundle.webp",
+        caption: "Bedroom with a checked double bed, trundle and a wardrobe",
+        category: "bedroom",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-10-bedroom-extra-bed.webp",
+        caption: "Bedroom with a double bed and an extra mattress on the floor",
+        category: "bedroom",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-11-bedroom-window.webp",
+        caption: "Bedroom with a double bed, trundle and a large window",
+        category: "bedroom",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-12-bedroom-single.webp",
+        caption: "Bedroom with a single bed and trundle, wood-look floor and long curtains",
+        category: "bedroom",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-13-bathroom-vanity.webp",
+        caption: "Marble-look bathroom with a vessel sink and mirror",
+        category: "bathroom",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-14-bathroom-shower.webp",
+        caption: "Bathroom with a round basin, glass shower and marble-look walls",
+        category: "bathroom",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-15-bathroom-toilet.webp",
+        caption: "Bathroom with a glass-door shower, toilet and a glass-block window",
+        category: "bathroom",
+      },
+      {
+        url: "/properties/putih-ciwidey/putih-16-terrace-night.webp",
+        caption: "Covered terrace with a dark stone feature wall and seating, lit at night",
+        category: "exterior",
+      },
     ],
     editorialDescription: {
       lead: "A white single-storey villa facing the pool, set in the Ciwidey hills. It sleeps 12 guests, and more on request, with 2 bedrooms and 2 bathrooms, a good fit for a family weekend or a friends' getaway.",
       architecturalHighlights:
         "The villa sits at the head of a long rectangular pool, with a wide paved terrace and benches along the water. Warm porch lights and the pool glow after sunset, and the hills rise behind the roofline.",
       theSpace:
-        "Two bedrooms and two bathrooms, one of them private, with a water heater, a TV and a kitchen. A billiard table and the shared pool cover the entertainment, and there is parking for one car on site. Check-in is at 14:00 and check-out at 12:00.",
+        "Two bedrooms with double beds and pull-out trundles, plus floor mattresses in the lounge for larger groups. Two marble-look bathrooms, one of them private, with a water heater, a living room with a TV and a kitchen. A billiard table and the shared pool cover the entertainment, and there is parking for one car on site. Check-in is at 14:00 and check-out at 12:00.",
     },
     amenities: [
       { name: "Shared Swimming Pool", category: "outdoor", icon: "Waves" },
@@ -654,7 +729,7 @@ export const CURATED_VILLAS: Villa[] = [
     seoMeta: {
       metaTitle: "Villa Putih Ciwidey — Pool Villa for 12 Guests with Billiards | Kinghouse",
       metaDescription:
-        "Pool-front villa in Ciwidey for 12+ guests: 2 bedrooms, 2 bathrooms, billiards, kitchen and water heater. From Rp 4.800.000 per night. Book on WhatsApp.",
+        "Pool-front villa in Ciwidey for 12+ guests: 2 bedrooms, 2 bathrooms, billiards, kitchen and water heater. From Rp 5.500.000 per night. Book on WhatsApp.",
       focusKeyword: "villa putih ciwidey",
       ogImage: "/properties/putih-ciwidey/putih-01-pool-dusk.webp",
     },

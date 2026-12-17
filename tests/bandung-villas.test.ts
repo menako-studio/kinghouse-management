@@ -44,7 +44,7 @@ describe("Bandung villas", () => {
 
   it("matches the owner's Villa Putih details and price list", () => {
     expect(putih.capacity).toMatchObject({ guests: 12, bedrooms: 2, bathrooms: 2 })
-    expect(putih.price.idr).toBe(4_800_000)
+    expect(putih.price.idr).toBe(5_500_000)
     expect(putih.checkInTime).toBe("14:00")
     expect(putih.checkOutTime).toBe("12:00")
     expect(putih.areaSlug).toBe("bandung")
