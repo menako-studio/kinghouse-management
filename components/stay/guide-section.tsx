@@ -200,10 +200,10 @@ export function GuideSection({
       {activeTab === "rules" && (
         <div className="rounded-2xl border border-stone-800 bg-stone-900/40 p-5 sm:p-6 animate-kh-fade space-y-4">
           <div className="flex items-center justify-between border-b border-stone-800 pb-3">
-            <h4 className="text-sm font-bold text-stone-100 flex items-center gap-2 font-serif">
+            <h2 className="text-sm font-bold text-stone-100 flex items-center gap-2 font-serif">
               <ShieldAlert className="h-4 w-4 text-amber-400" />
               Peraturan & Ketentuan Menginap (House Rules)
-            </h4>
+            </h2>
             <span className="text-xs font-semibold text-amber-400/90 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
               Kinghouse Hospitality Standard
             </span>
@@ -272,9 +272,9 @@ export function GuideSection({
                     {place.distance}
                   </span>
                 </div>
-                <h5 className="text-sm font-semibold text-stone-100 mb-1">
+                <h3 className="text-sm font-semibold text-stone-100 mb-1">
                   {place.name}
-                </h5>
+                </h3>
                 <p className="text-xs text-stone-400 leading-relaxed mb-3">
                   {place.highlight}
                 </p>

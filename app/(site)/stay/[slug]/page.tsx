@@ -90,7 +90,7 @@ export default async function GuestStayPage({ params }: PageProps) {
               href={directWaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500 transition-all shadow-md shadow-emerald-950/40 active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500 transition-all shadow-md shadow-emerald-950/40 active:scale-95"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               <span>Bantuan WA</span>
@@ -160,9 +160,9 @@ export default async function GuestStayPage({ params }: PageProps) {
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-3">
             <PhoneCall className="h-6 w-6" />
           </div>
-          <h4 className="text-base font-bold text-stone-100 font-serif">
+          <h2 className="text-base font-bold text-stone-100 font-serif">
             Butuh Bantuan Mendesak Selama Menginap?
-          </h4>
+          </h2>
           <p className="text-xs text-stone-400 max-w-md mx-auto mt-1 mb-4">
             Tim operasional dan *on-ground caretaker* Kinghouse siaga membantu kebutuhan Anda mulai dari penggantian token listrik, linen tambahan, hingga keadaan darurat.
           </p>
@@ -170,7 +170,7 @@ export default async function GuestStayPage({ params }: PageProps) {
             href={directWaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 transition-all shadow-lg shadow-emerald-950/50"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 transition-all shadow-lg shadow-emerald-950/50"
           >
             <MessageCircle className="h-4 w-4" />
             Hubungi WhatsApp Host (+{compendium.whatsappConciergePhone})

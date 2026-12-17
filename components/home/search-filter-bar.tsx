@@ -124,10 +124,9 @@ export function SearchFilterBar() {
           <button
             type="submit"
             className="flex h-12 w-full lg:w-12 items-center justify-center rounded-xl lg:rounded-full bg-ink text-white hover:bg-black transition-all hover:scale-105 active:scale-95 shadow-md"
-            aria-label={tc("Search available villas")}
           >
             <Search className="h-4 w-4" />
-            <span className="ml-2 text-xs font-semibold uppercase tracking-wider lg:hidden">
+            <span className="ml-2 text-xs font-semibold uppercase tracking-wider lg:sr-only">
               {t("searchVillas")}
             </span>
           </button>

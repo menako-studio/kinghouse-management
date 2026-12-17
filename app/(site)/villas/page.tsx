@@ -712,7 +712,7 @@ function VillasCatalogContent() {
                   href="/about"
                   className="inline-flex min-h-11 items-center text-xs uppercase font-bold tracking-widest text-ink border-b border-ink pb-0.5 hover:text-[#8C7F5F] hover:border-[#8C7F5F] transition-colors"
                 >
-                  {tc("READ MORE")}
+                  {tc("READ MORE")}<span className="sr-only"> {tc("about Kinghouse")}</span>
                 </Link>
               </div>
             </div>
