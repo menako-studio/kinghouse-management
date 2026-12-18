@@ -21,7 +21,8 @@ import { formatDateFor } from "@/lib/i18n/funnel/core"
 import { submitLead } from "@/lib/funnel/client"
 import { HoneypotField } from "@/components/funnel/form-fields"
 import { Select } from "@/components/ui/select"
-import { DatePicker, todayIso } from "@/components/ui/date-picker"
+import { todayIso } from "@/components/ui/date-picker"
+import { DateRangePicker } from "@/components/ui/date-range-picker"
 
 type AvailabilityState =
   | { status: "idle" }
@@ -154,7 +155,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
       className="sticky top-28 scroll-mt-24 rounded-2xl border border-border-subtle bg-white p-6 outline-none sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
     >
       {/* Price Header */}
-      <div className="flex items-baseline justify-between gap-3 pb-6 border-b border-[#F0ECE1]">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2 pb-6 border-b border-[#F0ECE1]">
         <div className="shrink-0">
           {villa.priceOnRequest ? (
             <span className="font-serif text-2xl font-normal text-ink">
@@ -177,7 +178,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
         <div className="min-w-0 text-right">
           {villa.reviewsCount > 0 && (
-            <div className="flex items-center space-x-1 text-xs font-semibold text-ink">
+            <div className="flex items-center space-x-1 whitespace-nowrap text-xs font-semibold text-ink">
               <span>★ {villa.rating.toFixed(2)}</span>
               <span className="text-mute font-normal">({tc("{count} reviews", { count: villa.reviewsCount })})</span>
             </div>
@@ -190,36 +191,16 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
       {/* Date & Guest Selector Box (Airbnb Style) */}
       <div className="my-6 overflow-hidden rounded-xl border border-border-subtle divide-y divide-border-subtle">
-        <div className="grid grid-cols-2 divide-x divide-border-subtle bg-canvas">
-          <div className="p-3">
-            <span id="booking-checkin-label" className="block text-xs font-bold uppercase tracking-wider text-ink">
-              {tc("Check-in")}
-            </span>
-            <DatePicker
-              aria-labelledby="booking-checkin-label"
-              hideIcon
-              value={checkIn}
-              min={todayIso()}
-              placeholder={tc("Add date")}
-              onChange={(e) => changeDates(e.target.value, checkOut)}
-              className="-my-3 w-full bg-transparent py-3 text-xs text-ink font-medium cursor-pointer"
-            />
-          </div>
-          <div className="p-3">
-            <span id="booking-checkout-label" className="block text-xs font-bold uppercase tracking-wider text-ink">
-              {tc("Check-out")}
-            </span>
-            <DatePicker
-              aria-labelledby="booking-checkout-label"
-              hideIcon
-              value={checkOut}
-              placeholder={tc("Add date")}
-              min={checkIn ? addDays(checkIn, 1) : undefined}
-              onChange={(e) => changeDates(checkIn, e.target.value)}
-              className="-my-3 w-full bg-transparent py-3 text-xs text-ink font-medium cursor-pointer"
-            />
-          </div>
-        </div>
+        <DateRangePicker
+          variant="split"
+          start={checkIn}
+          end={checkOut}
+          onChange={changeDates}
+          min={todayIso()}
+          startLabel={tc("Check-in")}
+          endLabel={tc("Check-out")}
+          placeholder={tc("Add date")}
+        />
 
         <div className="p-3 bg-white">
           <label className="block text-xs font-bold uppercase tracking-wider text-ink">
@@ -431,8 +412,8 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
         <p className="mt-3 text-center text-xs text-mute">
           {villa.airbnbUrl
-            ? tc("Best Price Guarantee • Verified Airbnb Superhost • 24/7 concierge for in-house guests")
-            : tc("Best Price Guarantee • 24/7 Concierge")}
+            ? tc("Book direct for a lower price · Verified Airbnb Superhost")
+            : tc("Book direct for a lower price · 24/7 Concierge")}
         </p>
 
         {/* Help channel — WhatsApp is a fallback, not the booking path */}
@@ -503,7 +484,7 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
       <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2 text-xs text-mute">
         <div className="flex items-center space-x-2">
           <ShieldCheck className="h-4 w-4 text-nakula-khaki-dark" />
-          <span>{villa.airbnbUrl ? tc("Best Price Guarantee & Verified Airbnb Superhost") : tc("Best Price Guarantee")}</span>
+          <span>{villa.airbnbUrl ? tc("Book direct for a lower price · Verified Airbnb Superhost") : tc("Book direct for a lower price")}</span>
         </div>
         <div className="flex items-center space-x-2">
           <Sparkles className="h-4 w-4 text-brand-gold" />

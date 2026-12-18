@@ -23,7 +23,7 @@ export default function ManagementInquiryPage() {
       <section className="relative overflow-hidden bg-brand-charcoal text-white pt-28 pb-16 lg:pt-32 lg:pb-24 supergraphic-blueprint-charcoal">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg"
+            src="/properties/versatile-house/new/VersatileHouse_09_Zen_Courtyard.jpg"
             alt={tc("Versatile House Flagship Villa")}
             fill
             sizes="100vw"

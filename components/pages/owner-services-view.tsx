@@ -66,13 +66,13 @@ export function OwnerServicesView({ locale }: { locale: SiteLocale }) {
         />
         <section className="relative isolate flex min-h-[44rem] w-full items-end overflow-hidden bg-brand-charcoal-dark text-white sm:min-h-[47.5rem]">
           <Image
-            src="/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg"
+            src="/properties/versatile-house/new/VersatileHouse_08_Media_Lounge.jpg"
             alt={tx("Versatile House Jagakarsa Flagship Villa")}
             fill
             sizes="100vw"
             loading="eager"
             fetchPriority="high"
-            className="-z-20 object-cover object-[50%_62%]"
+            className="-z-20 object-cover object-[50%_55%]"
           />
           <div
             aria-hidden="true"

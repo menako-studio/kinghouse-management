@@ -90,16 +90,6 @@ const EVENT_SHOWCASE_PHOTOS: EventShowcasePhoto[] = [
     capacity: "20–40 Guests",
   },
   {
-    id: "photo-5",
-    title: "Poolside Altar Reflection & Manicured Lawn",
-    category: "wedding",
-    categoryLabel: "Wedding Ceremony",
-    image: "/properties/versatile-house/events/wedding-ceremony-lawn-pool.jpg",
-    caption: "Classic daytime garden ceremony setup overlooking the crystalline pool, tropical palm backdrop, and white crossback guest seating.",
-    area: "Lawn & Pool Enclave",
-    capacity: "Up to 50 Guests Seated",
-  },
-  {
     id: "photo-6",
     title: "Romantic Twilight Garden Banquet with Fairy Lights",
     category: "banquet",

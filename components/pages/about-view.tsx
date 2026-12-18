@@ -340,7 +340,7 @@ export function AboutView({ locale }: { locale: SiteLocale }) {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden border border-border-subtle shadow-md group">
                 <Image
-                  src="/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg"
+                  src="/properties/versatile-house/new/VersatileHouse_06_Dining_Chandelier.jpg"
                   alt="Versatile House Jagakarsa managed by Kinghouse Management"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

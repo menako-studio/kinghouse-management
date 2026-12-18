@@ -83,8 +83,8 @@ describe("Controls announce their state", () => {
   })
 
   it("exposes the /villas filter toggle as expanded or collapsed", () => {
-    const page = read("app/(site)/villas/page.tsx")
-    expect(page).toContain("aria-expanded={showMobileFilters}")
+    const page = read("components/villas/villa-catalog.tsx")
+    expect(page).toContain("aria-expanded={filtersOpen}")
     expect(page).toContain('aria-controls="villa-filters"')
     expect(page).toContain('id="villa-filters"')
   })
