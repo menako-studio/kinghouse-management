@@ -19,7 +19,6 @@ export async function proxy(request: NextRequest) {
   // Helper to add security headers to any outgoing response
   const applySecurityHeaders = (response: NextResponse) => {
     response.headers.set("X-DNS-Prefetch-Control", "on")
-    response.headers.set("X-XSS-Protection", "1; mode=block")
     response.headers.set("X-Frame-Options", "SAMEORIGIN")
     response.headers.set("X-Content-Type-Options", "nosniff")
     response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin")

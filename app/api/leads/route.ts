@@ -3,7 +3,7 @@ import { EventLeadSchema, OwnerLeadSchema, StayLeadSchema } from "@/lib/validati
 import { buildLeadRecord, summarizeLead, type LeadRecord } from "@/lib/funnel/lead"
 import { notifyTeamOfLead } from "@/lib/funnel/notify"
 import { getSupabaseServerClient } from "@/lib/supabase/server"
-import { checkRateLimit } from "@/lib/security/rate-limiter"
+import { checkSharedRateLimit } from "@/lib/security/rate-limiter"
 
 const SCHEMAS = {
   OWNER: OwnerLeadSchema,
@@ -29,7 +29,7 @@ async function saveToSupabase(record: LeadRecord): Promise<boolean> {
 
 export async function POST(request: NextRequest) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
-  const limit = checkRateLimit(`lead:${ip}`, 5, 10 * 60 * 1000)
+  const limit = await checkSharedRateLimit(`lead:${ip}`, 5, 10 * 60 * 1000)
   if (!limit.success) {
     return NextResponse.json(
       { error: `Terlalu banyak pengiriman. Coba lagi dalam ${limit.resetInSeconds} detik atau hubungi kami via WhatsApp.` },

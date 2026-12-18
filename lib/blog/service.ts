@@ -239,11 +239,11 @@ export async function saveBlogPost(post: BlogPost, status: "Published" | "Draft"
   if (supabase) {
     try {
       const { error } = await supabase.from("blog_posts").upsert(dbRecord, { onConflict: "slug" })
-      if (error) {
-        console.warn("Supabase upsert warning:", error)
-      }
+      if (error) throw error
     } catch (err) {
-      console.warn("Supabase upsert error:", err)
+      // Throw so the API answers 500 instead of "published" for an article only this instance remembers.
+      console.error("Supabase blog upsert failed:", err)
+      throw new Error("Blog article could not be saved to the database")
     }
   }
 
@@ -269,12 +269,14 @@ export async function deleteBlogPost(idOrSlug: string, permanent = false): Promi
   if (permanent) {
     if (supabase) {
       try {
-        await supabase
+        const { error } = await supabase
           .from("blog_posts")
           .delete()
           .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`)
+        if (error) throw error
       } catch (err) {
-        console.warn("Supabase permanent delete error:", err)
+        console.error("Supabase permanent delete failed:", err)
+        throw new Error("Blog article could not be deleted from the database")
       }
     }
     runtimeBlogPosts = runtimeBlogPosts.filter((p) => p.id !== idOrSlug && p.slug !== idOrSlug)
@@ -282,12 +284,14 @@ export async function deleteBlogPost(idOrSlug: string, permanent = false): Promi
     // Soft delete: set status to Archived
     if (supabase) {
       try {
-        await supabase
+        const { error } = await supabase
           .from("blog_posts")
           .update({ status: "Archived" })
           .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`)
+        if (error) throw error
       } catch (err) {
-        console.warn("Supabase soft delete error:", err)
+        console.error("Supabase soft delete failed:", err)
+        throw new Error("Blog article could not be archived in the database")
       }
     }
     const target = runtimeBlogPosts.find((p) => p.id === idOrSlug || p.slug === idOrSlug)
@@ -308,12 +312,14 @@ export async function restoreBlogPost(idOrSlug: string): Promise<boolean> {
 
   if (supabase) {
     try {
-      await supabase
+      const { error } = await supabase
         .from("blog_posts")
         .update({ status: "Draft" })
         .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`)
+      if (error) throw error
     } catch (err) {
-      console.warn("Supabase restore error:", err)
+      console.error("Supabase restore failed:", err)
+      throw new Error("Blog article could not be restored in the database")
     }
   }
 

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { findVillaBySlug, getVillaReservations } from "@/lib/erp/villa-reservations"
 import { findNearestAvailableRanges, isRangeAvailable, nightsBetween } from "@/lib/funnel/availability"
 import { getLiveBookedRanges } from "@/lib/ical/live-calendar"
-import { checkRateLimit } from "@/lib/security/rate-limiter"
+import { checkSharedRateLimit } from "@/lib/security/rate-limiter"
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -19,7 +19,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
  */
 export async function GET(request: NextRequest) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
-  if (!checkRateLimit(`availability:${ip}`, 30, 60 * 1000).success) {
+  if (!(await checkSharedRateLimit(`availability:${ip}`, 30, 60 * 1000)).success) {
     return NextResponse.json({ error: "Terlalu banyak permintaan, coba lagi sebentar." }, { status: 429 })
   }
 
