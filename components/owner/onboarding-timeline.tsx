@@ -1,117 +1,58 @@
-import { ClipboardCheck, Camera, Rocket, CheckCircle2 } from "lucide-react"
+import { Check } from "lucide-react"
 import { contentTranslator } from "@/lib/i18n/content"
 import type { SiteLocale } from "@/lib/i18n/site"
+import { SectionHeading } from "@/components/home/home-ui"
+import { Reveal } from "@/components/home/reveal"
 
 const ONBOARDING_STEPS = [
   {
-    step: "01",
-    icon: ClipboardCheck,
-    title: "Valuation & Comprehensive Asset Audit",
-    duration: "Day 1 – 3",
-    description:
-      "We conduct an on-site physical inspection, compile a competitive RevPAR analysis, review structural inventory, and present a projected EBITDA yield model.",
-    deliverables: [
-      "Full 120-point property condition report",
-      "Dynamic pricing revenue projection",
-      "Interior & amenity enhancement suggestions",
-    ],
+    duration: "Day 1–3",
+    title: "Audit and valuation",
+    description: "We inspect the property, compare it with nearby listings and show you a projected income model.",
+    deliverables: ["Property condition report", "Pricing and income projection", "Suggestions to lift the interior"],
   },
   {
-    step: "02",
-    icon: Camera,
-    title: "Media Production & Staff Protocol Onboarding",
-    duration: "Day 4 – 10",
-    description:
-      "Our creative crew captures architectural photography, video reels, and 3D floorplans while our hospitality operations team trains staff to Kinghouse 5-star standards.",
-    deliverables: [
-      "Editorial photography & drone videography",
-      "Standard Operating Procedures (SOP) deployment",
-      "Starlink & smart digital lock installation",
-    ],
+    duration: "Day 4–10",
+    title: "Photos and team setup",
+    description: "Our crew shoots the listing while the house team is trained on Kinghouse standards.",
+    deliverables: ["Editorial photography and video", "Operating procedures set up", "Smart lock and Wi-Fi installed"],
   },
   {
-    step: "03",
-    icon: Rocket,
-    title: "Global Syndication & Revenue Launch",
-    duration: "Day 11 – 14",
-    description:
-      "Your property goes live on Airbnb Superhost networks, VRBO, Booking.com, and Kinghouse editorial channels with algorithmic dynamic pricing active immediately.",
-    deliverables: [
-      "Instant multi-channel listing deployment",
-      "24/7 guest communication activation",
-      "Real-time owner portal access granted",
-    ],
+    duration: "Day 11–14",
+    title: "Launch on Airbnb",
+    description: "Your listing goes live with dynamic pricing switched on and guest care covering every message.",
+    deliverables: ["Listing live on Airbnb", "24/7 guest communication", "Owner reports from the first month"],
   },
 ]
 
 export function OnboardingTimeline({ locale }: { locale: SiteLocale }) {
   const tc = contentTranslator(locale)
   return (
-    <section id="onboarding" className="section-macro-spacing bg-[#FAFAFA] border-y border-hairline">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-16">
-        {/* Header */}
-        <div className="max-w-3xl space-y-4">
-          <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#6F6659]">
-            {tc("Rapid 14-Day Deployment")}
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ink">
-            {tc("The 3-Step Onboarding Process")}
-          </h2>
-          <p className="text-sm sm:text-base text-mute leading-relaxed">
-            {tc("From initial asset evaluation to generating high-yielding bookings in less than two weeks.")}
-          </p>
-        </div>
-
-        {/* 3-Step Timeline Grid / Vertical Flow */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-          {ONBOARDING_STEPS.map((item, index) => {
-            const Icon = item.icon
-
-            return (
-              <div
-                key={index}
-                className="relative flex flex-col justify-between rounded-2xl border border-hairline bg-white p-8 shadow-xs space-y-6"
-              >
-                <div className="space-y-6">
-                  {/* Step Monogram & Duration */}
-                  <div className="flex items-center justify-between">
-                    <span className="font-serif text-4xl text-[#6F6659] font-normal">
-                      {item.step}
-                    </span>
-                    <span className="rounded-full bg-[#FAFAFA] border border-hairline px-3 py-1 text-xs font-semibold text-ink">
-                      {tc(item.duration)}
-                    </span>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="flex items-center space-x-2">
-                      <Icon className="h-5 w-5 text-ink" />
-                      <h3 className="text-base font-semibold text-ink">{tc(item.title)}</h3>
-                    </div>
-                    <p className="text-xs text-mute leading-relaxed">
-                      {tc(item.description)}
-                    </p>
-                  </div>
-
-                  {/* Deliverables List */}
-                  <div className="space-y-2 pt-2 border-t border-hairline">
-                    <span className="text-xs font-bold uppercase tracking-wider text-ink block">
-                      {tc("Key Deliverables:")}
-                    </span>
-                    <ul className="space-y-1.5">
-                      {item.deliverables.map((deliv, dIdx) => (
-                        <li key={dIdx} className="flex items-start space-x-2 text-xs text-[#555555]">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#6F6659] shrink-0 mt-0.5" />
-                          <span>{tc(deliv)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
+    <section id="onboarding" className="bg-brand-bone-warm py-24 lg:py-[7.5rem]">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-12">
+        <SectionHeading className="mb-14 max-w-[18ch]">{tc("Live on Airbnb in about two weeks.")}</SectionHeading>
+        <ol className="grid border-t border-brand-brass/30 lg:grid-cols-3">
+          {ONBOARDING_STEPS.map((step, i) => (
+            <li
+              key={step.title}
+              className="border-b border-brand-brass/25 py-[1.875rem] last:border-b-0 lg:border-b-0 lg:py-0 lg:pb-0 lg:pl-9 lg:pr-9 lg:pt-[2.125rem] lg:first:pl-0 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-brand-brass/25 lg:last:pr-0"
+            >
+              <Reveal delay={i * 0.1}>
+                <p className="mb-3.5 text-sm font-semibold text-brand-brass">{tc(step.duration)}</p>
+                <h3 className="mb-3.5 font-serif text-[2rem] font-medium leading-none">{tc(step.title)}</h3>
+                <p className="mb-[1.125rem] text-base text-brand-warm-stone">{tc(step.description)}</p>
+                <ul className="grid gap-2 text-[0.9375rem]">
+                  {step.deliverables.map((d) => (
+                    <li key={d} className="flex gap-2.5">
+                      <Check className="mt-[5px] h-4 w-4 shrink-0 text-brand-brass" aria-hidden="true" />
+                      <span>{tc(d)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

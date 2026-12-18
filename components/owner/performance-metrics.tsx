@@ -1,10 +1,11 @@
 "use client"
 
 import Image from "next/image"
-import { Star } from "lucide-react"
 import { CASE_STUDIES } from "@/lib/marketing-data"
 import { summarizePayouts } from "@/lib/earnings/case-study"
 import { useLocalization } from "@/lib/context/localization-context"
+import { SectionHeading } from "@/components/home/home-ui"
+import { Reveal } from "@/components/home/reveal"
 
 /**
  * Owner proof section. Every money figure is computed from the Airbnb earnings
@@ -30,74 +31,66 @@ export function PerformanceMetrics() {
   const exportedAt = studies[0]?.payouts.exportedAt
 
   return (
-    <section id="case-studies" className="section-macro-spacing bg-white">
-      <div className="mx-auto max-w-7xl space-y-12 px-6 lg:px-12">
-        <div className="max-w-3xl space-y-3">
-          <span className="text-sm font-semibold uppercase tracking-[0.18em] text-bronze">{tc("Results")}</span>
-          <h2 className="font-serif text-4xl text-ink sm:text-5xl">{tc("Real numbers from properties we manage")}</h2>
-          <p className="text-base leading-relaxed text-brand-warm-stone sm:text-lg">
-            {tc("Payouts exactly as reported by Airbnb, after Airbnb's host fee.")}
-          </p>
-        </div>
+    <section id="case-studies" className="bg-brand-bone py-24 lg:py-[7.5rem]">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-12">
+        <Reveal>
+          <SectionHeading className="mb-[1.125rem]">{tc("Real numbers from properties we manage")}</SectionHeading>
+          <p className="mb-14 text-brand-warm-stone">{tc("Payouts exactly as reported by Airbnb, after Airbnb's host fee.")}</p>
+        </Reveal>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          {studies.map(({ cs, payouts }) => {
+        <div className="grid items-stretch gap-7 lg:grid-cols-2">
+          {studies.map(({ cs, payouts }, i) => {
             const first = payouts.months[0]
             const last = payouts.months[payouts.months.length - 1]
             return (
-              <article key={cs.id} className="overflow-hidden rounded-3xl border border-border-subtle bg-[#FAF7F1]">
-                <div className="relative aspect-[16/9]">
-                  <Image
-                    src={cs.image}
-                    alt={cs.propertyName}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-sm text-white backdrop-blur-md">
-                    {tc(cs.location)}
-                  </span>
-                </div>
-                <div className="space-y-6 p-6 sm:p-8">
-                  <div className="space-y-2">
-                    <h3 className="text-2xl font-semibold leading-snug text-ink">{cs.propertyName}</h3>
-                    <p className="text-base leading-relaxed text-brand-warm-stone">{tc(cs.summary)}</p>
+              <Reveal key={cs.id} delay={i * 0.1} className="flex">
+                <article className="group/case flex w-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_20px_50px_-32px_rgba(35,31,26,0.35),0_1px_6px_rgba(35,31,26,0.04)]">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={cs.image}
+                      alt={cs.propertyName}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 600px"
+                      className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] [@media(hover:hover)]:group-hover/case:scale-[1.03]"
+                    />
+                    <span className="absolute left-[18px] top-[18px] rounded-full bg-brand-charcoal-dark/65 px-3.5 py-1 text-sm text-white">
+                      {tc(cs.location)}
+                    </span>
                   </div>
-                  <dl className="grid grid-cols-2 gap-3">
-                    <div className="col-span-2 rounded-xl border border-border-subtle bg-white p-4">
-                      <dt className="text-sm text-brand-warm-stone">
+                  <div className="flex flex-1 flex-col p-6 sm:px-8 sm:pb-8 sm:pt-[1.875rem]">
+                    <h3 className="mb-2.5 font-serif text-[1.875rem] font-medium leading-[1.1]">{shortName(cs.propertyName)}</h3>
+                    <p className="mb-6 text-base text-brand-warm-stone sm:min-h-[3.2em]">{tc(cs.summary)}</p>
+                    <div className="mb-6">
+                      <span className="mb-2 block text-sm text-brand-warm-stone">
                         {tc("Avg. monthly payout")} · {monthLabel(first, false)}–{monthLabel(last)}
-                      </dt>
-                      <dd className="mt-1 whitespace-nowrap font-serif text-3xl text-ink">{formatPrice(payouts.averageIdr)}</dd>
+                      </span>
+                      <span className="whitespace-nowrap font-serif text-[2.5rem] font-medium leading-none sm:text-[clamp(2.5rem,3.8vw,3.5rem)]">
+                        {formatPrice(payouts.averageIdr)}
+                      </span>
                     </div>
-                    <div className="rounded-xl border border-border-subtle bg-white p-4">
-                      <dt className="text-sm text-brand-warm-stone">
-                        {tc("Best month")}
-                        <span className="block text-xs">{monthLabel(payouts.best.month)}</span>
-                      </dt>
-                      <dd className="mt-1 whitespace-nowrap text-xl font-bold text-ink">{formatPrice(payouts.best.idr)}</dd>
-                    </div>
-                    <div className="rounded-xl border border-border-subtle bg-white p-4">
-                      <dt className="text-sm text-brand-warm-stone">
-                        {tc("Guest rating")}
-                        <span className="block text-xs">
-                          {cs.reviewsCount} {tc("reviews")}
-                        </span>
-                      </dt>
-                      <dd className="mt-1 flex items-center gap-1 text-xl font-bold text-ink">
-                        <Star className="h-4 w-4 fill-brand-gold text-brand-gold" aria-hidden="true" />
-                        {cs.rating.toFixed(2)}
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-              </article>
+                    <dl className="mt-auto grid gap-5 border-t border-border-subtle pt-[18px] text-[0.9375rem] text-brand-warm-stone sm:grid-cols-2">
+                      <div>
+                        <dt>
+                          {tc("Best month")}, {monthLabel(payouts.best.month)}
+                        </dt>
+                        <dd className="whitespace-nowrap text-[1.1875rem] font-semibold text-brand-charcoal">{formatPrice(payouts.best.idr)}</dd>
+                      </div>
+                      <div>
+                        <dt>{tc("Guest rating")}</dt>
+                        <dd className="text-[1.1875rem] font-semibold text-brand-charcoal">
+                          ★ {cs.rating.toFixed(2)} · {cs.reviewsCount} {tc("reviews")}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </article>
+              </Reveal>
             )
           })}
         </div>
 
         {exportedAt && (
-          <p className="text-sm text-brand-warm-stone">
+          <p className="mt-7 text-sm text-brand-warm-stone">
             {tc("Source: Airbnb host earnings export, {date}. Past results do not guarantee future income.", {
               date: dateLabel(exportedAt),
             })}
@@ -107,3 +100,6 @@ export function PerformanceMetrics() {
     </section>
   )
 }
+
+/** "Versatile House With Beautiful Garden Beyond" -> "Versatile House"; the long form is the Airbnb listing title. */
+const shortName = (name: string) => name.split(/ [•—–-] | With /)[0]

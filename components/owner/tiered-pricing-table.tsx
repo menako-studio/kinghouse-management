@@ -1,156 +1,88 @@
 "use client"
 
-import { Check, X, ArrowRight } from "lucide-react"
+import { Check, Minus } from "lucide-react"
 import { MANAGEMENT_TIERS } from "@/lib/marketing-data"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { useLocalization } from "@/lib/context/localization-context"
 import { MANAGEMENT_FEES } from "@/lib/constants"
-import type { OwnerServiceId } from "@/lib/funnel/config"
-import { useOwnerService } from "./owner-service-context"
-
-/** Which owner-form service each fee card applies for, so the lead is tagged with the plan picked. */
-const TIER_SERVICE: Record<string, OwnerServiceId> = {
-  "exclusive-marketing": "co-hosting",
-  "full-management": "full-management",
-}
+import { useLocalization } from "@/lib/context/localization-context"
+import { SectionHeading } from "@/components/home/home-ui"
+import { Reveal } from "@/components/home/reveal"
+import { cn } from "@/lib/utils"
 
 const { apartmentPercent, villaMinPercent, villaMaxPercent, villaMinBedrooms } = MANAGEMENT_FEES
+const [coHosting, full] = MANAGEMENT_TIERS
 
+/** Fees and what each level includes, as one comparison table (rows come from MANAGEMENT_TIERS). */
 export function TieredPricingTable() {
-  const { t, tc } = useLocalization()
-  const { setService } = useOwnerService()
+  const { tc } = useLocalization()
 
   return (
-    <section id="pricing" className="section-macro-spacing bg-[#FAFAFA] border-y border-hairline">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12 space-y-16">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-4 text-center mx-auto">
-          <span className="text-sm uppercase tracking-[0.18em] font-semibold text-bronze">
-            {tc("Fees")}
-          </span>
-          <h2 className="font-serif text-4xl sm:text-5xl text-ink">
-            {tc("No fixed costs. We earn when you earn.")}
-          </h2>
-        </div>
+    <section id="pricing" className="scroll-mt-20 bg-brand-bone-warm py-24 lg:py-[7.5rem]">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-12">
+        <Reveal>
+          <SectionHeading className="mx-auto mb-[1.125rem] text-center">{tc("No fixed costs. We earn when you earn.")}</SectionHeading>
+          <p className="mx-auto mb-14 max-w-[52ch] text-center text-brand-warm-stone">
+            {tc("Our fee is a share of rental revenue, with no fixed monthly cost.")}
+          </p>
 
-        {/* Side-by-Side Comparison Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {MANAGEMENT_TIERS.map((tier) => {
-            const isPopular = tier.popular
-
-            return (
-              <div
-                key={tier.id}
-                className={`relative flex flex-col justify-between rounded-3xl p-8 sm:p-12 transition-all ${
-                  isPopular
-                    ? "border-2 border-ink bg-white shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
-                    : "border border-hairline bg-white shadow-xs"
-                }`}
-              >
-                {/* Popular Badge */}
-                {tier.badge && (
-                  <div className="absolute -top-3.5 right-8">
-                    <Badge variant="default" className="text-xs font-semibold uppercase tracking-wider py-1 px-4">
-                      {tc(tier.badge)}
-                    </Badge>
-                  </div>
-                )}
-
-                <div className="space-y-8">
-                  {/* Title & Fee Header */}
-                  <div className="space-y-4 pb-6 border-b border-hairline">
-                    <div className="space-y-1">
-                      <h3 className="font-serif text-2xl sm:text-3xl text-ink">
-                        {tier.name}
-                      </h3>
-                      <p className="text-base text-brand-warm-stone leading-relaxed">
-                        {tc(tier.subtitle)}
-                      </p>
-                    </div>
-
-                    {tier.feeKind === "by-property" ? (
-                      <div className="space-y-2 pt-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-brand-warm-stone">
-                          {t("f.fee.title")} · {t("f.fee.ofRevenue")}
-                        </span>
-                        <div className="flex items-baseline justify-between gap-4 border-b border-hairline pb-2">
-                          <span className="text-base text-ink">{t("f.fee.apartment")}</span>
-                          <span className="font-serif text-4xl text-ink">{apartmentPercent}%</span>
-                        </div>
-                        <div className="flex items-baseline justify-between gap-4">
-                          <span className="text-base text-ink">{t("f.fee.villa", { beds: villaMinBedrooms })}</span>
-                          <span className="font-serif text-4xl text-ink whitespace-nowrap">
-                            {villaMinPercent}–{villaMaxPercent}%
-                          </span>
-                        </div>
-                        <p className="text-sm text-brand-warm-stone">{t("f.fee.note")}</p>
-                      </div>
-                    ) : (
-                      <div className="space-y-1 pt-2">
-                        <span className="font-serif text-3xl sm:text-4xl text-ink">{t("f.fee.onRequest")}</span>
-                        <p className="text-sm text-brand-warm-stone">{t("f.fee.onRequestNote")}</p>
-                      </div>
-                    )}
-
-                  </div>
-
-                  {/* Feature Checklist */}
-                  <div className="space-y-3.5">
-                    <span className="text-sm font-bold uppercase tracking-wider text-ink">
-                      {tc("What's included")}
-                    </span>
-                    <ul className="space-y-3">
-                      {tier.features.map((feature, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-3 text-base">
-                          {feature.included ? (
-                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FAFAFA] border border-hairline text-ink mt-0.5">
-                              <Check className="h-3 w-3 text-ink" />
-                            </div>
-                          ) : (
-                            <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F5F5F5] text-mute mt-0.5">
-                              <X className="h-3 w-3" />
-                            </div>
-                          )}
-                          <span
-                            className={`leading-snug ${
-                              feature.included
-                                ? feature.highlight
-                                  ? "font-semibold text-ink"
-                                  : "text-[#444444]"
-                                : "text-[#6B6558] line-through decoration-[#6B6558]/70"
-                            }`}
-                          >
-                            {tc(feature.title)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Card CTA */}
-                <div className="mt-10 pt-6 border-t border-hairline space-y-3">
-                  <p className="text-base text-brand-warm-stone">
-                    {tc("Ideal for:")} {tc(tier.idealFor)}
-                  </p>
-                  <Button
-                    size="lg"
-                    asChild
-                    variant={isPopular ? "default" : "outline"}
-                    className="h-14 w-full text-base font-semibold"
-                  >
-                    <a href="#owner-form" onClick={() => setService(TIER_SERVICE[tier.id] ?? "undecided")}>
-                      {tc("Apply for")} {tier.name} <ArrowRight className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-
+          <table className="w-full border-collapse text-base sm:text-[1.0625rem]">
+            <caption className="sr-only">{tc("What each level includes")}</caption>
+            <thead>
+              <tr>
+                <th scope="col" className="w-1/2 p-0 sm:w-[46%]">
+                  <span className="sr-only">{tc("Feature")}</span>
+                </th>
+                <th scope="col" className="px-2 pb-5 align-bottom font-serif text-2xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:text-[2.125rem]">
+                  {coHosting.name}
+                  <small className="mt-2.5 block font-sans text-sm font-semibold text-brand-brass">{tc("On request")}</small>
+                </th>
+                <th
+                  scope="col"
+                  className="rounded-t-[22px] bg-brand-brass-tint px-2 pb-5 pt-5 align-bottom font-serif text-2xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:pt-7 sm:text-[2.125rem]"
+                >
+                  {full.name}
+                  <small className="mt-2.5 block font-sans text-sm font-semibold text-brand-brass">
+                    {tc("{min}–{max}% villas · {apt}% apartments", { min: villaMinPercent, max: villaMaxPercent, apt: apartmentPercent })}
+                  </small>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {full.features.map((feature, i) => {
+                const last = i === full.features.length - 1
+                return (
+                  <tr key={feature.title}>
+                    <th scope="row" className="border-b border-border-subtle px-1 py-4 text-left align-top font-normal sm:px-5">
+                      {tc(feature.title)}
+                    </th>
+                    <td className="border-b border-border-subtle px-2 py-4 text-center align-top">
+                      <Mark yes={coHosting.features[i]?.included ?? false} label={tc("Included")} no={tc("Not included")} />
+                    </td>
+                    <td className={cn("border-b border-border-subtle bg-brand-brass-tint px-2 py-4 text-center align-top", last && "rounded-b-[22px] border-b-0")}>
+                      <Mark yes={feature.included} label={tc("Included")} no={tc("Not included")} />
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+          <p className="mt-7 text-[0.9375rem] text-brand-warm-stone">
+            {tc("Villas and homes with {beds}+ bedrooms: {min}–{max}%, agreed per property. Apartments: {apt}%. Housekeeping on demand is quoted per visit.", {
+              beds: villaMinBedrooms,
+              min: villaMinPercent,
+              max: villaMaxPercent,
+              apt: apartmentPercent,
+            })}
+          </p>
+        </Reveal>
       </div>
     </section>
+  )
+}
+
+function Mark({ yes, label, no }: { yes: boolean; label: string; no: string }) {
+  return yes ? (
+    <Check className="mx-auto h-5 w-5 text-brand-brass" strokeWidth={2.2} aria-label={label} role="img" />
+  ) : (
+    <Minus className="mx-auto h-5 w-5 text-[#8b8271]" strokeWidth={2.2} aria-label={no} role="img" />
   )
 }
