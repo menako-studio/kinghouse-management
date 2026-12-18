@@ -408,6 +408,15 @@ h3, h4, h5, h6 {
   .animate-kh-fade, .animate-kh-sheet, .animate-kh-pop { animation: none; }
 }
 
+/* Scroll reveal (components/home/reveal.tsx): one short fade-up, transform and opacity only. */
+[data-reveal] {
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal="out"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
 /*
  * Respect the OS "reduce motion" setting site-wide: decorative loops
  * (float/glow/shimmer/pulse), hover zooms and smooth scrolling all stop.

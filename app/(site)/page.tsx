@@ -1,42 +1,38 @@
 import type { Metadata } from "next"
 import { HeroSlider } from "@/components/home/hero-slider"
 import { SearchFilterBar } from "@/components/home/search-filter-bar"
-import { CuratedGrid } from "@/components/home/curated-grid"
-import { CURATED_VILLAS } from "@/lib/data"
-import { toVillaCardData } from "@/lib/types"
-import { LazyTrustSocialProof } from "@/components/home/lazy-trust-social-proof"
-import { FunnelEntryGate } from "@/components/home/funnel-entry-gate"
+import { OwnerSection } from "@/components/home/owner-section"
+import { Destinations } from "@/components/home/destinations"
+import { FeaturedStays } from "@/components/home/featured-stays"
+import { GuestVoices } from "@/components/home/guest-voices"
+import { BookDirect } from "@/components/home/book-direct"
+import { EventsSplit } from "@/components/home/events-split"
+import { Journal } from "@/components/home/journal"
+import { OwnerLead } from "@/components/home/owner-lead"
 import { localeAlternates, type SiteLocale } from "@/lib/i18n/site"
-
-// One flagship per region: Jagakarsa private-pool estate, Santorini pool villa and the Ciwidey group villa.
-const HOME_FEATURED_IDS = ["villa-1", "villa-5", "villa-6"]
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Private Villas & Apartments in Jakarta & Bandung | Kinghouse",
+    absolute: "Airbnb Property Management & Private Villas in Jakarta & Bandung | Kinghouse",
   },
   description:
-    "Book a private pool villa or short-stay apartment in Jakarta (Jagakarsa, Tangerang, Palmerah, Cikarang) or Bandung (Ciwidey). Own a property? Kinghouse manages it on Airbnb.",
+    "Kinghouse lists, hosts and cleans your villa or apartment on Airbnb in Jakarta and Bandung. Looking for a stay? Book private pool villas direct in Jagakarsa, Tangerang, Cikarang and Ciwidey.",
   alternates: localeAlternates("/", "en"),
 }
 
 export default function HomePage({ locale = "en" }: { locale?: SiteLocale }) {
   return (
-    <main className="min-h-screen bg-white">
-      {/* 1. Cinematic Hero Section with High-Res Visuals & Dual CTAs */}
+    <main className="min-h-screen bg-brand-bone">
       <HeroSlider locale={locale} />
-
-      {/* 2. Airbnb-Style Floating Pill Search & Filter Bar (overlaps the hero) */}
       <SearchFilterBar />
-
-      {/* 3. Funnel entry: "Saya pemilik properti" vs "Saya mencari tempat" (Menginap / Event) */}
-      <FunnelEntryGate />
-
-      {/* 4. Curated Collections: 3-Column Architectural Symmetrical Grid */}
-      <CuratedGrid villas={HOME_FEATURED_IDS.map((id) => CURATED_VILLAS.find((v) => v.id === id)).filter((v) => v !== undefined).map(toVillaCardData)} />
-
-      {/* 5. Trust & Social Proof: Partner Logos & Verified Reviews Carousel */}
-      <LazyTrustSocialProof />
+      <OwnerSection locale={locale} />
+      <Destinations locale={locale} />
+      <FeaturedStays locale={locale} />
+      <GuestVoices locale={locale} />
+      <BookDirect locale={locale} />
+      <EventsSplit locale={locale} />
+      <Journal locale={locale} />
+      <OwnerLead />
     </main>
   )
 }
