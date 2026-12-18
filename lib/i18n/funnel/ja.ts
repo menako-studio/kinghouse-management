@@ -139,7 +139,7 @@ export const ja: FunnelDictionary = {
   "f.ef.whatsapp": "チャットをご希望の方：イベント窓口へWhatsApp",
   "f.rules.title": "会場のルール",
   "f.rules.capacity": "最大収容人数",
-  "f.rules.capacityValue": "イベント50名・宿泊12名",
+  "f.rules.capacityValue": "イベント50名・宿泊15名",
   "f.rules.quietHours": "静粛時間",
   "f.rules.quietHoursValue": "22:00〜06:00",
   "f.rules.vendors": "業者・ケータリング",

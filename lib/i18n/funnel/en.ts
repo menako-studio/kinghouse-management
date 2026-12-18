@@ -147,7 +147,7 @@ export const en = {
   "f.ef.whatsapp": "Prefer to chat? WhatsApp our events team",
   "f.rules.title": "Venue rules",
   "f.rules.capacity": "Maximum capacity",
-  "f.rules.capacityValue": "50 guests (events) · 12 overnight",
+  "f.rules.capacityValue": "50 guests (events) · 15 overnight",
   "f.rules.quietHours": "Quiet hours",
   "f.rules.quietHoursValue": "22:00–06:00",
   "f.rules.vendors": "Vendors & catering",

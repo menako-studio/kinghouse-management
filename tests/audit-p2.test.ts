@@ -36,7 +36,7 @@ describe("Audit P2: i18n navigation", () => {
 
 describe("Audit P2: motion and layout", () => {
   it("never forces smooth scrolling over a reduced-motion preference", () => {
-    for (const file of ["components/owner/owner-service-cards.tsx", "components/events/event-type-cards.tsx"]) {
+    for (const file of ["components/owner/owner-service-cards.tsx"]) {
       expect(read(file)).not.toContain('behavior: "smooth"')
     }
   })

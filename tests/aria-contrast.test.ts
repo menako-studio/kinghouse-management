@@ -54,7 +54,7 @@ describe("Text colours reach 4.5:1 (axe-measured failures on the live pages)", (
 
   it("has no placeholder colour below 4.5:1", () => {
     expect(ratio("#7A6F55", "#FFFFFF")).toBeGreaterThanOrEqual(4.5)
-    for (const f of ["app/(site)/villas/page.tsx", "app/(site)/events/page.tsx"]) {
+    for (const f of ["app/(site)/villas/page.tsx", "components/events/event-catalog.tsx"]) {
       expect(read(f), f).not.toContain("placeholder-[#A59877]")
       expect(read(f), f).not.toContain("placeholder:text-[#A59877]")
     }

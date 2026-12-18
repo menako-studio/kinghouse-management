@@ -139,7 +139,7 @@ export const es: FunnelDictionary = {
   "f.ef.whatsapp": "¿Prefiere chatear? WhatsApp al equipo de eventos",
   "f.rules.title": "Normas del espacio",
   "f.rules.capacity": "Capacidad máxima",
-  "f.rules.capacityValue": "50 invitados (evento) · 12 pernoctando",
+  "f.rules.capacityValue": "50 invitados (evento) · 15 pernoctando",
   "f.rules.quietHours": "Horario de silencio",
   "f.rules.quietHoursValue": "22:00–06:00",
   "f.rules.vendors": "Proveedores y catering",

@@ -139,7 +139,7 @@ export const id: FunnelDictionary = {
   "f.ef.whatsapp": "Lebih suka chat? WhatsApp tim event",
   "f.rules.title": "Aturan venue",
   "f.rules.capacity": "Kapasitas maksimum",
-  "f.rules.capacityValue": "50 tamu (acara) · 12 tamu menginap",
+  "f.rules.capacityValue": "50 tamu (acara) · 15 tamu menginap",
   "f.rules.quietHours": "Jam tenang",
   "f.rules.quietHoursValue": "22.00–06.00 WIB",
   "f.rules.vendors": "Vendor & catering",

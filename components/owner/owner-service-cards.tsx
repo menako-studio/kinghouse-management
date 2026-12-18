@@ -123,7 +123,7 @@ export function OwnerServiceCards() {
               <div className="flex flex-col items-stretch gap-3.5">
                 <span
                   className={cn(
-                    "self-start rounded-full px-3.5 py-[7px] text-sm font-semibold leading-snug",
+                    "self-start rounded-full px-3 py-[7px] text-[0.8125rem] font-semibold leading-snug",
                     lv.featured ? "bg-brand-charcoal text-brand-gold-light" : "bg-brand-brass-tint text-brand-brass"
                   )}
                 >

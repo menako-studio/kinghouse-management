@@ -139,7 +139,7 @@ export const zhTW: FunnelDictionary = {
   "f.ef.whatsapp": "想直接聊聊？WhatsApp 聯繫活動團隊",
   "f.rules.title": "場地規定",
   "f.rules.capacity": "最大容納人數",
-  "f.rules.capacityValue": "活動 50 人 · 住宿 12 人",
+  "f.rules.capacityValue": "活動 50 人 · 住宿 15 人",
   "f.rules.quietHours": "安靜時段",
   "f.rules.quietHoursValue": "22:00–06:00",
   "f.rules.vendors": "廠商與外燴",

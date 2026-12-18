@@ -2,14 +2,17 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "@/components/ui/localized-link"
-import { CheckCircle2, ArrowLeft, Users, MessageSquare, Globe } from "lucide-react"
+import { ArrowRight, Check, Globe, MessageCircle, Star, Users } from "lucide-react"
 import { VILLA_EVENTS, CURATED_VILLAS } from "@/lib/data"
 import { SITE_CONFIG } from "@/lib/constants"
-import { formatCurrency } from "@/lib/utils"
 import { whatsappBase } from "@/lib/funnel/whatsapp"
 import { contentTranslator } from "@/lib/i18n/content"
 import { idPageMetadata, localeAlternates, localizePath, type SiteLocale } from "@/lib/i18n/site"
 import { serializeJsonLd } from "@/lib/security/json-ld"
+import { EventCard } from "@/components/events/event-card"
+import { EventBooking, EventGallery } from "@/components/events/event-detail-parts"
+import "@/components/villas/villa-catalog.css"
+import "@/components/events/events.css"
 
 /** Indonesian search titles for the event package pages. */
 const ID_TITLES: Record<string, string> = {
@@ -47,13 +50,7 @@ export function eventDetailMetadata(slug: string, locale: SiteLocale): Metadata 
   }
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
-  wedding: "Weddings",
-  corporate: "Corporate Retreat",
-  birthday: "Birthdays",
-  "intimate-gathering": "Gatherings",
-  wellness: "Wellness",
-}
+const PACKAGE_BADGE: Record<string, string> = { "half-day": "Half day package", "full-day": "Full day package", "full-board": "Full board package" }
 
 /** /events/[slug] and /id/events/[slug] share this view. */
 export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLocale }) {
@@ -65,6 +62,7 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
   }
 
   const property = CURATED_VILLAS.find((v) => v.id === event.propertyId)
+  const others = VILLA_EVENTS.filter((e) => e.id !== event.id).slice(0, 2)
 
   // Venue packages have no fixed date, so they are a Service (schema.org Event requires startDate)
   const eventSchema = {
@@ -101,214 +99,155 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
     })),
   }
 
-
-  const whatsappText = encodeURIComponent(
-    `Hello Kinghouse! I am interested in the "${event.title}" package at ${event.propertyName}. Could you please provide date availability and package details?`
-  )
+  // Gallery order: hero first, then the rest of the set without repeating it.
+  const images = [event.heroImage, ...event.gallery.filter((g) => g !== event.heroImage)]
+  const photos = images.map((src, i) => ({ src, caption: `${tx(event.title)} ${i + 1}` }))
+  const includes = [...new Set(event.packages.flatMap((p) => p.includes))]
 
   return (
-    <main className="min-h-screen bg-white">
-      <script
-        id="event-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(eventSchema) }}
-      />
+    <main className="vl ev">
+      <script id="event-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(eventSchema) }} />
 
-      {/* Hero */}
-      <div className="relative h-[50vh] sm:h-[65vh]">
-        <Image src={event.heroImage} alt={tx(event.title)} fill sizes="100vw" className="object-cover" loading="eager" fetchPriority="high" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-12">
-          <div className="mx-auto max-w-7xl">
-            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 mb-4">
-              <span className="text-xs text-white font-medium uppercase tracking-wider">
-                {tx(CATEGORY_LABELS[event.category] ?? event.category)}
+      <div className="vl-wrap">
+        <div className="ev-dh">
+          <p className="vl-crumb">
+            <Link href="/events">{tx("Events")}</Link> / {tx(event.title)}
+          </p>
+          <h1>{tx(event.title)}</h1>
+          <p className="ev-tag">{tx(event.tagline)}</p>
+          <div className="ev-rate">
+            <span>
+              <Users aria-hidden="true" />
+              {tx("Up to")} {event.maxCapacity} {tx("guests")}
+            </span>
+            <span>{tx("Versatile House, Jagakarsa")}</span>
+            {property && property.rating > 0 && (
+              <span>
+                <Star aria-hidden="true" className="ev-star" />
+                <b>{+property.rating.toFixed(2)}</b> ({property.reviewsCount} {tx("stay reviews")})
               </span>
-            </div>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-normal leading-tight max-w-2xl mb-3">
-              {tx(event.title)}
-            </h1>
-            <p className="text-white/80 text-sm sm:text-base max-w-xl">{tx(event.tagline)}</p>
+            )}
+            <span className="ev-sh">{tx("Airbnb Superhost")}</span>
           </div>
+          <EventGallery photos={photos} />
         </div>
-      </div>
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        {/* Breadcrumb */}
-        <nav className="flex items-center space-x-2 text-xs text-mute py-6 border-b border-hairline">
-          <Link href="/" className="hover:text-ink">{tx("Home")}</Link>
-          <span>/</span>
-          <Link href="/events" className="hover:text-ink">{tx("Events")}</Link>
-          <span>/</span>
-          <span className="text-ink font-medium">{tx(event.title)}</span>
-        </nav>
+        <div className="ev-db">
+          <div>
+            <section className="ev-sec">
+              <h2>{tx("About this event.")}</h2>
+              <p className="ev-lede">{tx(event.description)}</p>
+            </section>
 
-        {/* Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 py-12">
-          {/* Left: Description & Highlights */}
-          <div className="lg:col-span-7 space-y-10">
-            {/* Description */}
-            <div>
-              <h2 className="font-serif text-2xl text-ink mb-4">{tx("About This Event")}</h2>
-              <p className="text-mute text-sm leading-relaxed">{tx(event.description)}</p>
-            </div>
-
-            {/* Highlights */}
-            <div>
-              <h2 className="font-serif text-2xl text-ink mb-4">{tx("Venue Highlights")}</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <section className="ev-sec">
+              <h2>{tx("Venue highlights.")}</h2>
+              <ul className="ev-hl">
                 {event.highlights.map((h) => (
-                  <div key={h} className="flex items-start space-x-2.5 p-3 rounded-xl bg-[#FAFAFA] border border-hairline">
-                    <CheckCircle2 className="h-4 w-4 text-[#6F6659] mt-0.5 flex-shrink-0" />
-                    <span className="text-xs text-mute leading-relaxed">{tx(h)}</span>
-                  </div>
+                  <li key={h}>
+                    <Check aria-hidden="true" />
+                    {tx(h)}
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </section>
 
-            {/* Gallery */}
-            {event.gallery.length > 1 && (
-              <div>
-                <h2 className="font-serif text-2xl text-ink mb-4">{tx("Gallery")}</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {event.gallery.map((img, i) => (
-                    <div key={i} className="relative aspect-[4/3] rounded-2xl overflow-hidden">
-                      <Image src={img} alt={`${tx(event.title)} ${i + 1}`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover hover:scale-105 transition-transform duration-500" />
-                    </div>
+            <section className="ev-sec">
+              <h2>{tx("What the package includes.")}</h2>
+              {event.packages.length > 1 ? (
+                event.packages.map((pkg) => (
+                  <div key={pkg.name}>
+                    <h3 className="ev-pkg-h">{tx(pkg.name)}</h3>
+                    <ul className="ev-hl">
+                      {pkg.includes.map((item) => (
+                        <li key={item}>
+                          <Check aria-hidden="true" />
+                          {tx(item)}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              ) : (
+                <ul className="ev-hl">
+                  {includes.map((item) => (
+                    <li key={item}>
+                      <Check aria-hidden="true" />
+                      {tx(item)}
+                    </li>
                   ))}
-                </div>
-              </div>
-            )}
+                </ul>
+              )}
+            </section>
 
-            {/* Property Link */}
             {property && (
-              <div className="rounded-2xl border border-hairline bg-[#FAFAFA] p-6">
-                <h3 className="font-serif text-lg text-ink mb-2">{tx("Venue Property")}</h3>
-                <div className="flex items-center space-x-4">
-                  <div className="relative h-16 w-16 rounded-xl overflow-hidden flex-shrink-0">
-                    <Image src={property.heroImage} alt={tx(property.name)} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <section className="ev-sec">
+                <div className="ev-venue">
+                  <div className="ev-venue-ph">
+                    <Image src={property.heroImage} alt="" fill sizes="(max-width: 700px) 100vw, 320px" />
                   </div>
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold text-ink">{tx(property.name)}</p>
-                    <p className="text-xs text-mute">{tx(property.location)}</p>
-                    <p className="text-xs text-[#6F6659] mt-1">
-                      {property.capacity.guests} {tx("guests")} &bull; {property.capacity.bedrooms} {tx("bedrooms")} &bull; {property.capacity.bathrooms} {tx("baths")}
+                  <div className="ev-venue-bd">
+                    <span className="ev-k">{tx("The venue")}</span>
+                    <h3>{tx("Versatile House, Jagakarsa.")}</h3>
+                    <p>
+                      {property.capacity.guests} {tx("guests")} · {property.capacity.bedrooms} {tx("bedrooms")} · {property.capacity.bathrooms} {tx("baths")}. {tx(property.location)}
                     </p>
+                    <Link href={`/locations/${property.areaSlug}/villas/${property.slug}`} className="vl-link">
+                      {tx("See the house and stay rates")}
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
                   </div>
-                  <Link
-                    href={`/locations/${property.areaSlug}/villas/${property.slug}`}
-                    className="text-xs font-medium text-ink hover:underline flex-shrink-0"
-                  >
-                    {tx("View Villa →")}
-                  </Link>
                 </div>
-              </div>
+              </section>
             )}
 
-            {/* International / Expat Couples Concierge Box */}
             {event.category === "wedding" && (
-              <div className="rounded-2xl border border-brand-gold-light/40 bg-canvas p-6 space-y-4">
-                <div className="flex items-center space-x-2 text-bronze">
-                  <Globe className="h-4 w-4" />
-                  <span className="text-xs uppercase tracking-widest font-bold">
-                    {tx("International & Destination Couples Desk")}
-                  </span>
+              <section className="ev-sec">
+                <div className="ev-intl">
+                  <Globe aria-hidden="true" />
+                  <div>
+                    <h3>{tx("Planning from abroad?")}</h3>
+                    <p>
+                      {tx("We host international and multicultural couples: bring your own vendors with zero corkage, 35 minutes from the airport, an overnight stay for 15 family members, and quotes in USD, EUR, AUD, SGD or IDR.")}
+                    </p>
+                    <a
+                      className="vl-link"
+                      href={`${whatsappBase("EVENT")}?text=${encodeURIComponent(`Hello Kinghouse Concierge! We are an international couple interested in hosting our wedding ceremony at ${event.propertyName}. Could you please share the international lookbook and availability?`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MessageCircle aria-hidden="true" />
+                      {tx("Ask the international concierge")}
+                    </a>
+                  </div>
                 </div>
-                <h4 className="font-serif text-lg text-ink">
-                  {tx("Planning from Overseas or Hosting International Guests?")}
-                </h4>
-                <p className="text-xs text-mute leading-relaxed">
-                  {tx("We specialize in private Jakarta villa celebrations for international and multicultural couples. Enjoy")} <strong>{tx("100% vendor freedom with 0% corkage fees")}</strong>{tx(", 35-min airport highway connectivity, overnight stay for 15 family members, and multi-currency pricing (USD, EUR, AUD, SGD).")}
-                </p>
-                <div className="pt-2">
-                  <a
-                    href={`${whatsappBase("EVENT")}?text=${encodeURIComponent(`Hello Kinghouse Concierge! We are an international couple interested in hosting our wedding ceremony at ${event.propertyName}. Could you please share the international lookbook and availability?`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-ink text-white hover:bg-[#333333] text-xs font-semibold transition-colors"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5 text-brand-gold-light" />
-                    <span>{tx("Inquire with International Concierge")}</span>
-                  </a>
-                </div>
-              </div>
+              </section>
             )}
           </div>
 
-          {/* Right: Packages Sidebar */}
-          <div className="lg:col-span-5">
-            <div className="sticky top-28 space-y-4">
-              <div className="flex items-center space-x-2 mb-2">
-                <Users className="h-4 w-4 text-[#6F6659]" />
-                <span className="text-xs text-mute">{tx("Max.")} {event.maxCapacity} {tx("guests")}</span>
-              </div>
-              <h3 className="font-serif text-xl text-ink">{tx("Select Package")}</h3>
-              {event.packages.map((pkg, i) => (
-                <div
-                  key={i}
-                  className={`rounded-2xl border p-6 ${i === 1 ? "border-ink bg-[#FAFAFA]" : "border-hairline bg-white"}`}
-                >
-                  {i === 1 && (
-                    <div className="inline-block text-xs font-bold uppercase tracking-widest bg-ink text-white px-3 py-1 rounded-full mb-3">
-                      {tx("Most Popular")}
-                    </div>
-                  )}
-                  <h4 className="font-semibold text-ink text-sm mb-1">{tx(pkg.name)}</h4>
-                  <p className="text-xs text-mute mb-3">{tx(pkg.description)}</p>
-                  <div className="mb-2">
-                    <p className="font-serif text-2xl text-ink">
-                      {formatCurrency(pkg.priceIdr, "IDR")}
-                      <span className="text-xs font-normal text-mute"> ({tx("Weekday")})</span>
-                    </p>
-                    {pkg.weekendPriceIdr && (
-                      <p className="text-xs text-bronze font-semibold mt-0.5">
-                        {tx("Weekend Rate:")} {formatCurrency(pkg.weekendPriceIdr, "IDR")}
-                      </p>
-                    )}
-                  </div>
-                  <p className="text-xs text-[#6F6659] mb-4">{tx(pkg.priceNote)}</p>
-                  <div className="space-y-1.5 mb-5 border-t border-hairline pt-4">
-                    {pkg.includes.map((item) => (
-                      <div key={item} className="flex items-start space-x-2">
-                        <CheckCircle2 className="h-3 w-3 text-[#6F6659] mt-0.5 flex-shrink-0" />
-                        <span className="text-xs text-mute leading-relaxed">{tx(item)}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <a
-                    href={`${whatsappBase("EVENT")}?text=${whatsappText}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center justify-center space-x-2 w-full py-3 rounded-xl text-sm font-semibold transition-colors ${
-                      i === 1
-                        ? "bg-ink text-white hover:bg-[#333333]"
-                        : "bg-[#F5F4F0] text-ink hover:bg-hairline"
-                    }`}
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    <span>{tx("Inquire via WhatsApp")}</span>
-                  </a>
-                </div>
-              ))}
-              <p className="text-xs text-[#6F6659] text-center">
-                {tx("* Prices exclude catering, floral decor, and photography. Custom packages available.")}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Back link */}
-        <div className="pb-12 border-t border-hairline pt-8">
-          <Link
-            href="/events"
-            className="inline-flex items-center space-x-2 text-sm text-mute hover:text-ink transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{tx("Back to All Events")}</span>
-          </Link>
+          <EventBooking
+            title={event.title}
+            propertyName={event.propertyName}
+            packages={event.packages.map((pkg) => ({
+              name: tx(pkg.name),
+              badge: tx(pkg.packageType ? PACKAGE_BADGE[pkg.packageType] : "Package"),
+              priceIdr: pkg.priceIdr,
+              weekendPriceIdr: pkg.weekendPriceIdr,
+              note: tx(pkg.priceNote),
+            }))}
+          />
         </div>
       </div>
+
+      <section className="ev-rel">
+        <div className="vl-wrap">
+          <h2>{tx("Other events at the house.")}</h2>
+          <div className="ev-two">
+            {others.map((e, i) => (
+              <EventCard key={e.id} event={e} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   )
 }
-
