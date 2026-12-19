@@ -54,7 +54,7 @@ describe("Text colours reach 4.5:1 (axe-measured failures on the live pages)", (
 
   it("has no placeholder colour below 4.5:1", () => {
     expect(ratio("#7A6F55", "#FFFFFF")).toBeGreaterThanOrEqual(4.5)
-    for (const f of ["app/(site)/villas/page.tsx", "app/(site)/events/page.tsx"]) {
+    for (const f of ["app/(site)/villas/page.tsx", "components/events/event-catalog.tsx"]) {
       expect(read(f), f).not.toContain("placeholder-[#A59877]")
       expect(read(f), f).not.toContain("placeholder:text-[#A59877]")
     }
@@ -79,12 +79,12 @@ describe("Controls announce their state", () => {
   it("marks the selected FAQ category, blog category and guide tab as pressed", () => {
     expect(read("app/(site)/faq/page.tsx")).toContain("aria-pressed={isActive}")
     expect(read("components/blog/blog-index-client.tsx")).toContain("aria-pressed={selectedCategory === cat.slug}")
-    expect(read("components/stay/guide-section.tsx").match(/aria-pressed=/g)?.length).toBe(4)
+    expect(read("components/stay/guide-section.tsx")).toContain("aria-pressed={active === tab.id}")
   })
 
   it("exposes the /villas filter toggle as expanded or collapsed", () => {
-    const page = read("app/(site)/villas/page.tsx")
-    expect(page).toContain("aria-expanded={showMobileFilters}")
+    const page = read("components/villas/villa-catalog.tsx")
+    expect(page).toContain("aria-expanded={filtersOpen}")
     expect(page).toContain('aria-controls="villa-filters"')
     expect(page).toContain('id="villa-filters"')
   })

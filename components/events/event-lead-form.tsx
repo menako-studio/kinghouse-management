@@ -1,17 +1,17 @@
 "use client"
 
-import { useState } from "react"
+import { useId, useState } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowRight, Clock, Info, MessageCircle } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { ChoiceChip, Field, FormError, HoneypotField, selectClassName, textareaClassName } from "@/components/funnel/form-fields"
+import { ArrowRight, Clock, MessageCircle, Plus } from "lucide-react"
+import { Reveal } from "@/components/home/reveal"
+import { Select } from "@/components/ui/select"
+import { DatePicker, todayIso } from "@/components/ui/date-picker"
+import { FormError, HoneypotField } from "@/components/funnel/form-fields"
 import {
   EVENT_SPECIAL_NEEDS,
   EVENT_TYPES,
   EVENT_VENUES,
   EVENT_VENUE_RULES,
-  EVENT_VENUE_UNDECIDED,
   type EventTypeId,
 } from "@/lib/funnel/config"
 import { buildWhatsAppUrl, eventWhatsAppMessage } from "@/lib/funnel/whatsapp"
@@ -20,34 +20,53 @@ import { trackWhatsAppClick } from "@/lib/analytics"
 import { isValidWhatsAppNumber } from "@/lib/validations/phone"
 import { useLocalization } from "@/lib/context/localization-context"
 import type { EventLeadInput } from "@/lib/validations"
-import { Select } from "@/components/ui/select"
-import { DatePicker, todayIso } from "@/components/ui/date-picker"
+import "@/components/villas/villa-catalog.css"
+import "@/components/ui/accordion.css"
+import "./events.css"
 
 type SpecialNeed = EventLeadInput["specialNeeds"][number]
 
-interface EventLeadFormProps {
-  eventType: EventTypeId
-  onEventTypeChange: (id: EventTypeId) => void
+/** Upper bound of each group-size band; that number is what the lead stores. */
+const GUEST_BANDS: [number, string][] = [
+  [10, "Up to 10"],
+  [20, "11 to 20"],
+  [30, "21 to 30"],
+  [40, "31 to 40"],
+  [50, "41 to 50"],
+]
+
+/** 06:00 to 23:30 in half hours, for the start and end selects. */
+const TIMES = Array.from({ length: 36 }, (_, i) => {
+  const m = 360 + i * 30
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`
+})
+
+/** A radio or checkbox drawn as a pill; the input stays in the DOM for keyboard and screen-reader use. */
+function Chip({ type = "checkbox", name, checked, onChange, children }: { type?: "radio" | "checkbox"; name?: string; checked: boolean; onChange: () => void; children: React.ReactNode }) {
+  return (
+    <label className="ev-chip">
+      <input type={type} name={name} checked={checked} onChange={onChange} />
+      {children}
+    </label>
+  )
 }
 
-const inputClass = "h-12 text-base"
-
 /**
- * Funnel B2 step 3 — one event form that asks everything the quote depends on
- * (date + backup, hours, headcount, vendors) so the first reply can be a price.
+ * Funnel B2: one event form that asks what the quote depends on (type, date, headcount, contact) and keeps the rest
+ * (backup date, hours, type-specific questions, notes) behind "More details", so the first reply can still be a price.
  */
-export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormProps) {
+export function EventLeadForm({ eventDate, onEventDateChange, defaultType = "wedding" }: { eventDate: string; onEventDateChange: (iso: string) => void; defaultType?: EventTypeId }) {
   const router = useRouter()
   const { t, tc, language, localizeHref } = useLocalization()
+  const uid = useId()
+  const [eventType, setEventType] = useState<EventTypeId>(defaultType)
   const [form, setForm] = useState({
     name: "",
     whatsapp: "",
-    eventDate: "",
     backupDate: "",
     startTime: "10:00",
     endTime: "16:00",
     guests: "30",
-    property: EVENT_VENUES[0] as string,
     specialNeeds: [] as SpecialNeed[],
     weddingSession: undefined as EventLeadInput["weddingSession"],
     ownVendor: undefined as boolean | undefined,
@@ -57,28 +76,24 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
     notes: "",
     website: "",
   })
+  const [moreOpen, setMoreOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorKey, setErrorKey] = useState<LeadErrorKey | null>(null)
   const [phoneTouched, setPhoneTouched] = useState(false)
   // Checks the browser's own `required` cannot do (custom date picker, end after start); shown after a submit attempt.
   const [submitted, setSubmitted] = useState(false)
   const phoneError = phoneTouched && !isValidWhatsAppNumber(form.whatsapp) ? t("whatsappInvalid") : undefined
-  const dateError = submitted && !form.eventDate ? tc("Choose the event date.") : undefined
+  const dateError = submitted && !eventDate ? tc("Choose the event date.") : undefined
   const endError = submitted && form.endTime <= form.startTime ? t("f.ef.endBeforeStart") : undefined
 
-  const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
-    setForm((prev) => ({ ...prev, [key]: value }))
-
+  const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => setForm((prev) => ({ ...prev, [key]: value }))
   const toggleNeed = (need: SpecialNeed) =>
-    update(
-      "specialNeeds",
-      form.specialNeeds.includes(need) ? form.specialNeeds.filter((n) => n !== need) : [...form.specialNeeds, need]
-    )
+    update("specialNeeds", form.specialNeeds.includes(need) ? form.specialNeeds.filter((n) => n !== need) : [...form.specialNeeds, need])
 
   const yesNo = (name: string, value: boolean | undefined, onChange: (v: boolean) => void) => (
-    <div className="flex gap-2">
-      <ChoiceChip type="radio" name={name} label={t("f.yes")} checked={value === true} onChange={() => onChange(true)} />
-      <ChoiceChip type="radio" name={name} label={t("f.no")} checked={value === false} onChange={() => onChange(false)} />
+    <div className="ev-chips">
+      <Chip type="radio" name={name} checked={value === true} onChange={() => onChange(true)}>{t("f.yes")}</Chip>
+      <Chip type="radio" name={name} checked={value === false} onChange={() => onChange(false)}>{t("f.no")}</Chip>
     </div>
   )
 
@@ -89,11 +104,13 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
     // Field ids in page order, so focus lands on the first problem.
     const firstInvalid = [
       !isValidWhatsAppNumber(form.whatsapp) && "event-wa",
-      !form.eventDate && "event-date",
+      !eventDate && "event-date",
       form.endTime <= form.startTime && "event-end",
     ].find(Boolean)
     if (firstInvalid) {
-      document.getElementById(firstInvalid)?.focus()
+      if (firstInvalid === "event-end") setMoreOpen(true)
+      // The panel is hidden until it opens, so wait a frame before focusing inside it.
+      requestAnimationFrame(() => document.getElementById(firstInvalid)?.focus())
       return
     }
     setErrorKey(null)
@@ -105,12 +122,12 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
         name: form.name,
         whatsapp: form.whatsapp,
         eventType,
-        eventDate: form.eventDate,
+        eventDate,
         backupDate: form.backupDate,
         startTime: form.startTime,
         endTime: form.endTime,
         guests: Number(form.guests) || 1,
-        property: form.property,
+        property: EVENT_VENUES[0],
         specialNeeds: form.specialNeeds,
         // Only send the questions that belong to the chosen event type.
         weddingSession: eventType === "wedding" ? form.weddingSession : undefined,
@@ -135,254 +152,233 @@ export function EventLeadForm({ eventType, onEventTypeChange }: EventLeadFormPro
   const whatsappUrl = buildWhatsAppUrl(
     "EVENT",
     eventWhatsAppMessage(
-      {
-        eventType,
-        propertyName: form.property === EVENT_VENUE_UNDECIDED ? undefined : form.property,
-        date: form.eventDate || undefined,
-        guests: Number(form.guests) || undefined,
-      },
+      { eventType, propertyName: EVENT_VENUES[0], date: eventDate || undefined, guests: Number(form.guests) || undefined },
       { t, language }
     )
   )
 
+  const moreId = `${uid}-more`
+
   return (
-    <section id="event-form" className="scroll-mt-24 mx-auto max-w-7xl px-6 pb-16 pt-4 lg:px-12">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        {/* Venue rules — written once here so they are not asked again in chat */}
-        <aside className="space-y-5 self-start rounded-3xl border border-border-subtle bg-canvas p-6 sm:p-8 lg:order-2">
-          <div className="flex items-center gap-2 text-bronze">
-            <Info className="h-5 w-5" />
-            <h3 className="text-sm font-bold uppercase tracking-wider">{t("f.rules.title")}</h3>
-          </div>
-          <dl className="space-y-3">
+    <section id="event-form" className="ev-fm scroll-mt-20">
+      <div className="vl-wrap ev-fm-g">
+        <Reveal>
+          <h2>{tc("Tell us about your event.")}</h2>
+          <p className="ev-sub">{t("f.ef.subtitle")}</p>
+          <dl className="ev-rules">
             {EVENT_VENUE_RULES.map((rule) => (
-              <div key={rule.labelKey} className="border-b border-border-subtle pb-3 last:border-0 last:pb-0">
-                <dt className="text-sm font-semibold text-brand-warm-stone">{t(rule.labelKey)}</dt>
-                <dd className="mt-0.5 text-base text-ink">{t(rule.valueKey)}</dd>
+              <div key={rule.labelKey}>
+                <dt>{t(rule.labelKey)}</dt>
+                <dd>{t(rule.valueKey)}</dd>
               </div>
             ))}
           </dl>
-          <p className="text-sm text-brand-warm-stone">{t("f.rules.fullRules")}</p>
-          <a href="#pricelist" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-bronze hover:underline">
-            {t("f.rules.priceList")} <ArrowRight className="h-4 w-4" />
-          </a>
-        </aside>
+          <p className="ev-hrs">
+            <Clock aria-hidden="true" />
+            {t("f.officeHours")}
+          </p>
+        </Reveal>
 
-        <div className="rounded-3xl border border-border-subtle bg-white p-6 shadow-xs sm:p-10 lg:col-span-2">
-          <div className="mb-6 space-y-1">
-            <span className="text-sm font-bold uppercase tracking-[0.15em] text-bronze">{t("f.ef.eyebrow")}</span>
-            <h2 className="font-serif text-3xl text-ink">{t("f.ef.title")}</h2>
-            <p className="text-base text-brand-warm-stone">{t("f.ef.subtitle")}</p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="relative space-y-5">
+        <Reveal delay={0.1}>
+          <form onSubmit={handleSubmit} className="ev-form" aria-label={tc("Event enquiry")}>
             <HoneypotField value={form.website} onChange={(v) => update("website", v)} />
 
-            <Field label={t("f.ef.type")} required>
-              <div className="flex flex-wrap gap-2">
+            <fieldset>
+              <legend>{t("f.ef.type")}</legend>
+              <div className="ev-chips" role="radiogroup" aria-label={t("f.ef.type")}>
                 {EVENT_TYPES.map((type) => (
-                  <ChoiceChip
-                    key={type.id}
-                    type="radio"
-                    name="eventType"
-                    label={t(`f.evt.${type.id}.name`)}
-                    checked={eventType === type.id}
-                    onChange={() => onEventTypeChange(type.id)}
-                  />
+                  <Chip key={type.id} type="radio" name="eventType" checked={eventType === type.id} onChange={() => setEventType(type.id)}>
+                    {t(`f.evt.${type.id}.name`)}
+                  </Chip>
                 ))}
               </div>
-            </Field>
+            </fieldset>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <Field label={t("f.field.name")} htmlFor="event-name" required>
-                <Input id="event-name" required minLength={2} autoComplete="name" className={inputClass} value={form.name} onChange={(e) => update("name", e.target.value)} />
-              </Field>
-              <Field label={t("f.field.whatsapp")} htmlFor="event-wa" required error={phoneError}>
-                <Input
+            <div className="ev-row">
+              <label className="ev-f">
+                <span>{t("f.field.name")}</span>
+                <input type="text" id="event-name" required minLength={2} autoComplete="name" placeholder={tc("Full name")} value={form.name} onChange={(e) => update("name", e.target.value)} />
+              </label>
+              <label className="ev-f">
+                <span>{t("f.field.whatsapp")}</span>
+                <input
                   id="event-wa"
                   type="tel"
                   inputMode="tel"
                   required
                   aria-invalid={phoneError ? true : undefined}
                   aria-describedby={phoneError ? "event-wa-error" : undefined}
-                  onBlur={() => form.whatsapp && setPhoneTouched(true)}
                   autoComplete="tel"
-                  className={inputClass}
                   placeholder={t("f.field.whatsappPlaceholder")}
                   value={form.whatsapp}
+                  onBlur={() => form.whatsapp && setPhoneTouched(true)}
                   onChange={(e) => update("whatsapp", e.target.value)}
                 />
-              </Field>
+                {phoneError && <p id="event-wa-error" className="ev-err">{phoneError}</p>}
+              </label>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <Field label={t("f.ef.date")} htmlFor="event-date" required error={dateError}>
+            <div className="ev-row">
+              <div className="ev-f">
+                <span id={`${uid}-d`}>{t("f.ef.date")}</span>
                 <DatePicker
                   id="event-date"
                   required
-                  aria-describedby={dateError ? "event-date-error" : undefined}
                   min={todayIso()}
-                  className={selectClassName}
-                  value={form.eventDate}
-                  onChange={(e) => update("eventDate", e.target.value)}
+                  aria-labelledby={`${uid}-d`}
+                  aria-describedby={dateError ? "event-date-error" : undefined}
+                  className="vl-line"
+                  value={eventDate}
+                  placeholder={tc("Select a date")}
+                  onChange={(e) => onEventDateChange(e.target.value)}
                 />
-              </Field>
-              <Field label={t("f.ef.backupDate")} htmlFor="event-backup" hint={t("f.ef.backupHint")}>
-                <DatePicker id="event-backup" min={form.eventDate || todayIso()} className={selectClassName} value={form.backupDate} onChange={(e) => update("backupDate", e.target.value)} />
-              </Field>
-            </div>
-
-            <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-              <Field label={t("f.ef.start")} htmlFor="event-start" required>
-                <Input id="event-start" type="time" required className={inputClass} value={form.startTime} onChange={(e) => update("startTime", e.target.value)} />
-              </Field>
-              <Field label={t("f.ef.end")} htmlFor="event-end" required error={endError}>
-                <Input
-                  id="event-end"
-                  type="time"
-                  required
-                  aria-invalid={endError ? true : undefined}
-                  aria-describedby={endError ? "event-end-error" : undefined}
-                  className={inputClass}
-                  value={form.endTime}
-                  onChange={(e) => update("endTime", e.target.value)}
-                />
-              </Field>
-              <Field label={t(eventType === "shooting" ? "f.ef.crew" : "f.ef.guests")} htmlFor="event-guests" required>
-                <Input
-                  id="event-guests"
-                  type="number"
-                  inputMode="numeric"
-                  required
-                  min={1}
-                  max={1000}
-                  className={inputClass}
-                  value={form.guests}
-                  onChange={(e) => update("guests", e.target.value)}
-                />
-              </Field>
-              <Field label={t("f.ef.venue")} htmlFor="event-property" required>
-                <Select id="event-property" value={form.property} onChange={(e) => update("property", e.target.value)} className={selectClassName}>
-                  {EVENT_VENUES.map((v) => (
-                    <option key={v} value={v}>
-                      {v === EVENT_VENUE_UNDECIDED ? t("f.ef.venueUndecided") : v}
+                {dateError && <p id="event-date-error" className="ev-err">{dateError}</p>}
+              </div>
+              <div className="ev-f">
+                <span id={`${uid}-g`}>{t(eventType === "shooting" ? "f.ef.crew" : "f.ef.guests")}</span>
+                <Select aria-labelledby={`${uid}-g`} value={form.guests} onChange={(e) => update("guests", e.target.value)} className="vl-line">
+                  {GUEST_BANDS.map(([n, label]) => (
+                    <option key={n} value={n}>
+                      {tc(label)}
                     </option>
                   ))}
                 </Select>
-              </Field>
+              </div>
             </div>
 
-            {/* Type-specific questions */}
-            {eventType === "wedding" && (
-              <div className="grid grid-cols-1 gap-5 rounded-2xl bg-canvas p-5 md:grid-cols-3">
-                <Field label={t("f.ef.session")}>
-                  <div className="flex flex-wrap gap-2">
-                    {(["akad", "resepsi", "keduanya"] as const).map((session) => (
-                      <ChoiceChip
-                        key={session}
-                        type="radio"
-                        name="weddingSession"
-                        label={t(`f.ef.session.${session}`)}
-                        checked={form.weddingSession === session}
-                        onChange={() => update("weddingSession", session)}
-                      />
-                    ))}
+            <div className="acc ev-more">
+              <div className="acc-i" data-open={moreOpen}>
+                <h3 className="acc-t">
+                  <button type="button" className="acc-h" aria-expanded={moreOpen} aria-controls={moreId} onClick={() => setMoreOpen((o) => !o)}>
+                    <span>
+                      {tc("More details")} <i>{t("f.optional").toLowerCase()}</i>
+                    </span>
+                    <Plus aria-hidden="true" />
+                  </button>
+                </h3>
+                <div id={moreId} role="region" className="acc-p" aria-label={tc("More details")}>
+                  <div>
+                    <div className="ev-more-b">
+                      <div className="ev-f">
+                        <span id={`${uid}-b`}>{t("f.ef.backupDate")}</span>
+                        <DatePicker id="event-backup" min={eventDate || todayIso()} aria-labelledby={`${uid}-b`} className="vl-line" value={form.backupDate} placeholder={tc("Another date that could work")} onChange={(e) => update("backupDate", e.target.value)} />
+                      </div>
+                      <div className="ev-row">
+                        <div className="ev-f">
+                          <span id={`${uid}-s`}>{t("f.ef.start")}</span>
+                          <Select id="event-start" aria-labelledby={`${uid}-s`} value={form.startTime} onChange={(e) => update("startTime", e.target.value)} className="vl-line">
+                            {TIMES.map((x) => (
+                              <option key={x} value={x}>{x}</option>
+                            ))}
+                          </Select>
+                        </div>
+                        <div className="ev-f">
+                          <span id={`${uid}-e`}>{t("f.ef.end")}</span>
+                          <Select id="event-end" aria-labelledby={`${uid}-e`} aria-describedby={endError ? "event-end-error" : undefined} value={form.endTime} onChange={(e) => update("endTime", e.target.value)} className="vl-line">
+                            {TIMES.map((x) => (
+                              <option key={x} value={x}>{x}</option>
+                            ))}
+                          </Select>
+                        </div>
+                      </div>
+                      {endError && <p id="event-end-error" className="ev-err">{endError}</p>}
+
+                      {/* Type-specific questions */}
+                      {eventType === "wedding" && (
+                        <>
+                          <div>
+                            <p className="ev-q">{t("f.ef.session")}</p>
+                            <div className="ev-chips" role="radiogroup" aria-label={t("f.ef.session")}>
+                              {(["akad", "resepsi", "keduanya"] as const).map((session) => (
+                                <Chip key={session} type="radio" name="weddingSession" checked={form.weddingSession === session} onChange={() => update("weddingSession", session)}>
+                                  {t(`f.ef.session.${session}`)}
+                                </Chip>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <p className="ev-q">{t("f.ef.earlyDecoration")}</p>
+                            {yesNo("earlyDecoration", form.earlyDecoration, (v) => update("earlyDecoration", v))}
+                          </div>
+                          <div>
+                            <p className="ev-q">{t("f.ef.ownVendor")}</p>
+                            {yesNo("ownVendor", form.ownVendor, (v) => update("ownVendor", v))}
+                          </div>
+                        </>
+                      )}
+                      {eventType === "gathering" && (
+                        <div>
+                          <p className="ev-q">{t("f.ef.ownCatering")}</p>
+                          {yesNo("ownVendor", form.ownVendor, (v) => update("ownVendor", v))}
+                        </div>
+                      )}
+                      {eventType === "shooting" && (
+                        <>
+                          <div>
+                            <p className="ev-q">{t("f.ef.purpose")}</p>
+                            <div className="ev-chips" role="radiogroup" aria-label={t("f.ef.purpose")}>
+                              {(["komersial", "pribadi"] as const).map((purpose) => (
+                                <Chip key={purpose} type="radio" name="shootPurpose" checked={form.shootPurpose === purpose} onChange={() => update("shootPurpose", purpose)}>
+                                  {t(`f.ef.purpose.${purpose}`)}
+                                </Chip>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <p className="ev-q">{t("f.ef.equipment")}</p>
+                            {yesNo("heavyEquipment", form.heavyEquipment, (v) => update("heavyEquipment", v))}
+                          </div>
+                        </>
+                      )}
+
+                      <div>
+                        <p className="ev-q">{t("f.ef.needs")}</p>
+                        <div className="ev-chips" role="group" aria-label={t("f.ef.needs")}>
+                          {EVENT_SPECIAL_NEEDS.map((need) => (
+                            <Chip key={need} checked={form.specialNeeds.includes(need)} onChange={() => toggleNeed(need)}>
+                              {t(`f.ef.need.${need}`)}
+                            </Chip>
+                          ))}
+                        </div>
+                      </div>
+
+                      <label className="ev-f">
+                        <span>{t("f.ef.notes")}</span>
+                        <textarea rows={3} maxLength={500} placeholder={tc("Anything we should know")} value={form.notes} onChange={(e) => update("notes", e.target.value)} />
+                      </label>
+                    </div>
                   </div>
-                </Field>
-                <Field label={t("f.ef.earlyDecoration")}>
-                  {yesNo("earlyDecoration", form.earlyDecoration, (v) => update("earlyDecoration", v))}
-                </Field>
-                <Field label={t("f.ef.ownVendor")}>
-                  {yesNo("ownVendor", form.ownVendor, (v) => update("ownVendor", v))}
-                </Field>
+                </div>
               </div>
-            )}
-
-            {eventType === "gathering" && (
-              <div className="rounded-2xl bg-canvas p-5">
-                <Field label={t("f.ef.ownCatering")}>
-                  {yesNo("ownVendor", form.ownVendor, (v) => update("ownVendor", v))}
-                </Field>
-              </div>
-            )}
-
-            {eventType === "shooting" && (
-              <div className="grid grid-cols-1 gap-5 rounded-2xl bg-canvas p-5 sm:grid-cols-2">
-                <Field label={t("f.ef.purpose")}>
-                  <div className="flex flex-wrap gap-2">
-                    {(["komersial", "pribadi"] as const).map((purpose) => (
-                      <ChoiceChip
-                        key={purpose}
-                        type="radio"
-                        name="shootPurpose"
-                        label={t(`f.ef.purpose.${purpose}`)}
-                        checked={form.shootPurpose === purpose}
-                        onChange={() => update("shootPurpose", purpose)}
-                      />
-                    ))}
-                  </div>
-                </Field>
-                <Field label={t("f.ef.equipment")} hint={t("f.ef.equipmentHint")}>
-                  {yesNo("heavyEquipment", form.heavyEquipment, (v) => update("heavyEquipment", v))}
-                </Field>
-              </div>
-            )}
-
-            <Field label={t("f.ef.needs")}>
-              <div className="flex flex-wrap gap-2">
-                {EVENT_SPECIAL_NEEDS.map((need) => (
-                  <ChoiceChip key={need} label={t(`f.ef.need.${need}`)} checked={form.specialNeeds.includes(need)} onChange={() => toggleNeed(need)} />
-                ))}
-              </div>
-            </Field>
-
-            <Field label={t("f.ef.notes")} htmlFor="event-notes" hint={t("f.optional")}>
-              <textarea
-                id="event-notes"
-                maxLength={500}
-                value={form.notes}
-                onChange={(e) => update("notes", e.target.value)}
-                className={textareaClassName}
-              />
-            </Field>
+            </div>
 
             <FormError
               message={errorKey ? t(errorKey) : null}
               whatsapp={{ href: whatsappUrl, label: t("errorWhatsApp"), onClick: () => trackWhatsAppClick({ source: "event_page", funnel: "event", context: "form_error" }) }}
             />
 
-            <Button
-              type="submit"
-              size="lg"
-              disabled={isSubmitting}
-              className="h-14 w-full bg-nakula-khaki-dark text-base font-semibold text-white shadow-md hover:bg-[#665B41]"
-            >
+            <button type="submit" disabled={isSubmitting} className="vl-btn vl-btn-dark ev-submit">
               {isSubmitting ? (
                 t("f.sending")
               ) : (
-                <span className="flex items-center justify-center gap-2">
-                  {t("f.ef.submit")} <ArrowRight className="h-4 w-4" />
-                </span>
+                <>
+                  {t("f.ef.submit")} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </>
               )}
-            </Button>
-          </form>
-
-          <div className="mt-6 flex flex-col gap-3 border-t border-border-subtle pt-5 text-sm text-brand-warm-stone sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-bronze" /> {t("f.officeHours")}
-            </p>
+            </button>
             <a
               href={whatsappUrl}
               data-wa-direct
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick({ source: "event_page", funnel: "event", context: eventType })}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-[#F0FDF4] px-5 py-3 text-sm font-semibold text-[#15803D] hover:bg-[#DCFCE7]"
+              className="ev-wa"
             >
-              <MessageCircle className="h-4 w-4" /> {t("f.ef.whatsapp")}
+              <MessageCircle aria-hidden="true" />
+              {tc("Prefer to chat? Ask on WhatsApp")}
             </a>
-          </div>
-        </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   )

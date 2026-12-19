@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
     const data = parseResult.data
 
     const newExpense: ExpenseRecord = {
-      id: `EXP-${Math.floor(100 + Math.random() * 900)}`,
+      id: `EXP-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
       propertyId: data.propertyId,
       propertySlug: data.propertyName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       propertyName: data.propertyName,
@@ -141,17 +141,18 @@ export async function POST(request: NextRequest) {
           receipt_url: newExpense.receiptUrl || null,
         })
 
-        if (!error) {
-          addExpenseToStore(newExpense)
-          return NextResponse.json({
-            success: true,
-            source: "supabase",
-            message: "Biaya operasional properti berhasil dicatat ke Supabase.",
-            expense: newExpense,
-          }, { status: 201 })
-        }
+        if (error) throw error
+        addExpenseToStore(newExpense)
+        return NextResponse.json({
+          success: true,
+          source: "supabase",
+          message: "Biaya operasional properti berhasil dicatat ke Supabase.",
+          expense: newExpense,
+        }, { status: 201 })
       } catch (err) {
-        console.warn("Supabase expense insert error, falling back:", err)
+        // Database configured but write refused: never report success from the per-instance memory store.
+        console.error("Supabase expense insert failed:", err)
+        return NextResponse.json({ error: "Database gagal menyimpan data. Tidak ada yang tersimpan, coba lagi." }, { status: 502 })
       }
     }
 
@@ -188,9 +189,11 @@ export async function DELETE(request: NextRequest) {
     const supabase = getSupabaseServerClient()
     if (supabase) {
       try {
-        await supabase.from("expenses").delete().eq("id", id)
+        const { error } = await supabase.from("expenses").delete().eq("id", id)
+        if (error) throw error
       } catch (err) {
-        console.warn("Supabase expense delete error:", err)
+        console.error("Supabase expense delete failed:", err)
+        return NextResponse.json({ error: "Database gagal menghapus data. Tidak ada yang dihapus, coba lagi." }, { status: 502 })
       }
     }
 

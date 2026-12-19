@@ -77,6 +77,37 @@ export const SeoUpdateSchema = z.object({
     .or(z.literal("")),
 })
 
+/**
+ * Blog write payload (POST/PUT /api/blog). Admin-only, but still bounded: a
+ * mistyped or compromised session must not be able to store megabytes of text,
+ * an image on an arbitrary host (it ends up in og:image and JSON-LD), or tags of
+ * the wrong type. Images: a path on this site or the one remote host next.config allows.
+ */
+const blogImage = z
+  .string()
+  .max(300)
+  .refine((v) => (v.startsWith("/") && !v.startsWith("//") && !v.startsWith("/\\")) || /^https:\/\/images\.unsplash\.com\//.test(v), "Gambar harus path situs (/...) atau https://images.unsplash.com/...")
+const blogLabels = z.array(z.string().trim().min(1).max(40)).max(20)
+
+export const BlogWriteSchema = z.object({
+  id: z.string().regex(SAFE_IDENTIFIER, "ID artikel tidak valid").optional(),
+  slug: z.string().max(160).optional(),
+  title: z.string().trim().min(1, "Judul wajib diisi").max(200, "Judul maksimal 200 karakter").optional(),
+  excerpt: z.string().max(500, "Ringkasan maksimal 500 karakter").optional(),
+  content: z.string().min(1, "Isi artikel wajib diisi").max(100_000, "Isi artikel terlalu panjang").optional(),
+  category: z.string().regex(/^[a-z0-9-]{1,40}$/, "Kategori tidak valid").optional(),
+  heroImage: blogImage.optional().or(z.literal("")),
+  authorName: z.string().trim().max(80).optional(),
+  authorRole: z.string().trim().max(80).optional(),
+  tags: blogLabels.optional(),
+  seoKeywords: blogLabels.optional(),
+  seoScore: z.number().min(0).max(100).optional(),
+  readTime: z.number().int().min(1).max(120).optional(),
+  status: z.enum(["Published", "Draft", "Archived"]).optional(),
+  publishedAt: z.string().max(40).optional(),
+  action: z.enum(["restore"]).optional(),
+})
+
 // ------------------------------------------------------------------
 // Lead funnel (Owner / Stay / Event) — public form submissions
 // ------------------------------------------------------------------

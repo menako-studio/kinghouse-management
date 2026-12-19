@@ -13,7 +13,7 @@ interface SiteShellProps {
 
 /**
  * SiteShell conditionally renders public Header, Footer, and Floating WhatsApp.
- * Administrative portal routes (/dashboard/*) and security routes (/login)
+ * Administrative portal routes (/dashboard/*), security routes (/login) and the guest guide (/stay/*, which has its own slim bar)
  * are rendered cleanly without public navigation elements.
  */
 export function SiteShell({ children }: SiteShellProps) {
@@ -21,7 +21,9 @@ export function SiteShell({ children }: SiteShellProps) {
   
   const isDashboardOrAuth = 
     pathname.startsWith("/dashboard") || 
-    pathname === "/login"
+    pathname === "/login" ||
+    pathname === "/stay" ||
+    pathname.startsWith("/stay/")
 
   if (isDashboardOrAuth) {
     return <>{children}</>

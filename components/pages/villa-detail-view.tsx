@@ -287,7 +287,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
 
             {/* Wedding & Private Event Spotlight (Exclusive to Versatile House) */}
             {villa.slug === "versatile-house-jagakarsa" && (
-              <div className="relative overflow-hidden rounded-3xl border border-brand-gold-light/40 bg-gradient-to-br from-ink via-[#1E1E22] to-[#141416] p-6 sm:p-8 text-white shadow-lg space-y-6">
+              <div className="relative overflow-hidden rounded-2xl border border-[#E4D3B5] bg-brand-brass-tint/60 p-6 sm:p-8 text-ink space-y-6">
                 <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/10 shadow-md">
                   <Image
                     src="/properties/versatile-house/events/portfolio/ceremony-lawn-altar.jpg"
@@ -313,28 +313,28 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                 </div>
 
                 <div className="space-y-3">
-                  <p className="text-xs sm:text-sm text-white/80 font-light leading-relaxed">
+                  <p className="text-sm text-brand-warm-stone leading-relaxed">
                     {tx("Planning a private garden wedding, Akad Nikah, or twilight banquet? Versatile House Jagakarsa offers 100% vendor freedom with")}{" "}
                     <strong>{tx("0% vendor corkage fees")}</strong>
                     {tx(", overnight accommodation for 15 family members, and weather backup spaces.")}
                   </p>
                   
-                  <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-white/70">
-                    <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">{tx("0% Corkage Fee")}</span>
-                    <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">{tx("Foreigner-Friendly Desk")}</span>
-                    <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">{tx("Bridal Master Suite")}</span>
-                    <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">{tx("Rain Backup Hall")}</span>
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-brand-warm-stone">
+                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#E4D3B5]">{tx("0% Corkage Fee")}</span>
+                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#E4D3B5]">{tx("Foreigner-Friendly Desk")}</span>
+                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#E4D3B5]">{tx("Bridal Master Suite")}</span>
+                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#E4D3B5]">{tx("Rain Backup Hall")}</span>
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-white/10">
-                  <span className="text-xs text-white/60">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#E4D3B5]">
+                  <span className="text-xs text-brand-warm-stone">
                     {tx("Starting from Rp 2,800,000 / event session")}
                   </span>
                   <div className="flex items-center gap-2.5 w-full sm:w-auto">
                     <Link
                       href="/events/garden-wedding-jagakarsa"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-xl bg-white text-ink text-xs font-semibold hover:bg-canvas transition-all"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-full bg-ink text-white text-xs font-semibold hover:bg-[#3a342c] transition-colors"
                     >
                       <span>{tx("View Wedding Packages & Lookbook")}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -343,7 +343,7 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
                       href={`${whatsappBase("EVENT")}?text=Halo%20Kinghouse!%20Saya%20tertarik%20untuk%20menanyakan%20event%20/%20wedding%20di%20Versatile%20House%20Jagakarsa.`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#25D366] text-white hover:bg-[#20ba59] transition-colors"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white hover:bg-[#20ba59] transition-colors"
                       title={tx("Wedding consultation via WhatsApp")}
                     >
                       <MessageCircle className="h-4 w-4" />

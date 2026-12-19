@@ -1,15 +1,15 @@
 import { OwnerCtaAnchor } from "@/components/analytics/tracked-anchor"
 import Image from "next/image"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { PropertyRevenueCalculator } from "@/components/owner/property-revenue-calculator"
-import { PlanComparisonTable } from "@/components/owner/plan-comparison-table"
 import { TieredPricingTable } from "@/components/owner/tiered-pricing-table"
 import { PerformanceMetrics } from "@/components/owner/performance-metrics"
 import { OnboardingTimeline } from "@/components/owner/onboarding-timeline"
 import { OwnerServiceProvider } from "@/components/owner/owner-service-context"
 import { OwnerServiceCards } from "@/components/owner/owner-service-cards"
 import { OwnerLeadForm } from "@/components/owner/owner-lead-form"
-import { SITE_CONFIG, MANAGEMENT_FEES, SITE_RATING } from "@/lib/constants"
+import { SITE_CONFIG, MANAGEMENT_FEES } from "@/lib/constants"
+import { AIRBNB_PROFILE } from "@/lib/home/airbnb-profile"
 import { contentTranslator } from "@/lib/i18n/content"
 import { type SiteLocale } from "@/lib/i18n/site"
 import { serializeJsonLd } from "@/lib/security/json-ld"
@@ -56,7 +56,7 @@ const ownerServicesSchema = {
 export function OwnerServicesView({ locale }: { locale: SiteLocale }) {
   const tx = contentTranslator(locale)
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-brand-bone">
       <OwnerServiceProvider>
         {/* Schema.org Service JSON-LD */}
         <script
@@ -64,72 +64,51 @@ export function OwnerServicesView({ locale }: { locale: SiteLocale }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(ownerServicesSchema) }}
         />
-        {/* 1. Sophisticated Architectural Dark Hero Section */}
-        <section className="relative min-h-[75vh] w-full overflow-hidden bg-[#111111] flex items-center select-none">
-          {/* Background Architectural Visual - Real Asset from Versatile House Flagship */}
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg"
-              alt={tx("Versatile House Jagakarsa Flagship Villa")}
-              fill
-              sizes="100vw"
-              loading="eager"
-              fetchPriority="high"
-              className="object-cover brightness-[0.38]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-black/60" />
-          </div>
-
-          <div className="relative z-10 mx-auto max-w-7xl px-6 py-20 lg:px-12 lg:py-28">
-            <div className="max-w-3xl space-y-6">
-              <a
-                href="https://www.airbnb.com/users/profile/1470743715397835749"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-brand-gold-light/50 bg-black/40 px-4 text-sm font-semibold text-brand-gold-light backdrop-blur-md transition-colors hover:bg-black/60"
+        <section className="relative isolate flex min-h-[44rem] w-full items-end overflow-hidden bg-brand-charcoal-dark text-white sm:min-h-[47.5rem]">
+          <Image
+            src="/properties/versatile-house/new/VersatileHouse_08_Media_Lounge.jpg"
+            alt={tx("Versatile House Jagakarsa Flagship Villa")}
+            fill
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            className="-z-20 object-cover object-[50%_55%]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(25,23,20,.85)_0%,rgba(25,23,20,.55)_45%,rgba(25,23,20,.12)_80%),linear-gradient(180deg,rgba(25,23,20,.55),transparent_24%),linear-gradient(0deg,rgba(25,23,20,.6),transparent_35%)]"
+          />
+          <div className="mx-auto w-full max-w-[1240px] px-5 pb-20 pt-40 sm:px-12 sm:pb-28">
+            <a
+              href={AIRBNB_PROFILE.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mb-7 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/40 bg-brand-charcoal-dark/35 px-4 text-sm font-medium transition-colors hover:bg-brand-charcoal-dark/60"
+            >
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#6fcf97]" />
+              {tx("Airbnb Superhost")} · ★ {AIRBNB_PROFILE.rating.toFixed(1)} · {AIRBNB_PROFILE.reviewCount} {tx("reviews")}
+            </a>
+            <h1 className="mb-6 max-w-[13ch] font-serif text-[3.1rem] font-medium leading-[1.02] tracking-tight text-balance sm:text-7xl lg:text-[clamp(3.25rem,6.6vw,6.25rem)]">
+              {tx("Your property, managed.")} <em className="block font-normal">{tx("You just receive the income.")}</em>
+            </h1>
+            <p className="mb-9 max-w-[48ch] text-lg leading-relaxed text-white/90 sm:text-xl">
+              {tx("Housekeeping, co-hosting or full Airbnb management for villas and apartments in Greater Jakarta and Bandung.")}
+            </p>
+            <div className="flex flex-col gap-3.5 sm:flex-row">
+              <OwnerCtaAnchor
+                location="owner_hero"
+                href="#owner-form"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-full bg-brand-bone px-7 text-[0.9375rem] font-semibold text-brand-charcoal transition-colors hover:bg-white active:scale-[.98]"
               >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                {tx("Official Airbnb Superhost")} · ★ {SITE_RATING.value.toFixed(1)}
+                {tx("Get a free proposal")}
+                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+              </OwnerCtaAnchor>
+              <a
+                href="#calculator"
+                className="inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-white/55 px-7 text-[0.9375rem] font-semibold transition-colors hover:border-white hover:bg-white/10 active:scale-[.98]"
+              >
+                {tx("Estimate my income")}
               </a>
-
-              <h1 className="font-serif text-[2.6rem] font-normal leading-[1.06] text-white sm:text-6xl lg:text-7xl">
-                {tx("Your property, managed.")} <br />
-                <span className="italic text-[#E5E2DC]">{tx("You just receive the income.")}</span>
-              </h1>
-
-              <p className="max-w-2xl text-lg leading-relaxed text-white/90 sm:text-xl">
-                {tx("Housekeeping, co-hosting or full Airbnb management for villas and apartments in Greater Jakarta.")}
-              </p>
-
-              {/* Proof points */}
-              <dl className="grid max-w-xl grid-cols-2 gap-6 border-t border-white/20 pt-5 text-white">
-                <div>
-                  <dt className="text-sm text-white/75">{tx("Guest rating on Airbnb")}</dt>
-                  <dd className="font-serif text-4xl">{SITE_RATING.value.toFixed(1)}★</dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-white/75">{tx("Fee, no fixed costs")}</dt>
-                  <dd className="font-serif text-4xl text-brand-gold-light">15–23%</dd>
-                </div>
-              </dl>
-
-              {/* CTAs */}
-              <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4">
-                <OwnerCtaAnchor
-                  location="owner_hero"
-                  href="#owner-form"
-                  className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-8 text-base font-semibold text-[#19191B] shadow-xl transition-colors hover:bg-[#F2EFEB]"
-                >
-                  {tx("Get a free proposal")}
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </OwnerCtaAnchor>
-                <a
-                  href="#calculator"
-                  className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/40 px-8 text-base font-semibold text-white transition-colors hover:bg-white/10"
-                >
-                  {tx("Estimate my income")}
-                </a>
-              </div>
             </div>
           </div>
         </section>
@@ -142,7 +121,6 @@ export function OwnerServicesView({ locale }: { locale: SiteLocale }) {
 
         {/* 5. Tiered Management Models & Pricing Table */}
         <TieredPricingTable />
-        <PlanComparisonTable />
 
         {/* 6. Empirical Performance Proof (Before vs After Case Studies) */}
         <PerformanceMetrics />

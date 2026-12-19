@@ -137,7 +137,7 @@ export async function POST(request: NextRequest) {
     )
 
     const newReservation: Reservation = {
-      id: `RES-${Math.floor(1000 + Math.random() * 9000)}`,
+      id: `RES-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
       propertyId: data.propertyId,
       propertySlug: data.propertyName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       propertyName: data.propertyName,
@@ -188,17 +188,19 @@ export async function POST(request: NextRequest) {
           created_at: newReservation.createdAt,
         })
 
-        if (!error) {
-          upsertReservationsToStore([newReservation])
-          return NextResponse.json({
-            success: true,
-            source: "supabase",
-            message: "Reservasi berhasil disimpan ke Supabase Database.",
-            reservation: newReservation,
-          }, { status: 201 })
-        }
+        if (error) throw error
+        upsertReservationsToStore([newReservation])
+        return NextResponse.json({
+          success: true,
+          source: "supabase",
+          message: "Reservasi berhasil disimpan ke Supabase Database.",
+          reservation: newReservation,
+        }, { status: 201 })
       } catch (err) {
-        console.warn("Supabase insert error, falling back to local store:", err)
+        // The database is configured but refused the write. Saving to the per-instance
+        // memory store here would report success for data that disappears on the next deploy.
+        console.error("Supabase reservation insert failed:", err)
+        return NextResponse.json({ error: "Database gagal menyimpan data. Tidak ada yang tersimpan, coba lagi." }, { status: 502 })
       }
     }
 
@@ -235,9 +237,11 @@ export async function DELETE(request: NextRequest) {
     const supabase = getSupabaseServerClient()
     if (supabase) {
       try {
-        await supabase.from("reservations").delete().eq("id", id)
+        const { error } = await supabase.from("reservations").delete().eq("id", id)
+        if (error) throw error
       } catch (err) {
-        console.warn("Supabase reservation delete error:", err)
+        console.error("Supabase reservation delete failed:", err)
+        return NextResponse.json({ error: "Database gagal menghapus data. Tidak ada yang dihapus, coba lagi." }, { status: 502 })
       }
     }
 

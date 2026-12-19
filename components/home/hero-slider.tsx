@@ -14,10 +14,11 @@ const FEATURED_VILLA_HREF = `/locations/${FEATURED_VILLA.areaSlug}/villas/${FEAT
 
 const POSTER_IMAGE = "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.webp"
 
-// One overlay instead of three stacked ones: flat dim (replaces the CSS brightness filters, which forced extra
-// compositing on the image and the video), top shade for the navbar, bottom shade for the dock, soft vignette.
+// One overlay instead of stacked ones: a flat dim (replaces the CSS brightness filters, which forced extra
+// compositing on the image and the video), a side shade behind the left-aligned headline, a top shade for the
+// navbar and a bottom shade for the dock.
 const OVERLAY =
-  "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.12) 40%, rgba(0,0,0,0.3) 62%, rgba(0,0,0,0.85) 100%), radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.5) 100%), rgba(0,0,0,0.14)"
+  "linear-gradient(90deg, rgba(25,23,20,0.82) 0%, rgba(25,23,20,0.55) 42%, rgba(25,23,20,0.1) 78%), linear-gradient(180deg, rgba(25,23,20,0.55), transparent 22%), linear-gradient(0deg, rgba(25,23,20,0.7), transparent 38%), rgba(25,23,20,0.14)"
 
 /**
  * Home hero. Static server component (poster image = LCP, overlay, layout); only the language-dependent text,
@@ -50,7 +51,7 @@ export function HeroSlider({ locale = "en" }: { locale?: SiteLocale }) {
 
       {/* 4. Content. svh keeps the hero inside the visible viewport on phones (the URL bar no longer pushes it
           off-screen); the content sets the height, so a tall headline grows the hero instead of being clipped. */}
-      <div className="relative z-20 mx-auto flex min-h-[max(34rem,100svh)] max-w-7xl flex-col justify-between px-5 pt-20 pb-8 sm:min-h-[84svh] sm:px-10 sm:pt-28 sm:pb-16 md:min-h-[100svh] lg:px-12 lg:pt-32 lg:pb-20">
+      <div className="relative z-20 mx-auto flex min-h-[max(34rem,100svh)] max-w-7xl flex-col justify-between px-5 pt-20 pb-[15rem] sm:min-h-[84svh] sm:px-10 sm:pt-28 md:min-h-[100svh] lg:px-12 lg:pt-32 lg:pb-28">
         <HeroCopy />
         <HeroDock villaName={FEATURED_VILLA.name} villaHref={FEATURED_VILLA_HREF} />
       </div>

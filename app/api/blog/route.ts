@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache"
 import { getBlogPosts, getBlogPostBySlug, saveBlogPost, deleteBlogPost, restoreBlogPost } from "@/lib/blog/service"
 import { BlogPost } from "@/lib/types"
 import { verifyAdminRequest } from "@/lib/auth-server"
-import { isSafeIdentifier } from "@/lib/validations"
+import { isSafeIdentifier, BlogWriteSchema } from "@/lib/validations"
 
 /** Articles are cached (ISR), so a dashboard change must refresh the list and every article page. */
 function refreshBlogPages() {
@@ -57,14 +57,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Akses ditolak: Diperlukan sesi admin Kinghouse." }, { status: 401 })
     }
 
-    const body = await request.json().catch(() => ({}))
+    const parsedBody = BlogWriteSchema.safeParse(await request.json().catch(() => ({})))
+    if (!parsedBody.success) {
+      return NextResponse.json({ error: parsedBody.error.issues[0]?.message || "Data artikel tidak valid." }, { status: 400 })
+    }
+    const body = parsedBody.data
     const { action, id, slug } = body
 
     if (action === "restore" && (id || slug)) {
       if (!isSafeIdentifier(id || slug)) {
         return NextResponse.json({ error: "ID atau slug artikel tidak valid." }, { status: 400 })
       }
-      await restoreBlogPost(id || slug)
+      await restoreBlogPost((id || slug) as string)
       refreshBlogPages()
       return NextResponse.json({ success: true, message: "Artikel berhasil dipulihkan (Restored)." })
     }
@@ -133,16 +137,23 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: "Akses ditolak: Diperlukan sesi admin Kinghouse." }, { status: 401 })
     }
 
-    const body = await request.json().catch(() => ({}))
+    const parsedBody = BlogWriteSchema.safeParse(await request.json().catch(() => ({})))
+    if (!parsedBody.success) {
+      return NextResponse.json({ error: parsedBody.error.issues[0]?.message || "Data artikel tidak valid." }, { status: 400 })
+    }
+    const body = parsedBody.data
     const { id, slug, title, excerpt, content, category, heroImage, authorName, authorRole, tags, seoKeywords, seoScore, readTime, status } = body
 
     if (!id && !slug) {
       return NextResponse.json({ error: "ID atau Slug artikel wajib disertakan untuk pembaruan." }, { status: 400 })
     }
+    if (slug && !isSafeIdentifier(slug)) {
+      return NextResponse.json({ error: "Slug artikel tidak valid." }, { status: 400 })
+    }
 
-    const existing = await getBlogPostBySlug(slug || id, { visibility: "admin" })
+    const existing = await getBlogPostBySlug((slug || id) as string, { visibility: "admin" })
     const targetId = id || existing?.id || `post-${Date.now()}`
-    const targetSlug = slug || existing?.slug || title?.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_-]+/g, "-")
+    const targetSlug = slug || existing?.slug || title?.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/[\s_-]+/g, "-") || targetId
 
     const updatedPost: BlogPost = {
       id: targetId,

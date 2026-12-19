@@ -1,7 +1,16 @@
 import { NextResponse } from "next/server"
 
 export const SESSION_COOKIE_NAME = "kinghouse_admin_session"
-export const SESSION_MAX_AGE = 60 * 60 * 24 * 7 // 7 days in seconds
+export const SESSION_MAX_AGE = 60 * 60 * 12 // 12 hours in seconds: a leaked token stops working the same day
+
+/**
+ * Bump AUTH_SESSION_VERSION in Vercel to sign every admin out at once (lost laptop,
+ * leaked token) without rotating AUTH_SECRET. Tokens carry the version they were
+ * issued under; any other value is rejected.
+ */
+function currentSessionVersion(): string {
+  return process.env.AUTH_SESSION_VERSION || "1"
+}
 
 /**
  * Admin credentials and the session-signing key come ONLY from environment
@@ -51,6 +60,8 @@ export interface SessionPayload {
   user: AdminUser
   exp: number
   iat: number
+  /** Session version (see currentSessionVersion). */
+  sv: string
 }
 
 // Convert string to Uint8Array for Web Crypto
@@ -104,6 +115,7 @@ export async function signAdminSessionToken(user: AdminUser): Promise<string> {
     user,
     iat: now,
     exp: now + SESSION_MAX_AGE,
+    sv: currentSessionVersion(),
   }
 
   const encodedHeader = base64UrlEncode(header)
@@ -162,7 +174,10 @@ export async function verifyAdminSessionToken(token: string): Promise<SessionPay
 
     // Check expiration
     const now = Math.floor(Date.now() / 1000)
-    if (payload.exp && payload.exp < now) {
+    if (!payload.exp || payload.exp < now) {
+      return null
+    }
+    if (payload.sv !== currentSessionVersion()) {
       return null
     }
 

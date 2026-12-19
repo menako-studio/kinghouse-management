@@ -1,22 +1,19 @@
 "use client"
 
-import { useState, Suspense } from "react"
+import { useRef, useState, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
-import {
-  Lock,
-  Mail,
-  Eye,
-  EyeOff,
-  ShieldCheck,
-  ArrowRight,
-  Loader2,
-  CheckCircle2,
-  AlertCircle,
-  Fingerprint,
-} from "lucide-react"
-
 import Image from "next/image"
+import { ArrowRight, Check, X } from "lucide-react"
+import "@/components/villas/villa-catalog.css"
+import "@/components/content/remaining.css"
+
+type Phase = "idle" | "loading" | "done"
+
+function greeting() {
+  const h = new Date().getHours()
+  return h < 11 ? "Good morning" : h < 15 ? "Good afternoon" : h < 19 ? "Good evening" : "Welcome back"
+}
 
 function LoginForm() {
   const router = useRouter()
@@ -31,253 +28,188 @@ function LoginForm() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
-  const [rememberMe, setRememberMe] = useState(true)
-  const [isLoading, setIsLoading] = useState(false)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [capsOn, setCapsOn] = useState(false)
+  const [phase, setPhase] = useState<Phase>("idle")
+  const [emailError, setEmailError] = useState("")
+  const [passwordError, setPasswordError] = useState("")
+  const [formError, setFormError] = useState("")
+  const emailRef = useRef<HTMLInputElement>(null)
+  const passwordRef = useRef<HTMLInputElement>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setErrorMessage(null)
-    setSuccessMessage(null)
-
-    if (!email.trim() || !password) {
-      setErrorMessage("Please enter both administrative email and password.")
+    if (phase !== "idle") return
+    setFormError("")
+    const trimmed = email.trim()
+    const emailMsg = !trimmed ? "Enter your work email." : !/^\S+@\S+\.\S+$/.test(trimmed) ? "That email looks incomplete." : ""
+    const passwordMsg = password ? "" : "Enter your password."
+    setEmailError(emailMsg)
+    setPasswordError(passwordMsg)
+    if (emailMsg || passwordMsg) {
+      ;(emailMsg ? emailRef : passwordRef).current?.focus()
       return
     }
 
-    setIsLoading(true)
-
+    setPhase("loading")
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password }),
+        body: JSON.stringify({ email: trimmed, password }),
       })
-
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
 
       if (!res.ok) {
-        setErrorMessage(data.error || "Authentication failed. Invalid administrative credentials.")
-        setIsLoading(false)
+        setFormError(data.error || "Email or password is incorrect. Check them and try again.")
+        setPasswordError(" ")
+        setPhase("idle")
+        passwordRef.current?.focus()
         return
       }
 
-      setSuccessMessage("Identity verified. Initializing Kinghouse CMS Suite...")
-
+      setPhase("done")
       setTimeout(() => {
         router.push(callbackUrl)
         router.refresh()
-      }, 600)
+      }, 1200)
     } catch {
-      setErrorMessage("Network error during authorization. Please verify connection and retry.")
-      setIsLoading(false)
+      setFormError("Network error. Check your connection and try again.")
+      setPhase("idle")
     }
   }
 
   return (
-    <div className="relative min-h-screen bg-[#19191B] text-white flex flex-col justify-between overflow-hidden selection:bg-brand-gold selection:text-[#19191B] supergraphic-blueprint-charcoal">
-      {/* Top Bar Navigation */}
-      <header className="relative z-10 px-6 py-6 sm:px-12 flex items-center justify-between border-b border-white/[0.08] backdrop-blur-md">
-        <Link href="/" className="group flex items-center space-x-3.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-brand-sandstone/30 bg-brand-charcoal p-1.5 transition-all duration-300 group-hover:scale-105 shadow-xs">
-            <Image
-              src="/brand/icon-bone.svg"
-              alt="Kinghouse Icon"
-              width={24}
-              height={24}
-              className="h-5 w-auto object-contain"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-lg font-semibold tracking-tight text-white group-hover:text-brand-gold-light transition-colors">
-              Kinghouse
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.25em] text-brand-gold-light -mt-1 font-medium">
-              Hospitality Portal
-            </span>
-          </div>
+    <main className={`vl ct lg${phase === "done" ? " lg-ok" : ""}`} data-ok={phase === "done" ? "" : undefined}>
+      <section className="lg-form">
+        <Link className="lg-logo" href="/" aria-label="Kinghouse Management home">
+          <Image src="/brand/logo-secondary-charcoal.svg" alt="Kinghouse Management" width={240} height={64} priority style={{ width: "auto" }} />
         </Link>
 
-        <Link
-          href="/"
-          className="text-xs uppercase tracking-widest text-white/70 hover:text-white transition-all flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-white/10 hover:border-brand-gold/40 bg-white/[0.03] hover:bg-white/[0.08]"
-        >
-          <span>Exit to Public Site</span>
-          <ArrowRight className="h-3 w-3 text-brand-gold-light" />
-        </Link>
-      </header>
+        <div className="lg-box">
+          {/* The greeting follows the visitor's clock, so server and client text may differ. */}
+          <p className="lg-greet" suppressHydrationWarning>{greeting()}</p>
+          <h1>Staff sign in.</h1>
+          <p className="ct-lead">Properties, bookings, pricing and the journal, in one place.</p>
 
-      {/* Main Authentication Section */}
-      <main className="relative z-10 flex-1 flex items-center justify-center p-6 sm:p-10 my-4">
-        <div className="w-full max-w-md">
-          {/* Card Container */}
-          <div className="rounded-3xl p-8 sm:p-10 relative overflow-hidden bg-ink border border-white/[0.1] shadow-[0_30px_90px_rgba(0,0,0,0.6)]">
-            {/* Top Gold Subtle Border */}
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/50 to-transparent" />
+          {formError && (
+            <p className="lg-alert" role="alert">
+              <X aria-hidden="true" />
+              <span>{formError}</span>
+            </p>
+          )}
 
-            {/* Protocol Badge Header */}
-            <div className="flex items-center justify-between mb-7">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-gold/15 border border-brand-gold/30 text-[11px] font-semibold tracking-wider text-white/90">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-gold-light" />
-                <span className="text-brand-gold-light uppercase">
-                  MANAGEMENT CMS
-                </span>
-              </div>
-              <div className="flex items-center space-x-1.5 text-[11px] uppercase font-mono tracking-widest text-white/50">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                <span>Admin Protected</span>
-              </div>
+          <form className="lg-f" onSubmit={handleSubmit} noValidate>
+            <div className="lg-fld" data-bad={emailError ? "" : undefined}>
+              <label htmlFor="lge">Email</label>
+              <input
+                id="lge"
+                ref={emailRef}
+                type="email"
+                autoComplete="username"
+                placeholder="name@kinghousemanagement.com"
+                value={email}
+                aria-invalid={!!emailError}
+                aria-describedby={emailError ? "lge-err" : undefined}
+                onChange={(e) => {
+                  setEmail(e.target.value)
+                  setEmailError("")
+                }}
+              />
+              <small id="lge-err" className="lg-err" aria-live="polite">{emailError}</small>
             </div>
 
-            {/* Title & Description */}
-            <div className="mb-8 space-y-2">
-              <h1 className="text-3xl sm:text-4xl text-white font-semibold tracking-tight">
-                CMS Portal Access
-              </h1>
-              <p className="text-xs text-white/70 leading-relaxed font-sans font-light">
-                Secure administrative console for Jabodetabek property distribution, dynamic revenue calibration, and SEO algorithms.
-              </p>
+            <div className="lg-fld" data-bad={passwordError ? "" : undefined}>
+              <label htmlFor="lgp">Password</label>
+              <div className="rm-pwf">
+                <input
+                  id="lgp"
+                  ref={passwordRef}
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  placeholder="Your password"
+                  value={password}
+                  aria-invalid={!!passwordError}
+                  aria-describedby={passwordError.trim() ? "lgp-err" : undefined}
+                  onChange={(e) => {
+                    setPassword(e.target.value)
+                    setPasswordError("")
+                  }}
+                  onKeyUp={(e) => setCapsOn(e.getModifierState("CapsLock"))}
+                  onBlur={() => setCapsOn(false)}
+                />
+                <button type="button" className="rm-show" aria-pressed={showPassword} onClick={() => setShowPassword((v) => !v)}>
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+              <small id="lgp-err" className="lg-err" aria-live="polite">{passwordError.trim()}</small>
+              {capsOn && <small className="lg-caps">Caps Lock is on</small>}
             </div>
 
-            {/* Alerts */}
-            {errorMessage && (
-              <div className="mb-6 p-4 rounded-2xl bg-red-950/40 border border-red-500/30 flex items-start space-x-3 text-red-200 text-xs backdrop-blur-md animate-sana-fade-in">
-                <AlertCircle className="h-4 w-4 text-red-400 flex-shrink-0 mt-0.5" />
-                <span className="leading-relaxed">{errorMessage}</span>
-              </div>
-            )}
+            <button className="lg-btn" type="submit" data-state={phase} aria-busy={phase === "loading"}>
+              <span className="lg-bt lg-idle">
+                Sign in <ArrowRight aria-hidden="true" />
+              </span>
+              <span className="lg-bt lg-load">
+                <i className="lg-spin" />
+                Signing in
+              </span>
+              <span className="lg-bt lg-done">
+                <Check aria-hidden="true" />
+                Signed in
+              </span>
+            </button>
+          </form>
+        </div>
 
-            {successMessage && (
-              <div className="mb-6 p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 flex items-start space-x-3 text-emerald-200 text-xs backdrop-blur-md animate-sana-fade-in">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span className="leading-relaxed">{successMessage}</span>
-              </div>
-            )}
+        <p className="lg-foot">Need access? Ask your manager to add you.</p>
+      </section>
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label htmlFor="login-email" className="block text-xs uppercase tracking-wider font-semibold text-white/80 mb-2">
-                  Administrative Email
-                </label>
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-white/40 group-focus-within:text-brand-gold-light transition-colors">
-                    <Mail className="h-4 w-4" />
-                  </div>
-                  <input
-                    id="login-email"
-                    type="email"
-                    autoComplete="username"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="info@kinghousemanagement.com"
-                    className="w-full pl-10 pr-4 py-3 bg-white/[0.05] border border-white/10 rounded-2xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all font-sans"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label htmlFor="login-password" className="block text-xs uppercase tracking-wider font-semibold text-white/80">
-                    Master Password
-                  </label>
-                  <span className="text-xs text-white/60 font-mono">Encrypted Token</span>
-                </div>
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-white/40 group-focus-within:text-brand-gold-light transition-colors">
-                    <Lock className="h-4 w-4" />
-                  </div>
-                  <input
-                    id="login-password"
-                    autoComplete="current-password"
-                    type={showPassword ? "text" : "password"}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••••••••••"
-                    className="w-full pl-10 pr-11 py-3 bg-white/[0.05] border border-white/10 rounded-2xl text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all font-sans"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                    aria-pressed={showPassword}
-                    className="absolute inset-y-0 right-0 px-3.5 flex items-center text-white/40 hover:text-white transition-colors cursor-pointer"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-4 w-4" />
-                    ) : (
-                      <Eye className="h-4 w-4" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              {/* Remember Me */}
-              <div className="flex items-center justify-between pt-1">
-                <label className="flex items-center space-x-2.5 cursor-pointer text-xs text-white/70 hover:text-white transition-colors select-none">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="h-4 w-4 rounded-md border-white/20 bg-white/5 text-bronze focus:ring-0 focus:ring-offset-0 accent-brand-gold"
-                  />
-                  <span>Persist session for 7 days</span>
-                </label>
-              </div>
-
-              {/* Submit CTA Button */}
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="relative group w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-brand-gold via-brand-gold-light to-brand-gold text-[#19191B] font-semibold text-sm hover:brightness-110 active:scale-[0.99] transition-all duration-200 flex items-center justify-center space-x-2 shadow-[0_10px_30px_rgba(184,147,76,0.25)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer overflow-hidden"
-              >
-                <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
-                {isLoading ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin text-[#19191B]" />
-                    <span>Verifying Session...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Authenticate to Dashboard</span>
-                    <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
-                  </>
-                )}
-              </button>
-            </form>
-          </div>
-
-          {/* Footer Security Badge */}
-          <div className="mt-6 flex items-center justify-center space-x-2 text-xs text-white/50 text-center">
-            <Fingerprint className="h-3.5 w-3.5 text-brand-gold-light" />
-            <span>Kinghouse Hospitality Group &bull; Secure HMAC-SHA256 Token Auth</span>
+      <aside className="lg-art" aria-hidden="true">
+        <Image src="/properties/versatile-house/new/VersatileHouse_10_Twin_Bedroom.jpg" alt="" fill priority sizes="(max-width: 1000px) 100vw, 55vw" style={{ objectFit: "cover" }} />
+        <span className="lg-ov" />
+        <div className="lg-w lg-w1">
+          <b>Bookings</b>
+          <div className="lg-gantt">
+            <i style={{ "--l": "0%", "--w": "46%" } as React.CSSProperties} />
+            <i style={{ "--l": "30%", "--w": "58%" } as React.CSSProperties} />
+            <i style={{ "--l": "12%", "--w": "34%" } as React.CSSProperties} />
+            <i style={{ "--l": "52%", "--w": "40%" } as React.CSSProperties} />
           </div>
         </div>
-      </main>
-
-      {/* Page Footer */}
-      <footer className="relative z-10 px-6 py-4 text-center text-xs text-white/50 border-t border-white/[0.08] backdrop-blur-md">
-        <span>Kinghouse Asset Management Suite &bull; Greater Jakarta Region (Jabodetabek)</span>
-      </footer>
-    </div>
+        <div className="lg-w lg-w2">
+          <b>Pricing</b>
+          <svg viewBox="0 0 160 56">
+            <path d="M2 44 C 24 40, 34 18, 58 24 S 96 46, 116 22 S 146 8, 158 12" />
+          </svg>
+          <span>Rates follow demand</span>
+        </div>
+        <div className="lg-w lg-w3">
+          <svg viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="18" />
+            <circle className="lg-ring" cx="22" cy="22" r="18" />
+          </svg>
+          <div>
+            <b>Journal</b>
+            <span>Search score, ready to publish</span>
+          </div>
+        </div>
+        <p className="lg-tag">
+          One place for
+          <br />
+          every stay.
+        </p>
+        <div className="lg-open">
+          <span>Opening your dashboard</span>
+          <i />
+        </div>
+      </aside>
+    </main>
   )
 }
 
 export default function LoginPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#19191B] flex items-center justify-center text-white">
-          <div className="flex items-center space-x-3 text-brand-gold-light">
-            <Loader2 className="h-6 w-6 animate-spin" />
-            <span className="text-sm font-medium">Loading Kinghouse Portal...</span>
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<main className="vl lg" aria-busy="true" />}>
       <LoginForm />
     </Suspense>
   )

@@ -14,7 +14,7 @@ const RULES: { name: string; pattern: RegExp }[] = [
 ]
 
 // Fixtures that intentionally contain fake credentials to test rejection paths.
-const ALLOWED_FILES = new Set(["tests/no-hardcoded-secrets.test.ts", "tests/pen-testing-security.test.ts", "tests/validation-security.test.ts"])
+const ALLOWED_FILES = new Set(["tests/no-hardcoded-secrets.test.ts", "tests/pen-testing-security.test.ts", "tests/validation-security.test.ts", "tests/cms-hardening.test.ts"])
 
 // Owner decision: the Airbnb iCal tokens and guest WiFi passwords below are kept in
 // the repository on purpose (they are already in git history). Remove this list

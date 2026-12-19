@@ -1,91 +1,153 @@
 "use client"
 
 import Link from "@/components/ui/localized-link"
-import { ArrowRight, CheckCircle2, Home, KeyRound, Sparkles } from "lucide-react"
-import { OWNER_SERVICES, type OwnerServiceId } from "@/lib/funnel/config"
+import { ArrowRight, Check } from "lucide-react"
+import { type OwnerServiceId } from "@/lib/funnel/config"
 import { useLocalization } from "@/lib/context/localization-context"
 import { MANAGEMENT_FEES } from "@/lib/constants"
+import { SectionHeading } from "@/components/home/home-ui"
+import { Reveal } from "@/components/home/reveal"
+import { cn } from "@/lib/utils"
 import { useOwnerService } from "./owner-service-context"
 
-const FEE_VARS = {
-  apt: MANAGEMENT_FEES.apartmentPercent,
-  min: MANAGEMENT_FEES.villaMinPercent,
-  max: MANAGEMENT_FEES.villaMaxPercent,
+interface Level {
+  id: OwnerServiceId
+  name: string
+  what: string
+  features: string[]
+  featured?: boolean
 }
+
+const LEVELS: Level[] = [
+  {
+    id: "hk-on-demand",
+    name: "Housekeeping on demand",
+    what: "Hotel-standard turnovers when you need them. Book per visit, no contract.",
+    features: [
+      "Cleaning and fresh linen between guests",
+      "Restocking of toiletries and supplies",
+      "Photo report after every turnover",
+    ],
+  },
+  {
+    id: "co-hosting",
+    name: "Co-hosting",
+    what: "We run the listing and the guests. You keep control of cleaning and the property.",
+    features: [
+      "Photography, listing copy and Airbnb SEO",
+      "Dynamic pricing and 24/7 guest messages",
+      "Monthly revenue and occupancy report",
+    ],
+  },
+  {
+    id: "full-management",
+    name: "Full management",
+    what: "Everything, from the first photo to the last checkout. You receive the income.",
+    features: ["Everything in co-hosting", "Housekeeping, linen and maintenance", "Check-in coordination and concierge"],
+    featured: true,
+  },
+]
 
 /** Services with their own landing page. */
 const SERVICE_PAGES: Partial<Record<OwnerServiceId, string>> = {
   "hk-on-demand": "/airbnb-cleaning-jakarta",
 }
 
-const SERVICE_ICONS: Record<OwnerServiceId, typeof Home> = {
-  "hk-on-demand": Sparkles,
-  "co-hosting": KeyRound,
-  "full-management": Home,
-}
-
-/** Funnel A step 2 — the three owner services, each pre-selecting the form below. */
+/** Funnel A step 2: the three owner levels, each pre-selecting the form below. */
 export function OwnerServiceCards() {
-  const { t } = useLocalization()
-  const { service, setService } = useOwnerService()
+  const { t, tc } = useLocalization()
+  const { setService } = useOwnerService()
 
   const choose = (id: OwnerServiceId) => {
     setService(id)
     document.getElementById("owner-form")?.scrollIntoView({ block: "start" })
   }
 
-  return (
-    <section id="layanan" className="scroll-mt-24 border-b border-border-subtle bg-[#FAF7F1] py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <div className="mb-10 max-w-2xl">
-          <span className="text-sm font-semibold uppercase tracking-[0.15em] text-bronze">{t("f.svc.eyebrow")}</span>
-          <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">{t("f.svc.title")}</h2>
-          <p className="mt-2 text-base text-brand-warm-stone">{t("f.svc.subtitle")}</p>
-        </div>
+  const feeLabel = (id: OwnerServiceId) =>
+    id === "full-management"
+      ? tc("{min}–{max}% villas · {apt}% apartments", {
+          min: MANAGEMENT_FEES.villaMinPercent,
+          max: MANAGEMENT_FEES.villaMaxPercent,
+          apt: MANAGEMENT_FEES.apartmentPercent,
+        })
+      : tc("On request")
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {OWNER_SERVICES.map((s) => {
-            const Icon = SERVICE_ICONS[s.id]
-            const isSelected = service === s.id
-            const features = Array.from({ length: s.featureCount }, (_, i) => t(`${s.key}.f${i + 1}`, FEE_VARS))
-            return (
-              <article
-                key={s.id}
-                className={`flex flex-col rounded-2xl border bg-white p-7 transition-shadow hover:shadow-md ${
-                  isSelected ? "border-[#8C7F5F] ring-1 ring-[#8C7F5F]" : "border-border-subtle"
-                }`}
-              >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-border-subtle bg-canvas text-bronze">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="font-serif text-2xl text-ink">{t(`${s.key}.name`)}</h3>
-                <p className="mt-2 text-base leading-relaxed text-brand-warm-stone">{t(`${s.key}.audience`)}</p>
-                <ul className="mt-5 flex-1 space-y-2.5">
-                  {features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-base text-ink">
-                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-bronze" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                {SERVICE_PAGES[s.id] && (
+  return (
+    <section id="layanan" className="scroll-mt-24 bg-brand-bone py-24 lg:py-[7.5rem]">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-12">
+        <Reveal className="mb-14 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <SectionHeading>{tc("Choose how much you hand over.")}</SectionHeading>
+          <p className="max-w-[40ch] text-brand-warm-stone">
+            {tc("Three levels, one team on the ground. Change level later without a new contract.")}
+          </p>
+        </Reveal>
+
+        <div>
+          {LEVELS.map((lv) => (
+            <Reveal
+              key={lv.id}
+              className={cn(
+                "relative grid items-center gap-5 border-t border-border-subtle py-11 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_232px] lg:gap-12",
+                "last:border-b",
+                lv.featured && "-mx-5 my-[18px] rounded-[22px] border-t-transparent bg-brand-brass-tint px-5 sm:-mx-12 sm:px-12 lg:mx-[-3rem]"
+              )}
+            >
+              {lv.featured && (
+                <span className="absolute -top-[13px] left-5 rounded-full bg-brand-charcoal px-3.5 py-1 text-[0.8125rem] font-semibold text-brand-gold-light sm:left-12">
+                  {tc("Most chosen")}
+                </span>
+              )}
+              <div>
+                <h3 className="mb-3 font-serif text-[2.125rem] font-medium leading-none tracking-tight lg:text-[clamp(2.125rem,3.2vw,2.875rem)]">
+                  {tc(lv.name)}
+                </h3>
+                <p className="max-w-[42ch] text-brand-warm-stone">{tc(lv.what)}</p>
+                {SERVICE_PAGES[lv.id] && (
                   <Link
-                    href={SERVICE_PAGES[s.id]!}
-                    className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-bronze hover:underline"
+                    href={SERVICE_PAGES[lv.id]!}
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-brass hover:underline"
                   >
-                    {t("f.svc.learnMore")}<span className="sr-only"> {t(`${s.key}.name`)}</span> <ArrowRight className="h-4 w-4" />
+                    {t("f.svc.learnMore")}
+                    <span className="sr-only"> {tc(lv.name)}</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 )}
+              </div>
+              <ul className="grid gap-2.5 text-base">
+                {lv.features.map((f) => (
+                  <li key={f} className="flex items-start gap-3">
+                    <Check className="mt-1 h-[18px] w-[18px] shrink-0 text-brand-brass" aria-hidden="true" />
+                    <span>{tc(f)}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-col items-stretch gap-3.5">
+                <span
+                  className={cn(
+                    "self-start rounded-full px-3 py-[7px] text-[0.8125rem] font-semibold leading-snug",
+                    lv.featured ? "bg-brand-charcoal text-brand-gold-light" : "bg-brand-brass-tint text-brand-brass"
+                  )}
+                >
+                  {feeLabel(lv.id)}
+                </span>
                 <button
                   type="button"
-                  onClick={() => choose(s.id)}
-                  className="mt-6 w-full cursor-pointer rounded-full bg-ink px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-black"
+                  onClick={() => choose(lv.id)}
+                  className={cn(
+                    "group/b inline-flex min-h-[3.25rem] w-full cursor-pointer items-center justify-between rounded-full border px-[22px] text-[0.9375rem] font-semibold transition-[background-color,color,border-color,transform] active:scale-[.98]",
+                    lv.featured
+                      ? "border-brand-charcoal bg-brand-charcoal text-white hover:border-brand-brass hover:bg-brand-brass"
+                      : "border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white"
+                  )}
                 >
-                  {t(`${s.key}.cta`)}
+                  {tc("Choose")}
+                  <ArrowRight
+                    className="h-[18px] w-[18px] transition-transform duration-300 group-hover/b:translate-x-[3px]"
+                    aria-hidden="true"
+                  />
                 </button>
-              </article>
-            )
-          })}
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

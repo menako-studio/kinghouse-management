@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
 import { isAdminAuthConfigured, verifyAdminCredentials, setAdminSessionCookie } from "@/lib/auth"
 import { LoginSchema } from "@/lib/validations"
-import { checkRateLimit, resetRateLimit } from "@/lib/security/rate-limiter"
+import { checkSharedRateLimit, resetRateLimit } from "@/lib/security/rate-limiter"
+import { isSameOriginRequest } from "@/lib/auth-server"
 
 export async function POST(request: NextRequest) {
   try {
@@ -13,20 +14,29 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // 1. Extract client IP or fallback for rate limiting
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1"
-    const rateLimit = checkRateLimit(`login:${ip}`, 5, 60 * 1000) // Max 5 attempts per 60s
+    // Login CSRF: a cross-site page must not be able to sign a browser into the attacker's session.
+    if (!isSameOriginRequest(request)) {
+      return NextResponse.json({ error: "Permintaan ditolak." }, { status: 403 })
+    }
 
-    if (!rateLimit.success) {
+    // 1. Rate limit per IP (5 / minute) and for the whole account (30 / 10 minutes):
+    // there is one shared admin login, so a botnet spreading attempts over many IPs
+    // is stopped by the account-wide counter.
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1"
+    const rateLimit = await checkSharedRateLimit(`login:${ip}`, 5, 60 * 1000)
+    const accountLimit = rateLimit.success ? await checkSharedRateLimit("login:account", 30, 10 * 60 * 1000) : rateLimit
+
+    if (!rateLimit.success || !accountLimit.success) {
+      const wait = Math.max(rateLimit.resetInSeconds, accountLimit.success ? 0 : accountLimit.resetInSeconds)
       return NextResponse.json(
         {
-          error: `Terlalu banyak percobaan login gagal. Silakan coba lagi dalam ${rateLimit.resetInSeconds} detik.`,
-          retryAfter: rateLimit.resetInSeconds,
+          error: `Terlalu banyak percobaan login gagal. Silakan coba lagi dalam ${wait} detik.`,
+          retryAfter: wait,
         },
         {
           status: 429,
           headers: {
-            "Retry-After": rateLimit.resetInSeconds.toString(),
+            "Retry-After": wait.toString(),
           },
         }
       )
@@ -49,8 +59,7 @@ export async function POST(request: NextRequest) {
     if (!adminUser) {
       return NextResponse.json(
         {
-          error: `Email atau password salah. Sisa percobaan: ${rateLimit.remaining}`,
-          remainingAttempts: rateLimit.remaining,
+          error: "Email atau password salah.",
         },
         { status: 401 }
       )
