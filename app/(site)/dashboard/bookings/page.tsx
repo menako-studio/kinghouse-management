@@ -4,16 +4,15 @@ import { useState, useEffect } from "react"
 import { createPortal } from "react-dom"
 import { useMounted } from "@/lib/hooks/use-mounted"
 import {
-  CalendarDays,
   CheckCircle2,
-  Filter,
+  ChevronLeft,
+  ChevronRight,
   Plus,
   Download,
   Search,
   RefreshCw,
   Sparkles,
   X,
-  Layers,
   Trash2,
 } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
@@ -22,7 +21,7 @@ import { calculateReservationPayout } from "@/lib/erp/calculations"
 import { exportReservationsToCsv, downloadCsvFile } from "@/lib/erp/export"
 import { formatCurrency } from "@/lib/utils"
 import { useNotifications } from "@/components/dashboard/notification-context"
-import { BookingsGanttChart } from "@/components/dashboard/bookings-gantt-chart"
+import { BookingsGanttChart, channelLabel, fmt, jakartaToday } from "@/components/dashboard/bookings-gantt-chart"
 import { Select } from "@/components/ui/select"
 import { DatePicker } from "@/components/ui/date-picker"
 
@@ -32,6 +31,15 @@ function generateReservationId() {
   return `RES-${Math.floor(8925 + Math.random() * 1000)}`
 }
 
+const STATUS_LABEL: Record<string, string> = {
+  Confirmed: "Terkonfirmasi",
+  "Checked-in Ready": "Siap check-in",
+  "Active Stay": "Sedang menginap",
+  Completed: "Selesai",
+  Cancelled: "Dibatalkan",
+  Blocked: "Diblokir",
+}
+
 export default function DashboardBookingsPage() {
   const { addAlert, showToast } = useNotifications()
   const mounted = useMounted()
@@ -39,7 +47,24 @@ export default function DashboardBookingsPage() {
   const [reservations, setReservations] = useState<Reservation[]>([])
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedChannel, setSelectedChannel] = useState<string>("all")
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  // "Tambah reservasi" on the overview links here with ?tambah=1 to open the form straight away.
+  const [isModalOpen, setIsModalOpen] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).has("tambah")
+  )
+  const [viewMonth, setViewMonth] = useState(() => {
+    const t = jakartaToday()
+    return { year: +t.slice(0, 4), month: +t.slice(5, 7) - 1 }
+  })
+  const shiftMonth = (delta: number) =>
+    setViewMonth(({ year, month }) => {
+      const d = new Date(Date.UTC(year, month + delta, 1))
+      return { year: d.getUTCFullYear(), month: d.getUTCMonth() }
+    })
+  const monthLabel = new Date(Date.UTC(viewMonth.year, viewMonth.month, 1)).toLocaleDateString("id-ID", {
+    timeZone: "UTC",
+    month: "long",
+    year: "numeric",
+  })
   const [isSyncModalOpen, setIsSyncModalOpen] = useState(false)
   const [deleteConfirmRes, setDeleteConfirmRes] = useState<Reservation | null>(null)
   const [syncStatus, setSyncStatus] = useState<string>("Up to date")
@@ -293,233 +318,167 @@ export default function DashboardBookingsPage() {
   })
 
   return (
-    <div className="space-y-8 animate-sana-fade-in">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
+    <div className="kd-page">
+      <div className="kd-ph">
         <div>
-          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-ink bg-canvas px-3 py-1 rounded-full border border-border-subtle mb-3">
-            <CalendarDays className="h-3.5 w-3.5 text-brand-gold" />
-            <span>KALENDER & JADWAL RESERVASI</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
-            Kalender & Data Reservasi
-          </h1>
-          <p className="text-sm text-mute mt-1 font-light leading-relaxed">
-            Kelola jadwal booking masuk dari Airbnb dan WhatsApp, dengan rincian pendapatan dan bagi hasil pemilik yang rapi.
-          </p>
+          <h1>Kalender booking</h1>
+          <p>Booking dari Airbnb dan WhatsApp, satu kalender.</p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          {/* View Switcher (Gantt vs Table) */}
-          <div className="flex items-center rounded-2xl bg-canvas p-1 border border-border-subtle">
-            <button
-              type="button"
-              onClick={() => setViewMode("gantt")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                viewMode === "gantt"
-                  ? "bg-ink text-white shadow-xs"
-                  : "text-mute hover:text-ink"
-              }`}
-            >
-              <CalendarDays className="h-3.5 w-3.5" />
-              <span>Kalender Jadwal</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("table")}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                viewMode === "table"
-                  ? "bg-ink text-white shadow-xs"
-                  : "text-mute hover:text-ink"
-              }`}
-            >
-              <Layers className="h-3.5 w-3.5" />
-              <span>Tabel Reservasi</span>
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-canvas hover:border-[#DAD5CC] transition-all shadow-xs cursor-pointer"
-            title="Download file spreadsheet Excel/CSV untuk pembukuan"
-          >
-            <Download className="h-3.5 w-3.5 text-brand-gold" />
-            <span>Unduh Excel (CSV)</span>
+        <div className="kd-ph-a">
+          <button type="button" onClick={handleExportCsv} className="kd-btn kd-btn-line kd-hide-m">
+            <Download className="kd-i" aria-hidden="true" />
+            Unduh CSV
           </button>
-
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
-          >
-            <Plus className="h-3.5 w-3.5 text-brand-gold" />
-            <span>Tambah Reservasi</span>
+          <button type="button" onClick={() => setIsModalOpen(true)} className="kd-btn kd-btn-dark">
+            <Plus className="kd-i" aria-hidden="true" />
+            Tambah reservasi
           </button>
         </div>
       </div>
 
       {feedbackMsg && (
-        <div className="p-4 rounded-3xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center space-x-2 animate-sana-fade-in shadow-xs">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600 flex-shrink-0" />
-          <span className="font-medium">{feedbackMsg}</span>
-        </div>
+        <p className="kd-now" role="status" style={{ margin: 0 }}>
+          <CheckCircle2 className="kd-i" aria-hidden="true" />
+          {feedbackMsg}
+        </p>
       )}
 
-      {/* Sync Status Banner */}
-      <div className="p-5 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center space-x-3.5">
-          <div className="h-3 w-3 rounded-full bg-emerald-500 animate-pulse ring-4 ring-emerald-100" />
-          <div>
-            <p className="text-xs font-semibold text-ink">Sinkronisasi Otomatis iCal 2-Arah Aktif</p>
-            <p className="text-xs text-mute font-light">{syncStatus}. Menjaga agar kalender Airbnb dan WhatsApp tidak bentrok (Zero Double-Booking).</p>
+      <div className="kd-tool">
+        <div className="kd-tool-l">
+          <div className="kd-seg" role="group" aria-label="Tampilan">
+            <button type="button" aria-pressed={viewMode === "gantt"} onClick={() => setViewMode("gantt")}>
+              Kalender
+            </button>
+            <button type="button" aria-pressed={viewMode === "table"} onClick={() => setViewMode("table")}>
+              Tabel
+            </button>
           </div>
+          {viewMode === "gantt" ? (
+            <div className="kd-mo">
+              <button type="button" className="kd-ib" onClick={() => shiftMonth(-1)} aria-label="Bulan sebelumnya">
+                <ChevronLeft className="kd-i" aria-hidden="true" />
+              </button>
+              <b aria-live="polite" className="first-letter:uppercase">
+                {monthLabel}
+              </b>
+              <button type="button" className="kd-ib" onClick={() => shiftMonth(1)} aria-label="Bulan berikutnya">
+                <ChevronRight className="kd-i" aria-hidden="true" />
+              </button>
+            </div>
+          ) : (
+            <label className="kd-search">
+              <Search className="kd-i" aria-hidden="true" />
+              <span className="sr-only">Cari reservasi</span>
+              <input
+                type="search"
+                placeholder="Cari tamu, nomor booking, atau properti"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </label>
+          )}
         </div>
-        <div className="flex items-center space-x-2.5 self-start md:self-auto">
-          <button
-            type="button"
-            onClick={() => setIsSyncModalOpen(true)}
-            className="inline-flex items-center space-x-1.5 text-xs text-ink bg-amber-50 hover:bg-amber-100 px-3.5 py-1.5 rounded-full transition-all border border-amber-200 cursor-pointer font-medium"
-          >
-            <Sparkles className="h-3 w-3 text-amber-600" />
-            <span>Impor URL Airbnb</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleForceSync}
-            disabled={isSyncing}
-            className="inline-flex items-center space-x-1.5 text-xs text-mute hover:text-ink bg-canvas hover:bg-border-subtle px-3.5 py-1.5 rounded-full transition-all border border-border-subtle cursor-pointer"
-          >
-            <RefreshCw className={`h-3 w-3 ${isSyncing ? "animate-spin text-brand-gold" : ""}`} />
-            <span>{isSyncing ? "Menyinkronkan..." : "Sinkronkan Sekarang"}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-4 justify-between items-stretch sm:items-center bg-white p-4 rounded-3xl border border-border-subtle">
-        <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-mute" />
-          <input
-            type="text"
-            placeholder="Cari nama tamu, nomor booking, atau properti..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-2xl bg-canvas border border-border-subtle text-xs focus:outline-none focus:border-brand-gold transition-all"
-          />
-        </div>
-
-        <div className="flex items-center space-x-2 overflow-x-auto pb-1 sm:pb-0">
-          <span className="text-xs text-mute font-semibold flex items-center space-x-1">
-            <Filter className="h-3 w-3" />
-            <span>Channel:</span>
-          </span>
-          {["all", "Airbnb", "Direct WhatsApp"].map((ch) => (
+        <div className="kd-tool-r" role="group" aria-label="Saluran">
+          {[
+            ["all", "Semua"],
+            ["Airbnb", "Airbnb"],
+            ["Direct WhatsApp", "WhatsApp"],
+          ].map(([value, label]) => (
             <button
-              key={ch}
+              key={value}
               type="button"
-              onClick={() => setSelectedChannel(ch)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                selectedChannel === ch
-                  ? "bg-ink text-white"
-                  : "bg-canvas text-mute hover:text-ink border border-border-subtle"
-              }`}
+              className="kd-chip"
+              aria-pressed={selectedChannel === value}
+              onClick={() => setSelectedChannel(value)}
             >
-              {ch === "all" ? "Semua Saluran" : ch}
+              {label}
             </button>
           ))}
         </div>
       </div>
 
-      {/* View Switcher Output: Gantt Chart or Table */}
-      {viewMode === "gantt" ? (
-        <BookingsGanttChart reservations={filteredReservations} />
-      ) : (
-        <div className="rounded-3xl border border-border-subtle bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
-          <div className="p-6 sm:p-8 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-canvas">
-            <div className="space-y-1">
-              <h3 className="text-xl text-ink font-semibold">Daftar Reservasi Aktif ({filteredReservations.length})</h3>
-              <p className="text-xs text-mute">Transparansi lengkap bagi hasil pemilik dan status kedatangan tamu</p>
-            </div>
-          </div>
+      <p className="kd-syncline">
+        <span className={`kd-dot ${syncStatus === "Sinkronisasi gagal" ? "err" : ""}`} aria-hidden="true" />
+        <span>
+          {syncStatus === "Up to date" ? "Kalender Airbnb tersinkron otomatis" : syncStatus}
+        </span>
+        <button type="button" className="kd-lnk" onClick={handleForceSync} disabled={isSyncing}>
+          <RefreshCw className={`kd-i ${isSyncing ? "animate-spin" : ""}`} aria-hidden="true" />
+          {isSyncing ? "Menyinkronkan..." : "Sinkronkan sekarang"}
+        </button>
+        <button type="button" className="kd-lnk" onClick={() => setIsSyncModalOpen(true)}>
+          Impor URL Airbnb
+        </button>
+      </p>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-border-subtle bg-[#FAFAF8] text-[11px] font-bold uppercase tracking-wider text-mute">
-                  <th className="py-4 px-6">ID & Tamu</th>
-                  <th className="py-4 px-6">Properti</th>
-                  <th className="py-4 px-6">Saluran Booking</th>
-                  <th className="py-4 px-6">Tanggal In & Out</th>
-                  <th className="py-4 px-6">Gross Payout</th>
-                  <th className="py-4 px-6">Bagi Hasil Owner (Net)</th>
-                  <th className="py-4 px-6">Status</th>
-                  <th className="py-4 px-6 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-canvas text-xs">
-                {filteredReservations.map((res) => {
-                  const isDirect = res.channel === "Direct WhatsApp"
-                  return (
-                    <tr key={res.id} className="hover:bg-[#FAFAF8]/90 transition-colors">
-                      <td className="py-4 px-6">
-                        <p className="font-semibold text-ink">{res.guestName}</p>
-                        <span className="text-[11px] text-mute font-mono">{res.id}</span>
-                        {res.guestPhone && (
-                          <p className="text-[11px] text-mute mt-0.5">{res.guestPhone}</p>
-                        )}
-                      </td>
-                      <td className="py-4 px-6">
-                        <p className="font-medium text-ink max-w-[220px] truncate">{res.propertyName}</p>
-                        <span className="text-xs text-mute">{res.guests} Tamu &bull; {res.nights} Malam</span>
-                      </td>
-                      <td className="py-4 px-6">
-                        <span
-                          className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
-                            isDirect
-                              ? "bg-emerald-50/70 text-emerald-800 border-emerald-200"
-                              : "bg-rose-50/70 text-rose-800 border-rose-200"
-                          }`}
-                        >
-                          {res.channel}
-                        </span>
-                      </td>
-                      <td className="py-4 px-6">
-                        <p className="font-medium text-ink">{res.checkIn} &rarr; {res.checkOut}</p>
-                        <span className="text-[11px] text-bronze font-medium">{res.nights} malam menginap</span>
-                      </td>
-                      <td className="py-4 px-6 font-semibold text-ink">
-                        {formatCurrency(res.grossPayoutIdr, "IDR")}
-                      </td>
-                      <td className="py-4 px-6">
-                        <p className="font-bold text-emerald-700">{formatCurrency(res.netOwnerPayoutIdr, "IDR")}</p>
-                        <span className="text-[11px] text-mute">
-                          Komisi: {formatCurrency(res.managementFeeIdr, "IDR")} ({res.managementFeePercent}%)
-                        </span>
-                      </td>
-                      <td className="py-4 px-6">
-                        <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                          <CheckCircle2 className="h-3 w-3 text-emerald-600" />
-                          <span>{res.status}</span>
-                        </span>
-                      </td>
-                      <td className="py-4 px-6 text-right">
-                        <button
-                          type="button"
-                          onClick={() => setDeleteConfirmRes(res)}
-                          className="p-1.5 rounded-xl text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
-                          title="Batalkan / Hapus Reservasi"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
+      {viewMode === "gantt" ? (
+        <BookingsGanttChart reservations={filteredReservations} year={viewMonth.year} month={viewMonth.month} />
+      ) : (
+        <section className="kd-panel" aria-labelledby="h-res">
+          <header>
+            <h2 id="h-res">Reservasi ({filteredReservations.length})</h2>
+          </header>
+          <table className="kd-tbl">
+            <thead>
+              <tr>
+                <th scope="col">Properti</th>
+                <th scope="col">Tanggal</th>
+                <th scope="col">Saluran</th>
+                <th scope="col">Pendapatan bruto</th>
+                <th scope="col">Bagi hasil pemilik</th>
+                <th scope="col">Status</th>
+                <th scope="col" className="r">
+                  <span className="sr-only">Aksi</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredReservations.map((res) => {
+                const blocked = res.status === "Blocked"
+                return (
+                  <tr key={res.id}>
+                    <td>
+                      <div className="kd-pn">
+                        <div style={{ minWidth: 0 }}>
+                          <strong>{res.propertyName}</strong>
+                          <em>
+                            {blocked ? "Tanggal ditutup" : res.guestName} · {res.id}
+                          </em>
+                        </div>
+                      </div>
+                    </td>
+                    <td data-l="Tanggal" className="kd-num" style={{ whiteSpace: "nowrap" }}>
+                      {fmt(res.checkIn, true)} → {fmt(res.checkOut, true)}
+                      <em style={{ display: "block", fontStyle: "normal", fontSize: 14, color: "var(--stone)" }}>
+                        {res.nights} malam{blocked ? "" : ` · ${res.guests} tamu`}
+                      </em>
+                    </td>
+                    <td data-l="Saluran">{channelLabel(res.channel)}</td>
+                    <td data-l="Pendapatan bruto" className="kd-num">
+                      {blocked ? "–" : formatCurrency(res.grossPayoutIdr, "IDR")}
+                    </td>
+                    <td data-l="Bagi hasil pemilik" className="kd-num" style={{ fontWeight: 600 }}>
+                      {blocked ? "–" : formatCurrency(res.netOwnerPayoutIdr, "IDR")}
+                    </td>
+                    <td data-l="Status">
+                      <span className={`kd-tag ${blocked ? "" : "ok"}`}>{STATUS_LABEL[res.status] ?? res.status}</span>
+                    </td>
+                    <td className="r">
+                      <button
+                        type="button"
+                        onClick={() => setDeleteConfirmRes(res)}
+                        className="kd-ib"
+                        aria-label={`Hapus reservasi ${res.id}`}
+                      >
+                        <Trash2 className="kd-i" aria-hidden="true" />
+                      </button>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </section>
       )}
 
       {/* Inbound iCal Sync Modal (Full-Screen Portal) */}

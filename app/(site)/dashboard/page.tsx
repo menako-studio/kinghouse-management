@@ -1,19 +1,9 @@
 import Link from "next/link"
 import Image from "next/image"
-import {
-  TrendingUp,
-  Users,
-  Star,
-  DollarSign,
-  ArrowUpRight,
-  Search,
-  ExternalLink,
-  Layers,
-  AlertTriangle,
-} from "lucide-react"
+import { ArrowUpRight, Plus } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
-import { StatCard } from "@/components/dashboard/stat-card"
-import { ChannelBadge } from "@/components/dashboard/channel-badge"
+import { SyncNowButton } from "@/components/dashboard/sync-now-button"
+import type { Reservation } from "@/lib/erp/types"
 import { formatCurrency } from "@/lib/utils"
 import { loadDashboardReservations, computeDashboardMetrics } from "@/lib/erp/dashboard-data"
 
@@ -24,7 +14,9 @@ export default async function DashboardOverviewPage() {
   const villasWithRating = CURATED_VILLAS.filter((v) => v.rating > 0)
   const averageRating = (
     villasWithRating.reduce((acc, v) => acc + v.rating, 0) / (villasWithRating.length || 1)
-  ).toFixed(2)
+  )
+    .toFixed(2)
+    .replace(".", ",")
 
   // Retrieve actual reservations (Supabase → in-memory store → live Airbnb iCal pull)
   const dashboardData = await loadDashboardReservations()
@@ -47,100 +39,105 @@ export default async function DashboardOverviewPage() {
         minute: "2-digit",
       })
     : null
+  // Calendar dates are plain YYYY-MM-DD strings, so compare them against today's date in Jakarta.
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" })
+  const todayLabel = new Date().toLocaleDateString("id-ID", {
+    timeZone: "Asia/Jakarta",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  })
+  const live = reservations.filter((r) => r.status !== "Blocked" && r.status !== "Cancelled")
+  const staying = live.filter((r) => r.checkIn <= today && r.checkOut > today)
+  const upcoming = live
+    .filter((r) => r.checkIn > today)
+    .sort((a, b) => a.checkIn.localeCompare(b.checkIn))
+    .slice(0, 5)
+  const channelFeeds = (channel: string) => sync?.results.filter((r) => r.channel === channel) ?? []
+  const channelRows = [
+    {
+      name: "Airbnb",
+      state: airbnbHealthy ? "ok" : "err",
+      detail: `${reservations.filter((r) => r.channel === "Airbnb" && r.status !== "Blocked").length} booking${syncedAtLabel ? ` · terakhir ${syncedAtLabel}` : ""}`,
+    },
+    { name: "WhatsApp (langsung)", state: "ok", detail: `${directBookings} booking` },
+    ...["Booking.com", "Agoda"].map((name) => {
+      const feeds = channelFeeds(name)
+      if (feeds.length === 0) return { name, state: "off", detail: "Belum dihubungkan" }
+      const healthy = feeds.some((f) => !f.error)
+      return { name, state: healthy ? "ok" : "err", detail: healthy ? "Tersambung" : "Gagal dibaca" }
+    }),
+  ]
+
   const showDiagnostics =
     reservations.length === 0 || feedErrors.length > 0 || feedWarnings.length > 0 || Boolean(dashboardData.supabaseError)
 
   return (
-    <div className="space-y-10 animate-sana-fade-in">
-      {/* Header Banner */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-border-subtle">
-        <div className="space-y-2">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-canvas border border-border-subtle text-[11px] font-semibold tracking-wider text-ink">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-nakula-khaki-dark uppercase">KINGHOUSE MANAGEMENT</span>
-            <span className="text-[#D5CFC3]">&bull;</span>
-            <span>PORTAL BISNIS</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
-            Ringkasan Bisnis &amp; Performa Properti
-          </h1>
-          <p className="text-sm text-mute max-w-2xl font-light leading-relaxed">
-            Selamat datang kembali. Pantau pendapatan, tingkat keterisian villa (okupansi), dan kalender booking tamu Anda secara otomatis.
-          </p>
+    <div className="kd-page">
+      <div className="kd-ph">
+        <div>
+          <h1>Ringkasan</h1>
+          <p className="first-letter:uppercase">{todayLabel}</p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Link
-            href="/dashboard/bookings"
-            className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#19191B] transition-all shadow-xs cursor-pointer"
-          >
-            <Search className="h-3.5 w-3.5 text-brand-gold-light" />
-            <span>Kelola Booking &amp; Kalender</span>
-          </Link>
+        <div className="kd-ph-a">
           <a
             href="https://www.airbnb.com/users/profile/1470743715397835749"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-canvas hover:border-[#D5CFC3] transition-all shadow-xs"
+            className="kd-btn kd-btn-line"
           >
-            <span>Buka Profil Airbnb Host</span>
-            <ExternalLink className="h-3.5 w-3.5 text-mute" />
+            Profil Airbnb
+            <ArrowUpRight className="kd-i" aria-hidden="true" />
+            <span className="sr-only"> (tab baru)</span>
           </a>
+          <Link href="/dashboard/bookings?tambah=1" className="kd-btn kd-btn-dark">
+            <Plus className="kd-i" aria-hidden="true" />
+            Tambah reservasi
+          </Link>
         </div>
       </div>
 
-      {/* KPI Stats Grid - Derived 100% Dynamically from Actual Data */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard
-          title="Total Pendapatan Terkonfirmasi"
-          value={displayRevenue}
-          change={`${metrics.confirmedCount} booking`}
-          trend={metrics.confirmedCount > 0 ? "up" : "neutral"}
-          period="estimasi bruto (tarif × malam)"
-          icon={DollarSign}
-          subtitle="Dari booking yang masuk"
-        />
-        <StatCard
-          title="Tingkat Keterisian (Okupansi)"
-          value={`${metrics.occupancyPercent}%`}
-          change={`${metrics.windowNightsBooked} malam terisi`}
-          trend={metrics.occupancyPercent > 50 ? "up" : "neutral"}
-          period={`dari ${metrics.windowAvailableNights} malam tersedia`}
-          icon={TrendingUp}
-          subtitle="30 hari ke depan"
-        />
-        <StatCard
-          title="Rating Kepuasan Tamu"
-          value={`${averageRating} ★`}
-          change={`${villasWithRating.length} listing`}
-          trend="neutral"
-          period={`${totalReviews} ulasan terverifikasi`}
-          icon={Star}
-          subtitle="Rata-rata rating Airbnb"
-        />
-        <StatCard
-          title="Total Tamu Menginap"
-          value={String(metrics.totalGuests)}
-          change={`${metrics.upcomingCount} akan datang`}
-          trend={metrics.upcomingCount > 0 ? "up" : "neutral"}
-          period={`dari ${metrics.confirmedCount} reservasi`}
-          icon={Users}
-          subtitle={`${CURATED_VILLAS.length} Unit Aktif`}
-        />
-      </div>
+      <dl className="kd-panel kd-kpis">
+        <div className="kd-kpi">
+          <dt>Pendapatan terkonfirmasi</dt>
+          <dd className="kd-v">{displayRevenue}</dd>
+          <dd className="kd-m">{metrics.confirmedCount} booking · estimasi bruto</dd>
+        </div>
+        <div className="kd-kpi">
+          <dt>Okupansi 30 hari ke depan</dt>
+          <dd className="kd-v">{metrics.occupancyPercent}%</dd>
+          <dd className="kd-m">
+            {metrics.windowNightsBooked} dari {metrics.windowAvailableNights} malam terisi
+          </dd>
+          <dd className="kd-bar" aria-hidden="true">
+            <i style={{ width: `${Math.min(100, metrics.occupancyPercent)}%` }} />
+          </dd>
+        </div>
+        <div className="kd-kpi">
+          <dt>Rating tamu Airbnb</dt>
+          <dd className="kd-v">{averageRating}</dd>
+          <dd className="kd-m">
+            {totalReviews} ulasan · {villasWithRating.length} listing
+          </dd>
+        </div>
+        <div className="kd-kpi">
+          <dt>Tamu menginap</dt>
+          <dd className="kd-v">{metrics.totalGuests}</dd>
+          <dd className="kd-m">
+            {metrics.upcomingCount} reservasi akan datang · {CURATED_VILLAS.length} unit aktif
+          </dd>
+        </div>
+      </dl>
 
       {showDiagnostics && (
-        <div className="rounded-3xl border border-amber-200 bg-amber-50/70 p-6 space-y-3">
-          <div className="flex items-center space-x-2">
-            <AlertTriangle className="h-4 w-4 text-amber-700" />
-            <h3 className="text-sm font-semibold text-amber-900">
-              {reservations.length === 0
-                ? "Belum ada data reservasi yang berhasil dimuat"
-                : "Sebagian sumber data bermasalah"}
-            </h3>
-          </div>
-          <ul className="text-xs text-amber-900 space-y-1.5 list-disc pl-5">
+        <section className="kd-alert" role="status">
+          <h2>
+            {reservations.length === 0
+              ? "Belum ada data reservasi yang berhasil dimuat"
+              : "Sebagian sumber data bermasalah"}
+          </h2>
+          <ul>
             {!dashboardData.supabaseConfigured && (
               <li>
                 Supabase belum dikonfigurasi (NEXT_PUBLIC_SUPABASE_URL &amp; SUPABASE_SERVICE_ROLE_KEY). Data hanya
@@ -169,163 +166,161 @@ export default async function DashboardOverviewPage() {
               <li>Semua feed iCal berhasil dibaca, tetapi belum ada booking di kalender Airbnb.</li>
             )}
           </ul>
-        </div>
+        </section>
       )}
 
-      {/* Multi-Channel Distribution Section */}
-      <div className="rounded-3xl border border-border-subtle bg-white p-6 sm:p-8 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-bl from-brand-gold/[0.06] to-transparent rounded-bl-full pointer-events-none" />
-
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-canvas pb-6 relative z-10">
-          <div className="space-y-1">
-            <div className="flex items-center space-x-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-canvas border border-border-subtle text-ink">
-                <Layers className="h-3.5 w-3.5 text-nakula-khaki-dark" />
-              </div>
-              <h3 className="text-xl text-ink font-semibold">
-                Sinkronisasi Kalender Otomatis
-              </h3>
-            </div>
-            <p className="text-xs text-mute leading-relaxed">
-              Kalender properti Anda terhubung otomatis dengan Airbnb dan reservasi langsung untuk mencegah booking ganda (double-booking).
+      <div className="kd-two">
+        <section className="kd-panel" aria-labelledby="h-arrivals">
+          <header>
+            <h2 id="h-arrivals">Kedatangan berikutnya</h2>
+            <Link href="/dashboard/bookings" className="kd-lnk">
+              Buka kalender
+            </Link>
+          </header>
+          {staying.map((r) => (
+            <p key={r.id} className="kd-now">
+              <span className="kd-dot" aria-hidden="true" />
+              <span>
+                <b>Sedang menginap:</b> {shortName(r)}, sampai {fmtDate(r.checkOut, true)}
+              </span>
             </p>
-          </div>
-          <span
-            className={`text-[11px] font-semibold px-3 py-1.5 rounded-full self-start sm:self-auto uppercase tracking-wider border ${
-              airbnbHealthy
-                ? "text-emerald-800 bg-emerald-50 border-emerald-200"
-                : "text-red-800 bg-red-50 border-red-200"
-            }`}
-          >
-            {airbnbHealthy ? "Sinkronisasi Otomatis Aktif" : "Sinkronisasi Bermasalah"}
-            {syncedAtLabel ? ` · ${syncedAtLabel}` : ""}
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
-          <ChannelBadge
-            channel="airbnb"
-            status={airbnbHealthy ? "connected" : "error"}
-            syncTime={`${reservations.filter((r) => r.channel === "Airbnb" && r.status !== "Blocked").length} booking`}
-          />
-          <ChannelBadge channel="booking" status="available" syncTime="Siap Dihubungkan" />
-          <ChannelBadge channel="agoda" status="available" syncTime="Siap Dihubungkan" />
-          <ChannelBadge channel="direct" status="connected" syncTime={`${directBookings} booking`} />
-        </div>
-      </div>
-
-      {/* Managed Properties Table */}
-      <div className="rounded-3xl border border-border-subtle bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
-        <div className="p-6 sm:p-8 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-canvas">
-          <div className="space-y-1">
-            <h3 className="text-xl text-ink font-semibold">Daftar Properti Aktif</h3>
-            <p className="text-xs text-mute">
-              Daftar villa dan apartemen yang sedang dikelola beserta tarif per malam dan ulasan tamu
-            </p>
-          </div>
-          <Link
-            href="/dashboard/properties"
-            className="text-xs font-semibold text-nakula-khaki-dark hover:text-ink flex items-center space-x-1.5 transition-colors"
-          >
-            <span>Lihat Semua Properti</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-border-subtle bg-canvas text-[11px] font-bold uppercase tracking-wider text-mute">
-                <th className="py-4 px-6">Properti & Lokasi</th>
-                <th className="py-4 px-6">Kategori</th>
-                <th className="py-4 px-6">Tarif per Malam</th>
-                <th className="py-4 px-6">Kapasitas</th>
-                <th className="py-4 px-6">Rating & Ulasan Airbnb</th>
-                <th className="py-4 px-6 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-canvas text-xs">
-              {CURATED_VILLAS.map((villa) => (
-                <tr key={villa.id} className="hover:bg-canvas/90 transition-colors group">
-                  {/* Property Name & Thumb */}
-                  <td className="py-4 px-6">
-                    <div className="flex items-center space-x-3.5">
-                      <div className="relative h-12 w-16 rounded-2xl overflow-hidden flex-shrink-0 bg-canvas border border-border-subtle shadow-xs group-hover:scale-105 transition-transform">
-                        <Image src={villa.heroImage} alt={villa.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-ink hover:text-nakula-khaki-dark transition-colors line-clamp-1 max-w-[200px] sm:max-w-[260px]">
-                          {villa.name}
-                        </p>
-                        <p className="text-xs text-nakula-khaki-dark font-medium">{villa.location}</p>
-                      </div>
-                    </div>
-                  </td>
-
-                  {/* Type */}
-                  <td className="py-4 px-6">
-                    <span className="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-canvas text-ink border border-border-subtle">
-                      {villa.propertyType === "entire-home"
-                        ? "5BR Sanctuary Villa"
-                        : villa.propertyType === "private-room"
-                        ? "Private Room"
-                        : "Entire Apartment"}
+          ))}
+          <div style={{ paddingTop: staying.length ? 8 : 0 }}>
+            {upcoming.length === 0 ? (
+              <p className="kd-empty">Belum ada kedatangan yang terjadwal.</p>
+            ) : (
+              upcoming.map((r) => {
+                const villa = findVilla(r)
+                const d = new Date(`${r.checkIn}T00:00:00`)
+                return (
+                  <Link key={r.id} href="/dashboard/bookings" className="kd-arr">
+                    <span className="kd-dt">
+                      <b>{d.getDate()}</b>
+                      <span>{d.toLocaleDateString("id-ID", { month: "short" })}</span>
                     </span>
-                  </td>
-
-                  {/* Price */}
-                  <td className="py-4 px-6 font-semibold text-ink">
-                    {villa.priceOnRequest ? "Belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
-                  </td>
-
-                  {/* Capacity */}
-                  <td className="py-4 px-6 text-mute">
-                    {villa.capacity.guests} Tamu &bull; {villa.capacity.beds} Bed
-                  </td>
-
-                  {/* Rating */}
-                  <td className="py-4 px-6">
-                    {villa.rating > 0 ? (
-                      <div className="flex items-center space-x-1 font-semibold text-ink">
-                        <Star className="h-3.5 w-3.5 fill-brand-gold text-brand-gold" />
-                        <span>{villa.rating.toFixed(2)}</span>
-                        <span className="text-mute font-normal">({villa.reviewsCount})</span>
-                      </div>
+                    {villa ? (
+                      <Image className="kd-th" src={villa.heroImage} alt="" width={40} height={40} sizes="40px" />
                     ) : (
-                      <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                        New Listing
-                      </span>
+                      <span className="kd-th" />
                     )}
-                  </td>
+                    <span style={{ minWidth: 0 }}>
+                      <strong>{shortName(r)}</strong>
+                      <em>
+                        {r.nights} malam · {r.guests} tamu · {channelLabel(r.channel)}
+                      </em>
+                    </span>
+                    <span className="kd-amt">
+                      {formatCurrency(r.grossPayoutIdr, "IDR")}
+                      <em>sampai {fmtDate(r.checkOut)}</em>
+                    </span>
+                  </Link>
+                )
+              })
+            )}
+          </div>
+        </section>
 
-                  {/* Action */}
-                  <td className="py-4 px-6 text-right">
-                    <div className="inline-flex items-center space-x-2">
-                      <Link
-                        href="/dashboard/seo"
-                        className="px-3 py-1.5 rounded-xl border border-border-subtle hover:border-ink text-xs font-semibold transition-colors bg-white hover:bg-canvas"
-                      >
-                        SEO
-                      </Link>
-                      {villa.airbnbUrl && (
-                        <a
-                          href={villa.airbnbUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-1.5 rounded-xl text-mute hover:text-ink hover:bg-canvas transition-colors"
-                          title="Lihat di Airbnb"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <section className="kd-panel" aria-labelledby="h-sync">
+          <header>
+            <h2 id="h-sync">Sinkronisasi kalender</h2>
+            <span className={`kd-tag ${airbnbHealthy ? "ok" : "warn"}`}>{airbnbHealthy ? "Aktif" : "Bermasalah"}</span>
+          </header>
+          {channelRows.map((c) => (
+            <div key={c.name} className="kd-ch">
+              <span className={`kd-dot ${c.state === "ok" ? "" : c.state}`} aria-hidden="true" />
+              <span style={{ minWidth: 0 }}>
+                <strong>{c.name}</strong>
+                <em>{c.detail}</em>
+              </span>
+            </div>
+          ))}
+          <div className="kd-ch-f">
+            <SyncNowButton />
+          </div>
+        </section>
       </div>
+
+      <section className="kd-panel" aria-labelledby="h-props">
+        <header>
+          <div>
+            <h2 id="h-props">Properti</h2>
+            <p>{CURATED_VILLAS.length} unit aktif</p>
+          </div>
+          <Link href="/dashboard/properties" className="kd-lnk">
+            Lihat semua
+          </Link>
+        </header>
+        <table className="kd-tbl">
+          <thead>
+            <tr>
+              <th scope="col">Properti</th>
+              <th scope="col">Tarif per malam</th>
+              <th scope="col">Kapasitas</th>
+              <th scope="col">Rating Airbnb</th>
+              <th scope="col" className="r">
+                <span className="sr-only">Aksi</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {CURATED_VILLAS.map((villa) => (
+              <tr key={villa.id}>
+                <td>
+                  <div className="kd-pn">
+                    <Image src={villa.heroImage} alt="" width={56} height={42} sizes="56px" />
+                    <div style={{ minWidth: 0 }}>
+                      <strong>{villa.name}</strong>
+                      <em>{villa.location}</em>
+                    </div>
+                  </div>
+                </td>
+                <td data-l="Tarif per malam" className="kd-num" style={{ fontWeight: 600 }}>
+                  {villa.priceOnRequest ? "Belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
+                </td>
+                <td data-l="Kapasitas">{villa.capacity.guests} tamu</td>
+                <td data-l="Rating">
+                  {villa.rating > 0 ? (
+                    <span className="kd-stars">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.8Z" />
+                      </svg>
+                      {villa.rating.toFixed(2).replace(".", ",")} <span>({villa.reviewsCount} ulasan)</span>
+                    </span>
+                  ) : (
+                    <span className="kd-tag">Listing baru</span>
+                  )}
+                </td>
+                <td className="r">
+                  <Link href="/dashboard/properties" className="kd-lnk">
+                    Kelola<span className="sr-only"> {villa.name}</span>
+                  </Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
     </div>
   )
+}
+
+function findVilla(r: Reservation) {
+  return CURATED_VILLAS.find((v) => v.slug === r.propertySlug || v.id === r.propertyId)
+}
+
+// The first part of a listing title ("Sky House • Hotel-Style Bed …" → "Sky House") reads better in a list.
+function shortName(r: Reservation) {
+  return (findVilla(r)?.name ?? r.propertyName).split(/ • | With /)[0]
+}
+
+function fmtDate(iso: string, withYear = false) {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+    ...(withYear ? { year: "numeric" } : {}),
+  })
+}
+
+function channelLabel(channel: string) {
+  return channel === "Direct WhatsApp" ? "WhatsApp" : channel
 }
