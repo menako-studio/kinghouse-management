@@ -16,72 +16,72 @@ export interface FaqCategory {
 export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     id: "guests",
-    title: "Guest Stays & Booking",
+    title: "Guest stays and booking",
     icon: Key,
     items: [
       {
         question: "How do check-in and check-out work at Kinghouse properties?",
         answer:
-          "Standard check-in is at 14:00 (2:00 PM) and check-out is at 12:00 PM (noon). All Kinghouse properties feature smart keypad self check-in or a dedicated butler meet-and-greet. 24 hours before your arrival, you will receive full access codes and a localized arrival guide.",
+          "Standard check-in is at 14:00 and check-out is at 12:00 noon. Kinghouse properties use a smart keypad for self check-in or a dedicated butler meet-and-greet. 24 hours before you arrive you receive the access codes and a local arrival guide.",
       },
       {
         question: "Can I host private events or garden weddings?",
         answer:
-          "Yes! Selected estates such as Versatile House in Jagakarsa are fully licensed and equipped for private garden weddings, birthdays, and corporate retreats up to 150 guests. Event bookings require pre-coordination with our events concierge for noise permits and layout setup.",
+          "Yes. Selected estates such as Versatile House in Jagakarsa are set up for private garden weddings, birthdays and corporate retreats of up to 150 guests. Event bookings are coordinated in advance with our events concierge for noise permits and layout.",
       },
       {
         question: "What is the cancellation policy for guest bookings?",
         answer:
-          "Direct bookings through Kinghouse qualify for a full 100% refund if cancelled at least 14 days before check-in, and a 50% refund if cancelled up to 7 days before check-in. Bookings made via Airbnb follow the strict or moderate policy indicated on the respective listing.",
+          "Direct bookings are refunded 100% if cancelled at least 14 days before check-in, and 50% if cancelled up to 7 days before. Bookings made on Airbnb follow the policy shown on that listing.",
       },
       {
         question: "Are pets allowed at Kinghouse villas?",
         answer:
-          "Pet policies vary by property. Standalone estates with enclosed gardens (like Versatile House) allow well-behaved small-to-medium pets with prior notification and a standard pet sanitation deposit. High-rise apartment suites in Palmerah and Cikarang observe building management pet regulations.",
+          "It depends on the property. Standalone estates with enclosed gardens, such as Versatile House, allow well-behaved small to medium pets with prior notice and a standard sanitation deposit. High-rise apartments in Palmerah and Cikarang follow the building's pet rules.",
       },
     ],
   },
   {
     id: "owners",
-    title: "Property Owner Management",
+    title: "Property owner management",
     icon: Home,
     items: [
       {
         question: "How does Kinghouse calculate owner revenue and management fees?",
         answer:
-          "Full Management costs 23% of rental revenue for apartments and 15–18% for villas and homes with 6 or more bedrooms; the final rate is agreed per property. Co-Hosting and HK on Demand are quoted per property. Owners receive transparent monthly statements with zero hidden markups.",
+          "Full Management costs 23% of rental revenue for apartments and 15 to 18% for villas and homes with 6 or more bedrooms; the final rate is agreed per property. Co-Hosting and HK on Demand are quoted per property. Owners receive a transparent monthly statement with no hidden markups.",
       },
       {
         question: "When and how are monthly owner payouts disbursed?",
         answer:
-          "Statements and payouts are disbursed automatically on the 5th business day of each calendar month via Indonesian bank transfer (BCA, Mandiri, BNI, BRI) or international wire, accompanied by a 1-click downloadable CSV/PDF ledger of all gross bookings, cleaning fees, and net yield.",
+          "Statements and payouts are sent on the 5th business day of each month by Indonesian bank transfer (BCA, Mandiri, BNI, BRI) or international wire, with a downloadable CSV or PDF ledger of gross bookings, cleaning fees and net yield.",
       },
       {
         question: "What dynamic pricing strategy does Kinghouse employ?",
         answer:
-          "Our revenue desk uses real-time market occupancy signals, seasonal concert/expo demand in Jakarta, weekend vs weekday elasticity, and competitor benchmarking to optimize nightly rates dynamically, routinely lifting client RevPAR by 25% to 40%.",
+          "Our revenue desk uses market occupancy signals, seasonal concert and expo demand in Jakarta, weekday against weekend demand and competitor benchmarks to set nightly rates, and adjusts them as the calendar fills.",
       },
       {
         question: "How does Kinghouse vet incoming guests to safeguard my property?",
         answer:
-          "All prospective guests undergo ID verification, Airbnb review history screening, and party-risk assessment. For standalone villas, security deposits are held, and noise monitoring decibel thresholds are actively enforced.",
+          "Every prospective guest goes through ID verification, a check of their Airbnb review history and a party-risk assessment. On standalone villas a security deposit is held and noise thresholds are enforced.",
       },
     ],
   },
   {
     id: "operations",
-    title: "Safety, Cleaning & Housekeeping",
+    title: "Safety, cleaning and housekeeping",
     icon: ShieldCheck,
     items: [
       {
         question: "What are Kinghouse's linen and hygiene standards?",
         answer:
-          "We maintain commercial hotel-grade white cotton 300+ thread count linens, sanitized duvets, and vacuum-sealed guest amenities (shampoo, body wash, dental kit). Every turnover follows a 48-point deep cleaning protocol inspected by a supervisor before guest arrival.",
+          "We use hotel-grade white cotton linen of 300+ thread count, sanitised duvets and sealed guest amenities. Every turnover follows a 48-point deep-cleaning checklist and is inspected by a supervisor before the guest arrives.",
       },
       {
         question: "What happens if a guest damages something in my villa?",
         answer:
-          "Any damages are documented with photo evidence during same-day check-out inspection. Funds are deducted directly from the guest security deposit or claimed via Airbnb AirCover protection (up to $3M). Our on-call maintenance technician repairs or replaces items immediately.",
+          "Damage is photographed at the same-day check-out inspection. The cost is taken from the guest's security deposit or claimed through Airbnb AirCover. Our on-call technician repairs or replaces the item straight away.",
       },
     ],
   },

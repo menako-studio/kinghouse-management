@@ -2,35 +2,53 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { Mail, Phone, MapPin, MessageSquare, ArrowUpRight, Sparkles } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import {
-  trackEvent,
-  trackWhatsAppClick,
-  trackEmailClick,
-} from "@/lib/analytics"
+import { ArrowRight, MessageCircle, Star } from "lucide-react"
+import Link from "@/components/ui/localized-link"
+import { Reveal } from "@/components/home/reveal"
+import { Select } from "@/components/ui/select"
+import { trackEvent, trackWhatsAppClick, trackEmailClick } from "@/lib/analytics"
 import { WA_OWNER_NUMBER } from "@/lib/funnel/config"
 import { useWhatsAppChooser } from "@/components/funnel/whatsapp-chooser"
 import { contactWhatsAppUrl } from "@/lib/funnel/whatsapp"
 import { useLocalization } from "@/lib/context/localization-context"
-import { Select } from "@/components/ui/select"
+import { SITE_RATING } from "@/lib/constants"
+import "@/components/villas/villa-catalog.css"
+import "@/components/content/content.css"
+
+const AIRBNB_PROFILE = "https://www.airbnb.com/users/profile/1470743715397835749?previous_page_name=PdpHomeMarketplace"
+const MAPS_URL = "https://maps.google.com/?q=18+Office+Park+Building+Jl.+TB+Simatupang+Kav.+18+Jakarta+Selatan+12520"
+const EMAIL = "info@kinghousemanagement.com"
+const OWNER_TEXT = "Hello Kinghouse, I own a property and would like to discuss housekeeping, co-hosting or full management."
+
+type Field = "name" | "email" | "message"
 
 export default function ContactPage() {
   const { tc } = useLocalization()
   const { open: openChooser } = useWhatsAppChooser()
   // The chat link the form opened; set means the form was submitted.
   const [waUrl, setWaUrl] = useState<string | null>(null)
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "Owner Asset Management",
-    message: "",
-  })
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "Owner Asset Management", message: "" })
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
+
+  const update = (key: keyof typeof formData, value: string) => {
+    setFormData((prev) => ({ ...prev, [key]: value }))
+    if (key in errors) setErrors((prev) => ({ ...prev, [key]: undefined }))
+  }
 
   // There is no contact inbox: the message goes to the topic's WhatsApp line, where the visitor presses Send.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    // Our own messages instead of the browser's bubbles; focus lands on the first problem.
+    const next: Partial<Record<Field, string>> = {}
+    if (!formData.name.trim()) next.name = tc("Enter your name.")
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) next.email = tc("Enter a valid email address.")
+    if (!formData.message.trim()) next.message = tc("Write a short message.")
+    setErrors(next)
+    const first = (["name", "email", "message"] as const).find((k) => next[k])
+    if (first) {
+      document.getElementById(`contact-${first}`)?.focus()
+      return
+    }
     // No name or email in analytics (Google forbids PII); the topic is enough for the funnel.
     trackEvent("contact_form_submit", {
       event_category: "Lead Generation",
@@ -42,280 +60,179 @@ export default function ContactPage() {
     setWaUrl(url)
   }
 
+  const err = (k: Field) => errors[k]
+  const bad = (k: Field) => ({
+    id: `contact-${k}`,
+    "aria-invalid": err(k) ? true : undefined,
+    "aria-describedby": err(k) ? `contact-${k}-error` : undefined,
+  })
+  const fieldError = (k: Field) =>
+    err(k) ? (
+      <p id={`contact-${k}-error`} className="ct-err">
+        {err(k)}
+      </p>
+    ) : null
+
   return (
-    <main className="min-h-screen bg-white pb-24">
-      {/* Editorial Architectural Header with Real Flagship Asset */}
-      <section className="relative overflow-hidden bg-[#1E1B18] text-white pt-24 pb-20 lg:pt-32 lg:pb-24 border-b border-[#352F27]">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/properties/versatile-house/new/VersatileHouse_02_Living_Hall.jpg"
-            alt={tc("Versatile House Flagship Living Hall")}
-            fill
-            sizes="100vw"
-            loading="eager"
-            fetchPriority="high"
-            className="object-cover brightness-[0.32]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B18] via-[#1E1B18]/70 to-black/60" />
-        </div>
+    <main className="vl ct">
+      <div className="vl-wrap">
+        <p className="vl-crumb" style={{ paddingTop: 34, marginBottom: 0 }}>
+          <Link href="/">{tc("Home")}</Link> / {tc("Contact")}
+        </p>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="max-w-3xl space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold-light backdrop-blur-md border border-white/15">
-                {tc("Direct Communication Desk")}
-              </span>
-              <a
-                href="https://www.airbnb.com/users/profile/1470743715397835749?previous_page_name=PdpHomeMarketplace"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full bg-brand-gold-light/20 hover:bg-brand-gold-light/30 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-gold-light backdrop-blur-md border border-brand-gold-light/50 transition-all hover:scale-105"
-              >
-                <Sparkles className="mr-1.5 h-3.5 w-3.5 text-brand-gold-light" />
-                <span>{tc("Official Airbnb Superhost • 4.5★ ↗")}</span>
-              </a>
-            </div>
+        <section className="ct-ct">
+          <figure className="ct-ct-img">
+            <span>
+              <Image
+                src="/properties/versatile-house/new/gate.jpg"
+                alt={tc("The front gate at Versatile House, Jagakarsa")}
+                fill
+                priority
+                sizes="(max-width: 1000px) 100vw, 480px"
+              />
+            </span>
+            <a href={AIRBNB_PROFILE} target="_blank" rel="noopener noreferrer">
+              <Star aria-hidden="true" />
+              {tc("Airbnb Superhost profile")}
+              <span>{tc("{value} rating", { value: SITE_RATING.value.toFixed(1) })}</span>
+            </a>
+          </figure>
 
-            <h1 className="font-serif text-4xl sm:text-6xl text-white font-normal leading-[1.1]">
-              {tc("Get in Touch with Kinghouse")}
-            </h1>
-            <p className="text-base sm:text-lg text-[#E0DACB] font-light leading-relaxed">
-              {tc("Whether you are planning a private getaway, hosting an intimate villa wedding, or looking for transparent revenue-share property management in Greater Jakarta, our hospitality team is here for you 24/7.")}
-            </p>
-          </div>
-        </div>
-      </section>
+          <div className="ct-form">
+            <h1>{tc("Get in touch with Kinghouse.")}</h1>
+            <p className="ct-lead">{tc("Tell us who you are and what you need. We answer every request within 24 hours.")}</p>
 
-      {/* Main Grid */}
-      <section className="section-macro-spacing bg-white">
-        <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            {/* Direct Contact Channels Column */}
-            <div className="lg:col-span-5 space-y-8">
-              <div className="space-y-3">
-                <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#6F6659]">
-                  {tc("Direct Channels")}
-                </span>
-                <h2 className="font-serif text-3xl text-ink">
-                  {tc("Concierge & Asset Management Desk")}
-                </h2>
-              </div>
-
-              {/* Official Airbnb Superhost Screenshot Card */}
-              <a
-                href="https://www.airbnb.com/users/profile/1470743715397835749?previous_page_name=PdpHomeMarketplace"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block rounded-2xl border border-border-subtle bg-white overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer"
-                title={tc("Official Airbnb Superhost Profile")}
-              >
-                <div className="bg-canvas px-3.5 py-2 border-b border-border-subtle flex items-center justify-between text-xs">
-                  <div className="flex items-center space-x-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#FF385C]" />
-                    <span className="font-semibold text-ink">{tc("Official Airbnb Superhost Profile")}</span>
-                  </div>
-                  <span className="text-xs text-emerald-800 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                    {tc("Verified")}
-                  </span>
-                </div>
-                <div className="p-3 bg-white flex items-center justify-center">
-                  <Image
-                    src="/brand/airbnb-superhost-profile-card.png"
-                    alt={tc("Official Airbnb Superhost Profile")}
-                    width={725}
-                    height={507}
-                    className="w-full h-auto rounded-xl object-contain shadow-xs transition-transform duration-300 group-hover:scale-[1.01]"
-                  />
-                </div>
-                <div className="bg-canvas px-4 py-2.5 border-t border-border-subtle flex items-center justify-between text-xs text-bronze font-semibold group-hover:bg-[#F2ECE1] transition-colors">
-                  <span>{tc("View the original profile on airbnb.com")}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </div>
-              </a>
-
-              {/* Fast WhatsApp Channel */}
-              <div className="rounded-2xl border border-hairline bg-[#FAFAFA] p-6 space-y-4">
-                <div className="flex items-center space-x-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-white">
-                    <MessageSquare className="h-5 w-5 text-[#25D366]" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-ink">{tc("Instant WhatsApp Concierge")}</h3>
-                    <p className="text-xs text-mute">{tc("Average reply time: under 15 minutes")}</p>
-                  </div>
-                </div>
-                <Button asChild className="w-full text-xs uppercase tracking-wider font-semibold">
-                  <button
-                    type="button"
-                    onClick={() => openChooser({ source: "contact_page", context: "instant_concierge" })}
-                  >
-                    {tc("Open WhatsApp Chat")} <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+            {waUrl ? (
+              <div className="ct-ok" role="status">
+                <h2>{tc("Your message is ready in WhatsApp.")}</h2>
+                <p>{tc("If WhatsApp did not open, use the button below. We reply within 24 hours, Monday to Friday 08:00 to 18:00 WIB.")}</p>
+                <div className="ct-actions">
+                  <a href={waUrl} target="_blank" rel="noopener noreferrer" className="vl-btn vl-btn-dark">
+                    {tc("Open WhatsApp again")}
+                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                  <button type="button" className="vl-link" onClick={() => setWaUrl(null)}>
+                    {tc("Write another message")}
                   </button>
-                </Button>
+                </div>
               </div>
-
-              {/* Contact Details List */}
-              <div className="space-y-4 pt-2 text-sm text-ink">
-                <div className="flex items-start space-x-3">
-                  <Mail className="h-5 w-5 text-[#6F6659] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs text-mute block">{tc("Direct Inquiries")}</span>
-                    <a
-                      href="mailto:info@kinghousemanagement.com"
-                      onClick={() => trackEmailClick({ source: "contact_page", email: "info@kinghousemanagement.com" })}
-                      className="inline-flex min-h-11 items-center font-medium hover:underline"
-                    >
-                      info@kinghousemanagement.com
-                    </a>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="ct-f">
+                <div className="ct-two">
+                  <div className="ct-fld">
+                    <label htmlFor="contact-name">
+                      <span>{tc("Full name")}</span>
+                    </label>
+                    <input {...bad("name")} autoComplete="name" required placeholder={tc("Your name")} value={formData.name} onChange={(e) => update("name", e.target.value)} />
+                    {fieldError("name")}
+                  </div>
+                  <div className="ct-fld">
+                    <label htmlFor="contact-email">
+                      <span>{tc("Email")}</span>
+                    </label>
+                    <input {...bad("email")} type="email" autoComplete="email" required placeholder="you@example.com" value={formData.email} onChange={(e) => update("email", e.target.value)} />
+                    {fieldError("email")}
                   </div>
                 </div>
 
-                <div className="flex items-start space-x-3">
-                  <Phone className="h-5 w-5 text-[#6F6659] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs text-mute block">{tc("Property Owner Desk (B2B)")}</span>
-                    <a
-                      href={`https://wa.me/${WA_OWNER_NUMBER}?text=${encodeURIComponent("Hello Kinghouse, I own a property and would like to discuss housekeeping, co-hosting or full management.")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackWhatsAppClick({ source: "contact_page", funnel: "owner", context: "owner_desk" })}
-                      className="inline-flex min-h-11 items-center font-medium hover:underline"
-                    >
-                      +62 821-2393-3218
-                    </a>
-                  </div>
+                <div className="ct-fld">
+                  <span id="contact-topic-label">{tc("What is this about?")}</span>
+                  <Select aria-labelledby="contact-topic-label" value={formData.subject} onChange={(e) => update("subject", e.target.value)} className="vl-line">
+                    <option value="Owner Asset Management">{tc("Owner asset management")}</option>
+                    <option value="Guest Reservation Inquiry">{tc("Guest reservation")}</option>
+                    <option value="Architectural Partnership">{tc("Architectural partnership")}</option>
+                    <option value="General Question">{tc("General question")}</option>
+                  </Select>
                 </div>
 
-                <div className="flex items-start space-x-3">
-                  <MapPin className="h-5 w-5 text-[#6F6659] shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs text-mute block">{tc("Headquarters • PT Kreasi Usman Gosse")}</span>
-                    <a
-                      href="https://maps.google.com/?q=18+Office+Park+Building+Jl.+TB+Simatupang+Kav.+18+Jakarta+Selatan+12520"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-ink font-medium leading-relaxed block hover:text-nakula-khaki-dark hover:underline transition-colors"
-                    >
-                      18 Office Park Building 21th Floor Unit C. Jl. TB Simatupang Kav. 18, Jakarta Selatan, 12520
-                    </a>
-                    <span className="inline-flex items-center space-x-1 text-xs text-bronze mt-1 font-semibold">
-                      <a
-                        href="https://maps.google.com/?q=18+Office+Park+Building+Jl.+TB+Simatupang+Kav.+18+Jakarta+Selatan+12520"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:underline inline-flex min-h-11 items-center space-x-1"
-                      >
-                        <span>{tc("Open in Google Maps")}</span>
-                        <ArrowUpRight className="h-3 w-3" />
-                      </a>
-                    </span>
-                  </div>
+                <div className="ct-fld">
+                  <label htmlFor="contact-message">
+                    <span>{tc("Message")}</span>
+                  </label>
+                  <textarea {...bad("message")} rows={4} required placeholder={tc("A few lines about your property, dates or question")} value={formData.message} onChange={(e) => update("message", e.target.value)} />
+                  {fieldError("message")}
                 </div>
+
+                <p className="ct-to">
+                  <MessageCircle aria-hidden="true" />
+                  <span>
+                    <b>{tc("Your message continues in WhatsApp.")}</b> {tc("We open it ready to send, so you only tap send. We do not keep a separate inbox.")}
+                  </span>
+                </p>
+                <button type="submit" className="vl-btn vl-btn-dark ct-send">
+                  {tc("Continue in WhatsApp")}
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+      </div>
+
+      <section className="ct-ch">
+        <div className="vl-wrap">
+          <Reveal>
+            <h2>{tc("Or reach us directly.")}</h2>
+          </Reveal>
+          <div className="ct-rows">
+            <Reveal className="ct-row">
+              <div>
+                <h3>{tc("Guests staying or booking")}</h3>
+                <p>{tc("WhatsApp, answered around the clock while you are staying with us.")}</p>
               </div>
-            </div>
-
-            {/* Inquiries Form Column */}
-            <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-hairline bg-[#FAFAFA] p-8 sm:p-12 shadow-xs">
-                {waUrl ? (
-                  <div role="status" className="text-center py-12 space-y-4 animate-kh-fade">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white">
-                      <MessageSquare className="h-7 w-7" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-serif text-2xl text-ink">{tc("Continue in WhatsApp")}</h3>
-                    <p className="text-sm text-mute max-w-sm mx-auto">
-                      {tc("Your message is ready in WhatsApp. Press Send there so it reaches our team.")}
-                    </p>
-                    <div className="flex flex-wrap justify-center gap-3">
-                      <Button asChild size="sm">
-                        <a href={waUrl} target="_blank" rel="noopener noreferrer">
-                          {tc("Open WhatsApp again")}
-                        </a>
-                      </Button>
-                      <Button variant="outline" size="sm" onClick={() => setWaUrl(null)}>
-                        {tc("Send Another Message")}
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="space-y-1">
-                      <h3 className="font-serif text-2xl text-ink">{tc("Send a Direct Inquiry")}</h3>
-                      <p className="text-xs text-mute">{tc("We respond to all requests within 24 hours.")}</p>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-ink">
-                          {tc("Full Name *")}
-                        </label>
-                        <Input
-                          id="contact-name"
-                          autoComplete="name"
-                          required
-                          placeholder="Marcus Aurelius"
-                          value={formData.name}
-                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="bg-white"
-                        />
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-wider text-ink">
-                          {tc("Email Address *")}
-                        </label>
-                        <Input
-                          id="contact-email"
-                          autoComplete="email"
-                          type="email"
-                          required
-                          placeholder="marcus@example.com"
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="bg-white"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-ink">
-                        {tc("Inquiry Nature")}
-                      </label>
-                      <Select
-                        aria-label={tc("Inquiry Nature")}
-                        value={formData.subject}
-                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="flex h-11 w-full rounded-lg border border-hairline bg-white px-3.5 py-2 text-xs sm:text-sm text-ink focus:border-ink focus:outline-none cursor-pointer"
-                      >
-                        <option value="Owner Asset Management">{tc("Owner Asset Management (HK on Demand, Co-Hosting, Full Management)")}</option>
-                        <option value="Guest Reservation Inquiry">{tc("Guest Reservation / Airbnb Inquiry")}</option>
-                        <option value="Architectural Partnership">{tc("Architectural & Media Partnership")}</option>
-                        <option value="General Question">{tc("General Question")}</option>
-                      </Select>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider text-ink">
-                        {tc("Message Details *")}
-                      </label>
-                      <textarea
-                        id="contact-message"
-                        required
-                        rows={4}
-                        placeholder={tc("Tell us about your property, dates, or specific requirements...")}
-                        value={formData.message}
-                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full rounded-lg border border-hairline bg-white p-3.5 text-xs sm:text-sm text-ink focus:border-ink focus:outline-none"
-                      />
-                    </div>
-
-                    <Button type="submit" size="lg" className="w-full text-xs uppercase tracking-widest font-semibold h-12">
-                      {tc("Send via WhatsApp")}
-                    </Button>
-                  </form>
-                )}
+              <div>
+                <p className="ct-big">+62 852-8867-9300</p>
+                <button type="button" className="vl-link" onClick={() => openChooser({ source: "contact_page", context: "instant_concierge" })}>
+                  {tc("Chat on WhatsApp")}
+                </button>
               </div>
-            </div>
+            </Reveal>
+            <Reveal className="ct-row">
+              <div>
+                <h3>{tc("Property owners")}</h3>
+                <p>{tc("The owner desk for proposals, fees and onboarding. Weekdays, 08:00 to 18:00 WIB.")}</p>
+              </div>
+              <div>
+                <p className="ct-big">+62 821-2393-3218</p>
+                <a
+                  href={`https://wa.me/${WA_OWNER_NUMBER}?text=${encodeURIComponent(OWNER_TEXT)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick({ source: "contact_page", funnel: "owner", context: "owner_desk" })}
+                  className="vl-link"
+                >
+                  {tc("Call or message the owner desk")}
+                </a>
+              </div>
+            </Reveal>
+            <Reveal className="ct-row">
+              <div>
+                <h3>{tc("Email")}</h3>
+                <p>{tc("For documents, invoices and anything long.")}</p>
+              </div>
+              <div>
+                <p className="ct-big">{EMAIL}</p>
+                <a href={`mailto:${EMAIL}`} onClick={() => trackEmailClick({ source: "contact_page", email: EMAIL })} className="vl-link">
+                  {tc("Write an email")}
+                </a>
+              </div>
+            </Reveal>
+            <Reveal className="ct-row">
+              <div>
+                <h3>{tc("Head office")}</h3>
+                <p>{tc("PT Kreasi Usman Gosse. Open Monday to Friday, 08:00 to 18:00 WIB. Please message first.")}</p>
+              </div>
+              <div>
+                <p className="ct-addr">
+                  18 Office Park Building, 21st Floor, Unit C
+                  <br />
+                  Jl. TB Simatupang Kav. 18, Jakarta Selatan 12520
+                </p>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="vl-link">
+                  {tc("Open in Google Maps")}
+                </a>
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>

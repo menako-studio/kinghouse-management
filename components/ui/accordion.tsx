@@ -11,9 +11,9 @@ export interface AccordionItem {
 }
 
 /** Brand FAQ accordion (button + animated panel, not the browser's <details>). One panel open at a time. */
-export function Accordion({ items, className }: { items: AccordionItem[]; className?: string }) {
+export function Accordion({ items, className, defaultOpen = 0 }: { items: AccordionItem[]; className?: string; /** Index of the panel open at first, or null for all closed. */ defaultOpen?: number | null }) {
   const base = useId()
-  const [open, setOpen] = useState<number | null>(0)
+  const [open, setOpen] = useState<number | null>(defaultOpen)
   return (
     <div className={cn("acc", className)}>
       {items.map((item, i) => {
