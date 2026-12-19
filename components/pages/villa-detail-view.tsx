@@ -1,12 +1,12 @@
-import type { ReactNode } from "react"
 import { notFound } from "next/navigation"
 import Link from "@/components/ui/localized-link"
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Star, ShieldCheck, ChevronRight, Sparkles, MapPin, MessageCircle, ArrowUpRight } from "lucide-react"
+import { ArrowRight, Bath, BedDouble, MapPin, ShieldCheck, Star, Users } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
+import type { Villa } from "@/lib/types"
 import { GUEST_COMPENDIUMS } from "@/lib/guest-guide/data"
-import { SITE_CONFIG } from "@/lib/constants"
+import { MANAGED_AREAS, SITE_CONFIG } from "@/lib/constants"
 import { BentoGallery } from "@/components/bento/bento-gallery"
 import { BookingSidebar } from "@/components/villas/booking-sidebar"
 import { MobileBookingBar } from "@/components/villas/mobile-booking-bar"
@@ -14,11 +14,11 @@ import { AmenitiesGrid } from "@/components/villas/amenities-grid"
 import { LocationProximityMap } from "@/components/villas/location-proximity-map"
 import { SchemaMarkup } from "@/components/villas/schema-markup"
 import { PropertyViewTracker } from "@/components/villas/property-view-tracker"
-import { Badge } from "@/components/ui/badge"
-import { whatsappBase } from "@/lib/funnel/whatsapp"
 import { contentTranslator } from "@/lib/i18n/content"
 import { idPageMetadata, localeAlternates, localizePath, type SiteLocale } from "@/lib/i18n/site"
 import { serializeJsonLd } from "@/lib/security/json-ld"
+import "@/components/villas/villa-catalog.css"
+import "@/components/villas/villa-detail.css"
 
 /** Indonesian search titles and descriptions per villa. */
 const ID_SEO: Record<string, { title: string; description: string }> = {
@@ -117,70 +117,25 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
     ],
   }
 
-  const PROPERTY_TYPE_LABELS: Record<string, string> = {
-    "entire-home": "Entire Villa",
-    "private-room": "Private Suite",
-    "entire-apartment": "Entire Apartment",
-    "villa": "Private Villa",
+  const TYPE_LINE: Record<Villa["propertyType"], string> = {
+    "entire-home": "Entire villa, managed by Kinghouse.",
+    villa: "Private villa, managed by Kinghouse.",
+    "private-room": "Private suite, managed by Kinghouse.",
+    "entire-apartment": "Entire apartment, managed by Kinghouse.",
   }
+  const { guests, bedrooms, beds, bathrooms } = villa.capacity
+  const area = MANAGED_AREAS.find((a) => a.slug === villa.areaSlug)
 
-  // Rating row: only the items this villa has, with a separator between neighbours (never a dangling one).
-  const metaItems: { key: string; node: ReactNode }[] = [
-    villa.rating > 0
-      ? {
-          key: "rating",
-          node: (
-            <div className="flex items-center space-x-1 font-semibold">
-              <Star className="h-4 w-4 fill-ink text-ink" />
-              <span>{villa.rating.toFixed(2)}</span>
-              <span className="text-mute font-normal">({tx("{count} reviews", { count: villa.reviewsCount })})</span>
-            </div>
-          ),
-        }
-      : {
-          key: "rating",
-          node: (
-            <div className="flex items-center space-x-1 text-[#6F6659]">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span className="text-xs">{tx("New Listing")}</span>
-            </div>
-          ),
-        },
-    ...(villa.superhost
-      ? [
-          {
-            key: "superhost",
-            node: (
-              <div className="flex items-center space-x-1.5 font-medium">
-                <Sparkles className="h-3.5 w-3.5 text-[#6F6659]" />
-                <span>Airbnb Superhost</span>
-              </div>
-            ),
-          },
-        ]
-      : []),
-    {
-      key: "location",
-      node: (
-        <div className="flex items-center space-x-1 text-mute">
-          <MapPin className="h-3.5 w-3.5" />
-          <span>{tx(villa.location)}</span>
-        </div>
-      ),
-    },
-  ]
+  // "Label: text" rules show as a term and its value; anything else is a plain value.
+  const rules = (villa.houseRules ?? []).map((rule) => {
+    const text = tx(rule)
+    const at = text.indexOf(": ")
+    return at > 0 && at <= 48 ? { term: text.slice(0, at), value: text.slice(at + 2) } : { term: "", value: text }
+  })
 
   return (
-    <main className="min-h-screen bg-white pb-24">
-      {/* GA4 View Item Tracker */}
-      <PropertyViewTracker
-        propertyId={villa.id}
-        propertyName={villa.name}
-        area={villa.area}
-        price={villa.price.idr}
-      />
-
-      {/* SEO Schemas */}
+    <main className="vl vd">
+      <PropertyViewTracker propertyId={villa.id} propertyName={villa.name} area={villa.area} price={villa.price.idr} />
       <SchemaMarkup villa={villa} />
       <script
         id="breadcrumb-schema"
@@ -188,229 +143,136 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
-      <div className="mx-auto max-w-7xl px-6 lg:px-12 pt-6">
-        {/* Breadcrumb Navigation */}
-        <nav className="flex items-center space-x-2 text-xs text-mute mb-6">
-          <Link href="/" className="inline-flex min-h-11 items-center hover:text-ink transition-colors">{tx("Home")}</Link>
-          <ChevronRight className="h-3 w-3" />
-          <Link href="/villas" className="inline-flex min-h-11 items-center hover:text-ink transition-colors">{tx("Properties")}</Link>
-          <ChevronRight className="h-3 w-3" />
-          <span className="text-ink font-medium">{villa.name}</span>
-        </nav>
-
-        {/* Header Info */}
-        <div className="space-y-4 mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ink font-normal">
-              {villa.name}
-            </h1>
-            <Badge variant="accent" className="text-xs uppercase tracking-wider self-start sm:self-auto py-1 px-3">
-              {tx(villa.architecturalStyle)}
-            </Badge>
-          </div>
-
-          {/* Stacked on phones (no separators needed); one line with bullets from sm up, where the items fit together. */}
-          <ul className="flex flex-col items-start gap-1.5 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1 sm:text-sm text-ink">
-            {metaItems.map((item, index) => (
-              <li key={item.key} className="flex items-center gap-2">
-                {index > 0 && (
-                  <span aria-hidden="true" className="hidden text-mute sm:inline">
-                    &bull;
-                  </span>
-                )}
-                {item.node}
+      <section className="vd-head">
+        <div className="vl-wrap">
+          <p className="vl-crumb">
+            <Link href="/">{tx("Home")}</Link> / <Link href="/villas">{tx("Stay")}</Link> /{" "}
+            {area ? <Link href={`/locations/${area.slug}`}>{villa.area}</Link> : villa.area} / {villa.name}
+          </p>
+          <h1>{villa.name}</h1>
+          <ul className="vd-meta">
+            {villa.rating > 0 ? (
+              <li>
+                <Star aria-hidden="true" />
+                <b>{villa.rating.toFixed(2)}</b> ({tx("{count} reviews", { count: villa.reviewsCount })})
               </li>
-            ))}
+            ) : (
+              <li>{tx("New Listing")}</li>
+            )}
+            {villa.superhost && <li className="vd-sh">Airbnb Superhost</li>}
+            <li>
+              <MapPin aria-hidden="true" />
+              {tx(villa.location)}
+            </li>
+            <li>{tx(villa.architecturalStyle)}</li>
           </ul>
-        </div>
-
-        {/* 1. Bento-Box Image Gallery (Airbnb style 1 + 4 Grid) */}
-        <div className="mb-12">
           <BentoGallery images={villa.gallery} propertyName={villa.name} />
         </div>
+      </section>
 
-        {/* 2-Column Split: Editorial Content (Left) & Sticky Booking Card (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-4">
-          {/* Left Column (Editorial & Amenities) */}
-          <div className="lg:col-span-7 space-y-10">
-            {/* Micro-Data Specs Bar */}
-            <div className="flex items-center justify-between pb-8 border-b border-hairline">
-              <div className="space-y-1">
-                <h2 className="font-serif text-2xl text-ink">
-                  {tx(PROPERTY_TYPE_LABELS[villa.propertyType] ?? "Property")} — {tx("Managed by Kinghouse")}
-                </h2>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-mute">
-                  <span>{villa.capacity.guests} {tx("Guests")}</span>
-                  <span>&bull;</span>
-                  <span>{villa.capacity.bedrooms} {tx("Bedrooms")}</span>
-                  <span>&bull;</span>
-                  <span>{villa.capacity.beds} {tx("Beds")}</span>
-                  <span>&bull;</span>
-                  <span>{villa.capacity.bathrooms} {tx("Bathrooms")}</span>
+      <div className="vl-wrap">
+        <div className="vd-body">
+          <div>
+            <section className="vd-sec">
+              <h2>{tx(TYPE_LINE[villa.propertyType])}</h2>
+              <ul className="vd-stats">
+                <li>
+                  <Users className="vd-i" aria-hidden="true" />
+                  {tx(guests === 1 ? "{n} guest" : "{n} guests", { n: guests })}
+                </li>
+                <li>
+                  <BedDouble className="vd-i" aria-hidden="true" />
+                  {tx(bedrooms === 1 ? "{n} bedroom" : "{n} bedrooms", { n: bedrooms })} ·{" "}
+                  {tx(beds === 1 ? "{n} bed" : "{n} beds", { n: beds })}
+                </li>
+                <li>
+                  <Bath className="vd-i" aria-hidden="true" />
+                  {tx(bathrooms === 1 ? "{n} bathroom" : "{n} bathrooms", { n: bathrooms })}
+                </li>
+              </ul>
+              <p className="vd-lede">{tx(villa.editorialDescription.lead)}</p>
+              <div className="vd-two">
+                <div>
+                  <h3>{tx("Architecture")}</h3>
+                  <p>{tx(villa.editorialDescription.architecturalHighlights)}</p>
+                </div>
+                <div>
+                  <h3>{tx("The space")}</h3>
+                  <p>{tx(villa.editorialDescription.theSpace)}</p>
                 </div>
               </div>
-            </div>
-
-            {/* Editorial Overview & Lead */}
-            <div className="space-y-6">
-              <p className="text-base sm:text-lg text-ink font-light leading-relaxed">
-                {tx(villa.editorialDescription.lead)}
+              <p className="vd-inc">
+                <ShieldCheck className="vd-i" aria-hidden="true" />
+                <span>
+                  <b>{tx("Included in every stay:")}</b>{" "}
+                  {tx("daily housekeeping, linen changes, a butler on request and 24/7 WhatsApp concierge.")}
+                </span>
               </p>
+            </section>
 
-              <div className="space-y-3 pt-2">
-                <h3 className="font-serif text-xl text-ink">{tx("Architectural Highlights")}</h3>
-                <p className="text-sm text-mute leading-relaxed">
-                  {tx(villa.editorialDescription.architecturalHighlights)}
-                </p>
-              </div>
-
-              <div className="space-y-3 pt-2">
-                <h3 className="font-serif text-xl text-ink">{tx("The Space & Materials")}</h3>
-                <p className="text-sm text-mute leading-relaxed">
-                  {tx(villa.editorialDescription.theSpace)}
-                </p>
-              </div>
-            </div>
-
-            {/* In-House Hospitality Commitment Badge */}
-            <div className="rounded-2xl border border-hairline bg-[#FAFAFA] p-6 flex items-start space-x-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-white">
-                <ShieldCheck className="h-5 w-5 text-[#6F6659]" />
-              </div>
-              <div className="space-y-1">
-                <h4 className="text-sm font-semibold text-ink">{tx("Kinghouse Superhost Standard")}</h4>
-                <p className="text-xs text-mute leading-relaxed">
-                  {tx("Every stay includes daily housekeeping, linen changes, private butler service on demand, and 24/7 WhatsApp concierge backing.")}
-                </p>
-              </div>
-            </div>
-
-            {/* Wedding & Private Event Spotlight (Exclusive to Versatile House) */}
-            {villa.slug === "versatile-house-jagakarsa" && (
-              <div className="relative overflow-hidden rounded-2xl border border-[#E4D3B5] bg-brand-brass-tint/60 p-6 sm:p-8 text-ink space-y-6">
-                <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/10 shadow-md">
-                  <Image
-                    src="/properties/versatile-house/events/portfolio/ceremony-lawn-altar.jpg"
-                    alt={tx("Intimate Wedding Ceremony Altar at Versatile House Jagakarsa")}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute top-3 left-3">
-                    <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-gold-light text-[#19191B] shadow-sm">
-                      {tx("Wedding & Event Venue")}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-3 left-4 right-4 text-white">
-                    <span className="text-xs text-brand-gold-light uppercase tracking-wider font-semibold block">
-                      {tx("500m² Tropical Garden • Up to 50 Guests Seated")}
-                    </span>
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal drop-shadow-sm">
-                      {tx("Host Your Intimate Wedding or Private Event Here")}
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <p className="text-sm text-brand-warm-stone leading-relaxed">
-                    {tx("Planning a private garden wedding, Akad Nikah, or twilight banquet? Versatile House Jagakarsa offers 100% vendor freedom with")}{" "}
-                    <strong>{tx("0% vendor corkage fees")}</strong>
-                    {tx(", overnight accommodation for 15 family members, and weather backup spaces.")}
-                  </p>
-                  
-                  <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-brand-warm-stone">
-                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#E4D3B5]">{tx("0% Corkage Fee")}</span>
-                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#E4D3B5]">{tx("Foreigner-Friendly Desk")}</span>
-                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#E4D3B5]">{tx("Bridal Master Suite")}</span>
-                    <span className="px-2.5 py-1 rounded-full bg-white border border-[#E4D3B5]">{tx("Rain Backup Hall")}</span>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-[#E4D3B5]">
-                  <span className="text-xs text-brand-warm-stone">
-                    {tx("Starting from Rp 2,800,000 / event session")}
-                  </span>
-                  <div className="flex items-center gap-2.5 w-full sm:w-auto">
-                    <Link
-                      href="/events/garden-wedding-jagakarsa"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-full bg-ink text-white text-xs font-semibold hover:bg-[#3a342c] transition-colors"
-                    >
-                      <span>{tx("View Wedding Packages & Lookbook")}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
-                    <a
-                      href={`${whatsappBase("EVENT")}?text=Halo%20Kinghouse!%20Saya%20tertarik%20untuk%20menanyakan%20event%20/%20wedding%20di%20Versatile%20House%20Jagakarsa.`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white hover:bg-[#20ba59] transition-colors"
-                      title={tx("Wedding consultation via WhatsApp")}
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* 2-Column Amenities Grid */}
             <AmenitiesGrid amenities={villa.amenities} locale={locale} />
 
-            {/* House Rules & Stay Policies */}
-            {villa.houseRules && villa.houseRules.length > 0 && (
-              <div className="rounded-2xl border border-hairline bg-[#FAFAFA] p-6 sm:p-8 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-hairline pb-4">
-                  <div className="space-y-1">
-                    <h3 className="font-serif text-2xl text-ink">{tx("House Rules & Policies")}</h3>
-                    <p className="text-xs text-mute">
-                      {tx("Stay rules and policies at {name}", { name: villa.name })}
-                    </p>
+            {villa.slug === "versatile-house-jagakarsa" && (
+              <section className="vd-sec">
+                <div className="vd-evt">
+                  <div className="vd-evt-ph">
+                    <Image
+                      src="/properties/versatile-house/events/portfolio/ceremony-lawn-altar.jpg"
+                      alt={tx("Intimate Wedding Ceremony Altar at Versatile House Jagakarsa")}
+                      fill
+                      sizes="(max-width: 1180px) 100vw, 380px"
+                    />
                   </div>
+                  <div className="vd-evt-bd">
+                    <span className="vd-k">{tx("Also a venue")}</span>
+                    <h3>{tx("Host a wedding or private event here.")}</h3>
+                    <p>
+                      {tx(
+                        "The 500 m² tropical garden seats up to 50 guests for an akad, a garden wedding or a dinner. Bring your own vendors with no corkage fee, keep 15 family members overnight, and use the covered hall if it rains."
+                      )}
+                    </p>
+                    <p className="vd-from">{tx("From Rp 2.800.000 per event session")}</p>
+                    <Link href="/events/garden-wedding-jagakarsa" className="vd-link">
+                      {tx("See wedding packages")} <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {rules.length > 0 && (
+              <section className="vd-sec">
+                <div className="vd-shd">
+                  <h2>{tx("House rules.")}</h2>
                   {villa.slug in GUEST_COMPENDIUMS && (
-                    <Link
-                      href={`/stay/${villa.slug}`}
-                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-[#806428] hover:text-bronze transition-colors self-start sm:self-auto"
-                    >
-                      <span>{tx("Open the Digital Stay Guide")}</span>
-                      <ChevronRight className="h-3.5 w-3.5" />
+                    <Link href={`/stay/${villa.slug}`} className="vd-link">
+                      {tx("Open the digital stay guide")} <ArrowRight aria-hidden="true" />
                     </Link>
                   )}
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  {villa.houseRules.map((rule, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-2.5 rounded-xl border border-hairline bg-white p-3.5 text-xs text-[#444444] shadow-xs"
-                    >
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white mt-0.5">
-                        {idx + 1}
-                      </span>
-                      <span className="leading-relaxed">{tx(rule)}</span>
+                <dl className="vd-rules">
+                  {rules.map((r, i) => (
+                    <div key={i}>
+                      {r.term && <dt>{r.term}</dt>}
+                      <dd>{r.value}</dd>
                     </div>
                   ))}
-                </div>
-              </div>
+                </dl>
+              </section>
             )}
 
-            {/* Location & Proximity Map */}
             <LocationProximityMap
               location={villa.location}
               area={villa.area}
               nearbySpots={villa.nearbySpots}
-              directBooking={!villa.airbnbUrl}
               locale={locale}
             />
           </div>
 
-          {/* Right Column (Sticky Booking Sidebar) */}
-          <div className="lg:col-span-5">
-            <BookingSidebar villa={villa} />
-          </div>
+          <BookingSidebar villa={villa} />
         </div>
       </div>
 
-      {/* Below lg the booking card is far down the page: keep the price and one action in reach. */}
       <MobileBookingBar priceIdr={villa.price.idr} />
     </main>
   )

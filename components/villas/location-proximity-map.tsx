@@ -1,4 +1,4 @@
-import { MapPin, Navigation, Coffee, Compass, Plane, Utensils, Waves } from "lucide-react"
+import { Compass, Coffee, MapPin, Plane, ShoppingBag, TrainFront, Utensils, Waves } from "lucide-react"
 import { NearbySpot } from "@/lib/types"
 import { contentTranslator } from "@/lib/i18n/content"
 import type { SiteLocale } from "@/lib/i18n/site"
@@ -7,8 +7,7 @@ interface LocationProximityMapProps {
   location: string
   area: string
   nearbySpots: NearbySpot[]
-  /** True for villas with no Airbnb listing: the address goes out after a direct booking. */
-  directBooking?: boolean
+  locale: SiteLocale
 }
 
 const SPOT_ICONS: Record<string, React.ElementType> = {
@@ -17,82 +16,44 @@ const SPOT_ICONS: Record<string, React.ElementType> = {
   dining: Utensils,
   airport: Plane,
   landmark: Compass,
+  mall: ShoppingBag,
+  transport: TrainFront,
 }
 
-export function LocationProximityMap({ location, area, nearbySpots, directBooking, locale }: LocationProximityMapProps & { locale: SiteLocale }) {
+/** Where the villa is: the area only (the address goes out after booking) and the travel time to nearby places. */
+export function LocationProximityMap({ location, area, nearbySpots, locale }: LocationProximityMapProps) {
   const tc = contentTranslator(locale)
   return (
-    <div className="py-8 border-t border-hairline space-y-6">
-      <div>
-        <h3 className="font-serif text-2xl text-ink mb-2">
-          {tc("Location & Proximity")}
-        </h3>
-        <p className="text-sm text-mute">
-          {directBooking
-            ? tc("Situated in {location}. Exact address provided immediately upon confirmed booking for guest privacy.", { location: tc(location) })
-            : tc("Situated in {location}. Exact address provided immediately upon confirmed Airbnb booking for guest privacy.", { location: tc(location) })}
-        </p>
-      </div>
-
-      {/* Stylized Minimalist Map Graphic Card */}
-      <div className="relative h-64 sm:h-80 w-full overflow-hidden rounded-2xl border border-hairline bg-[#F7F6F2] flex items-center justify-center p-6 text-center">
-        {/* Subtle grid pattern background */}
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            backgroundImage: "radial-gradient(#D5D0C7 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-
-        {/* Circular Radar / Area Marker */}
-        <div className="relative z-10 flex flex-col items-center">
-          <div className="relative flex h-20 w-20 items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-[#A69C8E]/20" />
-            <div className="absolute inset-2 rounded-full bg-[#A69C8E]/30" />
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white shadow-lg">
-              <MapPin className="h-5 w-5" />
-            </div>
-          </div>
-          <span className="mt-3 font-serif text-base font-medium text-ink">
-            {tc("{area} Sanctuary Zone", { area })}
-          </span>
-          <span className="text-xs text-mute uppercase tracking-wider">
-            {tc("Protected Privacy Radius")}
-          </span>
-        </div>
-      </div>
-
-      {/* Proximity Distance Cards Grid */}
-      {nearbySpots.length > 0 && (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-        {nearbySpots.map((spot, idx) => {
-          const SpotIcon = SPOT_ICONS[spot.category] || Navigation
-
-          return (
-            <div
-              key={idx}
-              className="flex items-center justify-between p-3.5 rounded-xl border border-hairline bg-[#FAFAFA]"
-            >
-              <div className="flex items-center space-x-3">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white border border-hairline text-ink">
-                  <SpotIcon className="h-4 w-4" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-ink">{tc(spot.name)}</h4>
-                  <p className="text-xs text-mute capitalize">{tc(spot.category)}</p>
-                </div>
-              </div>
-
-              <div className="text-right">
-                <span className="text-xs font-semibold text-ink">{spot.distance}</span>
-                <span className="block text-xs text-[#6F6659]">{tc(spot.travelTime)}</span>
-              </div>
-            </div>
-          )
+    <section className="vd-sec">
+      <h2>{tc("Where you will be.")}</h2>
+      <p className="vd-p">
+        {tc("{location}. The exact address is sent once your booking is confirmed, to protect guests' privacy.", {
+          location: tc(location),
         })}
+      </p>
+      <div className="vd-loc">
+        <div className="vd-map" role="img" aria-label={tc("Approximate area, {area}", { area })}>
+          <i />
+          <span>{tc("Approximate area, {area}", { area })}</span>
+        </div>
+        {nearbySpots.length > 0 && (
+          <ul className="vd-near">
+            {nearbySpots.map((spot, idx) => {
+              const SpotIcon = SPOT_ICONS[spot.category] || MapPin
+              return (
+                <li key={idx}>
+                  <SpotIcon className="vd-i" aria-hidden="true" />
+                  <span className="n">{tc(spot.name)}</span>
+                  <span className="vd-km">
+                    {spot.distance}
+                    <small>{tc(spot.travelTime)}</small>
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        )}
       </div>
-      )}
-    </div>
+    </section>
   )
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { Grid } from "lucide-react"
+import { LayoutGrid } from "lucide-react"
 import { PhotoLightboxModal } from "./photo-lightbox-modal"
 import { useLocalization } from "@/lib/context/localization-context"
 
@@ -15,84 +15,39 @@ interface BentoGalleryProps {
   propertyName: string
 }
 
+/** Villa photos: one large and four small; any photo opens the lightbox at that photo. */
 export function BentoGallery({ images, propertyName }: BentoGalleryProps) {
   const { tc } = useLocalization()
-  const [isLightboxOpen, setIsLightboxOpen] = useState(false)
-  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0)
-
-  const openLightbox = (index: number) => {
-    setSelectedPhotoIndex(index)
-    setIsLightboxOpen(true)
-  }
-
-  // Ensure we have at least 5 images for the 1 + 4 grid layout
-  const primaryImage = images[0]
-  const secondaryImages = images.slice(1, 5)
+  const [openAt, setOpenAt] = useState<number | null>(null)
 
   return (
     <>
-      <div className="relative">
-        {/* Bento Grid: 1 Large Left, 4 Smaller 2x2 Right */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-2.5 h-[340px] sm:h-[420px] md:h-[480px] lg:h-[560px] overflow-hidden rounded-xl">
-          {/* Main Hero Image (Left 2 columns on desktop) */}
-          <div
-            onClick={() => openLightbox(0)}
-            className="group relative md:col-span-2 h-full cursor-pointer overflow-hidden bg-hairline"
-          >
-            <Image
-              src={primaryImage.url}
-              alt={primaryImage.caption ? tc(primaryImage.caption) : propertyName}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              sizes="(max-width: 768px) 100vw, 50vw"
-            />
-            <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/10" />
-            <span className="sr-only">{tc("View primary photo")}</span>
-          </div>
-
-          {/* Secondary 2x2 Grid (Right 2 columns on desktop) */}
-          <div className="hidden md:grid md:col-span-2 grid-cols-2 grid-rows-2 gap-2 md:gap-2.5 h-full">
-            {secondaryImages.map((image, index) => {
-              const photoIdx = index + 1
-              return (
-                <div
-                  key={photoIdx}
-                  onClick={() => openLightbox(photoIdx)}
-                  className="group relative h-full cursor-pointer overflow-hidden bg-hairline"
-                >
-                  <Image
-                    src={image.url}
-                    alt={image.caption ? tc(image.caption) : `${propertyName} ${photoIdx + 1}`}
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                  />
-                  <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/10" />
-                  <span className="sr-only">{tc("View photo {n}", { n: photoIdx + 1 })}</span>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* "View all photos" button overlay */}
-        <button
-          onClick={() => openLightbox(0)}
-          className="absolute bottom-4 right-4 z-10 flex min-h-11 items-center space-x-2 rounded-lg border border-ink bg-white/95 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink shadow-md backdrop-blur-sm transition-all hover:bg-white hover:scale-105 active:scale-95"
-        >
-          <Grid className="h-3.5 w-3.5" />
-          <span>{tc("Show all {count} photos", { count: images.length })}</span>
+      <div className="vd-gal">
+        {images.slice(0, 5).map((image, i) => {
+          const caption = image.caption ? tc(image.caption) : `${propertyName} ${i + 1}`
+          return (
+            <button key={image.url} type="button" onClick={() => setOpenAt(i)} aria-label={tc("Open photo: {caption}", { caption })}>
+              <Image
+                src={image.url}
+                alt=""
+                fill
+                sizes={i === 0 ? "(max-width: 1023px) 100vw, 600px" : "(max-width: 1023px) 50vw, 300px"}
+                priority={i === 0}
+              />
+            </button>
+          )
+        })}
+        <button type="button" className="vd-all" onClick={() => setOpenAt(0)}>
+          <LayoutGrid aria-hidden="true" />
+          {tc("Show all {count} photos", { count: images.length })}
         </button>
       </div>
 
-      {/* Fullscreen Lightbox Modal */}
       <PhotoLightboxModal
-        isOpen={isLightboxOpen}
-        onClose={() => setIsLightboxOpen(false)}
+        isOpen={openAt !== null}
+        onClose={() => setOpenAt(null)}
         images={images}
-        initialIndex={selectedPhotoIndex}
+        initialIndex={openAt ?? 0}
         propertyName={propertyName}
       />
     </>
