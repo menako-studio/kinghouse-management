@@ -54,6 +54,7 @@ describe("overlays are native modal dialogs", () => {
       "components/villas/booking-channel-modal.tsx",
       "components/bento/photo-lightbox-modal.tsx",
       "components/stay/qr-modal.tsx",
+      "components/funnel/whatsapp-chooser.tsx",
       "components/events/event-lightbox.tsx",
     ]) {
       expect(src(file), file).toMatch(/<ModalDialog\s[\s\S]{0,200}?aria-labelledby=/)

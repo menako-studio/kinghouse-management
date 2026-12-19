@@ -1,0 +1,60 @@
+/* Shared pop-up shell: book direct, WhatsApp chooser, guest-guide QR. Used with <ModalDialog className="vd-dlg">.
+   Carries its own tokens because it opens on pages that don't load the villa stylesheets. */
+.vd-dlg,.vd-lb{--vl-charcoal:#231F1A;--vl-bone:#FAF7F1;--vl-warm:#F3EFE6;--vl-stone:#5C5347;--vl-brass:#6B4B2A;--vl-tint:#EFE2CE;--vl-gold:#B8934C;--vl-line:#E4DED2;--vl-ease:cubic-bezier(.16,1,.3,1);--vd-field:#D9D2C3;--vd-ok:#2F6B4F;--vd-ok-bg:#E4F0E9}
+.vd-dlg :where(ul){margin:0;padding:0;list-style:none}
+.vd-dlg{display:flex;align-items:flex-start;align-items:safe center;justify-content:center;overflow-y:auto;background:rgba(28,24,20,.5);padding:48px 20px;animation:vd-fade .2s ease-out}
+.vd-dlg::backdrop{background:transparent}
+.vd-dlg-c{width:100%;max-width:560px;border-radius:24px;background:#fff;color:#222;font-family:var(--font-sans-family),system-ui,sans-serif;box-shadow:0 40px 90px -30px rgba(28,24,20,.6);animation:vd-pop .3s var(--vl-ease)}
+@keyframes vd-fade{from{opacity:0}}
+@keyframes vd-pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.vd-dlg-c>header{display:flex;justify-content:space-between;gap:16px;padding:26px 28px 0}
+.vd-dlg-c h2{margin:0;font:500 2rem/1.1 var(--font-serif-family),Georgia,serif;letter-spacing:-.01em}
+.vd-dlg-c header p{margin:6px 0 0;color:var(--vl-stone)}
+.vd-x{display:grid;width:44px;height:44px;flex:none;place-items:center;border:1px solid var(--vl-line);border-radius:50%;background:#fff;color:var(--vl-charcoal);cursor:pointer}
+@media (hover:hover){.vd-x:hover{border-color:var(--vl-charcoal)}}
+.vd-x svg{width:20px;height:20px}
+.vd-dlg-b{display:grid;gap:22px;padding:22px 28px 6px}
+.vd-dlg-c>footer{display:grid;gap:12px;padding:18px 28px 26px}
+.vd-dlg-c>footer .vl-btn{width:100%;min-height:56px}
+.vd-dlg-c>footer .vl-btn svg{width:18px;height:18px}
+.vd-x:focus-visible{outline:3px solid var(--vl-gold);outline-offset:2px}
+
+/* WhatsApp chooser */
+.vd-dlg-c.wa{max-width:480px}
+.vd-dlg-c.wa .vd-dlg-b{gap:12px;padding-bottom:0}
+.vd-ch{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:16px;min-height:84px;border:1px solid var(--vd-field);border-radius:16px;padding:16px 18px;color:var(--vl-charcoal);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.vd-ch.sug{border-color:var(--vl-charcoal);box-shadow:inset 0 0 0 1px var(--vl-charcoal)}
+.vd-ch>svg{width:20px;height:20px;color:var(--vl-charcoal);transition:transform .35s var(--vl-ease)}
+.vd-ch>svg:first-child{width:24px;height:24px;color:var(--vl-brass)}
+@media (hover:hover){.vd-ch:hover{border-color:var(--vl-charcoal)}.vd-ch:hover>svg:last-child{transform:translateX(3px)}}
+.vd-ch:focus-visible{outline:3px solid var(--vl-gold);outline-offset:2px}
+.vd-ch b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:1.0625rem;font-weight:600}
+.vd-ch em{border-radius:999px;background:var(--vl-tint);padding:1px 9px;font-style:normal;font-size:.875rem;font-weight:600;color:var(--vl-brass)}
+.vd-ch small{display:block;margin-top:2px;font-size:.9375rem;color:var(--vl-stone)}
+.vd-rep{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:.9375rem;color:var(--vl-stone)}
+.vd-rep i{width:8px;height:8px;border-radius:50%;background:var(--vd-ok)}
+
+/* guest-guide QR */
+.vd-dlg-c.qr{max-width:480px}
+.vd-dlg-c.qr .vd-dlg-b{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:0}
+.vd-qr{display:grid;justify-items:center;gap:14px;border-radius:18px;background:var(--vl-warm);padding:24px}
+.vd-qr img{width:216px;height:216px;border-radius:12px;background:#fff;padding:12px}
+.vd-qr p{max-width:34ch;margin:0;text-align:center;font-size:.9375rem;color:var(--vl-stone)}
+.vd-lnk{display:flex;align-items:center;gap:10px;border:1px solid var(--vd-field);border-radius:14px;padding:8px 8px 8px 16px}
+.vd-lnk output{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vd-lnk .vl-btn{min-height:44px;padding:0 16px;background:#fff}
+.vd-lnk .vl-btn svg{width:17px;height:17px}
+.vd-lnk .vl-btn.ok{border-color:var(--vd-ok);color:var(--vd-ok)}
+
+@media (max-width:640px){
+  .vd-dlg{align-items:flex-end;padding:12px 0 0}
+  .vd-dlg-c{max-width:none;border-radius:22px 22px 0 0;animation-name:vd-sheet}
+  .vd-dlg-c>header,.vd-dlg-b,.vd-dlg-c>footer{padding-left:20px;padding-right:20px}
+  .vd-dlg-c>footer{padding-bottom:max(26px,env(safe-area-inset-bottom))}
+  .vd-dlg-c h2{font-size:1.75rem}
+}
+@keyframes vd-sheet{from{opacity:.4;transform:translateY(60px)}}
+@media (prefers-reduced-motion:reduce){
+  .vd-dlg,.vd-dlg-c{animation:none}
+  .vd-ch,.vd-ch>svg{transition:none}
+}

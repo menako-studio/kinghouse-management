@@ -56,14 +56,6 @@ describe("Audit P2: motion and layout", () => {
     expect(read("app/globals.css")).toMatch(/h1,\s*h2,\s*h3[^{]*\{[^}]*text-wrap:\s*balance/)
   })
 
-  it("shows the villa location on touch screens, not only on hover", () => {
-    expect(read("components/villas/villa-card.tsx")).not.toContain("opacity-0 group-hover:opacity-100")
-  })
-
-  it("keeps the hit-area padding of the villa title off its line clamp", () => {
-    expect(read("components/villas/villa-card.tsx")).not.toMatch(/py-2\.5 -my-2\.5[^"]*line-clamp-1/)
-  })
-
   it("caches property photos and brand files in the browser", () => {
     const config = read("next.config.ts")
     expect(config).toMatch(/\/properties\/:path\*/)

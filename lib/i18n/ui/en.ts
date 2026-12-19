@@ -111,9 +111,9 @@ export const en: Record<string, string> = {
   // WhatsApp chooser & footer
   waChooserTitle: "Chat on WhatsApp",
   waChooserAsk: "Who are you chatting as?",
-  waGuestTitle: "I'm a Guest",
+  waGuestTitle: "I'm a guest",
   waGuestText: "Book a villa, venue or event.",
-  waOwnerTitle: "I'm a Property Owner",
+  waOwnerTitle: "I'm a property owner",
   waOwnerText: "Housekeeping, co-hosting or full management.",
   waSuggested: "Suggested",
   waReplies: "Usually replies within 15 minutes",

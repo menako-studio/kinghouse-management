@@ -1,11 +1,13 @@
 "use client"
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
-import { ArrowRight, Building2, CalendarHeart, MessageCircle, X } from "lucide-react"
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
+import { ArrowRight, Building2, House, X } from "lucide-react"
 import { trackEvent, trackWhatsAppClick } from "@/lib/analytics"
 import { useLocalization } from "@/lib/context/localization-context"
 import { WA_OWNER_NUMBER } from "@/lib/funnel/config"
 import { buildWhatsAppUrl, ownerWhatsAppMessage } from "@/lib/funnel/whatsapp"
+import { ModalDialog } from "@/components/ui/modal-dialog"
+import "@/components/ui/dialog.css"
 
 type ChooserSource = Parameters<typeof trackWhatsAppClick>[0]["source"]
 
@@ -59,42 +61,6 @@ export function WhatsAppChooserProvider({ children }: { children: React.ReactNod
   const close = useCallback(() => setRequest(null), [])
   const value = useMemo(() => ({ open }), [open])
 
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const isOpen = request !== null
-
-  // Modal a11y: Esc closes, Tab stays inside, page behind does not scroll,
-  // focus moves into the dialog and returns to the clicked CTA afterwards.
-  useEffect(() => {
-    if (!isOpen) return
-    const previous = document.activeElement as HTMLElement | null
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-    const focusables = () =>
-      Array.from(dialogRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? [])
-    focusables()[1]?.focus()
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") return close()
-      if (e.key !== "Tab") return
-      const items = focusables()
-      if (!items.length) return
-      const first = items[0]
-      const last = items[items.length - 1]
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
-    document.addEventListener("keydown", onKey)
-    return () => {
-      document.removeEventListener("keydown", onKey)
-      document.body.style.overflow = overflow
-      previous?.focus?.()
-    }
-  }, [isOpen, close])
-
   // Global treatment: every wa.me link on the public site opens this chooser first.
   // Capture phase + stopPropagation keeps the link's own tracking from double-counting
   // (the final pick is tracked below). Modified clicks (new tab) are left alone.
@@ -126,7 +92,7 @@ export function WhatsAppChooserProvider({ children }: { children: React.ReactNod
         {
           funnel: "stay" as const,
           target: "STAY" as const,
-          icon: CalendarHeart,
+          icon: House,
           title: t("waGuestTitle"),
           text: t("waGuestText"),
           message: request.suggested === "stay" && request.message ? request.message : t("f.wa.general"),
@@ -149,42 +115,18 @@ export function WhatsAppChooserProvider({ children }: { children: React.ReactNod
     <ChooserContext.Provider value={value}>
       {children}
       {request && (
-        <div
-          className="fixed inset-0 z-[60] flex items-end justify-center bg-[#191714]/70 backdrop-blur-sm animate-kh-fade sm:items-center sm:p-6"
-          onClick={close}
-        >
-          <div
-            ref={dialogRef}
-            data-wa-chooser
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="wa-chooser-title"
-            aria-describedby="wa-chooser-desc"
-            className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-[#FAF7F1] shadow-[0_30px_80px_-20px_rgba(25,23,20,0.6)] animate-kh-sheet sm:max-w-lg sm:rounded-3xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="relative bg-brand-charcoal px-6 pb-7 pt-8 text-center sm:px-10">
-              <span aria-hidden="true" className="absolute left-1/2 top-2.5 h-1 w-10 -translate-x-1/2 rounded-full bg-white/25 sm:hidden" />
-              <button
-                type="button"
-                onClick={close}
-                className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full text-brand-sandstone transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-light"
-                aria-label={t("close")}
-              >
-                <X className="h-5 w-5" />
+        <ModalDialog onClose={close} aria-labelledby="wa-chooser-title" aria-describedby="wa-chooser-desc" className="vd-dlg">
+          <div data-wa-chooser className="vd-dlg-c wa">
+            <header>
+              <div>
+                <h2 id="wa-chooser-title">{t("waChooserTitle")}.</h2>
+                <p id="wa-chooser-desc">{t("waChooserAsk")}</p>
+              </div>
+              <button type="button" onClick={close} className="vd-x" aria-label={t("close")}>
+                <X aria-hidden="true" />
               </button>
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366]/15 ring-1 ring-[#25D366]/40">
-                <MessageCircle className="h-6 w-6 text-[#25D366]" />
-              </span>
-              <h2 id="wa-chooser-title" className="mt-4 font-serif text-[2rem] leading-tight text-[#FAF7F1]">
-                {t("waChooserTitle")}
-              </h2>
-              <p id="wa-chooser-desc" className="mt-1.5 text-base text-brand-sandstone">
-                {t("waChooserAsk")}
-              </p>
-            </div>
-
-            <div className="space-y-3 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6">
+            </header>
+            <div className="vd-dlg-b">
               {choices.map((choice) => {
                 const isSuggested = request.suggested === choice.funnel
                 return (
@@ -201,35 +143,29 @@ export function WhatsAppChooserProvider({ children }: { children: React.ReactNod
                       })
                       close()
                     }}
-                    className={`group flex min-h-[88px] items-center gap-4 rounded-2xl border-2 bg-white p-4 text-left transition-all hover:border-[#8C7F5F] hover:shadow-md focus-visible:border-[#8C7F5F] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#8C7F5F]/20 sm:p-5 ${
-                      isSuggested ? "border-[#8C7F5F]" : "border-border-subtle"
-                    }`}
+                    className={isSuggested ? "vd-ch sug" : "vd-ch"}
                   >
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-charcoal text-brand-gold-light">
-                      <choice.icon className="h-6 w-6" />
+                    <choice.icon aria-hidden="true" />
+                    <span>
+                      <b>
+                        {choice.title}
+                        {isSuggested && <em>{t("waSuggested")}</em>}
+                      </b>
+                      <small>{choice.text}</small>
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="text-lg font-semibold leading-snug text-brand-charcoal">{choice.title}</span>
-                        {isSuggested && (
-                          <span className="rounded-full bg-[#EFE2CE] px-2.5 py-0.5 text-xs font-semibold text-[#6B4B2A]">
-                            {t("waSuggested")}
-                          </span>
-                        )}
-                      </span>
-                      <span className="mt-0.5 block text-base leading-snug text-brand-warm-stone">{choice.text}</span>
-                    </span>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-bronze transition-transform group-hover:translate-x-1" />
+                    <ArrowRight aria-hidden="true" />
                   </a>
                 )
               })}
-              <p className="flex items-center justify-center gap-2 pt-2 text-sm text-brand-warm-stone">
-                <span className="h-2 w-2 rounded-full bg-[#25D366]" aria-hidden="true" />
+            </div>
+            <footer>
+              <p className="vd-rep">
+                <i aria-hidden="true" />
                 {t("waReplies")}
               </p>
-            </div>
+            </footer>
           </div>
-        </div>
+        </ModalDialog>
       )}
     </ChooserContext.Provider>
   )

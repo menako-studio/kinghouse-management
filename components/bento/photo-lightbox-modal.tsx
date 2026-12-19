@@ -5,6 +5,7 @@ import Image from "next/image"
 import { X, ChevronLeft, ChevronRight } from "lucide-react"
 import { ModalDialog } from "@/components/ui/modal-dialog"
 import { useLocalization } from "@/lib/context/localization-context"
+import "@/components/ui/dialog.css"
 
 interface PhotoLightboxModalProps {
   isOpen: boolean
