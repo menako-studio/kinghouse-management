@@ -19,7 +19,24 @@ const addMonths = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth()
 const nightsOf = (a: Date, b: Date) => Math.round((b.getTime() - a.getTime()) / 86_400_000)
 
 const POPOVER_WIDTH = 332
-const POPOVER_HEIGHT = 420
+const POPOVER_HEIGHT = 440
+
+/**
+ * Vertical placement for a calendar popover (position: fixed) next to its trigger, keeping clear of the
+ * sticky site header. When it fits neither below nor above, the page scrolls so it can open below.
+ */
+export function roomForPopover(rect: DOMRect, height: number): React.CSSProperties {
+  const gap = 10
+  const headerBottom = Math.max(0, document.querySelector(".kh-hd")?.getBoundingClientRect().bottom ?? 0)
+  const below = window.innerHeight - rect.bottom - gap
+  const above = rect.top - headerBottom - gap
+  if (below >= height) return { top: rect.bottom + gap }
+  if (above >= height) return { bottom: window.innerHeight - rect.top + gap }
+  // Instant, not smooth: this also runs from the scroll listener, and stacked smooth scrolls overshoot.
+  const delta = Math.min(height - below, above)
+  if (delta > 1) window.scrollBy({ top: delta, behavior: "instant" })
+  return { top: rect.bottom - Math.max(delta, 0) + gap }
+}
 
 export interface DateRangePickerProps {
   /** ISO `YYYY-MM-DD`, or "". */
@@ -79,14 +96,7 @@ export function DateRangePicker({
     if (!rect) return
     const width = Math.min(POPOVER_WIDTH, window.innerWidth - 16)
     const left = Math.min(Math.max(8, variant === "split" ? rect.right - width : rect.left), window.innerWidth - width - 8)
-    const below = window.innerHeight - rect.bottom
-    const openUp = below < POPOVER_HEIGHT && rect.top > below
-    setPosition({
-      position: "fixed",
-      left,
-      width,
-      ...(openUp ? { bottom: window.innerHeight - rect.top + 10 } : { top: rect.bottom + 10 }),
-    })
+    setPosition({ position: "fixed", left, width, ...roomForPopover(rect, POPOVER_HEIGHT) })
   }, [variant])
 
   const openPicker = () => {

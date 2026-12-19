@@ -5,6 +5,8 @@ import { createPortal } from "react-dom"
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useLocalization } from "@/lib/context/localization-context"
+import { roomForPopover } from "./date-range-picker"
+import "./date-range-picker.css"
 
 /** Same shape as Select's change event, so `onChange={(e) => set(e.target.value)}` keeps working. */
 export interface DateChangeEvent {
@@ -47,8 +49,8 @@ export const todayIso = () => toIso(new Date())
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
 const addMonths = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth() + n, 1)
 
-const POPOVER_WIDTH = 320
-const POPOVER_HEIGHT = 400
+const POPOVER_WIDTH = 332
+const POPOVER_HEIGHT = 440
 
 /**
  * Brand date picker replacing the browser's native date input: a month grid
@@ -107,14 +109,7 @@ export function DatePicker({
     if (!rect) return
     const width = Math.min(POPOVER_WIDTH, window.innerWidth - 16)
     const left = Math.min(Math.max(8, rect.left), window.innerWidth - width - 8)
-    const below = window.innerHeight - rect.bottom
-    const openUp = below < POPOVER_HEIGHT && rect.top > below
-    setPosition({
-      position: "fixed",
-      left,
-      width,
-      ...(openUp ? { bottom: window.innerHeight - rect.top + 6 } : { top: rect.bottom + 6 }),
-    })
+    setPosition({ position: "fixed", left, width, ...roomForPopover(rect, POPOVER_HEIGHT) })
   }, [])
 
   const openPicker = () => {
@@ -231,71 +226,61 @@ export function DatePicker({
             aria-modal="false"
             aria-label={ariaLabel ?? (isId ? "Pilih tanggal" : "Choose a date")}
             style={position}
-            className="z-[80] rounded-2xl border border-border-subtle bg-white p-3 font-sans text-brand-charcoal shadow-[0_20px_40px_-12px_rgba(35,31,26,0.25)] animate-kh-pop"
+            className="drp-pop"
           >
-            <div className="mb-2 flex items-center justify-between">
+            <div className="drp-h">
               <button
                 type="button"
+                className="drp-n"
                 onClick={() => setFocusDate(clamp(addMonths(monthStart, -1)))}
                 disabled={prevDisabled}
                 aria-label={isId ? "Bulan sebelumnya" : "Previous month"}
-                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#FAF7F1] disabled:opacity-30"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft aria-hidden="true" />
               </button>
-              <span id={monthLabelId} className="text-base font-semibold" aria-live="polite">
+              <b id={monthLabelId} aria-live="polite">
                 {monthStart.toLocaleDateString(locale, { month: "long", year: "numeric" })}
-              </span>
+              </b>
               <button
                 type="button"
+                className="drp-n"
                 onClick={() => setFocusDate(clamp(addMonths(monthStart, 1)))}
                 disabled={nextDisabled}
                 aria-label={isId ? "Bulan berikutnya" : "Next month"}
-                className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#FAF7F1] disabled:opacity-30"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight aria-hidden="true" />
               </button>
             </div>
 
-            <div role="grid" aria-labelledby={monthLabelId} onKeyDown={onGridKey} className="flex flex-col gap-0.5 text-center">
-              <div role="row" className="grid grid-cols-7 gap-0.5">
+            <div role="grid" aria-labelledby={monthLabelId} onKeyDown={onGridKey}>
+              <div role="row" className="drp-w">
                 {weekdayNames.map((w) => (
-                  <span key={w} role="columnheader" className="py-1 text-xs font-semibold uppercase text-[#6B6558]">
+                  <span key={w} role="columnheader">
                     {w}
                   </span>
                 ))}
               </div>
               {Array.from({ length: 6 }, (_, week) => (
-                <div key={week} role="row" className="grid grid-cols-7 gap-0.5">
+                <div key={week} role="row" className="drp-g">
                   {days.slice(week * 7, week * 7 + 7).map((d) => {
                     const iso = toIso(d)
-                    const inMonth = d.getMonth() === monthStart.getMonth()
-                    const isSelected = iso === value
-                    const isFocus = iso === toIso(focusDate)
-                    const off = isDisabledDay(d)
+                    // Days of the neighbouring months stay empty, as in the range calendar.
+                    if (d.getMonth() !== monthStart.getMonth()) return <i key={iso} role="gridcell" aria-hidden="true" />
                     return (
                       <button
                         key={iso}
                         type="button"
                         role="gridcell"
                         data-day={iso}
-                        tabIndex={isFocus ? 0 : -1}
-                        disabled={off}
-                        aria-selected={isSelected}
+                        tabIndex={iso === toIso(focusDate) ? 0 : -1}
+                        disabled={isDisabledDay(d)}
+                        aria-selected={iso === value}
                         aria-label={d.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
                         onClick={() => {
                           commit(iso)
                           close()
                         }}
-                        className={cn(
-                          "flex h-11 items-center justify-center rounded-full text-base transition-colors",
-                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#806428]",
-                          inMonth ? "text-brand-charcoal" : "text-[#B5AD9F]",
-                          !isSelected && !off && "hover:bg-[#FAF7F1]",
-                          iso === todayIso && !isSelected && "font-semibold underline decoration-brand-gold underline-offset-4",
-                          isSelected && "bg-brand-charcoal font-semibold text-white",
-                          off && "cursor-not-allowed text-[#D5CFC3] line-through"
-                        )}
+                        className={cn("drp-d", iso === value && "s", iso === todayIso && "td")}
                       >
                         {d.getDate()}
                       </button>
@@ -305,32 +290,30 @@ export function DatePicker({
               ))}
             </div>
 
-            <div className="mt-2 flex items-center justify-between border-t border-border-subtle pt-2 text-sm">
-              {!required && value ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    commit("")
-                    close()
-                  }}
-                  className="min-h-10 rounded-full px-3 font-medium text-brand-warm-stone hover:bg-[#FAF7F1]"
-                >
-                  {isId ? "Hapus" : "Clear"}
-                </button>
-              ) : (
-                <span />
-              )}
+            <div className="drp-f">
               <button
                 type="button"
+                className="drp-c"
                 disabled={isDisabledDay(fromIso(todayIso)!)}
                 onClick={() => {
                   commit(todayIso)
                   close()
                 }}
-                className="min-h-10 rounded-full px-3 font-semibold text-[#6B4B2A] hover:bg-[#FAF7F1] disabled:opacity-30"
               >
                 {isId ? "Hari ini" : "Today"}
               </button>
+              {!required && value && (
+                <button
+                  type="button"
+                  className="drp-c"
+                  onClick={() => {
+                    commit("")
+                    close()
+                  }}
+                >
+                  {isId ? "Hapus" : "Clear"}
+                </button>
+              )}
             </div>
           </div>,
           document.body

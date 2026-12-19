@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Search } from "lucide-react"
 import { useLocalization } from "@/lib/context/localization-context"
 import { Select } from "@/components/ui/select"
-import { DatePicker, todayIso } from "@/components/ui/date-picker"
+import { DateRangePicker } from "@/components/ui/date-range-picker"
 
 const FIELD = "flex flex-col justify-center gap-0.5 px-5 py-4 transition-colors duration-200 hover:bg-brand-bone lg:px-6 lg:py-5"
 const FIELD_LABEL = "text-[0.8125rem] font-semibold text-brand-warm-stone"
@@ -55,7 +55,7 @@ export function SearchFilterBar() {
             {tc("Book a stay")}
           </div>
 
-          <Field label={tc("Where")} className="border-r">
+          <Field label={tc("Where")} className="col-span-2 lg:col-span-1">
             <Select
               id="search-destination-select"
               aria-label={tc("Filter by destination")}
@@ -72,34 +72,20 @@ export function SearchFilterBar() {
             </Select>
           </Field>
 
-          <Field label={tc("Check in")} className="">
-            <DatePicker
-              hideIcon
-              value={checkIn}
-              min={todayIso()}
-              placeholder={tc("Add date")}
-              onChange={(e) => {
-                setCheckIn(e.target.value)
-                if (checkOut && e.target.value >= checkOut) setCheckOut("")
-              }}
-              className={FIELD_VALUE}
-              aria-label={tc("Check-in Date")}
-            />
-          </Field>
+          <DateRangePicker
+            variant="split"
+            start={checkIn}
+            end={checkOut}
+            onChange={(start, end) => {
+              setCheckIn(start)
+              setCheckOut(end)
+            }}
+            startLabel={tc("Check in")}
+            endLabel={tc("Check out")}
+            className="drp-bar col-span-2 border-b border-hairline lg:border-b-0 lg:border-r"
+          />
 
-          <Field label={tc("Check out")} className="border-r">
-            <DatePicker
-              hideIcon
-              value={checkOut}
-              min={checkIn || todayIso()}
-              placeholder={tc("Add date")}
-              onChange={(e) => setCheckOut(e.target.value)}
-              className={FIELD_VALUE}
-              aria-label={tc("Check-out Date")}
-            />
-          </Field>
-
-          <Field label={tc("Guests")} className="">
+          <Field label={tc("Guests")} className="col-span-2 lg:col-span-1">
             <Select
               id="search-guests-select"
               aria-label={tc("Filter by number of guests")}
@@ -107,11 +93,11 @@ export function SearchFilterBar() {
               onChange={(e) => setGuests(e.target.value)}
               className={`${FIELD_VALUE} cursor-pointer`}
             >
-              <option value="1">{tc("1 Guest")}</option>
-              <option value="2">{tc("2 Guests")}</option>
-              <option value="4">{tc("4 Guests")}</option>
-              <option value="6">{tc("6 Guests")}</option>
-              <option value="8">{tc("8+ Guests")}</option>
+              <option value="1">{tc("{n} guest", { n: 1 })}</option>
+              <option value="2">{tc("{n} guests", { n: 2 })}</option>
+              <option value="4">{tc("{n} guests", { n: 4 })}</option>
+              <option value="6">{tc("{n} guests", { n: 6 })}</option>
+              <option value="8">{tc("{n}+ guests", { n: 8 })}</option>
             </Select>
           </Field>
 

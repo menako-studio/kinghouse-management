@@ -43,4 +43,12 @@
 .drp-f{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #E4DED2;font-size:.9375rem;color:#5C5347}
 .drp-c{border:0;border-bottom:1px solid transparent;background:none;padding:8px 4px;color:#6B4B2A;font:600 .9375rem var(--font-sans-family),system-ui,sans-serif;cursor:pointer}
 .drp-c:hover{border-bottom-color:currentColor}
+.drp-c:disabled{opacity:.3;cursor:not-allowed}
+
+/* home "Book a stay" bar: the pair fills two of the bar's cells */
+.drp-bar .drp-fld{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:16px 20px;transition:background-color .2s}
+.drp-bar .drp-fld+.drp-fld{border-left-color:#EBEBEB}
+.drp-bar .drp-btn{min-height:44px;margin:-8px 0;font-size:1rem}
+@media (hover:hover){.drp-bar .drp-fld:hover{background:#FAF7F1}}
+@media (min-width:1024px){.drp-bar .drp-fld{padding:20px 24px}}
 @media (prefers-reduced-motion:reduce){.drp-pop,.drp-g,.drp-d.s,.drp-d.e{animation:none!important}.drp-line,.drp-n,.drp-d{transition:none}}
