@@ -2,46 +2,27 @@
 
 import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
-import {
-  ShieldCheck,
-  User,
-  LogOut,
-  Settings,
-  Bell,
-  ExternalLink,
-  ChevronDown,
-  CheckCircle2,
-  X,
-  Lock,
-  ChevronRight,
-} from "lucide-react"
-import { AdminUser } from "@/lib/auth"
+import { Bell, X, Menu } from "lucide-react"
+import { DASHBOARD_PAGES } from "@/components/dashboard/sidebar"
 import { useNotifications, AlertCategory } from "@/components/dashboard/notification-context"
 
 interface DashboardHeaderProps {
-  adminUser: AdminUser
+  menuOpen: boolean
+  onMenu: () => void
 }
 
-export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
-  const [isProfileOpen, setIsProfileOpen] = useState(false)
+export function DashboardHeader({ menuOpen, onMenu }: DashboardHeaderProps) {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
-  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false)
-  const [isLoggingOut, setIsLoggingOut] = useState(false)
-
   const { alerts, unreadCount, markAsRead, markAllAsRead, clearAlert, clearAllAlerts } = useNotifications()
-
-  const profileRef = useRef<HTMLDivElement>(null)
   const notifRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
   const router = useRouter()
 
-  // Close dropdowns on outside click
+  // Close the notification panel on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
-        setIsProfileOpen(false)
-      }
       if (notifRef.current && !notifRef.current.contains(event.target as Node)) {
         setIsNotificationsOpen(false)
       }
@@ -50,31 +31,9 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
-  // Derive route breadcrumbs
-  const getBreadcrumb = () => {
-    if (pathname === "/dashboard") return "Ringkasan"
-    if (pathname.startsWith("/dashboard/properties")) return "Daftar Properti"
-    if (pathname.startsWith("/dashboard/pricing")) return "Atur Harga & Promo"
-    if (pathname.startsWith("/dashboard/seo")) return "Status Google (SEO)"
-    if (pathname.startsWith("/dashboard/blog")) return "Artikel Blog"
-    if (pathname.startsWith("/dashboard/bookings")) return "Kalender Booking"
-    if (pathname.startsWith("/dashboard/analytics")) return "Statistik & Laporan"
-    if (pathname.startsWith("/dashboard/settings")) return "Pengaturan Akun"
-    return "Dashboard"
-  }
-
-  const handleLogout = async () => {
-    if (isLoggingOut) return
-    setIsLoggingOut(true)
-
-    try {
-      await fetch("/api/auth/logout", { method: "POST" })
-      router.push("/login")
-      router.refresh()
-    } catch {
-      router.push("/login")
-    }
-  }
+  const pageLabel =
+    [...DASHBOARD_PAGES].reverse().find((p) => (p.href === "/dashboard" ? pathname === p.href : pathname.startsWith(p.href)))
+      ?.label ?? "Dashboard"
 
   const getCategoryBadge = (cat: AlertCategory) => {
     switch (cat) {
@@ -95,48 +54,36 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
 
   return (
     <>
-      <header className="h-16 border-b border-border-subtle bg-white/90 backdrop-blur-xl px-6 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
-        {/* Left: Breadcrumbs & Suite Context */}
-        <div className="flex items-center space-x-2.5 text-xs">
-          <Link
-            href="/dashboard"
-            className="font-medium text-mute hover:text-ink transition-colors"
-          >
-            Kinghouse CMS
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-brand-gold" />
-          <span className="font-semibold text-ink bg-canvas px-3 py-1 rounded-full border border-border-subtle text-xs tracking-wide">
-            {getBreadcrumb()}
-          </span>
-        </div>
+      <header className="kd-top">
+        <button
+          type="button"
+          className="kd-burger"
+          onClick={onMenu}
+          aria-label="Buka menu"
+          aria-controls="dashboard-menu"
+          aria-expanded={menuOpen}
+        >
+          <Menu className="kd-i" aria-hidden="true" />
+        </button>
+        <Link href="/dashboard" className="kd-logo-m" aria-label="Kinghouse Management, ke Ringkasan">
+          <Image src="/brand/logo-secondary-charcoal.svg" alt="" width={100} height={40} />
+        </Link>
+        <span className="kd-crumb">{pageLabel}</span>
 
-        {/* Right: Live Sync Badge, Notifications, & Profile Menu */}
-        <div className="flex items-center space-x-3 sm:space-x-4">
-          {/* Environment & Live Sync Status */}
-          <div className="hidden lg:flex items-center space-x-2 text-xs text-mute bg-canvas px-3.5 py-1.5 rounded-full border border-border-subtle">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-medium text-ink">4 Properti Terhubung</span>
-            <span className="text-[#D5CFC3]">&bull;</span>
-            <span className="text-emerald-700 font-semibold flex items-center space-x-1">
-              <span>Kalender Airbnb Aktif</span>
-            </span>
-          </div>
-
+        <div className="kd-tr">
           {/* Notifications Dropdown */}
           <div className="relative" ref={notifRef}>
             <button
               type="button"
               onClick={() => {
                 setIsNotificationsOpen(!isNotificationsOpen)
-                setIsProfileOpen(false)
               }}
-              className="relative p-2 rounded-xl text-mute hover:text-ink hover:bg-canvas transition-colors cursor-pointer"
-              aria-label="Pemberitahuan"
+              className="kd-ib"
+              aria-label={unreadCount > 0 ? `Pemberitahuan, ${unreadCount} belum dibaca` : "Pemberitahuan"}
+              aria-expanded={isNotificationsOpen}
             >
-              <Bell className="h-4 w-4" />
-              {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-brand-gold animate-pulse" />
-              )}
+              <Bell className="kd-i" aria-hidden="true" />
+              {unreadCount > 0 && <span className="kd-badge" />}
             </button>
 
             {isNotificationsOpen && (
@@ -246,229 +193,9 @@ export function DashboardHeader({ adminUser }: DashboardHeaderProps) {
             )}
           </div>
 
-          {/* User Account Profile Menu */}
-          <div className="relative" ref={profileRef}>
-            <button
-              type="button"
-              onClick={() => {
-                setIsProfileOpen(!isProfileOpen)
-                setIsNotificationsOpen(false)
-              }}
-              className="flex items-center space-x-2.5 p-1.5 rounded-2xl hover:bg-canvas transition-colors border border-transparent hover:border-border-subtle cursor-pointer"
-            >
-              <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-[#19191B] to-[#28282B] text-brand-gold-light flex items-center justify-center text-xs font-bold ring-2 ring-brand-gold/30 shadow-xs">
-                KH
-              </div>
-              <div className="hidden md:flex flex-col text-left">
-                <div className="text-xs font-semibold text-ink flex items-center space-x-1">
-                  <span>{adminUser.name}</span>
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                </div>
-                <span className="text-[11px] text-mute font-mono leading-none">
-                  Super Admin
-                </span>
-              </div>
-              <ChevronDown className="h-3.5 w-3.5 text-mute" />
-            </button>
-
-            {/* Profile Dropdown Drawer */}
-            {isProfileOpen && (
-              <div className="absolute right-0 mt-2 w-72 rounded-3xl bg-white border border-border-subtle shadow-[0_25px_60px_rgba(0,0,0,0.12)] p-2.5 z-50 animate-sana-fade-in">
-                {/* Header Card */}
-                <div className="p-3.5 bg-[#19191B] text-white rounded-2xl mb-2 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-brand-gold/15 rounded-full blur-xl pointer-events-none" />
-                  <div className="flex items-center space-x-2.5 relative z-10">
-                    <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-brand-gold to-[#8C7F5F] text-[#19191B] flex items-center justify-center text-xs font-bold">
-                      KH
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold text-white truncate flex items-center space-x-1">
-                        <span>{adminUser.name}</span>
-                      </p>
-                      <p className="text-[11px] text-white/60 font-mono truncate">
-                        {adminUser.email}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
-                    <span className="text-emerald-400 font-medium flex items-center space-x-1">
-                      <ShieldCheck className="h-3 w-3" />
-                      <span>Verified Super Admin</span>
-                    </span>
-                    <span className="text-white/40 font-mono">256-Bit SSL</span>
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="space-y-1 text-xs text-ink">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsProfileOpen(false)
-                      setIsProfileModalOpen(true)
-                    }}
-                    className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-canvas transition-colors text-left cursor-pointer"
-                  >
-                    <User className="h-4 w-4 text-mute" />
-                    <span>Profil &amp; Keamanan Akun</span>
-                  </button>
-
-                  <Link
-                    href="/dashboard/settings"
-                    onClick={() => setIsProfileOpen(false)}
-                    className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-canvas transition-colors text-left"
-                  >
-                    <Settings className="h-4 w-4 text-mute" />
-                    <span>Pengaturan CMS &amp; Kontak</span>
-                  </Link>
-
-                  <a
-                    href="/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-canvas transition-colors text-left text-mute hover:text-ink"
-                  >
-                    <span className="flex items-center space-x-2.5">
-                      <ExternalLink className="h-4 w-4" />
-                      <span>Buka Website Tamu</span>
-                    </span>
-                    <span className="text-[11px] uppercase font-mono text-nakula-khaki-dark">Tab Baru</span>
-                  </a>
-                </div>
-
-                <div className="pt-2 mt-1 border-t border-border-subtle">
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    disabled={isLoggingOut}
-                    className="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 transition-colors text-xs font-semibold disabled:opacity-50 cursor-pointer"
-                  >
-                    <LogOut className="h-4 w-4 flex-shrink-0" />
-                    <span>{isLoggingOut ? "Sedang keluar..." : "Keluar Akun"}</span>
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
         </div>
       </header>
 
-      {/* Account Profile & Security Modal */}
-      {isProfileModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-kh-fade">
-          <div className="bg-white rounded-3xl border border-border-subtle shadow-2xl max-w-lg w-full overflow-hidden animate-kh-fade">
-            {/* Modal Header */}
-            <div className="p-6 bg-[#19191B] text-white flex items-center justify-between relative overflow-hidden">
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-brand-gold/15 rounded-full blur-2xl pointer-events-none" />
-              <div className="flex items-center space-x-3 relative z-10">
-                <div className="h-10 w-10 rounded-2xl bg-gradient-to-br from-brand-gold to-[#8C7F5F] text-[#19191B] flex items-center justify-center font-bold text-sm">
-                  KH
-                </div>
-                <div>
-                  <h3 className="text-lg text-white font-semibold">
-                    Admin Profile & Credentials
-                  </h3>
-                  <p className="text-xs text-brand-gold-light">
-                    Kinghouse Hospitality Asset Management Suite
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsProfileModalOpen(false)}
-                className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer relative z-10"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-6 sm:p-8 space-y-6">
-              {/* Identity Details */}
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 rounded-2xl bg-canvas border border-border-subtle">
-                    <span className="text-[11px] uppercase font-semibold tracking-wider text-mute block mb-1">
-                      Account Name
-                    </span>
-                    <span className="font-semibold text-ink text-sm">
-                      {adminUser.name}
-                    </span>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-canvas border border-border-subtle">
-                    <span className="text-[11px] uppercase font-semibold tracking-wider text-mute block mb-1">
-                      Role & Permissions
-                    </span>
-                    <span className="inline-flex items-center space-x-1 font-semibold text-emerald-700 text-sm">
-                      <span>Super Admin</span>
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-canvas border border-border-subtle text-xs">
-                  <span className="text-[11px] uppercase font-semibold tracking-wider text-mute block mb-1">
-                    Administrative Email
-                  </span>
-                  <span className="font-mono text-ink font-semibold text-sm">
-                    {adminUser.email}
-                  </span>
-                </div>
-              </div>
-
-              {/* Security Status Box */}
-              <div className="p-4 rounded-2xl bg-[#F3EFE6] border border-border-subtle space-y-3">
-                <div className="flex items-center justify-between text-xs">
-                  <div className="flex items-center space-x-2">
-                    <Lock className="h-4 w-4 text-nakula-khaki-dark" />
-                    <span className="font-semibold text-ink">Session Security</span>
-                  </div>
-                  <span className="text-[11px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full">
-                    Active &bull; HMAC-SHA256
-                  </span>
-                </div>
-
-                <div className="space-y-1.5 text-xs text-mute">
-                  <div className="flex justify-between">
-                    <span>Session Expiry:</span>
-                    <span className="font-medium text-ink">7 Days Rolling</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Cookie Policy:</span>
-                    <span className="font-mono text-xs text-ink">HttpOnly, SameSite=Lax</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Multi-Factor Authorization:</span>
-                    <span className="font-medium text-emerald-700">Enforced by Token</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center space-x-3 pt-2">
-                <Link
-                  href="/dashboard/settings"
-                  onClick={() => setIsProfileModalOpen(false)}
-                  className="flex-1 py-3 px-4 rounded-2xl bg-ink text-white text-xs font-semibold hover:bg-[#19191B] transition-colors text-center shadow-xs"
-                >
-                  Manage Security & API Keys
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  disabled={isLoggingOut}
-                  className="py-3 px-5 rounded-2xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold transition-colors flex items-center space-x-1.5 cursor-pointer"
-                >
-                  <LogOut className="h-3.5 w-3.5" />
-                  <span>{isLoggingOut ? "Signing Out..." : "Sign Out"}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   )
 }

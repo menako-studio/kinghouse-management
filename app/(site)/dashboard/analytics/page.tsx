@@ -1,779 +1,438 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
-import { createPortal } from "react-dom"
-import {
-  TrendingUp,
-  DollarSign,
-  Award,
-  BarChart3,
-  Download,
-  Printer,
-  Plus,
-  Receipt,
-  CheckCircle2,
-  Trash2,
-  Upload,
-  X,
-  FileSpreadsheet,
-  AlertCircle,
-} from "lucide-react"
+import { useEffect, useId, useState } from "react"
+import { Download, Plus, Printer, Trash2, X } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
 import { Reservation, ExpenseRecord, ExpenseCategory } from "@/lib/erp/types"
-import { generateOwnerStatement, calculateADR, calculateRevPAR, isCountedBooking } from "@/lib/erp/calculations"
+import { generateOwnerStatement, isCountedBooking } from "@/lib/erp/calculations"
 import { exportExpensesToCsv, downloadCsvFile, printOwnerStatement } from "@/lib/erp/export"
 import { formatCurrency } from "@/lib/utils"
 import { useNotifications } from "@/components/dashboard/notification-context"
+import { jakartaToday } from "@/components/dashboard/bookings-gantt-chart"
 import { Select } from "@/components/ui/select"
 import { DatePicker } from "@/components/ui/date-picker"
 
+const shortName = (name: string) => name.split(/ • | With /)[0]
+const rp = (n: number) => formatCurrency(n, "IDR")
+const fmtDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+
+// Values are the server's ExpenseSchema enum (lib/validations); labels are what the dashboard shows.
+const CATEGORIES: { value: ExpenseCategory; label: string }[] = [
+  { value: "PLN & Utilities", label: "Listrik dan air" },
+  { value: "Linen & Laundry", label: "Linen dan laundry" },
+  { value: "Guest Amenities", label: "Perlengkapan tamu" },
+  { value: "Maintenance & Repairs", label: "Perawatan" },
+  { value: "Staff & Housekeeping", label: "Staf dan kebersihan" },
+  { value: "Marketing & OTAs", label: "Pemasaran" },
+]
+const categoryLabel = (c: string) => CATEGORIES.find((x) => x.value === c)?.label ?? c
+
+function Dialog({ title, sub, onClose, children }: { title: string; sub?: string; onClose: () => void; children: React.ReactNode }) {
+  const id = useId()
+  return (
+    <div
+      className="kd-dlg"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      onKeyDown={(e) => e.key === "Escape" && onClose()}
+    >
+      <div className="kd-dlg-c" role="dialog" aria-modal="true" aria-labelledby={id}>
+        <header>
+          <div>
+            <h2 id={id}>{title}</h2>
+            {sub && <p>{sub}</p>}
+          </div>
+          <button type="button" className="kd-ib" onClick={onClose} aria-label="Tutup">
+            <X className="kd-i" aria-hidden="true" />
+          </button>
+        </header>
+        {children}
+      </div>
+    </div>
+  )
+}
+
 export default function DashboardAnalyticsPage() {
   const { addAlert, showToast } = useNotifications()
-  const [mounted, setMounted] = useState(false)
+  const uid = useId()
   const [reservations, setReservations] = useState<Reservation[]>([])
   const [expenses, setExpenses] = useState<ExpenseRecord[]>([])
-  const [selectedPropertyId, setSelectedPropertyId] = useState<string>("all")
-  const [isExpenseModalOpen, setIsExpenseModalOpen] = useState(false)
-  const [isImportModalOpen, setIsImportModalOpen] = useState(false)
-  const [deleteConfirmExp, setDeleteConfirmExp] = useState<ExpenseRecord | null>(null)
-  const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null)
-  const [csvRawText, setCsvRawText] = useState("")
-  const [importStats, setImportStats] = useState<{ rows: number; totalIdr: number } | null>(null)
-  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [villaId, setVillaId] = useState<string>("all")
+  const [formOpen, setFormOpen] = useState(false)
+  const [toDelete, setToDelete] = useState<ExpenseRecord | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [formError, setFormError] = useState<string | null>(null)
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true)
-
-    // Load actual expenses
-    const loadExpenses = async () => {
-      try {
-        const res = await fetch("/api/erp/expenses")
-        const data = await res.json()
-        if (data.success && Array.isArray(data.expenses)) {
-          setExpenses(data.expenses)
-        }
-      } catch (err) {
-        console.warn("Failed to load expenses from API:", err)
-      }
-    }
-
-    // Load actual reservations
-    const loadReservations = async () => {
-      try {
-        const res = await fetch("/api/erp/reservations")
-        const data = await res.json()
-        if (data.success && Array.isArray(data.reservations)) {
-          setReservations(data.reservations)
-        }
-      } catch (err) {
-        console.warn("Failed to load reservations from API:", err)
-      }
-    }
-
-    loadExpenses()
-    loadReservations()
-  }, [])
-
-  // Expense Form State
+  // Expense form
   const [expPropertyId, setExpPropertyId] = useState(CURATED_VILLAS[0].id)
   const [expCategory, setExpCategory] = useState<ExpenseCategory>("PLN & Utilities")
+  const [expAmount, setExpAmount] = useState("")
+  const [expDate, setExpDate] = useState(jakartaToday)
   const [expDescription, setExpDescription] = useState("")
-  const [expAmount, setExpAmount] = useState(250000)
-  const [expDate, setExpDate] = useState(new Date().toISOString().split("T")[0])
   const [expVendor, setExpVendor] = useState("")
-  const [expRecordedBy, setExpRecordedBy] = useState("Staff Operasional")
 
-  // Filtered dataset
-  const countedReservations = reservations.filter(isCountedBooking)
-  const activeReservations = selectedPropertyId === "all"
-    ? countedReservations
-    : countedReservations.filter((r) => r.propertyId === selectedPropertyId || r.propertySlug === selectedPropertyId)
+  useEffect(() => {
+    const load = async (url: string, key: "expenses" | "reservations") => {
+      const res = await fetch(url)
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !Array.isArray(data[key])) throw new Error(data.error || `Gagal memuat ${key}`)
+      return data[key]
+    }
+    load("/api/erp/expenses", "expenses")
+      .then(setExpenses)
+      .catch(() => setLoadError("Catatan biaya tidak bisa dimuat. Muat ulang halaman, atau masuk lagi bila sesi habis."))
+    load("/api/erp/reservations", "reservations")
+      .then(setReservations)
+      .catch(() => setLoadError("Data reservasi tidak bisa dimuat. Muat ulang halaman, atau masuk lagi bila sesi habis."))
+  }, [])
 
-  const activeExpenses = selectedPropertyId === "all"
-    ? expenses
-    : expenses.filter((e) => e.propertyId === selectedPropertyId || e.propertySlug === selectedPropertyId)
+  const villa = CURATED_VILLAS.find((v) => v.id === villaId)
+  const matches = (r: { propertyId: string; propertySlug: string }) =>
+    villaId === "all" || r.propertyId === villaId || r.propertySlug === villa?.slug
+  const activeReservations = reservations.filter(isCountedBooking).filter(matches)
+  const activeExpenses = expenses.filter(matches)
 
-  // Aggregated Financials
-  const grossRevenue = activeReservations.reduce((sum, r) => sum + r.grossPayoutIdr, 0)
-  const totalCleaningFee = activeReservations.reduce((sum, r) => sum + r.cleaningFeeIdr, 0)
-  const totalMgmtFee = activeReservations.reduce((sum, r) => sum + r.managementFeeIdr, 0)
-  const totalExpenses = activeExpenses.reduce((sum, e) => sum + e.amountIdr, 0)
-  const netOwnerRemittance = Math.max(0, grossRevenue - totalCleaningFee - totalMgmtFee - totalExpenses)
-  const totalNights = activeReservations.reduce((sum, r) => sum + r.nights, 0)
+  const gross = activeReservations.reduce((s, r) => s + r.grossPayoutIdr, 0)
+  const fees = activeReservations.reduce((s, r) => s + r.cleaningFeeIdr + r.managementFeeIdr, 0)
+  const nights = activeReservations.reduce((s, r) => s + r.nights, 0)
+  const totalExpenses = activeExpenses.reduce((s, e) => s + e.amountIdr, 0)
+  const net = gross - fees - totalExpenses
 
-  const adr = calculateADR(grossRevenue, totalNights)
-  const revpar = calculateRevPAR(grossRevenue, CURATED_VILLAS.length * 30)
+  const amountIdr = Number(expAmount.replace(/\D/g, "")) || 0
+
+  const openForm = () => {
+    if (villa) setExpPropertyId(villa.id)
+    setFormError(null)
+    setFormOpen(true)
+  }
 
   const handleAddExpense = async (e: React.FormEvent) => {
     e.preventDefault()
-    const targetVilla = CURATED_VILLAS.find((v) => v.id === expPropertyId) || CURATED_VILLAS[0]
-
-    const newExp: ExpenseRecord = {
-      id: `EXP-${Math.floor(105 + Math.random() * 900)}`,
-      propertyId: targetVilla.id,
-      propertySlug: targetVilla.slug,
-      propertyName: targetVilla.name,
-      category: expCategory,
-      description: expDescription || `Biaya ${expCategory}`,
-      amountIdr: expAmount,
-      date: expDate,
-      recordedBy: expRecordedBy,
-      vendorName: expVendor,
-    }
-
-    setExpenses([newExp, ...expenses])
-    setIsExpenseModalOpen(false)
-
+    const target = CURATED_VILLAS.find((v) => v.id === expPropertyId) ?? CURATED_VILLAS[0]
+    if (amountIdr <= 0) return setFormError("Isi nominal biaya lebih dari Rp 0.")
+    if (expDescription.trim().length < 3) return setFormError("Rincian minimal 3 karakter.")
+    setBusy(true)
+    setFormError(null)
     try {
-      await fetch("/api/erp/expenses", {
+      const res = await fetch("/api/erp/expenses", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          propertyId: newExp.propertyId,
-          propertyName: newExp.propertyName,
-          category: newExp.category,
-          description: newExp.description,
-          amountIdr: newExp.amountIdr,
-          date: newExp.date,
-          recordedBy: newExp.recordedBy,
-          vendorName: newExp.vendorName,
+          propertyId: target.id,
+          propertyName: target.name,
+          category: expCategory,
+          description: expDescription.trim(),
+          amountIdr,
+          date: expDate,
+          recordedBy: "Admin dashboard",
+          vendorName: expVendor.trim() || undefined,
         }),
       })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.expense) throw new Error(data.error || "Biaya gagal disimpan. Coba lagi.")
+      setExpenses((list) => [data.expense as ExpenseRecord, ...list])
+      setFormOpen(false)
+      setExpAmount("")
+      setExpDescription("")
+      setExpVendor("")
+      addAlert({
+        title: `Biaya dicatat: ${rp(amountIdr)}`,
+        message: `${categoryLabel(expCategory)} untuk ${shortName(target.name)}.`,
+        category: "expense",
+        actionUrl: "/dashboard/analytics",
+      })
+      showToast("Biaya tersimpan", `${rp(amountIdr)} · ${shortName(target.name)}`, "success")
     } catch (err) {
-      console.warn("API Add Expense error:", err)
+      setFormError(err instanceof Error ? err.message : "Biaya gagal disimpan. Coba lagi.")
+    } finally {
+      setBusy(false)
     }
-
-    addAlert({
-      title: `POS Expense: ${formatCurrency(newExp.amountIdr, "IDR")} (${newExp.category})`,
-      message: `Tercatat untuk ${targetVilla.name} (${newExp.description}).`,
-      category: "expense",
-      actionUrl: "/dashboard/analytics",
-    })
-
-    showToast(
-      "Biaya Operasional Tercatat!",
-      `${formatCurrency(newExp.amountIdr, "IDR")} • ${targetVilla.name}`,
-      "success"
-    )
-
-    // Reset Form
-    setExpDescription("")
-    setExpVendor("")
   }
 
-  const handleDeleteExpense = async (id: string) => {
-    setExpenses(expenses.filter((e) => e.id !== id))
-    setDeleteConfirmExp(null)
-
+  const handleDelete = async (exp: ExpenseRecord) => {
+    setBusy(true)
     try {
-      await fetch(`/api/erp/expenses?id=${id}`, { method: "DELETE" })
+      const res = await fetch(`/api/erp/expenses?id=${encodeURIComponent(exp.id)}`, { method: "DELETE" })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || "Biaya gagal dihapus. Coba lagi.")
+      setExpenses((list) => list.filter((e) => e.id !== exp.id))
+      setToDelete(null)
+      showToast("Biaya dihapus", `${exp.description} · ${rp(exp.amountIdr)}`, "info")
     } catch (err) {
-      console.warn("API Delete Expense error:", err)
+      showToast("Gagal menghapus", err instanceof Error ? err.message : "Coba lagi.", "error")
+    } finally {
+      setBusy(false)
     }
-
-    showToast("Nota Dihapus", `Pengeluaran #${id} berhasil dihapus dari pembukuan.`, "info")
   }
 
-  const handleExportExpensesCsv = () => {
-    if (activeExpenses.length === 0) {
-      showToast("Buku POS Kosong", "Belum ada nota pengeluaran untuk diexport.", "error")
-      return
-    }
-    const csvContent = exportExpensesToCsv(activeExpenses)
-    downloadCsvFile(csvContent, `kinghouse-pos-expenses-${new Date().toISOString().split("T")[0]}.csv`)
-    showToast("Download Dimulai", "File CSV buku pengeluaran POS sedang diunduh.", "success")
+  const handleCsv = () => {
+    downloadCsvFile(exportExpensesToCsv(activeExpenses), `kinghouse-biaya-${jakartaToday()}.csv`)
   }
 
-  const handlePrintStatement = () => {
-    const targetVilla = selectedPropertyId === "all"
-      ? CURATED_VILLAS[0]
-      : CURATED_VILLAS.find((v) => v.id === selectedPropertyId) || CURATED_VILLAS[0]
-
-    const statement = generateOwnerStatement(
-      targetVilla.id,
-      targetVilla.name,
-      targetVilla.area,
-      "Pemilik Properti Mitra",
-      new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric" }),
-      activeReservations,
-      activeExpenses,
-      "standard",
-      30
+  const handlePrint = () => {
+    if (!villa) return
+    printOwnerStatement(
+      generateOwnerStatement(
+        villa.id,
+        villa.name,
+        villa.area,
+        "Pemilik Properti Mitra",
+        new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric", timeZone: "Asia/Jakarta" }),
+        activeReservations,
+        activeExpenses,
+        "standard",
+        30
+      )
     )
-
-    printOwnerStatement(statement)
-  }
-
-  // Airbnb Payout CSV Parser
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-
-    const reader = new FileReader()
-    reader.onload = (event) => {
-      const text = event.target?.result as string
-      if (text) {
-        setCsvRawText(text)
-        parseCsvPreview(text)
-      }
-    }
-    reader.readAsText(file)
-  }
-
-  const parseCsvPreview = (text: string) => {
-    const lines = text.split("\n").filter((l) => l.trim().length > 0)
-    if (lines.length <= 1) return
-
-    let totalAmount = 0
-    let validRows = 0
-
-    // Parse simple CSV rows
-    for (let i = 1; i < lines.length; i++) {
-      const row = lines[i]
-      // Match numbers or currency
-      const matches = row.match(/(\d[\d,.]*)/g)
-      if (matches && matches.length > 0) {
-        const lastNum = parseFloat(matches[matches.length - 1].replace(/,/g, ""))
-        if (!isNaN(lastNum) && lastNum > 0) {
-          totalAmount += lastNum
-          validRows++
-        }
-      }
-    }
-
-    setImportStats({ rows: validRows, totalIdr: totalAmount })
-  }
-
-  const handleConfirmImport = () => {
-    if (!importStats || importStats.rows === 0) {
-      showToast("Data Tidak Valid", "Pastikan file CSV memiliki baris data payout Airbnb.", "error")
-      return
-    }
-
-    setIsImportModalOpen(false)
-    setFeedbackMsg(`Berhasil mengimpor ${importStats.rows} transaksi payout resmi dari Airbnb! Total: ${formatCurrency(importStats.totalIdr, "IDR")}.`)
-
-    showToast(
-      "Airbnb Payout Diimpor!",
-      `${importStats.rows} mutasi payout (${formatCurrency(importStats.totalIdr, "IDR")}) masuk ke sistem.`,
-      "success"
-    )
-    setCsvRawText("")
-    setImportStats(null)
   }
 
   return (
-    <div className="space-y-8 animate-sana-fade-in">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
+    <div className="kd-page">
+      <div className="kd-ph">
         <div>
-          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-ink bg-canvas px-3 py-1 rounded-full border border-border-subtle mb-3">
-            <BarChart3 className="h-3.5 w-3.5 text-brand-gold" />
-            <span>LAPORAN PENDAPATAN & KEUANGAN</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
-            Pendapatan, Biaya & Bagi Hasil
-          </h1>
-          <p className="text-sm text-mute mt-1 font-light leading-relaxed">
-            Ringkasan pendapatan sewa, buku pengeluaran operasional, dan laporan cetak bagi hasil untuk pemilik villa.
-          </p>
+          <h1>Statistik dan laporan</h1>
+          <p>Pendapatan, biaya operasional dan bagi hasil, dihitung dari reservasi yang tercatat.</p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="kd-ph-a">
           <button
             type="button"
-            onClick={() => setIsImportModalOpen(true)}
-            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-canvas hover:border-[#DAD5CC] transition-all shadow-xs cursor-pointer"
-            title="Upload CSV laporan payout resmi dari tab Airbnb Host Earnings"
+            className="kd-btn kd-btn-line disabled:cursor-not-allowed"
+            onClick={handlePrint}
+            disabled={!villa}
+            aria-describedby={villa ? undefined : `${uid}-ph`}
           >
-            <Upload className="h-3.5 w-3.5 text-brand-gold" />
-            <span>Impor Payout Airbnb (CSV)</span>
+            <Printer className="kd-i" aria-hidden="true" /> Cetak laporan pemilik
           </button>
-
-          <button
-            type="button"
-            onClick={handlePrintStatement}
-            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-canvas hover:border-[#DAD5CC] transition-all shadow-xs cursor-pointer"
-            title="Cetak format invoice resmi A4 untuk dikirim ke pemilik villa"
-          >
-            <Printer className="h-3.5 w-3.5 text-brand-gold" />
-            <span>Cetak Laporan Owner</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setIsExpenseModalOpen(true)}
-            className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
-          >
-            <Plus className="h-3.5 w-3.5 text-brand-gold" />
-            <span>Catat Biaya Operasional</span>
+          <button type="button" className="kd-btn kd-btn-dark" onClick={openForm}>
+            <Plus className="kd-i" aria-hidden="true" /> Catat biaya
           </button>
         </div>
       </div>
 
-      {feedbackMsg && (
-        <div className="p-4 rounded-3xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center space-x-2 animate-sana-fade-in shadow-xs">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600 flex-shrink-0" />
-          <span className="font-medium">{feedbackMsg}</span>
-        </div>
-      )}
+      {loadError && <p className="kd-note warn" role="alert">{loadError}</p>}
 
-      {/* Property Filter Bar */}
-      <div className="flex items-center space-x-2 overflow-x-auto pb-2">
-        <span className="text-xs font-semibold text-mute flex-shrink-0 mr-1">Filter Properti:</span>
-        <button
-          type="button"
-          onClick={() => setSelectedPropertyId("all")}
-          className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-            selectedPropertyId === "all"
-              ? "bg-ink text-white shadow-xs"
-              : "bg-white text-mute hover:text-ink border border-border-subtle"
-          }`}
-        >
-          Semua Portofolio (4 Unit)
-        </button>
-        {CURATED_VILLAS.map((villa) => (
-          <button
-            key={villa.id}
-            type="button"
-            onClick={() => setSelectedPropertyId(villa.id)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-              selectedPropertyId === villa.id
-                ? "bg-ink text-white shadow-xs"
-                : "bg-white text-mute hover:text-ink border border-border-subtle"
-            }`}
-          >
-            {villa.area}: {villa.name.split(" ")[0]}...
+      <div className="kd-stack" style={{ gap: 8 }}>
+        <div className="kd-chips" role="group" aria-label="Filter villa">
+          <button type="button" className="kd-chip" aria-pressed={villaId === "all"} onClick={() => setVillaId("all")}>
+            Semua villa
           </button>
-        ))}
-      </div>
-
-      {/* KPI Cards - Calculated Dynamically */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="p-7 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-mute uppercase tracking-wider">Pendapatan Kotor (Gross)</span>
-            <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-ink">
-              <DollarSign className="h-4 w-4 text-brand-gold" />
-            </div>
-          </div>
-          <p className="text-3xl font-semibold text-ink tracking-tight">{formatCurrency(grossRevenue, "IDR")}</p>
-          <span className="inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-            {activeReservations.length} Transaksi Menginap
-          </span>
-        </div>
-
-        <div className="p-7 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-mute uppercase tracking-wider">Bagi Hasil Bersih Pemilik (Net)</span>
-            <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-ink">
-              <Award className="h-4 w-4 text-brand-gold" />
-            </div>
-          </div>
-          <p className="text-3xl font-bold text-emerald-700 tracking-tight">{formatCurrency(netOwnerRemittance, "IDR")}</p>
-          <span className="inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-            Setelah dikurangi komisi & operasional
-          </span>
-        </div>
-
-        <div className="p-7 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-mute uppercase tracking-wider">Total Biaya Operasional</span>
-            <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-ink">
-              <Receipt className="h-4 w-4 text-brand-gold" />
-            </div>
-          </div>
-          <p className="text-3xl font-semibold text-rose-700 tracking-tight">{formatCurrency(totalExpenses, "IDR")}</p>
-          <span className="inline-block text-xs font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200">
-            {activeExpenses.length} Nota Pembelian Tercatat
-          </span>
-        </div>
-
-        <div className="p-7 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-2 hover:-translate-y-1 transition-all duration-300">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-mute uppercase tracking-wider">Rata-rata Tarif / Malam (ADR)</span>
-            <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-ink">
-              <TrendingUp className="h-4 w-4 text-brand-gold" />
-            </div>
-          </div>
-          <p className="text-3xl font-semibold text-ink tracking-tight">{formatCurrency(adr, "IDR")}</p>
-          <span className="inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-            {totalNights} Total Malam Terjual
-          </span>
-        </div>
-      </div>
-
-      {/* POS Expense Ledger Table */}
-      <div className="rounded-3xl border border-border-subtle bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
-        <div className="p-6 sm:p-8 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-canvas">
-          <div>
-            <h3 className="text-xl text-ink font-semibold">Buku Pengeluaran Operasional / POS ({activeExpenses.length})</h3>
-            <p className="text-xs text-mute">Transparansi nota belanja, token listrik PLN, laundry linen, dan maintenance</p>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleExportExpensesCsv}
-            disabled={activeExpenses.length === 0}
-            className="inline-flex items-center space-x-2 bg-white border border-border-subtle text-ink px-4 py-2 rounded-2xl text-xs font-semibold hover:bg-canvas transition-all shadow-xs cursor-pointer self-start sm:self-auto disabled:opacity-50"
-          >
-            <Download className="h-3.5 w-3.5 text-brand-gold" />
-            <span>Export Pengeluaran (CSV)</span>
-          </button>
-        </div>
-
-        {activeExpenses.length === 0 ? (
-          <div className="p-12 text-center space-y-4">
-            <div className="h-12 w-12 rounded-2xl bg-canvas border border-border-subtle flex items-center justify-center mx-auto text-nakula-khaki-dark">
-              <Receipt className="h-6 w-6" />
-            </div>
-            <div className="space-y-1">
-              <h4 className="text-base font-semibold text-ink">Buku Pengeluaran Bersih</h4>
-              <p className="text-xs text-mute max-w-md mx-auto leading-relaxed">
-                Belum ada nota pengeluaran operasional yang dicatat. Semua angka laba bersih di atas dihitung 100% riil tanpa potongan fiktif.
-              </p>
-            </div>
+          {CURATED_VILLAS.map((v) => (
             <button
+              key={v.id}
               type="button"
-              onClick={() => setIsExpenseModalOpen(true)}
-              className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#19191B] transition-all cursor-pointer"
+              className="kd-chip"
+              aria-pressed={villaId === v.id}
+              onClick={() => setVillaId(v.id)}
             >
-              <Plus className="h-3.5 w-3.5 text-brand-gold-light" />
-              <span>Tambah Nota Pengeluaran Pertama</span>
+              {shortName(v.name)}
             </button>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-border-subtle bg-[#FAFAF8] text-[11px] font-bold uppercase tracking-wider text-mute">
-                  <th className="py-4 px-6">ID & Tanggal</th>
-                  <th className="py-4 px-6">Properti</th>
-                  <th className="py-4 px-6">Kategori POS</th>
-                  <th className="py-4 px-6">Rincian Pengeluaran</th>
-                  <th className="py-4 px-6">Pencatat / Vendor</th>
-                  <th className="py-4 px-6">Nominal (Rp)</th>
-                  <th className="py-4 px-6 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-canvas text-xs">
-                {activeExpenses.map((exp) => (
-                  <tr key={exp.id} className="hover:bg-[#FAFAF8]/90 transition-colors">
-                    <td className="py-4 px-6">
-                      <p className="font-semibold text-ink">{exp.date}</p>
-                      <span className="text-[11px] text-mute font-mono">{exp.id}</span>
-                    </td>
-                    <td className="py-4 px-6">
-                      <p className="font-medium text-ink max-w-[200px] truncate">{exp.propertyName}</p>
-                    </td>
-                    <td className="py-4 px-6">
-                      <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold bg-canvas text-ink border border-border-subtle">
-                        {exp.category}
-                      </span>
-                    </td>
-                    <td className="py-4 px-6">
-                      <p className="text-ink font-medium">{exp.description}</p>
-                    </td>
-                    <td className="py-4 px-6 text-xs text-mute">
-                      <p className="font-medium text-ink">{exp.recordedBy}</p>
-                      {exp.vendorName && <span className="text-[11px]">{exp.vendorName}</span>}
-                    </td>
-                    <td className="py-4 px-6 font-bold text-rose-700">
-                      - {formatCurrency(exp.amountIdr, "IDR")}
-                    </td>
-                    <td className="py-4 px-6 text-right">
-                      <button
-                        type="button"
-                        onClick={() => setDeleteConfirmExp(exp)}
-                        className="p-1.5 rounded-xl text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
-                        title="Hapus Nota Pengeluaran"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          ))}
+        </div>
+        {!villa && (
+          <p id={`${uid}-ph`} className="kd-hint">
+            Pilih satu villa dulu untuk mencetak laporan pemilik.
+          </p>
         )}
       </div>
 
-      {/* Airbnb Payout CSV Importer Modal */}
-      {mounted &&
-        isImportModalOpen &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setIsImportModalOpen(false)
-            }}
-          >
-            <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle max-h-[90vh] overflow-y-auto space-y-5">
-              <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
-                <div className="flex items-center space-x-3">
-                  <div className="h-10 w-10 rounded-2xl bg-canvas border border-border-subtle flex items-center justify-center text-nakula-khaki-dark">
-                    <FileSpreadsheet className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl text-ink font-semibold">Import Airbnb Payout (CSV)</h3>
-                    <p className="text-xs text-mute">Ambil mutasi resmi dari Airbnb Host &gt; Earnings</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsImportModalOpen(false)}
-                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+      <dl className="kd-panel kd-kpis money">
+        <div className="kd-kpi">
+          <dt>Pendapatan bruto</dt>
+          <dd className="kd-v">{rp(gross)}</dd>
+          <dd className="kd-m">
+            {activeReservations.length} reservasi · {nights} malam
+          </dd>
+        </div>
+        <div className="kd-kpi">
+          <dt>Komisi dan kebersihan</dt>
+          <dd className="kd-v">{rp(fees)}</dd>
+          <dd className="kd-m">Komisi Kinghouse dan biaya bersih-bersih</dd>
+        </div>
+        <div className="kd-kpi">
+          <dt>Biaya operasional</dt>
+          <dd className="kd-v">{rp(totalExpenses)}</dd>
+          <dd className="kd-m">{activeExpenses.length} catatan biaya</dd>
+        </div>
+        <div className="kd-kpi dark">
+          <dt>Bersih untuk pemilik</dt>
+          <dd className="kd-v">{rp(net)}</dd>
+          <dd className="kd-m">Bruto dikurangi komisi, kebersihan dan biaya</dd>
+        </div>
+      </dl>
 
-              <div className="space-y-4 text-xs">
-                <div
-                  onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-border-subtle hover:border-[#8C7F5F] rounded-2xl p-6 text-center cursor-pointer transition-colors bg-canvas/60 hover:bg-canvas space-y-2"
-                >
-                  <Upload className="h-6 w-6 text-nakula-khaki-dark mx-auto" />
-                  <p className="font-semibold text-ink">Pilih file CSV Payout dari komputer</p>
-                  <p className="text-xs text-mute">File .csv resmi yang diunduh dari akun Airbnb Host</p>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".csv"
-                    onChange={handleFileUpload}
-                    className="hidden"
-                  />
-                </div>
-
-                {importStats && (
-                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 space-y-1">
-                    <div className="flex items-center space-x-2 font-semibold">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                      <span>{importStats.rows} Baris Payout Terdeteksi!</span>
-                    </div>
-                    <p className="text-xs">
-                      Total Gross Terbaca: <strong>{formatCurrency(importStats.totalIdr, "IDR")}</strong>
-                    </p>
-                  </div>
-                )}
-
-                <div className="p-3.5 rounded-2xl bg-canvas border border-border-subtle text-mute text-xs space-y-1">
-                  <div className="flex items-center space-x-1.5 font-semibold text-ink">
-                    <AlertCircle className="h-3.5 w-3.5 text-brand-gold" />
-                    <span>Cara Download CSV dari Airbnb Host:</span>
-                  </div>
-                  <ol className="list-decimal list-inside space-y-0.5 pl-1">
-                    <li>Buka menu <strong>Earnings</strong> di akun Airbnb Host.</li>
-                    <li>Pilih tab <strong>Paid</strong> / Pembayaran Selesai.</li>
-                    <li>Klik <strong>Export CSV</strong> untuk mengunduh laporan payout asli.</li>
-                  </ol>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-end space-x-3 pt-3 border-t border-border-subtle">
-                <button
-                  type="button"
-                  onClick={() => setIsImportModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-mute hover:text-ink"
-                >
-                  Batal
-                </button>
-                <button
-                  type="button"
-                  onClick={handleConfirmImport}
-                  disabled={!importStats || importStats.rows === 0}
-                  className="px-5 py-2.5 rounded-xl text-xs font-semibold bg-ink text-white hover:bg-[#19191B] transition-all disabled:opacity-50 cursor-pointer"
-                >
-                  Konfirmasi Import Payout
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
+      <section className="kd-panel" aria-labelledby={`${uid}-exp`}>
+        <header>
+          <div>
+            <h2 id={`${uid}-exp`}>Biaya operasional</h2>
+            <p>Semua catatan · {villa ? shortName(villa.name) : "semua villa"}</p>
+          </div>
+          {activeExpenses.length > 0 && (
+            <button type="button" className="kd-btn kd-btn-line kd-btn-s kd-hide-m" onClick={handleCsv}>
+              <Download className="kd-i" aria-hidden="true" /> Unduh CSV
+            </button>
+          )}
+        </header>
+        {activeExpenses.length === 0 ? (
+          <p className="kd-empty">Belum ada biaya yang dicatat{villa ? " untuk villa ini" : ""}.</p>
+        ) : (
+          <table className="kd-tbl">
+            <thead>
+              <tr>
+                <th scope="col">Tanggal</th>
+                <th scope="col">Properti</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Rincian</th>
+                <th scope="col" className="r">Nominal</th>
+                <th scope="col" className="r">
+                  <span className="sr-only">Aksi</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {activeExpenses.map((exp) => (
+                <tr key={exp.id}>
+                  <td data-l="Tanggal" className="kd-num">{fmtDate(exp.date)}</td>
+                  <td data-l="Properti">{shortName(exp.propertyName)}</td>
+                  <td data-l="Kategori">
+                    <span className="kd-tag">{categoryLabel(exp.category)}</span>
+                  </td>
+                  <td>
+                    {exp.description}
+                    {exp.vendorName && (
+                      <em style={{ display: "block", fontStyle: "normal", fontSize: 14, color: "var(--stone)" }}>
+                        {exp.vendorName}
+                      </em>
+                    )}
+                  </td>
+                  <td data-l="Nominal" className="kd-num r" style={{ fontWeight: 600 }}>
+                    {rp(exp.amountIdr)}
+                  </td>
+                  <td className="r">
+                    <button
+                      type="button"
+                      className="kd-ib"
+                      onClick={() => setToDelete(exp)}
+                      aria-label={`Hapus biaya ${exp.description}`}
+                    >
+                      <Trash2 className="kd-i" aria-hidden="true" />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
+      </section>
 
-      {/* Record Expense Modal */}
-      {mounted &&
-        isExpenseModalOpen &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setIsExpenseModalOpen(false)
-            }}
-          >
-            <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
-                <div>
-                  <h3 className="text-2xl text-ink font-semibold">Catat Pengeluaran Operasional / POS</h3>
-                  <p className="text-xs text-mute mt-0.5">Input nota belanja, token listrik PLN, laundry, atau service AC</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsExpenseModalOpen(false)}
-                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <form onSubmit={handleAddExpense} className="space-y-4 pt-4 text-xs">
-                <div>
-                  <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                    Pilih Properti Villa
-                  </label>
-                  <Select
-                    value={expPropertyId}
-                    onChange={(e) => setExpPropertyId(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
-                  >
-                    {CURATED_VILLAS.map((villa) => (
-                      <option key={villa.id} value={villa.id}>
-                        {villa.name} ({villa.area})
+      {formOpen && (
+        <Dialog
+          title="Catat biaya"
+          sub="Biaya ini mengurangi bagi hasil pemilik villa yang dipilih."
+          onClose={() => !busy && setFormOpen(false)}
+        >
+          <form onSubmit={handleAddExpense}>
+            <div className="kd-dlg-b">
+              <div className="kd-grid2">
+                <div className="kd-fld">
+                  <label htmlFor={`${uid}-p`}>Properti</label>
+                  <Select id={`${uid}-p`} className="kd-inp" value={expPropertyId} onChange={(e) => setExpPropertyId(e.target.value)}>
+                    {CURATED_VILLAS.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {shortName(v.name)}
                       </option>
                     ))}
                   </Select>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Kategori POS
-                    </label>
-                    <Select
-                      value={expCategory}
-                      onChange={(e) => setExpCategory(e.target.value as ExpenseCategory)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                    >
-                      <option value="PLN & Utilities">PLN & Utilities (Listrik/Air/WiFi)</option>
-                      <option value="Linen & Laundry">Linen & Laundry Cuci Sprei</option>
-                      <option value="Guest Amenities">Guest Amenities & Galon</option>
-                      <option value="Maintenance & Repairs">Maintenance & Service AC</option>
-                      <option value="Staff & Operations">Staff Operasional</option>
-                    </Select>
-                  </div>
-
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Nominal Biaya (Rp)
-                    </label>
-                    <input
-                      type="number"
-                      required
-                      min={1000}
-                      step={5000}
-                      value={expAmount}
-                      onChange={(e) => setExpAmount(Number(e.target.value))}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
-                    />
-                  </div>
+                <div className="kd-fld">
+                  <label htmlFor={`${uid}-c`}>Kategori</label>
+                  <Select
+                    id={`${uid}-c`}
+                    className="kd-inp"
+                    value={expCategory}
+                    onChange={(e) => setExpCategory(e.target.value as ExpenseCategory)}
+                  >
+                    {CATEGORIES.map((c) => (
+                      <option key={c.value} value={c.value}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </Select>
                 </div>
-
-                <div>
-                  <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                    Deskripsi / Rincian Nota
-                  </label>
+              </div>
+              <div className="kd-grid2">
+                <div className="kd-fld">
+                  <label htmlFor={`${uid}-n`}>Nominal</label>
                   <input
-                    type="text"
-                    required
-                    placeholder="Contoh: Token listrik PLN 5.500 VA / Cuci sprei 15kg"
-                    value={expDescription}
-                    onChange={(e) => setExpDescription(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle text-ink focus:outline-none focus:border-brand-gold"
+                    id={`${uid}-n`}
+                    className="kd-inp kd-num"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    placeholder="Rp 250.000"
+                    value={amountIdr ? `Rp ${amountIdr.toLocaleString("id-ID")}` : ""}
+                    onChange={(e) => setExpAmount(e.target.value)}
+                    autoFocus
                   />
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Tanggal Pengeluaran
-                    </label>
-                    <DatePicker
-                      required
-                      value={expDate}
-                      onChange={(e) => setExpDate(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle text-ink focus:outline-none focus:border-brand-gold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Vendor / Toko (Opsional)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Contoh: PLN UID / Indomaret"
-                      value={expVendor}
-                      onChange={(e) => setExpVendor(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle text-ink focus:outline-none focus:border-brand-gold"
-                    />
-                  </div>
+                <div className="kd-fld">
+                  <label htmlFor={`${uid}-d`}>Tanggal</label>
+                  <DatePicker id={`${uid}-d`} className="kd-inp" required value={expDate} onChange={(e) => setExpDate(e.target.value)} />
                 </div>
-
-                <div className="pt-4 flex items-center justify-end space-x-3 border-t border-border-subtle">
-                  <button
-                    type="button"
-                    onClick={() => setIsExpenseModalOpen(false)}
-                    className="px-5 py-2.5 rounded-2xl border border-border-subtle font-semibold text-mute hover:bg-canvas transition-colors"
-                  >
-                    Batal
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-6 py-2.5 rounded-2xl bg-ink text-white font-semibold hover:bg-[#19191B] transition-all shadow-xs cursor-pointer"
-                  >
-                    Simpan Nota POS
-                  </button>
-                </div>
-              </form>
+              </div>
+              <div className="kd-fld">
+                <label htmlFor={`${uid}-r`}>Rincian</label>
+                <input
+                  id={`${uid}-r`}
+                  className="kd-inp"
+                  placeholder="Misalnya: laundry sprei setelah check-out"
+                  value={expDescription}
+                  onChange={(e) => setExpDescription(e.target.value)}
+                />
+              </div>
+              <div className="kd-fld">
+                <label htmlFor={`${uid}-v`}>
+                  Vendor <small>(boleh kosong)</small>
+                </label>
+                <input
+                  id={`${uid}-v`}
+                  className="kd-inp"
+                  placeholder="Nama toko atau penyedia jasa"
+                  value={expVendor}
+                  onChange={(e) => setExpVendor(e.target.value)}
+                />
+              </div>
+              {formError && <p className="kd-note warn" role="alert">{formError}</p>}
             </div>
-          </div>,
-          document.body
-        )}
-
-      {/* Delete Confirmation Modal */}
-      {mounted &&
-        deleteConfirmExp &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setDeleteConfirmExp(null)
-            }}
-          >
-            <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle text-center space-y-4">
-              <div className="h-12 w-12 rounded-full bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
-                <Trash2 className="h-6 w-6" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-ink">Hapus Nota Pengeluaran?</h3>
-                <p className="text-xs text-mute mt-1">
-                  Nota <strong>{deleteConfirmExp.id}</strong> ({deleteConfirmExp.description}) sebesar{" "}
-                  <strong>{formatCurrency(deleteConfirmExp.amountIdr, "IDR")}</strong> akan dihapus dari buku operasional.
-                </p>
-              </div>
-              <div className="flex items-center justify-center space-x-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setDeleteConfirmExp(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold border border-border-subtle text-mute hover:bg-canvas"
-                >
-                  Batal
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDeleteExpense(deleteConfirmExp.id)}
-                  className="px-5 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 transition-all cursor-pointer"
-                >
-                  Ya, Hapus Nota
-                </button>
-              </div>
+            <div className="kd-dlg-f">
+              <button type="button" className="kd-btn kd-btn-line" onClick={() => setFormOpen(false)} disabled={busy}>
+                Batal
+              </button>
+              <button type="submit" className="kd-btn kd-btn-dark" disabled={busy}>
+                {busy ? "Menyimpan…" : "Simpan biaya"}
+              </button>
             </div>
-          </div>,
-          document.body
-        )}
+          </form>
+        </Dialog>
+      )}
+
+      {toDelete && (
+        <Dialog title="Hapus biaya ini?" onClose={() => !busy && setToDelete(null)}>
+          <div className="kd-dlg-b">
+            <p>
+              {toDelete.description} · {shortName(toDelete.propertyName)} · <b>{rp(toDelete.amountIdr)}</b>. Catatan yang
+              dihapus tidak bisa dikembalikan.
+            </p>
+          </div>
+          <div className="kd-dlg-f">
+            <button type="button" className="kd-btn kd-btn-line" onClick={() => setToDelete(null)} disabled={busy} autoFocus>
+              Batal
+            </button>
+            <button type="button" className="kd-btn kd-btn-dark" onClick={() => handleDelete(toDelete)} disabled={busy}>
+              {busy ? "Menghapus…" : "Hapus biaya"}
+            </button>
+          </div>
+        </Dialog>
+      )}
     </div>
   )
 }
