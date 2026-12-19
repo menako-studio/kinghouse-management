@@ -82,7 +82,7 @@ export const areas: Record<string, string> = {
   "Group villas with pools in the highlands": "Villa rombongan dengan kolam renang di dataran tinggi",
   "What does the Santorini Private Pool villa include?": "Apa saja yang termasuk dalam sewa villa Santorini Private Pool?",
   "The rate is all in at Rp 3,700,000: 3 bedrooms, 3 bathrooms with water heater and shower, breakfast and amenities for 7 guests, mineral water, a pool, 2 gazebos, a kitchen, WiFi, free parking and free BBQ equipment.":
-    "Tarif sudah all in Rp 3.700.000: 3 kamar tidur, 3 kamar mandi dengan water heater dan shower, sarapan dan amenities untuk 7 orang, air mineral, kolam renang, 2 gazebo, dapur, WiFi, parkir gratis, dan alat BBQ gratis.",
+    "Tarif sudah all in Rp 4.000.000: 3 kamar tidur, 3 kamar mandi dengan water heater dan shower, sarapan dan amenities untuk 7 orang, air mineral, kolam renang, 2 gazebo, dapur, WiFi, parkir gratis, dan alat BBQ gratis.",
   "What does Villa Putih Ciwidey offer?": "Apa saja yang ditawarkan Villa Putih Ciwidey?",
   "Villa Putih sits beside a long pool and sleeps 12 guests, and more on request, at Rp 5,500,000 per night. It has 2 bedrooms, 2 bathrooms (1 private), a water heater, TV, kitchen, a billiard table and parking for one car. Check-in is at 14:00 and check-out at 12:00.":
     "Villa Putih berada di samping kolam panjang dan menampung 12 tamu, bisa lebih sesuai permintaan, dengan tarif Rp 5.500.000 per malam. Fasilitasnya 2 kamar tidur, 2 kamar mandi (1 privat), water heater, TV, dapur, meja billiard, dan parkir untuk satu mobil. Check-in pukul 14.00 dan check-out pukul 12.00.",

@@ -40,12 +40,12 @@ const ID_SEO: Record<string, { title: string; description: string }> = {
   "santorini-private-pool-bandung": {
     title: "Villa Private Pool Bandung Gaya Santorini, 3 Kamar | Kinghouse",
     description:
-      "Villa bergaya Santorini di Bandung dengan kolam mosaik, 3 kamar tidur, 2 gazebo, sarapan untuk 7 orang, dan alat BBQ gratis. All in Rp 3.700.000. Pesan langsung via WhatsApp.",
+      "Villa bergaya Santorini di Bandung dengan kolam mosaik, 3 kamar tidur, 2 gazebo, sarapan untuk 7 orang, dan alat BBQ gratis. All in Rp 4.000.000. Pesan langsung via WhatsApp.",
   },
   "villa-nature-ciwidey": {
     title: "Villa Ciwidey Kapasitas 15 Orang, Karaoke & Billiard | Kinghouse",
     description:
-      "Villa rombongan di Ciwidey untuk 15+ tamu: 2 kamar tidur, 4 kamar mandi, karaoke, billiard, kolam renang bersama, dan dapur lengkap. Rp 6.000.000 per malam. Pesan via WhatsApp.",
+      "Villa rombongan di Ciwidey untuk 15+ tamu: 2 kamar tidur, 4 kamar mandi, karaoke, billiard, kolam renang bersama, dan dapur lengkap. Rp 6.500.000 per malam. Pesan via WhatsApp.",
   },
   "villa-putih-ciwidey": {
     title: "Villa Putih Ciwidey Kapasitas 12 Orang, Kolam & Billiard | Kinghouse",
