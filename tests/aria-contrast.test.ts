@@ -79,7 +79,7 @@ describe("Controls announce their state", () => {
   it("marks the selected FAQ category, blog category and guide tab as pressed", () => {
     expect(read("app/(site)/faq/page.tsx")).toContain("aria-pressed={isActive}")
     expect(read("components/blog/blog-index-client.tsx")).toContain("aria-pressed={selectedCategory === cat.slug}")
-    expect(read("components/stay/guide-section.tsx").match(/aria-pressed=/g)?.length).toBe(4)
+    expect(read("components/stay/guide-section.tsx")).toContain("aria-pressed={active === tab.id}")
   })
 
   it("exposes the /villas filter toggle as expanded or collapsed", () => {

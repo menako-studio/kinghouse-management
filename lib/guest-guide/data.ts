@@ -76,7 +76,7 @@ export const GUEST_COMPENDIUMS: Record<string, GuestCompendium> = {
     propertySlug: "versatile-house-jagakarsa",
     propertyName: "Versatile House With Beautiful Garden Beyond",
     area: "Jagakarsa, Jakarta Selatan",
-    heroImage: "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg",
+    heroImage: "/properties/versatile-house/new/VersatileHouse_07_Kitchen.jpg",
     whatsappConciergePhone: "6285288679300",
     wifi: {
       networkName: "VersatileHouse_Guest_5G",

@@ -75,4 +75,26 @@ export const contentPages: Record<string, string> = {
     "Kami memakai linen katun putih standar hotel (300+ thread count), duvet yang disanitasi, dan perlengkapan tamu tersegel. Setiap pergantian tamu mengikuti daftar periksa pembersihan 48 poin dan dicek supervisor sebelum tamu tiba.",
   "Damage is photographed at the same-day check-out inspection. The cost is taken from the guest's security deposit or claimed through Airbnb AirCover. Our on-call technician repairs or replaces the item straight away.":
     "Kerusakan difoto saat inspeksi check-out di hari yang sama. Biayanya diambil dari deposit tamu atau diklaim lewat Airbnb AirCover. Teknisi siaga kami langsung memperbaiki atau mengganti barangnya.",
+
+  // Management inquiry
+  "Earn more from your property, without running it.": "Dapatkan lebih dari properti Anda, tanpa repot mengelolanya.",
+  "Management inquiry": "Ajukan pengelolaan",
+  "We list, host and clean your home or apartment in Greater Jakarta as a short stay, and pay you every month with a full statement.":
+    "Kami memasang listing, melayani tamu, dan membersihkan rumah atau apartemen Anda di Jabodetabek sebagai sewa jangka pendek, lalu membayar Anda setiap bulan lengkap dengan laporan.",
+  "Official Airbnb Superhost, view our profile": "Superhost resmi Airbnb, lihat profil kami",
+  "Get a free proposal": "Minta proposal gratis",
+  "Why owners choose Kinghouse.": "Mengapa pemilik memilih Kinghouse.",
+  "Pricing that follows demand": "Harga yang mengikuti permintaan",
+  "Rates are set from local events, holidays and booking pace, so fewer nights stay empty.":
+    "Tarif disesuaikan dengan acara lokal, hari libur, dan laju pemesanan, sehingga lebih sedikit malam yang kosong.",
+  "Guests we screen, a home we protect": "Tamu yang kami seleksi, rumah yang kami jaga",
+  "Every guest is screened, quiet hours are enforced and Airbnb host protection applies to each booking.":
+    "Setiap tamu diseleksi, jam tenang ditegakkan, dan perlindungan host Airbnb berlaku di setiap pemesanan.",
+  "Hotel-grade linen and upkeep": "Linen dan perawatan standar hotel",
+  "Commercial-grade linen, a checked turnover after every stay, and preventive plumbing and AC care.":
+    "Linen standar komersial, pergantian tamu yang diperiksa setelah setiap menginap, serta perawatan pipa dan AC secara berkala.",
+  "Need a quick estimate?": "Butuh estimasi cepat?",
+  "Send photos and the location on WhatsApp and we reply with a yield estimate within 24 hours.":
+    "Kirim foto dan lokasi lewat WhatsApp, kami balas dengan estimasi pendapatan dalam 24 jam.",
+  "Start on WhatsApp": "Mulai lewat WhatsApp",
 }

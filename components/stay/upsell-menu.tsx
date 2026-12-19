@@ -1,18 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import {
-  Sparkles,
-  Clock,
-  Flame,
-  BedDouble,
-  Coffee,
-  Sunset,
-  Plus,
-  Minus,
-  MessageCircle,
-  ShoppingBag,
-} from "lucide-react"
+import { MessageCircle, Minus, Plus } from "lucide-react"
 import { UpsellService } from "@/lib/guest-guide/types"
 import {
   calculateUpsellOrder,
@@ -25,15 +14,6 @@ interface UpsellMenuProps {
   propertySlug: string
   propertyName: string
   whatsappPhone: string
-}
-
-const ICON_MAP: Record<string, typeof Clock> = {
-  Clock,
-  Sunset,
-  Flame,
-  BedDouble,
-  Sparkles,
-  Coffee,
 }
 
 export function UpsellMenu({
@@ -101,172 +81,60 @@ export function UpsellMenu({
   }
 
   return (
-    <div className="rounded-3xl border border-stone-800 bg-stone-950/90 p-6 backdrop-blur-xl shadow-2xl">
-      <div className="flex items-center justify-between border-b border-stone-800/80 pb-5 mb-6">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-400 border border-amber-500/20 mb-2">
-            <Sparkles className="h-3.5 w-3.5" />
-            In-Stay Add-Ons & Enhancements
-          </div>
-          <h2 className="text-xl font-bold text-stone-100 font-serif">
-            Layanan & Fasilitas Tambahan
-          </h2>
-          <p className="text-sm text-stone-400 mt-1">
-            Pesan langsung ke tim operasional Kinghouse via WhatsApp tanpa biaya platform.
-          </p>
-        </div>
-      </div>
+    <div>
+      <h2 className="rm-h">Layanan tambahan.</h2>
+      <p className="rm-sub-p">Pesan langsung ke tim Kinghouse lewat WhatsApp, tanpa biaya platform.</p>
 
-      {/* Services Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <div className="rm-exs">
         {availableServices.map((service) => {
-          const IconComponent = ICON_MAP[service.icon] || Sparkles
           const qty = quantities[service.id] || 0
-          const isSelected = qty > 0
-
           return (
-            <div
-              key={service.id}
-              className={`group relative flex flex-col justify-between rounded-2xl border p-4 transition-all duration-300 ${
-                isSelected
-                  ? "border-amber-500/50 bg-amber-500/5 shadow-[0_0_20px_rgba(245,158,11,0.1)]"
-                  : "border-stone-800/80 bg-stone-900/40 hover:border-stone-700 hover:bg-stone-900/70"
-              }`}
-            >
+            <div key={service.id} className="rm-ex">
               <div>
-                <div className="flex items-start justify-between gap-3 mb-2">
-                  <div className="flex items-center gap-2.5">
-                    <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-colors ${
-                        isSelected
-                          ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
-                          : "bg-stone-800 text-stone-400 border-stone-700/60 group-hover:text-stone-200"
-                      }`}
-                    >
-                      <IconComponent className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-semibold text-stone-100">
-                        {service.title}
-                      </h3>
-                      <span className="text-xs text-amber-400 font-medium">
-                        {formatIdr(service.priceIdr)}{" "}
-                        <span className="text-stone-400 font-normal">
-                          / {service.unit}
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-
-                  {service.popular && (
-                    <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300 uppercase tracking-wider border border-amber-500/20">
-                      Popular
-                    </span>
-                  )}
-                </div>
-
-                <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed mb-4">
-                  {service.description}
-                </p>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
               </div>
-
-              {/* Quantity Controls */}
-              <div className="flex items-center justify-between border-t border-stone-800/60 pt-3">
-                <span className="text-xs text-stone-400 font-medium">
-                  {isSelected ? `Subtotal: ${formatIdr(service.priceIdr * qty)}` : "Pilih jumlah"}
-                </span>
-
-                <div className="flex items-center gap-2">
-                  {isSelected && (
-                    <>
-                      <button
-                        onClick={() => handleDecrement(service.id)}
-                        className="flex h-7 w-7 items-center justify-center rounded-lg bg-stone-800 text-stone-300 hover:bg-stone-700 hover:text-white transition-all active:scale-95 border border-stone-700/50"
-                      >
-                        <Minus className="h-3 w-3" />
-                      </button>
-                      <span className="w-5 text-center text-xs font-bold text-stone-100">
-                        {qty}
-                      </span>
-                    </>
-                  )}
-
-                  <button
-                    onClick={() => handleIncrement(service.id)}
-                    className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all active:scale-95 ${
-                      isSelected
-                        ? "bg-amber-500 text-stone-950 hover:bg-amber-400"
-                        : "bg-stone-800 text-stone-200 hover:bg-stone-700 border border-stone-700"
-                    }`}
-                  >
-                    <Plus className="h-3 w-3" />
-                    {isSelected ? "" : "Tambah"}
+              <div className="rm-ex-r">
+                <b>{formatIdr(service.priceIdr)}</b>
+                <span>/ {service.unit}</span>
+                {qty > 0 ? (
+                  <div className="rm-qty">
+                    <button type="button" aria-label={`Kurangi ${service.title}`} onClick={() => handleDecrement(service.id)}>
+                      <Minus aria-hidden="true" className="h-4 w-4" />
+                    </button>
+                    <output aria-live="polite">{qty}</output>
+                    <button type="button" aria-label={`Tambah ${service.title}`} onClick={() => handleIncrement(service.id)}>
+                      <Plus aria-hidden="true" className="h-4 w-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" className="vl-btn vl-btn-line" onClick={() => handleIncrement(service.id)}>
+                    Tambah
                   </button>
-                </div>
+                )}
               </div>
             </div>
           )
         })}
       </div>
 
-      {/* Checkout Drawer / Order Box */}
-      {orderSummary.items.length > 0 ? (
-        <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-b from-stone-900/90 to-amber-950/20 p-5 shadow-xl animate-kh-fade">
-          <div className="flex items-center justify-between mb-4 pb-3 border-b border-stone-800">
-            <div className="flex items-center gap-2 text-stone-200 font-semibold text-sm">
-              <ShoppingBag className="h-4 w-4 text-amber-400" />
-              Pesanan Layanan Anda ({orderSummary.items.length} item)
-            </div>
-            <div className="text-right">
-              <div className="text-xs text-stone-400">Total Biaya</div>
-              <div className="text-lg font-bold text-amber-300 font-mono">
-                {formatIdr(orderSummary.totalAmountIdr)}
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-            <div>
-              <label className="block text-xs font-medium text-stone-300 mb-1">
-                Nama Tamu (Opsional)
-              </label>
-              <input
-                type="text"
-                value={guestName}
-                onChange={(e) => setGuestName(e.target.value)}
-                placeholder="Contoh: Budi Santoso"
-                className="w-full rounded-xl border border-stone-800 bg-stone-950/80 px-3 py-2 text-xs text-stone-100 placeholder-stone-600 focus:border-amber-500/50 focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-stone-300 mb-1">
-                Catatan Waktu / Permintaan
-              </label>
-              <input
-                type="text"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Contoh: Tolong siapkan sebelum jam 17:00"
-                className="w-full rounded-xl border border-stone-800 bg-stone-950/80 px-3 py-2 text-xs text-stone-100 placeholder-stone-600 focus:border-amber-500/50 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 text-sm font-bold text-white hover:bg-emerald-500 transition-all shadow-lg shadow-emerald-950/50 active:scale-[0.99]"
-          >
-            <MessageCircle className="h-4 w-4" />
-            Kirim Permintaan via WhatsApp Concierge
-          </a>
-        </div>
-      ) : (
-        <div className="text-center py-4 border-t border-stone-800/60">
-          <p className="text-xs text-stone-400">
-            Klik tombol <span className="font-semibold text-stone-300">+ Tambah</span> pada layanan di atas untuk menghitung pesanan dan mengirimkannya ke WhatsApp staf villa.
+      {orderSummary.items.length > 0 && (
+        <div className="rm-order">
+          <p className="rm-total">
+            {orderSummary.items.length} layanan dipilih <b>{formatIdr(orderSummary.totalAmountIdr)}</b>
           </p>
+          <label>
+            Nama tamu (opsional)
+            <input type="text" value={guestName} onChange={(e) => setGuestName(e.target.value)} placeholder="Contoh: Budi Santoso" autoComplete="name" />
+          </label>
+          <label>
+            Catatan waktu atau permintaan
+            <input type="text" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Contoh: Siapkan sebelum jam 17:00" />
+          </label>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="vl-btn rm-wa">
+            <MessageCircle aria-hidden="true" className="h-4 w-4" />
+            Kirim pesanan lewat WhatsApp
+          </a>
         </div>
       )}
     </div>
