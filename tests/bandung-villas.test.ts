@@ -26,7 +26,7 @@ describe("Bandung villas", () => {
   })
 
   it("matches the owner's Santorini price list", () => {
-    expect(santorini.price.idr).toBe(3_700_000)
+    expect(santorini.price.idr).toBe(4_000_000)
     // "All in": no cleaning or service fee is added on top of the rate.
     expect(santorini.price.cleaningFeeIdr).toBe(0)
     expect(santorini.price.serviceFeePercent).toBe(0)
@@ -39,7 +39,7 @@ describe("Bandung villas", () => {
     expect(nature.checkInTime).toBe("14:00")
     expect(nature.checkOutTime).toBe("12:00")
     expect(nature.priceOnRequest).toBeFalsy()
-    expect(nature.price.idr).toBe(6_000_000)
+    expect(nature.price.idr).toBe(6_500_000)
   })
 
   it("matches the owner's Villa Putih details and price list", () => {
@@ -89,13 +89,13 @@ describe("Bandung villas", () => {
   describe("structured data", () => {
     it("publishes the offer at the owner's rate", () => {
       const schema = generateVacationRentalSchema(nature)
-      expect((schema.offers as { price: number }).price).toBe(6_000_000)
+      expect((schema.offers as { price: number }).price).toBe(6_500_000)
       expect(schema.checkinTime).toBe("14:00")
     })
 
     it("falls back to the site page when there is no Airbnb URL", () => {
       const offer = generateVacationRentalSchema(santorini).offers as { url: string; price: number }
-      expect(offer.price).toBe(3_700_000)
+      expect(offer.price).toBe(4_000_000)
       expect(offer.url).toContain("/locations/bandung/villas/santorini-private-pool-bandung")
     })
   })

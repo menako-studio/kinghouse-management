@@ -403,8 +403,8 @@ export const CURATED_VILLAS: Villa[] = [
     // "All in" rate from the owner's price list: breakfast, amenities and BBQ gear are
     // included, so no separate cleaning or service fee is added on top.
     price: {
-      usd: 234,
-      idr: 3700000,
+      usd: 253,
+      idr: 4000000,
       cleaningFeeIdr: 0,
       serviceFeePercent: 0,
     },
@@ -463,7 +463,7 @@ export const CURATED_VILLAS: Villa[] = [
     seoMeta: {
       metaTitle: "Santorini Private Pool Villa Bandung — 3BR for 7 Guests | Kinghouse",
       metaDescription:
-        "Santorini-style villa in Bandung with mosaic pool, 3 bedrooms, 2 gazebos, breakfast for 7 and free BBQ gear. All-in Rp 3.700.000. Book direct on WhatsApp.",
+        "Santorini-style villa in Bandung with mosaic pool, 3 bedrooms, 2 gazebos, breakfast for 7 and free BBQ gear. All-in Rp 4.000.000. Book direct on WhatsApp.",
       focusKeyword: "villa private pool bandung",
       ogImage: "/properties/santorini-private-pool/santorini-01-pool-hero.webp",
     },
@@ -481,11 +481,11 @@ export const CURATED_VILLAS: Villa[] = [
     guestFavorite: false,
     rating: 0,
     reviewsCount: 0,
-    // Owner price list (stay 15-18 Dec 2026): Rp 6.000.000 per night, discount for stays over 2 nights.
+    // Owner price list (stay 15-18 Dec 2026): Rp 6.500.000 per night, discount for stays over 2 nights.
     // Consignment listing (titip jual): no Airbnb, so no iCal sync; availability is confirmed on WhatsApp.
     price: {
-      usd: 379,
-      idr: 6000000,
+      usd: 411,
+      idr: 6500000,
       cleaningFeeIdr: 0,
       serviceFeePercent: 0,
     },
