@@ -172,6 +172,7 @@ export const id: FunnelDictionary = {
   "f.thanks.team.EVENT": "Tim event",
   "f.thanks.team.STAY": "Tim reservasi",
   "f.thanks.reference": "No. referensi",
+  "f.thanks.request": "Permintaan Anda",
   "f.thanks.sendWhatsapp": "Kirim ringkasan ini via WhatsApp",
   "f.thanks.sendHint": "Opsional. Agar kami bisa langsung membalas di chat.",
   "f.thanks.titleUnsent": "Satu langkah lagi, {name}",

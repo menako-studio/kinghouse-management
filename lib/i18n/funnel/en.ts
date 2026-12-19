@@ -182,6 +182,7 @@ export const en = {
   "f.thanks.team.EVENT": "Our events team",
   "f.thanks.team.STAY": "Our reservations team",
   "f.thanks.reference": "Reference no.",
+  "f.thanks.request": "Your request",
   "f.thanks.sendWhatsapp": "Send this summary on WhatsApp",
   "f.thanks.sendHint": "Optional. Lets us reply directly in the chat.",
   "f.thanks.titleUnsent": "One more step, {name}",

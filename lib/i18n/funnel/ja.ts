@@ -172,6 +172,7 @@ export const ja: FunnelDictionary = {
   "f.thanks.team.EVENT": "イベント窓口",
   "f.thanks.team.STAY": "予約窓口",
   "f.thanks.reference": "受付番号",
+  "f.thanks.request": "ご依頼内容",
   "f.thanks.sendWhatsapp": "この内容をWhatsAppで送信",
   "f.thanks.sendHint": "任意。チャットで直接ご返信できます。",
   "f.thanks.titleUnsent": "あと一歩です、{name}様",

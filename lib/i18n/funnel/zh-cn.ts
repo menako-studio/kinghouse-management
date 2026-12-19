@@ -172,6 +172,7 @@ export const zhCN: FunnelDictionary = {
   "f.thanks.team.EVENT": "活动团队",
   "f.thanks.team.STAY": "预订团队",
   "f.thanks.reference": "参考编号",
+  "f.thanks.request": "您的请求",
   "f.thanks.sendWhatsapp": "通过 WhatsApp 发送此摘要",
   "f.thanks.sendHint": "选填，方便我们直接在聊天中回复。",
   "f.thanks.titleUnsent": "还差一步，{name}",

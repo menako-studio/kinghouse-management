@@ -2,11 +2,16 @@ import { notFound } from "next/navigation"
 import { Metadata } from "next"
 import Image from "next/image"
 import Link from "@/components/ui/localized-link"
-import { Clock, Calendar, ArrowLeft, Tag, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/blog/service"
 import { SITE_CONFIG } from "@/lib/constants"
 import { formatInlineMarkdown } from "@/lib/blog/inline-markdown"
 import { serializeJsonLd } from "@/lib/security/json-ld"
+import { blogCategoryLabel } from "@/lib/blog/categories"
+import { BlogCard } from "@/components/blog/blog-card"
+import "@/components/villas/villa-catalog.css"
+import "@/components/content/content.css"
+import "@/components/content/support.css"
 
 // Cached and prefetchable; dashboard edits refresh it at once (app/api/blog), scheduled posts within 5 min.
 export const dynamicParams = true
@@ -60,49 +65,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
-  "owner-tips": "Owner Insights",
-  "airbnb-seo": "Airbnb SEO",
-  "jabodetabek-guide": "Area Guide",
-  "revenue-management": "Revenue Strategy",
-  "guest-experience": "Guest Experience",
-}
+const slugify = (text: string, i: number) => `${i}-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`
 
-const CATEGORY_COLORS: Record<string, string> = {
-  "owner-tips": "bg-emerald-50 text-emerald-700 border-emerald-200",
-  "airbnb-seo": "bg-blue-50 text-blue-700 border-blue-200",
-  "jabodetabek-guide": "bg-amber-50 text-amber-700 border-amber-200",
-  "revenue-management": "bg-purple-50 text-purple-700 border-purple-200",
-  "guest-experience": "bg-rose-50 text-rose-700 border-rose-200",
-}
-
-// Enhanced SEO-optimized markdown renderer for article content
+// Article text is Markdown-like: ## and ### headings, images, > quotes, - and 1. lists, *"quote"* — author.
 function renderContent(content: string) {
   const lines = content.split("\n")
   const elements: React.ReactNode[] = []
+  const toc: { id: string; title: string }[] = []
   let i = 0
 
   while (i < lines.length) {
     const line = lines[i].trim()
 
-    // 1. Heading 2
     if (line.startsWith("## ")) {
+      const title = line.slice(3)
+      const id = slugify(title, toc.length)
+      toc.push({ id, title })
       elements.push(
-        <h2 key={`h2-${i}`} className="font-serif text-2xl sm:text-3xl text-ink mt-10 mb-4 font-normal tracking-tight">
-          {line.slice(3)}
+        <h2 key={`h2-${i}`} id={id}>
+          {title}
         </h2>
       )
-    }
-    // 2. Heading 3
-    else if (line.startsWith("### ")) {
-      elements.push(
-        <h3 key={`h3-${i}`} className="font-serif text-xl sm:text-2xl text-ink mt-8 mb-3 font-normal">
-          {line.slice(4)}
-        </h3>
-      )
-    }
-    // 3. In-Content Markdown Image: ![Alt Text](imageUrl)
-    else if (line.startsWith("![") && line.includes("](") && line.endsWith(")")) {
+    } else if (line.startsWith("### ")) {
+      elements.push(<h3 key={`h3-${i}`}>{line.slice(4)}</h3>)
+    } else if (line.startsWith("![") && line.includes("](") && line.endsWith(")")) {
       const match = line.match(/^!\[(.*?)\]\((.*?)\)$/)
       if (match) {
         const altText = match[1] || "Kinghouse Hospitality Visual"
@@ -110,77 +96,44 @@ function renderContent(content: string) {
         // Only local images or the configured remote host: anything else would make next/image throw.
         const isAllowedImage =
           (imageUrl.startsWith("/") && !imageUrl.startsWith("//")) || imageUrl.startsWith("https://images.unsplash.com/")
-        if (!isAllowedImage) {
-          i++
-          continue
+        if (isAllowedImage) {
+          elements.push(
+            <figure key={`img-${i}`} className="cs-pic">
+              <div>
+                <Image src={imageUrl} alt={altText} fill sizes="(max-width: 1000px) 100vw, 700px" />
+              </div>
+              <figcaption>{altText}</figcaption>
+            </figure>
+          )
         }
-        elements.push(
-          <figure key={`img-${i}`} className="my-8 rounded-3xl overflow-hidden border border-border-subtle bg-canvas p-2 space-y-2 shadow-xs">
-            <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#EAE7E0]">
-              <Image src={imageUrl} alt={altText} fill sizes="100vw" className="object-cover hover:scale-105 transition-transform duration-700" />
-            </div>
-            {altText && (
-              <figcaption className="text-center text-xs text-mute font-light py-1 px-4 italic">
-                {altText}
-              </figcaption>
-            )}
-          </figure>
-        )
       }
-    }
-    // 4. Blockquote: > Callout text
-    else if (line.startsWith("> ")) {
-      elements.push(
-        <blockquote key={`quote-${i}`} className="border-l-4 border-brand-gold bg-canvas px-6 py-4 rounded-r-2xl my-6 text-sm sm:text-base text-ink font-serif italic shadow-xs">
-          {line.slice(2)}
-        </blockquote>
-      )
-    }
-    // 5. Bullet list: - Item
-    else if (line.startsWith("- ")) {
+    } else if (line.startsWith("> ")) {
+      elements.push(<blockquote key={`quote-${i}`}>{line.slice(2)}</blockquote>)
+    } else if (line.startsWith("- ") || /^\d+\.\s/.test(line)) {
+      const ordered = !line.startsWith("- ")
+      const isItem = (l: string) => (ordered ? /^\d+\.\s/.test(l) : l.startsWith("- "))
       const listItems: string[] = []
-      while (i < lines.length && lines[i].trim().startsWith("- ")) {
-        listItems.push(lines[i].trim().slice(2))
+      while (i < lines.length && isItem(lines[i].trim())) {
+        listItems.push(lines[i].trim().replace(ordered ? /^\d+\.\s/ : /^- /, ""))
         i++
       }
-      elements.push(
-        <ul key={`ul-${i}`} className="list-none space-y-2.5 my-5 pl-2">
-          {listItems.map((item, idx) => {
-            const formatted = formatInlineMarkdown(item)
-            return (
-              <li key={idx} className="flex items-start space-x-3 text-sm sm:text-base text-[#555] leading-relaxed">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brand-gold flex-shrink-0" />
-                <span dangerouslySetInnerHTML={{ __html: formatted }} />
-              </li>
-            )
-          })}
-        </ul>
-      )
+      const items = listItems.map((item, idx) => <li key={idx} dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(item) }} />)
+      elements.push(ordered ? <ol key={`ol-${i}`}>{items}</ol> : <ul key={`ul-${i}`}>{items}</ul>)
       continue
-    }
-    // 6. Italic single line
-    else if (line.startsWith("*") && line.endsWith("*") && !line.startsWith("**")) {
+    } else if (/^\*["\u201c].*["\u201d]\*\s*[\u2014-]\s*.+$/.test(line)) {
+      const m = line.match(/^\*(["\u201c].*["\u201d])\*\s*[\u2014-]\s*(.+)$/)!
       elements.push(
-        <p key={`it-${i}`} className="text-xs text-bronze italic border-l-2 border-border-subtle pl-4 my-4">
-          {line.slice(1, -1)}
-        </p>
+        <blockquote key={`pull-${i}`}>
+          {m[1].replace(/^["\u201c]|["\u201d]$/g, "")}
+          <cite>{m[2]}</cite>
+        </blockquote>
       )
-    }
-    // 7. Regular paragraph with links and bold formatting
-    else if (line.trim() !== "") {
-      const formatted = formatInlineMarkdown(line)
-
-      elements.push(
-        <p
-          key={`p-${i}`}
-          className="text-sm sm:text-base text-[#555] leading-relaxed my-4 font-light"
-          dangerouslySetInnerHTML={{ __html: formatted }}
-        />
-      )
+    } else if (line !== "") {
+      elements.push(<p key={`p-${i}`} dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(line) }} />)
     }
     i++
   }
-  return elements
+  return { elements, toc }
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
@@ -224,16 +177,6 @@ export default async function BlogPostPage({ params }: PageProps) {
     },
   }
 
-  const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
-    timeZone: "Asia/Jakarta",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  })
-
-  const categoryLabel = CATEGORY_LABELS[post.category] ?? post.category
-  const categoryColor = CATEGORY_COLORS[post.category] ?? "bg-gray-50 text-gray-700 border-gray-200"
-
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -259,162 +202,106 @@ export default async function BlogPostPage({ params }: PageProps) {
     ],
   }
 
+  const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-GB", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  })
+  const categoryLabel = blogCategoryLabel(post.category)
+  const { elements, toc } = renderContent(post.content)
+
   return (
-    <main lang={post.language ?? "id"} className="min-h-screen bg-white">
-      <script
-        id="article-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
-      />
-      <script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
-      />
+    <main lang={post.language ?? "id"} className="vl ct">
+      <script id="article-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }} />
+      <script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
 
-      {/* Hero Image */}
-      <div className="relative h-[45vh] sm:h-[55vh] w-full">
-        <Image src={post.heroImage} alt={post.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" loading="eager" fetchPriority="high" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-12">
-          <div className="mx-auto max-w-4xl">
-            <span
-              className={`inline-block text-xs font-semibold px-3 py-1 rounded-full border mb-4 ${categoryColor}`}
-            >
-              {categoryLabel}
-            </span>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-normal leading-tight max-w-3xl">
-              {post.title}
-            </h1>
+      <div className="vl-wrap">
+        <p className="vl-crumb cs-crumb">
+          <Link href="/">Home</Link> / <Link href="/blog">Journal</Link> / {post.title.length > 40 ? `${post.title.slice(0, 40).trim()}…` : post.title}
+        </p>
+        <header className="cs-ah">
+          <div className="ct-meta">
+            <b>{categoryLabel}</b>
+            <span>{formattedDate}</span>
+            <span>{post.readTime} min read</span>
           </div>
-        </div>
-      </div>
-
-      {/* Article Body */}
-      <div className="mx-auto max-w-4xl px-6 lg:px-12">
-        {/* Meta Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 py-6 border-b border-hairline">
-          <div className="flex items-center space-x-3">
-            <div className="relative h-9 w-9 rounded-full overflow-hidden">
-              <Image src={post.author.avatar} alt={post.author.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-ink">{post.author.name}</p>
-              <p className="text-xs text-[#6F6659]">{post.author.role}</p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-4 text-xs text-[#6F6659]">
-            <span className="flex items-center space-x-1">
-              <Calendar className="h-3 w-3" />
-              <span>{formattedDate}</span>
+          <h1>{post.title}</h1>
+          <p className="cs-dek">{post.excerpt}</p>
+          <p className="cs-by">
+            <span className="cs-mono">
+              <Image src={post.author.avatar} alt="" fill sizes="44px" />
             </span>
-            <span className="flex items-center space-x-1">
-              <Clock className="h-3 w-3" />
-              <span>{post.readTime} min read</span>
+            <span>
+              <b>{post.author.name}</b>
+              {post.author.role}
             </span>
-          </div>
-        </div>
-
-        {/* Lead / Excerpt */}
-        <div className="py-8 border-b border-hairline">
-          <p className="text-lg sm:text-xl text-ink font-light leading-relaxed font-serif italic">
-            {post.excerpt}
           </p>
-        </div>
+        </header>
+        <figure className="ct-fig cs-hero-fig">
+          <Image src={post.heroImage} alt="" fill priority sizes="(max-width: 1240px) 100vw, 1144px" />
+        </figure>
 
-        {/* Article Content */}
-        <article className="py-10 prose-content max-w-[68ch]">
-          {renderContent(post.content)}
-        </article>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 py-8 border-t border-hairline">
-          {post.tags.map((tag) => (
-            <span
-              key={tag}
-              className="flex items-center space-x-1 text-xs text-[#6F6659] bg-[#F5F4F0] border border-hairline px-3 py-1 rounded-full"
-            >
-              <Tag className="h-2.5 w-2.5" />
-              <span>{tag}</span>
-            </span>
-          ))}
-        </div>
-
-        {/* Back link */}
-        <div className="pb-8">
-          <Link
-            href="/blog"
-            className="inline-flex items-center space-x-2 text-sm text-mute hover:text-ink transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back to Blog</span>
-          </Link>
+        <div className="cs-art">
+          <nav className="cs-toc" aria-label="In this article">
+            {toc.length > 0 && (
+              <>
+                <h2>In this article</h2>
+                <ol>
+                  {toc.map((t) => (
+                    <li key={t.id}>
+                      <a href={`#${t.id}`}>{t.title}</a>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+            <Link href="/blog" className="vl-link">
+              Back to the journal
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </nav>
+          <article className="cs-prose prose-content max-w-[68ch]">
+            {elements}
+            {post.tags.length > 0 && (
+              <ul className="ct-tags cs-tags" aria-label="Tags">
+                {post.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            )}
+          </article>
         </div>
       </div>
 
-      {/* CTA Banner */}
-      <section className="bg-[#F5F4F0] border-t border-hairline py-16 mt-8">
-        <div className="mx-auto max-w-4xl px-6 lg:px-12">
-          <div className="rounded-3xl bg-ink p-10 sm:p-14 text-center">
-            <h2 className="font-serif text-3xl sm:text-4xl text-white mb-3">
-              Optimize Your Property with Kinghouse
-            </h2>
-            <p className="text-[#B5AA94] text-sm mb-8 max-w-sm mx-auto">
-              Complimentary asset audit for villas and apartments across Greater Jakarta.
-            </p>
-            {/* Owner intent: send to the owner page, not the owner WhatsApp line (see blog index). */}
-            <Link
-              href="/owner-services"
-              className="inline-flex items-center space-x-2 bg-white text-ink px-8 py-3 rounded-full text-sm font-semibold hover:bg-[#F5F4F0] transition-colors"
-            >
-              <span>Explore Owner Services</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Related Articles */}
       {relatedPosts.length > 0 && (
-        <section className="py-16 bg-[#FAFAFA]">
-          <div className="mx-auto max-w-7xl px-6 lg:px-12">
-            <h2 className="font-serif text-2xl text-ink mb-8">Related Articles</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {relatedPosts.map((related) => {
-                const relCategoryLabel = CATEGORY_LABELS[related.category] ?? related.category
-                const relCategoryColor =
-                  CATEGORY_COLORS[related.category] ?? "bg-gray-50 text-gray-700 border-gray-200"
-                return (
-                  <Link key={related.id} href={`/blog/${related.slug}`} className="group block">
-                    <div className="rounded-2xl overflow-hidden border border-hairline bg-white hover:shadow-md transition-shadow">
-                      <div className="relative aspect-[16/9] overflow-hidden">
-                        <Image
-                          src={related.heroImage}
-                          alt={related.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <span
-                          className={`absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full border ${relCategoryColor}`}
-                        >
-                          {relCategoryLabel}
-                        </span>
-                      </div>
-                      <div className="p-5">
-                        <h3 className="font-serif text-base text-ink leading-snug group-hover:text-[#736A5E] transition-colors">
-                          {related.title}
-                        </h3>
-                        <p className="text-xs text-mute mt-2 line-clamp-2">{related.excerpt}</p>
-                      </div>
-                    </div>
-                  </Link>
-                )
-              })}
+        <section className="ct-sec ct-warm" style={{ paddingBlock: 88 }}>
+          <div className="vl-wrap">
+            <h2 className="ct-h" style={{ maxWidth: "none" }}>
+              More from the journal.
+            </h2>
+            <div className="ct-grid cs-rel3">
+              {relatedPosts.map((related, i) => (
+                <BlogCard key={related.id} post={related} index={i} />
+              ))}
             </div>
           </div>
         </section>
       )}
+
+      <section className="ct-cta">
+        <div className="vl-wrap">
+          <div>
+            <h2>Optimize your property with Kinghouse.</h2>
+            <p>A complimentary asset audit for villas and apartments across Greater Jakarta.</p>
+          </div>
+          {/* Owner intent: send to the owner page, not the owner WhatsApp line (see blog index). */}
+          <Link href="/owner-services" className="vl-btn">
+            Explore owner services
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
     </main>
   )
 }

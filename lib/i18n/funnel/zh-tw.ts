@@ -172,6 +172,7 @@ export const zhTW: FunnelDictionary = {
   "f.thanks.team.EVENT": "活動團隊",
   "f.thanks.team.STAY": "訂房團隊",
   "f.thanks.reference": "參考編號",
+  "f.thanks.request": "您的請求",
   "f.thanks.sendWhatsapp": "透過 WhatsApp 傳送此摘要",
   "f.thanks.sendHint": "選填，方便我們直接在聊天中回覆。",
   "f.thanks.titleUnsent": "還差一步，{name}",

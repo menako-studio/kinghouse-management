@@ -172,6 +172,7 @@ export const ru: FunnelDictionary = {
   "f.thanks.team.EVENT": "Команда мероприятий",
   "f.thanks.team.STAY": "Отдел бронирования",
   "f.thanks.reference": "Номер заявки",
+  "f.thanks.request": "Ваш запрос",
   "f.thanks.sendWhatsapp": "Отправить сводку в WhatsApp",
   "f.thanks.sendHint": "Необязательно. Так мы сможем ответить прямо в чате.",
   "f.thanks.titleUnsent": "Ещё один шаг, {name}",

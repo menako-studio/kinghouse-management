@@ -172,6 +172,7 @@ export const es: FunnelDictionary = {
   "f.thanks.team.EVENT": "Nuestro equipo de eventos",
   "f.thanks.team.STAY": "Nuestro equipo de reservas",
   "f.thanks.reference": "N.º de referencia",
+  "f.thanks.request": "Tu solicitud",
   "f.thanks.sendWhatsapp": "Enviar este resumen por WhatsApp",
   "f.thanks.sendHint": "Opcional. Así podemos responderle directamente en el chat.",
   "f.thanks.titleUnsent": "Un paso más, {name}",
