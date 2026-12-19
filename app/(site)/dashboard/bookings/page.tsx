@@ -1,20 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { createPortal } from "react-dom"
-import { useMounted } from "@/lib/hooks/use-mounted"
-import {
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Plus,
-  Download,
-  Search,
-  RefreshCw,
-  Sparkles,
-  X,
-  Trash2,
-} from "lucide-react"
+import { CheckCircle2, ChevronLeft, ChevronRight, Plus, Download, Search, RefreshCw, Trash2 } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
 import { Reservation, ChannelType, FeeTier } from "@/lib/erp/types"
 import { calculateReservationPayout } from "@/lib/erp/calculations"
@@ -22,6 +9,7 @@ import { exportReservationsToCsv, downloadCsvFile } from "@/lib/erp/export"
 import { formatCurrency } from "@/lib/utils"
 import { useNotifications } from "@/components/dashboard/notification-context"
 import { BookingsGanttChart, channelLabel, fmt, jakartaToday } from "@/components/dashboard/bookings-gantt-chart"
+import { Dialog } from "@/components/dashboard/dialog"
 import { Select } from "@/components/ui/select"
 import { DatePicker } from "@/components/ui/date-picker"
 
@@ -40,9 +28,12 @@ const STATUS_LABEL: Record<string, string> = {
   Blocked: "Diblokir",
 }
 
+const digits = (v: string) => v.replace(/\D/g, "")
+/** Text-input display of a rupiah amount: "Rp 4.500.000". */
+const rpInput = (n: number) => (n ? `Rp ${n.toLocaleString("id-ID")}` : "")
+
 export default function DashboardBookingsPage() {
   const { addAlert, showToast } = useNotifications()
-  const mounted = useMounted()
   const [viewMode, setViewMode] = useState<"gantt" | "table">("gantt")
   const [reservations, setReservations] = useState<Reservation[]>([])
   const [searchQuery, setSearchQuery] = useState("")
@@ -181,7 +172,7 @@ export default function DashboardBookingsPage() {
       actionUrl: "/dashboard/bookings",
     })
 
-    showToast("Reservasi Berhasil Ditambahkan!", `${newRes.guestName} &bull; ${newRes.propertyName}`, "success")
+    showToast("Reservasi Berhasil Ditambahkan!", `${newRes.guestName} · ${newRes.propertyName}`, "success")
 
     // Reset Form
     setFormGuestName("")
@@ -481,354 +472,229 @@ export default function DashboardBookingsPage() {
         </section>
       )}
 
-      {/* Inbound iCal Sync Modal (Full-Screen Portal) */}
-      {mounted &&
-        isSyncModalOpen &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setIsSyncModalOpen(false)
-            }}
-          >
-            <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle">
-              <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 border border-amber-500/20">
-                    <Sparkles className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl text-ink font-semibold">Impor Feed iCal Airbnb / OTA</h3>
-                    <p className="text-xs text-mute">Tarik jadwal booking eksternal untuk auto-block tanggal</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsSyncModalOpen(false)}
-                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <form onSubmit={handleCustomIcalSync} className="space-y-4 pt-4 text-xs">
-                <div>
-                  <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                    Pilih Properti Tujuan
-                  </label>
-                  <Select
-                    value={syncVillaSlug}
-                    onChange={(e) => setSyncVillaSlug(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
-                  >
-                    {CURATED_VILLAS.map((villa) => (
-                      <option key={villa.slug} value={villa.slug}>
-                        {villa.name} ({villa.area})
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                    URL Export iCal (.ics) dari Airbnb / Agoda / Booking.com *
-                  </label>
-                  <input
-                    type="url"
-                    required
-                    placeholder="https://www.airbnb.com/calendar/ical/1234567.ics?s=abcdef"
-                    value={inboundSyncUrl}
-                    onChange={(e) => setInboundSyncUrl(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-mono text-xs text-ink focus:outline-none focus:border-brand-gold"
-                  />
-                  <p className="text-xs text-mute mt-1.5 leading-relaxed">
-                    Salin URL dari menu <em>Airbnb Host Dashboard &rarr; Pricing and availability &rarr; Calendar sync &rarr; Export calendar</em>.
-                  </p>
-                </div>
-
-                <div className="pt-3 flex items-center justify-end space-x-3">
-                  <button
-                    type="button"
-                    onClick={() => setIsSyncModalOpen(false)}
-                    className="px-5 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-canvas transition-all cursor-pointer font-semibold"
-                  >
-                    Batal
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={isSyncing}
-                    className="flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-ink text-white font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer disabled:opacity-50"
-                  >
-                    <RefreshCw className={`h-3.5 w-3.5 ${isSyncing ? "animate-spin text-brand-gold" : ""}`} />
-                    <span>{isSyncing ? "Mengimpor..." : "Mulai Sinkronisasi"}</span>
-                  </button>
-                </div>
-              </form>
+      {isSyncModalOpen && (
+        <Dialog
+          id="dlg-ical"
+          title="Impor jadwal dari Airbnb"
+          sub="Tanggal yang sudah dipesan di Airbnb, Agoda, atau Booking.com ikut terblokir di sini."
+          onClose={() => setIsSyncModalOpen(false)}
+          footer={
+            <>
+              <button type="button" className="kd-btn kd-btn-line" onClick={() => setIsSyncModalOpen(false)}>
+                Batal
+              </button>
+              <button type="submit" form="f-ical" className="kd-btn kd-btn-dark" disabled={isSyncing}>
+                {isSyncing ? "Mengimpor…" : "Impor jadwal"}
+              </button>
+            </>
+          }
+        >
+          <form id="f-ical" onSubmit={handleCustomIcalSync} className="kd-stack">
+            <div className="kd-fld">
+              <label htmlFor="ical-villa">Properti</label>
+              <Select id="ical-villa" className="kd-inp" value={syncVillaSlug} onValueChange={setSyncVillaSlug}>
+                {CURATED_VILLAS.map((villa) => (
+                  <option key={villa.slug} value={villa.slug}>
+                    {villa.name} ({villa.area})
+                  </option>
+                ))}
+              </Select>
             </div>
-          </div>,
-          document.body
-        )}
-
-      {/* Manual Booking Modal (Full-Screen Portal) */}
-      {mounted &&
-        isModalOpen &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setIsModalOpen(false)
-            }}
-          >
-            <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
-                <div>
-                  <h3 className="text-2xl text-ink font-semibold">Tambah Reservasi Manual / Direct</h3>
-                  <p className="text-xs text-mute mt-0.5">
-                    Entri booking WhatsApp atau walk-in. Sistem otomatis menghitung komisi dan bagi hasil pemilik.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <form onSubmit={handleManualAdd} className="space-y-4 pt-4 text-xs">
-                <div>
-                  <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                    Pilih Properti Villa
-                  </label>
-                  <Select
-                    value={formPropertyId}
-                    onChange={(e) => setFormPropertyId(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
-                  >
-                    {CURATED_VILLAS.map((villa) => (
-                      <option key={villa.id} value={villa.id}>
-                        {villa.name} ({villa.area})
-                      </option>
-                    ))}
-                  </Select>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Nama Tamu Pemesan *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Contoh: Bpk. Hendra Gunawan"
-                      value={formGuestName}
-                      onChange={(e) => setFormGuestName(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Nomor WhatsApp Tamu
-                    </label>
-                    <input
-                      type="tel"
-                      placeholder="08123456789"
-                      value={formGuestPhone}
-                      onChange={(e) => setFormGuestPhone(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Tanggal Check-In
-                    </label>
-                    <DatePicker
-                      required
-                      value={formCheckIn}
-                      onChange={(e) => setFormCheckIn(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Tanggal Check-Out
-                    </label>
-                    <DatePicker
-                      required
-                      value={formCheckOut}
-                      onChange={(e) => setFormCheckOut(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Channel Booking
-                    </label>
-                    <Select
-                      value={formChannel}
-                      onChange={(e) => setFormChannel(e.target.value as ChannelType)}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                    >
-                      <option value="Direct WhatsApp">Direct WhatsApp</option>
-                      <option value="Airbnb">Airbnb (Manual)</option>
-                      <option value="Booking.com">Booking.com</option>
-                      <option value="Agoda">Agoda</option>
-                      <option value="Walk-in">Walk-in</option>
-                    </Select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Total Nilai Sewa (Rp) *
-                    </label>
-                    <input
-                      type="number"
-                      required
-                      min={100000}
-                      step={50000}
-                      value={formGrossPayout}
-                      onChange={(e) => setFormGrossPayout(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Cleaning Fee (Rp)
-                    </label>
-                    <input
-                      type="number"
-                      min={0}
-                      step={10000}
-                      value={formCleaningFee}
-                      onChange={(e) => setFormCleaningFee(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                      Tier Fee Kinghouse
-                    </label>
-                    <Select
-                      value={formFeeTier}
-                      onChange={(e) => setFormFeeTier(e.target.value as FeeTier)}
-                      className="w-full px-3 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                    >
-                      <option value="standard">15% Standard</option>
-                      <option value="premium">20% Premium</option>
-                    </Select>
-                  </div>
-                </div>
-
-                {/* Automatic Calculation Preview Box for Non-Tech Users */}
-                <div className="p-4 rounded-2xl bg-canvas border border-border-subtle space-y-2">
-                  <div className="flex items-center space-x-1.5 font-semibold text-ink">
-                    <Sparkles className="h-3.5 w-3.5 text-brand-gold" />
-                    <span>Kalkulasi Otomatis Sistem ERP:</span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 text-xs pt-1">
-                    <div>
-                      <span className="text-mute block">Lama Menginap:</span>
-                      <strong className="text-ink">{nightsCount} Malam</strong>
-                    </div>
-                    <div>
-                      <span className="text-mute block">Komisi Mgmt ({payoutCalc.managementFeePercent}%):</span>
-                      <strong className="text-amber-700">{formatCurrency(payoutCalc.managementFeeIdr, "IDR")}</strong>
-                    </div>
-                    <div>
-                      <span className="text-mute block">Bagi Hasil Pemilik:</span>
-                      <strong className="text-emerald-700">{formatCurrency(payoutCalc.netOwnerPayoutIdr, "IDR")}</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1">
-                    Catatan Tambahan (Opsional)
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Contoh: Tamu butuh extra bed dan early check-in jam 13:00"
-                    value={formNotes}
-                    onChange={(e) => setFormNotes(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                  />
-                </div>
-
-                <div className="pt-3 flex items-center justify-end space-x-3">
-                  <button
-                    type="button"
-                    onClick={() => setIsModalOpen(false)}
-                    className="px-5 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-canvas transition-all cursor-pointer font-semibold"
-                  >
-                    Batal
-                  </button>
-                  <button
-                    type="submit"
-                    className="px-6 py-2.5 rounded-2xl bg-ink text-white font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
-                  >
-                    Simpan Reservasi
-                  </button>
-                </div>
-              </form>
+            <div className="kd-fld">
+              <label htmlFor="ical-url">Link kalender (.ics)</label>
+              <input
+                id="ical-url"
+                type="url"
+                required
+                autoComplete="off"
+                className="kd-inp"
+                style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 14 }}
+                placeholder="https://www.airbnb.com/calendar/ical/1234567.ics?s=…"
+                value={inboundSyncUrl}
+                onChange={(e) => setInboundSyncUrl(e.target.value)}
+              />
+              <p className="kd-hint">
+                Di Airbnb: Pricing and availability › Calendar sync › Export calendar, lalu salin link-nya.
+              </p>
             </div>
-          </div>,
-          document.body
-        )}
+          </form>
+        </Dialog>
+      )}
 
-      {/* Delete Confirmation Modal (Full-Screen Portal) */}
-      {mounted &&
-        deleteConfirmRes &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setDeleteConfirmRes(null)
-            }}
-          >
-            <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-rose-100 space-y-4">
-              <div className="h-12 w-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
-                <Trash2 className="h-6 w-6" />
+      {isModalOpen && (
+        <Dialog
+          id="dlg-add"
+          wide
+          title="Tambah reservasi"
+          sub="Untuk pesanan lewat WhatsApp atau tamu yang datang langsung. Komisi dan bagian pemilik dihitung otomatis."
+          onClose={() => setIsModalOpen(false)}
+          footer={
+            <>
+              <button type="button" className="kd-btn kd-btn-line" onClick={() => setIsModalOpen(false)}>
+                Batal
+              </button>
+              <button type="submit" form="f-add" className="kd-btn kd-btn-dark">
+                Simpan reservasi
+              </button>
+            </>
+          }
+        >
+          <form id="f-add" onSubmit={handleManualAdd} className="kd-stack">
+            <div className="kd-fld">
+              <label htmlFor="add-villa">Properti</label>
+              <Select id="add-villa" className="kd-inp" value={formPropertyId} onValueChange={setFormPropertyId}>
+                {CURATED_VILLAS.map((villa) => (
+                  <option key={villa.id} value={villa.id}>
+                    {villa.name} ({villa.area})
+                  </option>
+                ))}
+              </Select>
+            </div>
+
+            <div className="kd-grid2">
+              <div className="kd-fld">
+                <label htmlFor="add-name">Nama tamu</label>
+                <input
+                  id="add-name"
+                  className="kd-inp"
+                  required
+                  autoComplete="off"
+                  placeholder="Misalnya: Bpk. Hendra Gunawan"
+                  value={formGuestName}
+                  onChange={(e) => setFormGuestName(e.target.value)}
+                />
               </div>
-
-              <div className="text-center space-y-1.5">
-                <h3 className="text-xl text-ink font-semibold">Batalkan / Hapus Reservasi?</h3>
-                <p className="text-xs text-mute leading-relaxed">
-                  Anda yakin ingin menghapus reservasi <strong className="text-ink">#{deleteConfirmRes.id}</strong> atas nama <strong className="text-ink">{deleteConfirmRes.guestName}</strong> ({deleteConfirmRes.propertyName})?
-                </p>
-              </div>
-
-              <div className="pt-3 flex items-center justify-center space-x-3">
-                <button
-                  type="button"
-                  onClick={() => setDeleteConfirmRes(null)}
-                  className="flex-1 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-canvas text-xs font-semibold transition-all cursor-pointer"
-                >
-                  Kembali
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDeleteBooking(deleteConfirmRes.id)}
-                  className="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-all shadow-xs cursor-pointer"
-                >
-                  Hapus Reservasi
-                </button>
+              <div className="kd-fld">
+                <label htmlFor="add-phone">
+                  Nomor WhatsApp <small>(boleh kosong)</small>
+                </label>
+                <input
+                  id="add-phone"
+                  type="tel"
+                  className="kd-inp kd-num"
+                  autoComplete="off"
+                  placeholder="0812 3456 7890"
+                  value={formGuestPhone}
+                  onChange={(e) => setFormGuestPhone(e.target.value)}
+                />
               </div>
             </div>
-          </div>,
-          document.body
-        )}
+
+            <div className="kd-grid3">
+              <div className="kd-fld">
+                <label htmlFor="add-in">Check-in</label>
+                <DatePicker id="add-in" required className="kd-inp" value={formCheckIn} onValueChange={setFormCheckIn} />
+              </div>
+              <div className="kd-fld">
+                <label htmlFor="add-out">Check-out</label>
+                <DatePicker id="add-out" required className="kd-inp" value={formCheckOut} onValueChange={setFormCheckOut} />
+              </div>
+              <div className="kd-fld">
+                <label htmlFor="add-channel">Dipesan lewat</label>
+                <Select
+                  id="add-channel"
+                  className="kd-inp"
+                  value={formChannel}
+                  onValueChange={(v) => setFormChannel(v as ChannelType)}
+                >
+                  <option value="Direct WhatsApp">Direct WhatsApp</option>
+                  <option value="Airbnb">Airbnb (manual)</option>
+                  <option value="Booking.com">Booking.com</option>
+                  <option value="Agoda">Agoda</option>
+                  <option value="Walk-in">Walk-in</option>
+                </Select>
+              </div>
+            </div>
+
+            <div className="kd-grid3">
+              <div className="kd-fld">
+                <label htmlFor="add-gross">Total sewa</label>
+                <input
+                  id="add-gross"
+                  className="kd-inp kd-num"
+                  required
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={rpInput(formGrossPayout)}
+                  onChange={(e) => setFormGrossPayout(Number(digits(e.target.value)))}
+                />
+              </div>
+              <div className="kd-fld">
+                <label htmlFor="add-clean">Biaya kebersihan</label>
+                <input
+                  id="add-clean"
+                  className="kd-inp kd-num"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={rpInput(formCleaningFee)}
+                  onChange={(e) => setFormCleaningFee(Number(digits(e.target.value)))}
+                />
+              </div>
+              <div className="kd-fld">
+                <label htmlFor="add-tier">Paket fee</label>
+                <Select id="add-tier" className="kd-inp" value={formFeeTier} onValueChange={(v) => setFormFeeTier(v as FeeTier)}>
+                  <option value="standard">Standard 15%</option>
+                  <option value="premium">Premium 20%</option>
+                </Select>
+              </div>
+            </div>
+
+            <div className="kd-slim">
+              <p className="font-semibold" style={{ marginBottom: 10 }}>
+                {nightsCount} malam
+              </p>
+              <dl className="kd-fac">
+                <dt>Total sewa</dt>
+                <dd>{formatCurrency(formGrossPayout, "IDR")}</dd>
+                <dt>Biaya kebersihan</dt>
+                <dd>− {formatCurrency(formCleaningFee, "IDR")}</dd>
+                <dt>
+                  Komisi Kinghouse ({payoutCalc.managementFeePercent}% dari{" "}
+                  {formatCurrency(Math.max(0, formGrossPayout - formCleaningFee), "IDR")})
+                </dt>
+                <dd>− {formatCurrency(payoutCalc.managementFeeIdr, "IDR")}</dd>
+                <dt className="tot">Bagian pemilik</dt>
+                <dd className="tot">{formatCurrency(payoutCalc.netOwnerPayoutIdr, "IDR")}</dd>
+              </dl>
+            </div>
+
+            <div className="kd-fld">
+              <label htmlFor="add-notes">
+                Catatan <small>(boleh kosong)</small>
+              </label>
+              <input
+                id="add-notes"
+                className="kd-inp"
+                autoComplete="off"
+                placeholder="Misalnya: butuh extra bed, check-in jam 13.00"
+                value={formNotes}
+                onChange={(e) => setFormNotes(e.target.value)}
+              />
+            </div>
+          </form>
+        </Dialog>
+      )}
+
+      {deleteConfirmRes && (
+        <Dialog
+          id="dlg-del"
+          title={`Hapus reservasi #${deleteConfirmRes.id}?`}
+          sub={`${deleteConfirmRes.guestName} · ${deleteConfirmRes.propertyName}`}
+          onClose={() => setDeleteConfirmRes(null)}
+          footer={
+            <>
+              <button type="button" className="kd-btn kd-btn-line" onClick={() => setDeleteConfirmRes(null)}>
+                Kembali
+              </button>
+              <button type="button" className="kd-btn kd-btn-dark" onClick={() => handleDeleteBooking(deleteConfirmRes.id)}>
+                Hapus reservasi
+              </button>
+            </>
+          }
+        >
+          <p className="kd-sub">Reservasi dihapus dari daftar dan kalender booking. Ini tidak bisa dibatalkan.</p>
+        </Dialog>
+      )}
     </div>
   )
 }

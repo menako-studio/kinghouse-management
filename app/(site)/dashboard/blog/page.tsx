@@ -3,10 +3,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { AlertCircle, ArrowLeft, ArrowUpRight, CheckCircle2, Eye, Pencil, Plus, RotateCcw, Search, Trash2, X } from "lucide-react"
+import { AlertCircle, ArrowLeft, ArrowUpRight, CheckCircle2, Eye, Pencil, Plus, RotateCcw, Search, Trash2 } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
 import { BlogPost } from "@/lib/types"
 import { useNotifications } from "@/components/dashboard/notification-context"
+import { Dialog } from "@/components/dashboard/dialog"
 import { Select } from "@/components/ui/select"
 import { DatePicker, todayIso } from "@/components/ui/date-picker"
 import { DEFAULT_PUBLISH_TIME_WIB, formatPublishWib, isScheduled, isoToWib, wibToIso } from "@/lib/blog/schedule"
@@ -186,51 +187,6 @@ const emptyDraft = (): Draft => ({
   date: todayIso(),
   time: DEFAULT_PUBLISH_TIME_WIB,
 })
-
-function Dialog({
-  id,
-  title,
-  sub,
-  onClose,
-  children,
-  footer,
-}: {
-  id: string
-  title: string
-  sub?: string
-  onClose: () => void
-  children: React.ReactNode
-  footer: React.ReactNode
-}) {
-  const ref = useRef<HTMLDivElement>(null)
-  const closeRef = useRef(onClose)
-  useEffect(() => {
-    closeRef.current = onClose
-  })
-  useEffect(() => {
-    ref.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current()
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [])
-  return (
-    <div className="kd-dlg" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={ref} tabIndex={-1} className="kd-dlg-c" role="dialog" aria-modal="true" aria-labelledby={id}>
-        <header>
-          <div>
-            <h2 id={id}>{title}</h2>
-            {sub && <p>{sub}</p>}
-          </div>
-          <button type="button" className="kd-ib" onClick={onClose} aria-label="Tutup">
-            <X className="kd-i" aria-hidden="true" />
-          </button>
-        </header>
-        <div className="kd-dlg-b">{children}</div>
-        <div className="kd-dlg-f">{footer}</div>
-      </div>
-    </div>
-  )
-}
 
 export default function DashboardBlogPage() {
   const { addAlert, showToast } = useNotifications()
