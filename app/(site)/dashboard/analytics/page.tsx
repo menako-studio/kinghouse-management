@@ -8,6 +8,7 @@ import { generateOwnerStatement, isCountedBooking } from "@/lib/erp/calculations
 import { exportExpensesToCsv, downloadCsvFile, printOwnerStatement } from "@/lib/erp/export"
 import { formatCurrency } from "@/lib/utils"
 import { useNotifications } from "@/components/dashboard/notification-context"
+import { CountUp } from "@/components/dashboard/count-up"
 import { jakartaToday } from "@/components/dashboard/bookings-gantt-chart"
 import { Select } from "@/components/ui/select"
 import { DatePicker } from "@/components/ui/date-picker"
@@ -239,24 +240,24 @@ export default function DashboardAnalyticsPage() {
       <dl className="kd-panel kd-kpis money">
         <div className="kd-kpi">
           <dt>Pendapatan bruto</dt>
-          <dd className="kd-v">{rp(gross)}</dd>
+          <dd className="kd-v"><CountUp value={rp(gross)} /></dd>
           <dd className="kd-m">
             {activeReservations.length} reservasi · {nights} malam
           </dd>
         </div>
         <div className="kd-kpi">
           <dt>Komisi dan kebersihan</dt>
-          <dd className="kd-v">{rp(fees)}</dd>
+          <dd className="kd-v"><CountUp value={rp(fees)} /></dd>
           <dd className="kd-m">Komisi Kinghouse dan biaya bersih-bersih</dd>
         </div>
         <div className="kd-kpi">
           <dt>Biaya operasional</dt>
-          <dd className="kd-v">{rp(totalExpenses)}</dd>
+          <dd className="kd-v"><CountUp value={rp(totalExpenses)} /></dd>
           <dd className="kd-m">{activeExpenses.length} catatan biaya</dd>
         </div>
         <div className="kd-kpi dark">
           <dt>Bersih untuk pemilik</dt>
-          <dd className="kd-v">{rp(net)}</dd>
+          <dd className="kd-v"><CountUp value={rp(net)} /></dd>
           <dd className="kd-m">Bruto dikurangi komisi, kebersihan dan biaya</dd>
         </div>
       </dl>

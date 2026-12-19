@@ -35,10 +35,11 @@ export function AirbnbEarningsChart({ data }: { data: AirbnbRunRate }) {
         <div className="avg" style={{ bottom: `calc((100% - 28px) * ${data.avgMonthlyIdr / max})` }}>
           <span>Rata-rata {shortJt(data.avgMonthlyIdr)}</span>
         </div>
-        {months.map((p) => (
+        {months.map((p, i) => (
           <div
             key={p.month}
             className="kd-col"
+            style={{ "--c": i } as React.CSSProperties}
             title={`${p.label}: ${formatCurrency(p.paidIdr, "IDR")} diterima${p.upcomingIdr ? `, ${formatCurrency(p.upcomingIdr, "IDR")} akan masuk` : ""}`}
           >
             {p.upcomingIdr > 0 && <i className="up" style={{ height: `${(p.upcomingIdr / max) * 100}%` }} />}
