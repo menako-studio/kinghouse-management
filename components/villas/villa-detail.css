@@ -139,21 +139,7 @@
 @media (max-width:1023px){.vd-mbar{display:flex}}
 @media print{.vd-mbar{display:none}}
 
-/* book direct dialog (also opened from the catalog, so it carries its own tokens) */
-.vd-dlg,.vd-lb{--vl-charcoal:#231F1A;--vl-bone:#FAF7F1;--vl-warm:#F3EFE6;--vl-stone:#5C5347;--vl-brass:#6B4B2A;--vl-tint:#EFE2CE;--vl-gold:#B8934C;--vl-line:#E4DED2;--vl-ease:cubic-bezier(.16,1,.3,1);--vd-field:#D9D2C3;--vd-ok:#2F6B4F;--vd-ok-bg:#E4F0E9}
-.vd-dlg :where(ul){margin:0;padding:0;list-style:none}
-.vd-dlg{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;background:rgba(28,24,20,.5);padding:48px 20px;animation:vd-fade .2s ease-out}
-.vd-dlg::backdrop{background:transparent}
-.vd-dlg-c{width:100%;max-width:560px;border-radius:24px;background:#fff;color:#222;font-family:var(--font-sans-family),system-ui,sans-serif;box-shadow:0 40px 90px -30px rgba(28,24,20,.6);animation:vd-pop .3s var(--vl-ease)}
-@keyframes vd-fade{from{opacity:0}}
-@keyframes vd-pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
-.vd-dlg-c>header{display:flex;justify-content:space-between;gap:16px;padding:26px 28px 0}
-.vd-dlg-c h2{margin:0;font:500 2rem/1.1 var(--font-serif-family),Georgia,serif;letter-spacing:-.01em}
-.vd-dlg-c header p{margin:6px 0 0;color:var(--vl-stone)}
-.vd-x{display:grid;width:44px;height:44px;flex:none;place-items:center;border:1px solid var(--vl-line);border-radius:50%;background:#fff;color:var(--vl-charcoal);cursor:pointer}
-@media (hover:hover){.vd-x:hover{border-color:var(--vl-charcoal)}}
-.vd-x svg{width:20px;height:20px}
-.vd-dlg-b{display:grid;gap:22px;padding:22px 28px 6px}
+/* book direct dialog: the shell (.vd-dlg, .vd-dlg-c, .vd-x) lives in components/ui/dialog.css */
 .vd-trip{display:flex;align-items:center;gap:14px;border-radius:16px;background:var(--vl-warm);padding:12px}
 .vd-trip img{width:64px;height:64px;flex:none;border-radius:12px;object-fit:cover}
 .vd-trip b{display:block;font-weight:600}
@@ -180,12 +166,9 @@
 .vd-ot em{border-radius:999px;background:var(--vd-ok-bg);padding:1px 9px;font-style:normal;font-size:.875rem;font-weight:600;color:var(--vd-ok)}
 .vd-ot small{display:block;font-size:.875rem;color:var(--vl-stone)}
 .vd-op{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
-.vd-dlg-c>footer{display:grid;gap:12px;padding:18px 28px 26px}
 .vd-tot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--vl-line)}
 .vd-tot span{color:var(--vl-stone)}
 .vd-tot b{font:500 1.875rem/1 var(--font-serif-family),Georgia,serif;font-variant-numeric:lining-nums}
-.vd-dlg-c>footer .vl-btn{width:100%;min-height:56px}
-.vd-dlg-c>footer .vl-btn svg{width:18px;height:18px}
 .vd-dlg .vd-or{margin:0}
 
 /* photo lightbox */
@@ -204,7 +187,7 @@
 .vd-th button{position:relative;width:76px;height:54px;flex:none;overflow:hidden;border:2px solid transparent;border-radius:8px;padding:0;background:none;opacity:.55;cursor:pointer;transition:opacity .2s}
 .vd-th button img{object-fit:cover}
 .vd-th button[aria-current="true"]{border-color:#FAF7F1;opacity:1}
-.vd-x:focus-visible,.vd-nav:focus-visible,.vd-th button:focus-visible,.vd-all:focus-visible{outline:3px solid var(--vl-gold);outline-offset:2px}
+.vd-nav:focus-visible,.vd-th button:focus-visible,.vd-all:focus-visible{outline:3px solid var(--vl-gold);outline-offset:2px}
 
 @media (max-width:1180px){
   .vd-body{grid-template-columns:minmax(0,1fr) 360px;gap:48px}
@@ -233,17 +216,11 @@
   .vd-book{padding:24px 20px}
   .vd-evt-bd{padding:26px 22px}
   .vd-evt-bd h3{font-size:1.75rem}
-  .vd-dlg{align-items:flex-end;padding:12px 0 0}
-  .vd-dlg-c{border-radius:22px 22px 0 0;animation-name:vd-sheet}
-  .vd-dlg-c>header,.vd-dlg-b,.vd-dlg-c>footer{padding-left:20px;padding-right:20px}
-  .vd-dlg-c>footer{padding-bottom:max(26px,env(safe-area-inset-bottom))}
-  .vd-dlg-c h2{font-size:1.75rem}
   .vd-lb-fig{margin:0 8px}
   .vd-nav{top:auto;bottom:96px;width:46px;height:46px;transform:none}
   .vd-th{justify-content:flex-start}
 }
-@keyframes vd-sheet{from{opacity:.4;transform:translateY(60px)}}
 @media (prefers-reduced-motion:reduce){
-  .vd-res,.vd-dlg,.vd-dlg-c,.vd-lb,.vd-lb-fig img,.vd-spin{animation:none}
+  .vd-res,.vd-lb,.vd-lb-fig img,.vd-spin{animation:none}
   .vd-gal img,.vd-mbar,.vd-dot::after,.vd-link svg{transition:none}
 }

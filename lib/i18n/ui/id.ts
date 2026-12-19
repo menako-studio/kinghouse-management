@@ -109,9 +109,9 @@ export const id: Record<string, string> = {
   // WhatsApp chooser & footer
   waChooserTitle: "Chat via WhatsApp",
   waChooserAsk: "Anda menghubungi kami sebagai?",
-  waGuestTitle: "Saya Tamu",
+  waGuestTitle: "Saya tamu",
   waGuestText: "Pesan villa, venue, atau acara.",
-  waOwnerTitle: "Saya Pemilik Properti",
+  waOwnerTitle: "Saya pemilik properti",
   waOwnerText: "Housekeeping, co-hosting, atau full management.",
   waSuggested: "Disarankan",
   waReplies: "Biasanya dibalas dalam 15 menit",

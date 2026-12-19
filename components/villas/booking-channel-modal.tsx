@@ -9,6 +9,7 @@ import { trackBookingInquiry, trackWhatsAppClick, trackAirbnbClick, trackEvent }
 import { buildWhatsAppUrl, stayWhatsAppMessage } from "@/lib/funnel/whatsapp"
 import { formatDateFor } from "@/lib/i18n/funnel/core"
 import { ModalDialog } from "@/components/ui/modal-dialog"
+import "@/components/ui/dialog.css"
 import "./villa-catalog.css"
 import "./villa-detail.css"
 
