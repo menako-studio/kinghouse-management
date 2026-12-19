@@ -1,29 +1,16 @@
 "use client"
 
 import { useId, useState } from "react"
-import {
-  X,
-  Star,
-  Coffee,
-  Car,
-  Award,
-  ShieldCheck,
-  CheckCircle2,
-  PlaneTakeoff,
-  PlaneLanding,
-  ExternalLink,
-  MessageCircle,
-} from "lucide-react"
+import Image from "next/image"
+import { ArrowRight, Check, X } from "lucide-react"
 import type { VillaCardData } from "@/lib/types"
 import { useLocalization } from "@/lib/context/localization-context"
-import {
-  trackBookingInquiry,
-  trackWhatsAppClick,
-  trackAirbnbClick,
-  trackEvent,
-} from "@/lib/analytics"
-import { buildWhatsAppUrl, stayWhatsAppMessage, whatsappBase } from "@/lib/funnel/whatsapp"
+import { trackBookingInquiry, trackWhatsAppClick, trackAirbnbClick, trackEvent } from "@/lib/analytics"
+import { buildWhatsAppUrl, stayWhatsAppMessage } from "@/lib/funnel/whatsapp"
+import { formatDateFor } from "@/lib/i18n/funnel/core"
 import { ModalDialog } from "@/components/ui/modal-dialog"
+import "./villa-catalog.css"
+import "./villa-detail.css"
 
 interface BookingChannelModalProps {
   villa: VillaCardData
@@ -33,11 +20,20 @@ interface BookingChannelModalProps {
   checkIn?: string
   checkOut?: string
   guests?: number
+  /** Estimated stay total in IDR when dates are picked; the chosen transfer is added to it. */
+  stayTotalIdr?: number
 }
 
 type AirportTransferOption = "none" | "pickup" | "dropoff" | "roundtrip"
 
-export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut, guests }: BookingChannelModalProps) {
+const TRANSFERS: { id: AirportTransferOption; label: string; sub: string; price: number; badge?: string; note?: string }[] = [
+  { id: "none", label: "No transfer", sub: "Stay only", price: 0 },
+  { id: "pickup", label: "Airport pick-up", sub: "Soekarno-Hatta or Halim to the villa", price: 350000, note: "Airport Pick-up Service" },
+  { id: "dropoff", label: "Airport drop-off", sub: "Villa to the airport", price: 350000, note: "Airport Drop-off Service" },
+  { id: "roundtrip", label: "Round trip", sub: "Pick-up and drop-off", price: 600000, badge: "Save 15%", note: "Roundtrip VIP Airport Transfer" },
+]
+
+export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut, guests, stayTotalIdr }: BookingChannelModalProps) {
   const { formatPrice, t, tc, language } = useLocalization()
   const titleId = useId()
   // Airport transfers run from the Jakarta airports (CGK/HLP); the Bandung villas do not offer them.
@@ -46,314 +42,154 @@ export function BookingChannelModal({ villa, isOpen, onClose, checkIn, checkOut,
 
   if (!isOpen) return null
 
-  // Transfer options metadata
-  const transferOptions = [
-    {
-      id: "none",
-      label: "No Airport Transfer",
-      sublabel: "Standard stay only",
-      price: 0,
-    },
-    {
-      id: "pickup",
-      label: "Airport Pick-up",
-      sublabel: "Soekarno-Hatta / Halim Airport ➔ Villa",
-      price: 350000,
-      icon: PlaneLanding,
-    },
-    {
-      id: "dropoff",
-      label: "Airport Drop-off",
-      sublabel: "Villa ➔ Airport Transfer",
-      price: 350000,
-      icon: PlaneTakeoff,
-    },
-    {
-      id: "roundtrip",
-      label: "Roundtrip Airport VIP Transfer",
-      sublabel: "Pick-up + Drop-off (Best Value)",
-      price: 600000,
-      badge: "Save 15%",
-      icon: Car,
-    },
+  const transfer = TRANSFERS.find((o) => o.id === selectedTransfer)!
+  const message = stayWhatsAppMessage({ propertyName: villa.name, checkIn, checkOut, guests }, { t, language })
+  const whatsappUrl = buildWhatsAppUrl(
+    "STAY",
+    transfer.note ? `${message}\nAdd-on: + ${transfer.note} (${formatPrice(transfer.price)})` : message
+  )
+  const trip =
+    checkIn && checkOut
+      ? `${formatDateFor(language, checkIn)} → ${formatDateFor(language, checkOut)}${guests ? ` · ${tc(guests === 1 ? "{n} guest" : "{n} guests", { n: guests })}` : ""}`
+      : villa.priceOnRequest
+        ? tc("Contact for price")
+        : `${formatPrice(villa.price.idr)} ${t("perNight")}`
+
+  const perks = [
+    ["Best rate, guaranteed", "We match or beat any price you find elsewhere, with no platform markup."],
+    ["Welcome amenities", "Refreshments on arrival, and a concierge who coordinates your check-in directly."],
+    ...(offersAirportTransfer
+      ? [["Airport pick-up", "Free for stays of 4 nights or more. Shorter stays can add it below."]]
+      : []),
+    ["Flexible times", "Priority early check-in and late check-out when the calendar allows, and a 24/7 butler line."],
   ]
 
-  // Generate WhatsApp message with upselling details
-  const generateWhatsAppUrl = () => {
-    let transferNote = ""
-    if (selectedTransfer === "pickup") {
-      transferNote = ` + Airport Pick-up Service (${formatPrice(350000)})`
-    } else if (selectedTransfer === "dropoff") {
-      transferNote = ` + Airport Drop-off Service (${formatPrice(350000)})`
-    } else if (selectedTransfer === "roundtrip") {
-      transferNote = ` + Roundtrip VIP Airport Transfer (${formatPrice(600000)})`
-    }
-
-    const message = stayWhatsAppMessage({ propertyName: villa.name, checkIn, checkOut, guests }, { t, language })
-    return buildWhatsAppUrl("STAY", transferNote ? `${message}\nAdd-on:${transferNote}` : message)
-  }
+  const otaLinks = [
+    villa.airbnbUrl && (
+      <a
+        key="airbnb"
+        href={villa.airbnbUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => {
+          trackBookingInquiry({ propertyName: villa.name, channel: "airbnb", estimatedTotal: villa.price.idr })
+          trackAirbnbClick({
+            propertyName: villa.name,
+            airbnbUrl: villa.airbnbUrl ?? "",
+            nightlyPrice: villa.price.idr,
+            source: "booking_channel_modal",
+          })
+        }}
+      >
+        Airbnb
+      </a>
+    ),
+    villa.agodaUrl && (
+      <a
+        key="agoda"
+        href={villa.agodaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => {
+          trackBookingInquiry({ propertyName: villa.name, channel: "agoda", estimatedTotal: villa.price.idr })
+          trackEvent("agoda_outbound_click", { property_name: villa.name, agoda_url: villa.agodaUrl })
+        }}
+      >
+        Agoda
+      </a>
+    ),
+  ].filter(Boolean)
 
   return (
-    <ModalDialog
-      onClose={onClose}
-      aria-labelledby={titleId}
-      className="flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/60 backdrop-blur-sm animate-kh-fade"
-    >
-      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl border border-[#E8E2D6] animate-kh-fade">
-        {/* Header Banner — Nakula Style Dark Bronze */}
-        <div className="relative bg-[#2D2118] px-6 py-5 text-center text-white">
-          <button
-            onClick={onClose}
-            className="absolute right-4 top-4 rounded-full p-1.5 text-white/70 hover:bg-white/10 hover:text-white transition-colors"
-            aria-label="Close booking options"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <h2 id={titleId} className="text-xs font-bold uppercase tracking-[0.2em] text-[#D8B486]">
-            BOOK DIRECT — EXCLUSIVE PERKS
-          </h2>
-          <p className="mt-1 text-xs text-white/80 font-light">
-            Every perk, only when you book directly with Kinghouse
-          </p>
-        </div>
-
-        {/* Scrollable Content Area */}
-        <div className="max-h-[70vh] overflow-y-auto px-6 py-5 space-y-5 scrollbar-thin">
-          {/* Villa Summary */}
-          <div className="flex items-center justify-between rounded-xl bg-canvas p-3.5 border border-[#EFE9DF]">
-            <div>
-              <p className="text-xs font-semibold text-ink line-clamp-1">{villa.name}</p>
-              <p className="text-xs text-mute">{villa.location}</p>
-            </div>
-            <div className="text-right">
-              {villa.priceOnRequest ? (
-                <span className="text-sm font-bold text-ink">{tc("Contact for price")}</span>
-              ) : (
-                <>
-                  <span className="text-sm font-bold text-ink">
-                    {formatPrice(villa.price.idr)}
-                  </span>
-                  <span className="text-xs text-mute block">{t("perNight")}</span>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Perks Grid / Cards */}
-          <div className="space-y-2.5">
-            {/* Perk 1 */}
-            <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
-              <div className="rounded-lg bg-[#FAF6EE] p-2 text-bronze shrink-0">
-                <Star className="h-4 w-4 fill-[#8C7F5F]" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-xs font-semibold text-ink">Best rate, guaranteed</h4>
-                <p className="text-xs text-mute">
-                  We match or beat any price you find elsewhere, with zero OTA commission markup.
-                </p>
-              </div>
-            </div>
-
-            {/* Perk 2 */}
-            <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
-              <div className="rounded-lg bg-[#FAF6EE] p-2 text-bronze shrink-0">
-                <Coffee className="h-4 w-4" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-xs font-semibold text-ink">Welcome Hospitality & Refreshments</h4>
-                <p className="text-xs text-mute">
-                  Complimentary welcome amenities & direct concierge coordination on arrival.
-                </p>
-              </div>
-            </div>
-
-            {/* Perk 3 (Jakarta airport pick-up: not offered for Bandung villas) */}
-            {offersAirportTransfer && (
-            <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
-              <div className="rounded-lg bg-[#FAF6EE] p-2 text-bronze shrink-0">
-                <Car className="h-4 w-4" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-xs font-semibold text-ink">1x Airport Pick-up Option*</h4>
-                <p className="text-xs text-mute">
-                  Arrive with ease. Complimentary for extended stays (&ge;4 nights) or select as add-on below.
-                </p>
-              </div>
-            </div>
-            )}
-
-            {/* Perk 4 */}
-            <div className="flex items-start space-x-3 rounded-xl border border-[#EFE9DF] bg-white p-3 shadow-xs">
-              <div className="rounded-lg bg-[#FAF6EE] p-2 text-bronze shrink-0">
-                <Award className="h-4 w-4" />
-              </div>
-              <div className="flex-1">
-                <h4 className="text-xs font-semibold text-ink">Kinghouse Member Perks</h4>
-                <p className="text-xs text-mute">
-                  Priority early check-in / late check-out (subject to availability) & a 24/7 butler line for in-house guests.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Upselling Section: Airport Transfer Options */}
-          {offersAirportTransfer && (
+    <ModalDialog onClose={onClose} aria-labelledby={titleId} className="vd-dlg">
+      <div className="vd-dlg-c">
+        <header>
           <div>
-          <div className="rounded-xl border border-[#E8DFC8] bg-[#FDFCF9] p-4 space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-1.5">
-                <Car className="h-4 w-4 text-bronze" />
-                <h4 className="text-xs font-bold uppercase tracking-wider text-ink">
-                  Add Airport Transfer (Upsell Service)
-                </h4>
-              </div>
-              <span className="text-xs font-semibold text-bronze uppercase">Optional</span>
-            </div>
-            <p className="text-xs text-mute">
-              Private air-conditioned MPV with dedicated Kinghouse chauffeur from Soekarno-Hatta (CGK) or Halim (HLP).
-            </p>
+            <h2 id={titleId}>{tc("Book direct with Kinghouse.")}</h2>
+            <p>{tc("These perks come only with a direct booking.")}</p>
+          </div>
+          <button type="button" className="vd-x" onClick={onClose} aria-label={tc("Close booking options")}>
+            <X aria-hidden="true" />
+          </button>
+        </header>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              {transferOptions.map((opt) => {
-                const isSelected = selectedTransfer === opt.id
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setSelectedTransfer(opt.id as AirportTransferOption)}
-                    className={`text-left p-2.5 rounded-lg border text-xs transition-all relative flex flex-col justify-between cursor-pointer ${
-                      isSelected
-                        ? "border-[#8C7F5F] bg-[#FAF5EC] ring-1 ring-[#8C7F5F]"
-                        : "border-[#EFE9DF] bg-white hover:bg-canvas"
-                    }`}
-                  >
-                    {opt.badge && (
-                      <span className="absolute top-2 right-2 text-xs font-bold bg-nakula-khaki-dark text-white px-1.5 py-0.5 rounded-sm">
-                        {opt.badge}
-                      </span>
-                    )}
-                    <div>
-                      <div className="flex items-center space-x-1.5 font-semibold text-ink">
-                        {opt.id !== "none" && <CheckCircle2 className={`h-3 w-3 ${isSelected ? "text-bronze" : "text-[#CCCCCC]"}`} />}
-                        <span>{opt.label}</span>
-                      </div>
-                      <p className="text-xs text-mute mt-0.5">{opt.sublabel}</p>
-                    </div>
-                    <div className="mt-2 text-right font-semibold text-ink">
-                      {opt.price > 0 ? formatPrice(opt.price) : <span className="text-bronze">Included</span>}
-                    </div>
-                  </button>
-                )
-              })}
+        <div className="vd-dlg-b">
+          <div className="vd-trip">
+            <Image src={villa.heroImage} alt="" width={64} height={64} />
+            <div>
+              <b>{villa.name}</b>
+              <span>{trip}</span>
             </div>
           </div>
 
-          </div>
+          <ul className="vd-perks">
+            {perks.map(([title, text]) => (
+              <li key={title}>
+                <Check aria-hidden="true" />
+                <div>
+                  <b>{tc(title)}</b>
+                  <span>{tc(text)}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {offersAirportTransfer && (
+            <fieldset className="vd-tr">
+              <legend>
+                {tc("Airport transfer")} <span>{tc("Optional")}</span>
+              </legend>
+              <p>{tc("A private air-conditioned MPV with a Kinghouse driver, from Soekarno-Hatta (CGK) or Halim (HLP).")}</p>
+              {TRANSFERS.map((opt) => (
+                <label key={opt.id} className="vd-opt">
+                  <input
+                    type="radio"
+                    name={`${titleId}-transfer`}
+                    value={opt.id}
+                    checked={selectedTransfer === opt.id}
+                    onChange={() => setSelectedTransfer(opt.id)}
+                  />
+                  <span className="vd-dot" aria-hidden="true" />
+                  <span className="vd-ot">
+                    <b>
+                      {tc(opt.label)}
+                      {opt.badge && <em>{tc(opt.badge)}</em>}
+                    </b>
+                    <small>{tc(opt.sub)}</small>
+                  </span>
+                  <span className="vd-op">{opt.price ? formatPrice(opt.price) : tc("Included")}</span>
+                </label>
+              ))}
+            </fieldset>
           )}
+        </div>
 
-          {/* Primary Action Button: Book Direct WhatsApp */}
-          <div className="space-y-2 pt-1">
-            <a
-              href={generateWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackBookingInquiry({
-                  propertyName: villa.name,
-                  channel: "direct_whatsapp",
-                  estimatedTotal: villa.price.idr,
-                })
-                trackWhatsAppClick({
-                  source: "booking_modal",
-                  propertyName: villa.name,
-                  value: villa.price.idr,
-                })
-              }}
-              className="flex items-center justify-center space-x-2 w-full py-3.5 px-4 rounded-xl bg-[#2D2118] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#3D2E22] transition-all shadow-md active:scale-[0.99]"
-            >
-              <MessageCircle className="h-4 w-4 text-[#25D366]" />
-              <span>Book Direct with Perks via WhatsApp →</span>
-            </a>
-
-            {/* Other Channel Options (villas sold directly have none) */}
-            {(villa.airbnbUrl || villa.agodaUrl) && (
-            <div className="pt-2">
-              <p className="text-center text-xs uppercase tracking-wider text-[#6F6659] font-medium mb-2">
-                — Or Book Via Travel Partner Channels —
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {/* Airbnb Button */}
-                {villa.airbnbUrl && (
-                <a
-                  href={villa.airbnbUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => {
-                    trackBookingInquiry({
-                      propertyName: villa.name,
-                      channel: "airbnb",
-                      estimatedTotal: villa.price.idr,
-                    })
-                    trackAirbnbClick({
-                      propertyName: villa.name,
-                      airbnbUrl: villa.airbnbUrl ?? "",
-                      nightlyPrice: villa.price.idr,
-                      source: "booking_channel_modal",
-                    })
-                  }}
-                  className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#E51D53]/30 bg-[#FFF5F7] text-[#B01040] hover:bg-[#FFE8EE] text-xs font-semibold transition-colors"
-                >
-                  <span>Book on Airbnb</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-                )}
-
-                {/* Agoda Button */}
-                {villa.agodaUrl ? (
-                  <a
-                    href={villa.agodaUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      trackBookingInquiry({
-                        propertyName: villa.name,
-                        channel: "agoda",
-                        estimatedTotal: villa.price.idr,
-                      })
-                      trackEvent("agoda_outbound_click", {
-                        property_name: villa.name,
-                        agoda_url: villa.agodaUrl,
-                      })
-                    }}
-                    className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#003580]/30 bg-[#F0F5FD] text-[#003580] hover:bg-[#E1ECFB] text-xs font-semibold transition-colors"
-                  >
-                    <span>Book on Agoda</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                ) : (
-                  <a
-                    href={`${whatsappBase("STAY")}?text=${encodeURIComponent(`Hello Kinghouse! I am inquiring about OTA booking for ${villa.name}.`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackWhatsAppClick({ source: "booking_modal", propertyName: villa.name, context: "ota_inquiry" })}
-                    className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-hairline bg-[#FAFAFA] text-mute hover:bg-[#F2EFEB] text-xs font-medium transition-colors"
-                  >
-                    <span>Agoda Inquire</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                )}
-              </div>
+        <footer>
+          {stayTotalIdr !== undefined && (
+            <div className="vd-tot" aria-live="polite">
+              <span>{tc("Estimated total")}</span>
+              <b>{formatPrice(stayTotalIdr + transfer.price)}</b>
             </div>
-            )}
-          </div>
-
-        </div>
-
-        {/* Footer Guarantee */}
-        <div className="flex items-center justify-center space-x-1.5 border-t border-[#F0EBE1] bg-canvas py-2.5 text-xs text-bronze">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          <span>Secure direct reservation &bull; Best Price Guarantee &bull; Verified Host</span>
-        </div>
+          )}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="vl-btn vl-btn-dark"
+            onClick={() => {
+              trackBookingInquiry({ propertyName: villa.name, channel: "direct_whatsapp", estimatedTotal: villa.price.idr })
+              trackWhatsAppClick({ source: "booking_modal", propertyName: villa.name, value: villa.price.idr })
+            }}
+          >
+            {tc("Continue on WhatsApp")} <ArrowRight aria-hidden="true" />
+          </a>
+          {otaLinks.length > 0 && (
+            <p className="vd-or">
+              {tc("Prefer a booking platform?")} {otaLinks[0]}
+              {otaLinks[1] && <> {tc("or")} {otaLinks[1]}</>}
+            </p>
+          )}
+        </footer>
       </div>
     </ModalDialog>
   )

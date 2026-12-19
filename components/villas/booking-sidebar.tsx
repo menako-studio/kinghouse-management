@@ -1,10 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ArrowUpRight, BellRing, CalendarCheck, CalendarX, MessageSquare, ShieldCheck, Sparkles } from "lucide-react"
+import { Check, MessageCircle, Sparkles, Star } from "lucide-react"
 import { Villa } from "@/lib/types"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { useLocalization } from "@/lib/context/localization-context"
 import { BookingChannelModal } from "./booking-channel-modal"
 import { BOOKING_CARD_ID } from "./mobile-booking-bar"
@@ -92,7 +90,6 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
       { t, language }
     )
   )
-  const dateRange = `${formatDateFor(language, checkIn)} – ${formatDateFor(language, checkOut)}`
   const nightsLabel = nights === 1 ? t("f.night") : t("f.nights", { n: nights })
 
   const changeDates = (nextIn: string, nextOut: string) => {
@@ -148,49 +145,67 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
     setNotifyState(result.ok ? "sent" : "error")
   }
 
-  return (
-    <div
-      id={BOOKING_CARD_ID}
-      tabIndex={-1}
-      className="sticky top-28 scroll-mt-24 rounded-2xl border border-border-subtle bg-white p-6 outline-none sm:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
-    >
-      {/* Price Header */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2 pb-6 border-b border-[#F0ECE1]">
-        <div className="shrink-0">
-          {villa.priceOnRequest ? (
-            <span className="font-serif text-2xl font-normal text-ink">
-              {tc("Contact for price")}
-            </span>
-          ) : (
-            <div className="flex items-baseline gap-1 whitespace-nowrap">
-              <span className="font-serif text-2xl font-normal text-ink">
-                {formatPrice(villa.price.idr)}
-              </span>
-              <span className="text-xs text-mute">{t("perNight")}</span>
-            </div>
-          )}
-          {!villa.priceOnRequest && currency !== "IDR" && (
-            <span className="text-xs text-nakula-khaki-dark block">
-              ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
-            </span>
-          )}
-        </div>
+  const verified = availability.status === "available" && availability.verified
+  const otaLinks = [
+    villa.airbnbUrl && (
+      <a
+        key="airbnb"
+        href={villa.airbnbUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() =>
+          trackAirbnbClick({
+            propertyName: villa.name,
+            airbnbUrl: villa.airbnbUrl ?? "",
+            nightlyPrice: villa.price.idr,
+            source: "booking_sidebar",
+          })
+        }
+      >
+        Airbnb
+      </a>
+    ),
+    villa.agodaUrl && (
+      <a
+        key="agoda"
+        href={villa.agodaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() =>
+          trackEvent("agoda_outbound_click", { property_name: villa.name, agoda_url: villa.agodaUrl, source: "booking_sidebar" })
+        }
+      >
+        Agoda
+      </a>
+    ),
+  ].filter(Boolean)
 
-        <div className="min-w-0 text-right">
-          {villa.reviewsCount > 0 && (
-            <div className="flex items-center space-x-1 whitespace-nowrap text-xs font-semibold text-ink">
-              <span>★ {villa.rating.toFixed(2)}</span>
-              <span className="text-mute font-normal">({tc("{count} reviews", { count: villa.reviewsCount })})</span>
-            </div>
-          )}
-          <span className="text-[0.6875rem] uppercase tracking-wide text-nakula-khaki-dark font-semibold block">
-            {villa.airbnbUrl ? "Airbnb Superhost" : tc("Managed by Kinghouse")}
+  return (
+    <aside id={BOOKING_CARD_ID} tabIndex={-1} aria-label={tc("Book this stay")} className={`vd-book${verified ? " ready" : ""}`}>
+      <div className="vd-pr">
+        {villa.priceOnRequest ? (
+          <p>
+            <b>{tc("Contact for price")}</b>
+          </p>
+        ) : (
+          <p>
+            <b>{formatPrice(villa.price.idr)}</b> {t("perNight")}
+            {currency !== "IDR" && (
+              <span className="alt">
+                ≈ {formatPrice(villa.price.idr, "IDR")} {t("perNight")}
+              </span>
+            )}
+          </p>
+        )}
+        {villa.reviewsCount > 0 && (
+          <span className="vd-rt">
+            <Star aria-hidden="true" />
+            <b>{villa.rating.toFixed(2)}</b> · {tc("{count} reviews", { count: villa.reviewsCount })}
           </span>
-        </div>
+        )}
       </div>
 
-      {/* Date & Guest Selector Box (Airbnb Style) */}
-      <div className="my-6 overflow-hidden rounded-xl border border-border-subtle divide-y divide-border-subtle">
+      <div className="vd-sel">
         <DateRangePicker
           variant="split"
           start={checkIn}
@@ -201,296 +216,185 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
           endLabel={tc("Check-out")}
           placeholder={tc("Add date")}
         />
-
-        <div className="p-3 bg-white">
-          <label className="block text-xs font-bold uppercase tracking-wider text-ink">
+        <div className="vd-fld">
+          <span className="drp-k" id="vd-guests">
             {tc("Guests")}
-          </label>
-          <Select
-            aria-label={tc("Guests")}
-            value={guestCount}
-            onChange={(e) => setGuestCount(e.target.value)}
-            className="-my-3 w-full bg-transparent py-3 text-xs text-ink font-medium cursor-pointer"
-          >
+          </span>
+          <Select aria-labelledby="vd-guests" value={guestCount} onChange={(e) => setGuestCount(e.target.value)} className="vd-guest">
             {Array.from({ length: villa.capacity.guests }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>
-                {n} {n === 1 ? t("guests") : t("guests")}
+                {tc(n === 1 ? "{n} guest" : "{n} guests", { n })}
               </option>
             ))}
           </Select>
         </div>
       </div>
 
-        {/* Funnel B1: availability check before booking, no chat needed */}
-        <div className="mb-4 space-y-3">
-          {!hasValidDates ? (
-            <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{t("f.stay.datesInvalid")}</p>
-          ) : (
-            <button
-              type="button"
-              onClick={checkAvailability}
-              disabled={availability.status === "checking"}
-              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#2D2118] bg-white py-3 text-sm font-semibold text-[#2D2118] transition-colors hover:bg-canvas disabled:opacity-60"
-            >
-              <CalendarCheck className="h-4 w-4" />
-              {availability.status === "checking" ? t("f.stay.checking") : t("f.stay.check")}
-            </button>
-          )}
+      {/* Funnel B1: availability check before booking, no chat needed */}
+      {!hasValidDates ? (
+        <p className="vd-bad">{t("f.stay.datesInvalid")}</p>
+      ) : (
+        <button
+          type="button"
+          onClick={checkAvailability}
+          disabled={availability.status === "checking"}
+          className="vl-btn vl-btn-dark"
+        >
+          {availability.status === "checking" && <span className="vd-spin" aria-hidden="true" />}
+          {availability.status === "checking" ? t("f.stay.checking") : t("f.stay.check")}
+        </button>
+      )}
 
-          {availability.status === "available" && (
-            <div
-              role="status"
-              className={`space-y-1 rounded-xl border p-3 text-sm ${
-                availability.verified
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                  : "border-amber-200 bg-amber-50 text-amber-900"
-              }`}
-            >
-              <p className="font-semibold">{t(availability.verified ? "f.stay.available" : "f.stay.likely")}</p>
-              {!villa.priceOnRequest && (
-                <p>{t("f.stay.summary", { dates: dateRange, nights: nightsLabel, total: formatPrice(estimatedTotal) })}</p>
-              )}
-              {/* No live OTA calendar for this check: don't promise the dates */}
-              <p>{t(availability.verified ? "f.stay.continue" : "f.stay.unverified")}</p>
-            </div>
-          )}
+      <div role="status" aria-live="polite">
+        {availability.status === "available" && (
+          <div className={`vd-res ${availability.verified ? "ok" : "warn"}`}>
+            <b>
+              {availability.verified && <Check aria-hidden="true" />}
+              {t(availability.verified ? "f.stay.available" : "f.stay.likely")}
+            </b>
+            {/* No live OTA calendar for this check: don't promise the dates */}
+            <p>{t(availability.verified ? "f.stay.continue" : "f.stay.unverified")}</p>
+          </div>
+        )}
 
-          {availability.status === "error" && (
-            <p role="status" className="rounded-xl border border-border-subtle bg-canvas p-3 text-sm text-brand-warm-stone">
-              {t("f.stay.error")}
-            </p>
-          )}
+        {availability.status === "error" && (
+          <div className="vd-res warn">
+            <p>{t("f.stay.error")}</p>
+          </div>
+        )}
 
-          {availability.status === "unavailable" && (
-            <div role="status" className="space-y-3 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-900">
-              <p className="flex items-center gap-1.5 font-semibold">
-                <CalendarX className="h-4 w-4" /> {t("f.stay.taken")}
-              </p>
-              {availability.alternatives.length > 0 && (
-                <div className="space-y-1.5">
-                  <p className="text-brand-warm-stone">{t("f.stay.nearest")}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {availability.alternatives.map((alt) => (
-                      <button
-                        key={alt.checkIn}
-                        type="button"
-                        onClick={() => changeDates(alt.checkIn, alt.checkOut)}
-                        className="cursor-pointer rounded-full border border-[#8C7F5F] bg-white px-3 py-1.5 text-sm font-semibold text-brand-warm-stone hover:bg-canvas"
-                      >
-                        {formatDateFor(language, alt.checkIn)} – {formatDateFor(language, alt.checkOut)}
-                      </button>
-                    ))}
-                  </div>
+        {availability.status === "unavailable" && (
+          <div className="vd-res no">
+            <b>{t("f.stay.taken")}</b>
+            {availability.alternatives.length > 0 && (
+              <>
+                <p>{t("f.stay.nearest")}</p>
+                <div className="vd-alt">
+                  {availability.alternatives.map((alt) => (
+                    <button key={alt.checkIn} type="button" onClick={() => changeDates(alt.checkIn, alt.checkOut)}>
+                      {formatDateFor(language, alt.checkIn)} – {formatDateFor(language, alt.checkOut)}
+                    </button>
+                  ))}
                 </div>
-              )}
-
-              {notifyState === "sent" ? (
-                <p className="rounded-lg bg-white p-2.5 text-brand-warm-stone">{t("f.stay.notifySent")}</p>
-              ) : (
-                <form onSubmit={submitNotify} className="relative space-y-2 rounded-lg bg-white p-3 text-ink">
-                  <HoneypotField value={notify.website} onChange={(v) => setNotify((n) => ({ ...n, website: v }))} />
-                  <p className="flex items-center gap-1.5 text-sm font-semibold text-brand-warm-stone">
-                    <BellRing className="h-4 w-4" /> {t("f.stay.notifyTitle")}
-                  </p>
-                  <Input
-                    required
-                    minLength={2}
-                    autoComplete="name"
-                    placeholder={t("f.stay.notifyName")}
-                    aria-label={t("f.stay.notifyName")}
-                    value={notify.name}
-                    onChange={(e) => setNotify((n) => ({ ...n, name: e.target.value }))}
-                    className="h-11 text-base"
-                  />
-                  <Input
-                    required
-                    type="tel"
-                    autoComplete="tel"
-                    placeholder={t("f.field.whatsapp")}
-                    aria-label={t("f.field.whatsapp")}
-                    value={notify.whatsapp}
-                    onChange={(e) => setNotify((n) => ({ ...n, whatsapp: e.target.value }))}
-                    className="h-11 text-base"
-                  />
-                  {notifyState === "error" && <p className="text-sm text-red-700">{t("f.stay.notifyError")}</p>}
-                  <button
-                    type="submit"
-                    disabled={notifyState === "sending"}
-                    className="w-full cursor-pointer rounded-lg bg-[#2D2118] py-2.5 text-sm font-semibold text-white disabled:opacity-60"
-                  >
-                    {notifyState === "sending" ? t("f.sending") : t("f.stay.notifySubmit")}
-                  </button>
-                </form>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Primary & Secondary Conversion CTAs */}
-        <div className="space-y-2.5">
-          {/* Direct Booking Modal Button */}
-          <Button
-            size="lg"
-            type="button"
-            onClick={() => {
-              trackEvent("open_booking_modal", {
-                property_name: villa.name,
-                check_in: checkIn,
-                check_out: checkOut,
-                guests: Number(guestCount),
-              })
-              setIsModalOpen(true)
-            }}
-            className="w-full h-13 bg-[#2D2118] text-white hover:bg-[#3D2E22] font-semibold text-xs uppercase tracking-widest shadow-md transition-all active:scale-[0.99] cursor-pointer"
-          >
-            <Sparkles className="h-4 w-4 text-[#D8B486] mr-2" />
-            <span>{tc("Book Direct with Perks")}</span>
-            <ArrowUpRight className="h-4 w-4 ml-1 text-[#D8B486]" />
-          </Button>
-
-          <div className={`grid gap-2 pt-1 ${villa.airbnbUrl ? "grid-cols-2" : "grid-cols-1"}`}>
-            {villa.airbnbUrl && (
-            <a
-              href={villa.airbnbUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackAirbnbClick({
-                  propertyName: villa.name,
-                  airbnbUrl: villa.airbnbUrl ?? "",
-                  nightlyPrice: villa.price.idr,
-                  source: "booking_sidebar",
-                })
-              }}
-              className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#E51D53]/30 bg-[#FFF5F7] text-[#B01040] hover:bg-[#FFE8EE] text-xs font-semibold transition-colors text-center"
-            >
-              <span>Airbnb</span>
-              <ArrowUpRight className="h-3 w-3" />
-            </a>
+              </>
             )}
 
-            {villa.agodaUrl ? (
-              <a
-                href={villa.agodaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  trackEvent("agoda_outbound_click", {
-                    property_name: villa.name,
-                    agoda_url: villa.agodaUrl,
-                    source: "booking_sidebar",
-                  })
-                }}
-                className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#003580]/30 bg-[#F0F5FD] text-[#003580] hover:bg-[#E1ECFB] text-xs font-semibold transition-colors text-center"
-              >
-                <span>Agoda</span>
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
+            {notifyState === "sent" ? (
+              <p className="vd-notify">{t("f.stay.notifySent")}</p>
             ) : (
-              <a
-                href={whatsappUrl}
-                data-wa-direct
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  trackWhatsAppClick({
-                    source: "villa_detail",
-                    funnel: "stay",
-                    propertyName: villa.name,
-                    value: estimatedTotal,
-                  })
-                }}
-                className="flex min-h-11 items-center justify-center space-x-1.5 py-2.5 px-3 rounded-lg border border-[#25D366]/30 bg-[#F0FDF4] text-[#15803D] hover:bg-[#DCFCE7] text-xs font-semibold transition-colors text-center"
-              >
-                <span>WhatsApp</span>
-                <MessageSquare className="h-3 w-3" />
-              </a>
+              <form onSubmit={submitNotify} className="vd-notify">
+                <HoneypotField value={notify.website} onChange={(v) => setNotify((n) => ({ ...n, website: v }))} />
+                <p className="t">{t("f.stay.notifyTitle")}</p>
+                <input
+                  required
+                  minLength={2}
+                  autoComplete="name"
+                  placeholder={t("f.stay.notifyName")}
+                  aria-label={t("f.stay.notifyName")}
+                  value={notify.name}
+                  onChange={(e) => setNotify((n) => ({ ...n, name: e.target.value }))}
+                />
+                <input
+                  required
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder={t("f.field.whatsapp")}
+                  aria-label={t("f.field.whatsapp")}
+                  value={notify.whatsapp}
+                  onChange={(e) => setNotify((n) => ({ ...n, whatsapp: e.target.value }))}
+                />
+                {notifyState === "error" && <p className="vd-err">{t("f.stay.notifyError")}</p>}
+                <button type="submit" disabled={notifyState === "sending"} className="vl-btn vl-btn-line">
+                  {notifyState === "sending" ? t("f.sending") : t("f.stay.notifySubmit")}
+                </button>
+              </form>
             )}
           </div>
-        </div>
+        )}
+      </div>
 
-
-        <p className="mt-3 text-center text-xs text-mute">
-          {villa.airbnbUrl
-            ? tc("Book direct for a lower price · Verified Airbnb Superhost")
-            : tc("Book direct for a lower price · 24/7 Concierge")}
-        </p>
-
-        {/* Help channel — WhatsApp is a fallback, not the booking path */}
-        <a
-          href={whatsappUrl}
-          data-wa-direct
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() =>
-            trackWhatsAppClick({
-              source: "villa_detail",
-              funnel: "stay",
-              propertyName: villa.name,
-              context: "help_link",
-              value: hasValidDates ? estimatedTotal : undefined,
-            })
-          }
-          className="mt-2 flex min-h-11 items-center justify-center gap-1.5 text-sm font-semibold text-[#15803D] hover:underline"
-        >
-          <MessageSquare className="h-4 w-4" /> {t("f.stay.help")}
-        </a>
-
-        {/* Multi-Channel Modal */}
-        <BookingChannelModal
-          villa={villa}
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-          // Carry what the guest already entered so "Book Direct" doesn't ask again (WCAG 3.3.7).
-          checkIn={hasValidDates ? checkIn : undefined}
-          checkOut={hasValidDates ? checkOut : undefined}
-          guests={Number(guestCount)}
-        />
-
-      {/* Pricing Breakdown */}
       {villa.priceOnRequest ? (
-        <p className="mt-6 pt-6 border-t border-[#F0ECE1] text-xs text-mute">
+        <p className="vd-quote">
           {tc("Rates for this villa are quoted on request. Message us on WhatsApp with your dates and group size.")}
         </p>
       ) : (
-      <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2.5 text-xs text-mute">
-        <div className="flex justify-between">
-          <span className="underline decoration-dotted">
-            {hasStayPricing ? nightsLabel : `${formatPrice(villa.price.idr)} × ${nightsLabel}`}
-          </span>
-          <span className="text-ink font-medium">{formatPrice(baseTotal)}</span>
-        </div>
-        {cleaningFee > 0 && (
-          <div className="flex justify-between">
-            <span className="underline decoration-dotted">{tc("Cleaning & Linen Preparation")}</span>
-            <span className="text-ink font-medium">{formatPrice(cleaningFee)}</span>
+        <dl className="vd-sum">
+          <div>
+            <dt>{hasStayPricing ? nightsLabel : `${nightsLabel} × ${formatPrice(villa.price.idr)}`}</dt>
+            <dd>{formatPrice(baseTotal)}</dd>
           </div>
-        )}
-        {serviceFee > 0 && (
-          <div className="flex justify-between">
-            <span className="underline decoration-dotted">{tc("Airbnb Service Fee (est.)")}</span>
-            <span className="text-ink font-medium">{formatPrice(serviceFee)}</span>
+          {cleaningFee > 0 && (
+            <div>
+              <dt>{tc("Cleaning and linen")}</dt>
+              <dd>{formatPrice(cleaningFee)}</dd>
+            </div>
+          )}
+          {serviceFee > 0 && (
+            <div>
+              <dt>{tc("Airbnb service fee (est.)")}</dt>
+              <dd>{formatPrice(serviceFee)}</dd>
+            </div>
+          )}
+          <div>
+            <dt>{tc("Estimated total")}</dt>
+            <dd>{formatPrice(estimatedTotal)}</dd>
           </div>
-        )}
-
-        <div className="flex justify-between pt-3 border-t border-[#F0ECE1] text-sm font-semibold text-ink">
-          <span>{tc("Estimated Total")} ({currency})</span>
-          <span className="text-bronze font-bold">{formatPrice(estimatedTotal)}</span>
-        </div>
-      </div>
+        </dl>
       )}
 
-      {/* Trust Badges */}
-      <div className="mt-6 pt-6 border-t border-[#F0ECE1] space-y-2 text-xs text-mute">
-        <div className="flex items-center space-x-2">
-          <ShieldCheck className="h-4 w-4 text-nakula-khaki-dark" />
-          <span>{villa.airbnbUrl ? tc("Book direct for a lower price · Verified Airbnb Superhost") : tc("Book direct for a lower price")}</span>
-        </div>
-        <div className="flex items-center space-x-2">
-          <Sparkles className="h-4 w-4 text-brand-gold" />
-          <span>{tc("Kinghouse dedicated on-site butler & daily housekeeping")}</span>
-        </div>
-      </div>
-    </div>
+      <button
+        type="button"
+        onClick={() => {
+          trackEvent("open_booking_modal", {
+            property_name: villa.name,
+            check_in: checkIn,
+            check_out: checkOut,
+            guests: Number(guestCount),
+          })
+          setIsModalOpen(true)
+        }}
+        className="vl-btn vl-btn-line vd-direct"
+      >
+        <Sparkles aria-hidden="true" />
+        {tc("Book direct, with perks")}
+      </button>
+      {otaLinks.length > 0 && (
+        <p className="vd-or">
+          {tc("Or book on")} {otaLinks[0]}
+          {otaLinks[1] && <> {tc("or")} {otaLinks[1]}</>}
+        </p>
+      )}
+
+      {/* Help channel — WhatsApp is a fallback, not the booking path */}
+      <a
+        href={whatsappUrl}
+        data-wa-direct
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() =>
+          trackWhatsAppClick({
+            source: "villa_detail",
+            funnel: "stay",
+            propertyName: villa.name,
+            context: "help_link",
+            value: hasValidDates ? estimatedTotal : undefined,
+          })
+        }
+        className="vd-wa"
+      >
+        <MessageCircle aria-hidden="true" /> {t("f.stay.help")}
+      </a>
+
+      <BookingChannelModal
+        villa={villa}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        // Carry what the guest already entered so "Book Direct" doesn't ask again (WCAG 3.3.7).
+        checkIn={hasValidDates ? checkIn : undefined}
+        checkOut={hasValidDates ? checkOut : undefined}
+        guests={Number(guestCount)}
+        stayTotalIdr={villa.priceOnRequest || !hasValidDates ? undefined : estimatedTotal}
+      />
+    </aside>
   )
 }

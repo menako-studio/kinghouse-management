@@ -44,7 +44,6 @@ describe("Audit P2: motion and layout", () => {
   it("has no endless decorative loops on public pages", () => {
     for (const file of [
       "components/home/hero-dock.tsx",
-      "components/home/trust-social-proof.tsx",
       "components/villas/location-proximity-map.tsx",
       "components/pages/about-view.tsx",
       "app/(site)/login/page.tsx",

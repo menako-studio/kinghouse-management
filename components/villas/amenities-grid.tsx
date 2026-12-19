@@ -51,25 +51,19 @@ const ICON_MAP: Record<string, React.ElementType> = {
 export function AmenitiesGrid({ amenities, locale }: AmenitiesGridProps & { locale: SiteLocale }) {
   const tc = contentTranslator(locale)
   return (
-    <div className="py-8 border-t border-hairline">
-      <h3 className="font-serif text-2xl text-ink mb-6">
-        {tc("Curated Amenities & In-House Services")}
-      </h3>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
+    <section className="vd-sec">
+      <h2>{tc("What this place offers.")}</h2>
+      <ul className="vd-am">
         {amenities.map((amenity, index) => {
           const IconComponent = ICON_MAP[amenity.icon] || CheckCircle2
-
           return (
-            <div key={index} className="flex items-center space-x-3 text-sm text-ink">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FAFAFA] border border-hairline text-ink">
-                <IconComponent className="h-4 w-4" />
-              </div>
-              <span className="font-normal">{tc(amenity.name)}</span>
-            </div>
+            <li key={index}>
+              <IconComponent className="vd-i" aria-hidden="true" />
+              {tc(amenity.name)}
+            </li>
           )
         })}
-      </div>
-    </div>
+      </ul>
+    </section>
   )
 }
