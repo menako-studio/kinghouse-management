@@ -18,7 +18,6 @@ export interface SystemAlert {
   message: string
   category: AlertCategory
   timestamp: string
-  timeAgo: string
   isRead: boolean
   actionUrl?: string
 }
@@ -50,53 +49,20 @@ const NotificationContext = createContext<NotificationContextType | undefined>(u
 
 const STORAGE_KEY = "kinghouse_system_alerts_v1"
 
-const INITIAL_ALERTS: SystemAlert[] = [
-  {
-    id: "alert-1",
-    title: "Dynamic Pricing Calibrated",
-    message: "Jagakarsa 5BR Villa weekend pricing updated based on South Jakarta market surge.",
-    category: "system",
-    timestamp: new Date(Date.now() - 10 * 60 * 1000).toISOString(),
-    timeAgo: "10m ago",
-    isRead: false,
-    actionUrl: "/dashboard/properties",
-  },
-  {
-    id: "alert-2",
-    title: "Airbnb iCal Synced",
-    message: "All listing calendars synced with 0 conflicts detected.",
-    category: "sync",
-    timestamp: new Date(Date.now() - 60 * 60 * 1000).toISOString(),
-    timeAgo: "1h ago",
-    isRead: false,
-    actionUrl: "/dashboard/bookings",
-  },
-  {
-    id: "alert-3",
-    title: "SEO Performance Pitch Ready",
-    message: "Audit scores computed: 96% SEO health across current active listings.",
-    category: "seo",
-    timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
-    timeAgo: "3h ago",
-    isRead: false,
-    actionUrl: "/dashboard/seo",
-  },
-]
+// Placeholder alerts an earlier build seeded into localStorage; drop them on load.
+const RETIRED_SEED_IDS = new Set(["alert-1", "alert-2", "alert-3"])
 
-function formatTimeAgo(dateString: string): string {
-  const diffMs = Date.now() - new Date(dateString).getTime()
-  const diffMinutes = Math.floor(diffMs / (1000 * 60))
-  const diffHours = Math.floor(diffMs / (1000 * 60 * 60))
-  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
-
-  if (diffMinutes < 1) return "Baru saja"
-  if (diffMinutes < 60) return `${diffMinutes}m ago`
-  if (diffHours < 24) return `${diffHours}h ago`
-  return `${diffDays}d ago`
+/** "Baru saja", "5 menit lalu", "2 jam lalu", "3 hari lalu". */
+export function formatTimeAgo(dateString: string): string {
+  const minutes = Math.floor((Date.now() - new Date(dateString).getTime()) / 60000)
+  if (minutes < 1) return "Baru saja"
+  if (minutes < 60) return `${minutes} menit lalu`
+  if (minutes < 60 * 24) return `${Math.floor(minutes / 60)} jam lalu`
+  return `${Math.floor(minutes / (60 * 24))} hari lalu`
 }
 
 export function NotificationProvider({ children }: { children: ReactNode }) {
-  const [alerts, setAlerts] = useState<SystemAlert[]>(INITIAL_ALERTS)
+  const [alerts, setAlerts] = useState<SystemAlert[]>([])
   const [toasts, setToasts] = useState<ToastItem[]>([])
   const [isHydrated, setIsHydrated] = useState(false)
 
@@ -106,13 +72,9 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (saved) {
         const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const updated = parsed.map((a: SystemAlert) => ({
-            ...a,
-            timeAgo: formatTimeAgo(a.timestamp),
-          }))
+        if (Array.isArray(parsed)) {
           // eslint-disable-next-line react-hooks/set-state-in-effect
-          setAlerts(updated)
+          setAlerts(parsed.filter((a: SystemAlert) => !RETIRED_SEED_IDS.has(a.id)))
         }
       }
     } catch {
@@ -162,7 +124,6 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       message,
       category,
       timestamp: now,
-      timeAgo: "Baru saja",
       isRead: false,
       actionUrl,
     }
@@ -176,7 +137,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
   const markAllAsRead = () => {
     setAlerts((prev) => prev.map((a) => ({ ...a, isRead: true })))
-    showToast("Semua Notifikasi Ditandai Dibaca", undefined, "info")
+    showToast("Semua pemberitahuan ditandai dibaca", undefined, "info")
   }
 
   const clearAlert = (id: string) => {
@@ -185,7 +146,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
   const clearAllAlerts = () => {
     setAlerts([])
-    showToast("Semua Notifikasi Dibersihkan", undefined, "info")
+    showToast("Semua pemberitahuan dihapus", undefined, "info")
   }
 
   return (
@@ -215,7 +176,9 @@ export function useNotifications() {
   return context
 }
 
-// Floating In-App Toast Container
+const TOAST_ICON = { success: CheckCircle2, info: Info, warning: AlertTriangle, error: AlertCircle }
+
+// Floating toasts. Rendered outside .kd-root, so .kd-toasts carries the colour tokens (dash.css).
 function ToastContainer({
   toasts,
   onDismiss,
@@ -225,44 +188,20 @@ function ToastContainer({
 }) {
   // Always mounted: a live region has to exist before its first message to be announced.
   return (
-    <div aria-live="polite" className="fixed bottom-6 right-6 z-50 flex flex-col space-y-3 max-w-sm w-full pointer-events-none">
+    <div aria-live="polite" className="kd-toasts">
       {toasts.map((toast) => {
-        let icon = <CheckCircle2 className="h-5 w-5 text-emerald-500 flex-shrink-0" />
-        let borderColor = "border-emerald-200"
-        const bgColor = "bg-white"
-
-        if (toast.type === "error") {
-          icon = <AlertCircle className="h-5 w-5 text-rose-500 flex-shrink-0" />
-          borderColor = "border-rose-200"
-        } else if (toast.type === "warning") {
-          icon = <AlertTriangle className="h-5 w-5 text-amber-500 flex-shrink-0" />
-          borderColor = "border-amber-200"
-        } else if (toast.type === "info") {
-          icon = <Info className="h-5 w-5 text-brand-gold flex-shrink-0" />
-          borderColor = "border-border-subtle"
-        }
-
+        const Icon = TOAST_ICON[toast.type]
         return (
-          <div
-            key={toast.id}
-            role={toast.type === "error" ? "alert" : "status"}
-            className={`pointer-events-auto p-4 rounded-2xl ${bgColor} border ${borderColor} shadow-[0_12px_30px_rgba(0,0,0,0.12)] flex items-start space-x-3 animate-kh-sheet`}
-          >
-            {icon}
-            <div className="flex-1 min-w-0 pr-2">
-              <p className="text-xs font-semibold text-ink leading-snug">{toast.title}</p>
-              {toast.message && (
-                <p className="text-xs text-mute mt-0.5 leading-relaxed font-light">
-                  {toast.message}
-                </p>
-              )}
+          <div key={toast.id} role={toast.type === "error" ? "alert" : "status"} className={`kd-toast ${toast.type}`}>
+            <span className="ti" aria-hidden="true">
+              <Icon />
+            </span>
+            <div>
+              <b>{toast.title}</b>
+              {toast.message && <p>{toast.message}</p>}
             </div>
-            <button
-              type="button"
-              onClick={() => onDismiss(toast.id)}
-              className="p-1 text-mute hover:text-ink rounded-lg transition-colors cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
+            <button type="button" className="kd-ib" onClick={() => onDismiss(toast.id)} aria-label="Tutup pesan">
+              <X className="kd-i" aria-hidden="true" />
             </button>
           </div>
         )

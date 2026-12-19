@@ -60,6 +60,8 @@
 .rm-ex-r span{font-size:13.5px;color:var(--vl-stone);margin-bottom:10px}
 .rm-ex-r .vl-btn{padding:0 18px;min-height:44px;font-size:14px}
 .rm-nf{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:center;padding-block:96px 140px}
+.rm-err{grid-template-columns:6fr 5fr;align-items:start}.rm-nf.rm-err h1{max-width:16ch}
+.rm-ref{margin-top:28px;font-size:15px;color:var(--vl-stone)}.rm-ref b{font-weight:600;color:var(--vl-charcoal);font-variant-numeric:tabular-nums}
 .rm-num{margin:0;font:500 clamp(140px,22vw,300px)/.8 var(--font-serif-family);color:var(--vl-tint);letter-spacing:-.02em}
 .rm-nf h1{font-size:clamp(40px,4.6vw,64px);max-width:14ch;margin:0 0 16px}
 .rm-sub{font-size:30px;margin:56px 0 12px}

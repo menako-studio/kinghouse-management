@@ -3,6 +3,7 @@ import Image from "next/image"
 import { ArrowUpRight, Plus } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
 import { SyncNowButton } from "@/components/dashboard/sync-now-button"
+import { CountUp } from "@/components/dashboard/count-up"
 import type { Reservation } from "@/lib/erp/types"
 import { formatCurrency } from "@/lib/utils"
 import { loadDashboardReservations, computeDashboardMetrics } from "@/lib/erp/dashboard-data"
@@ -101,12 +102,12 @@ export default async function DashboardOverviewPage() {
       <dl className="kd-panel kd-kpis">
         <div className="kd-kpi">
           <dt>Pendapatan terkonfirmasi</dt>
-          <dd className="kd-v">{displayRevenue}</dd>
+          <dd className="kd-v"><CountUp value={displayRevenue} /></dd>
           <dd className="kd-m">{metrics.confirmedCount} booking · estimasi bruto</dd>
         </div>
         <div className="kd-kpi">
           <dt>Okupansi 30 hari ke depan</dt>
-          <dd className="kd-v">{metrics.occupancyPercent}%</dd>
+          <dd className="kd-v"><CountUp value={`${metrics.occupancyPercent}%`} /></dd>
           <dd className="kd-m">
             {metrics.windowNightsBooked} dari {metrics.windowAvailableNights} malam terisi
           </dd>
@@ -116,14 +117,14 @@ export default async function DashboardOverviewPage() {
         </div>
         <div className="kd-kpi">
           <dt>Rating tamu Airbnb</dt>
-          <dd className="kd-v">{averageRating}</dd>
+          <dd className="kd-v"><CountUp value={String(averageRating)} /></dd>
           <dd className="kd-m">
             {totalReviews} ulasan · {villasWithRating.length} listing
           </dd>
         </div>
         <div className="kd-kpi">
           <dt>Tamu menginap</dt>
-          <dd className="kd-v">{metrics.totalGuests}</dd>
+          <dd className="kd-v"><CountUp value={String(metrics.totalGuests)} /></dd>
           <dd className="kd-m">
             {metrics.upcomingCount} reservasi akan datang · {CURATED_VILLAS.length} unit aktif
           </dd>

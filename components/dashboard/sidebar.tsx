@@ -1,5 +1,6 @@
 "use client"
 
+import { useLayoutEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
@@ -49,6 +50,23 @@ export function DashboardSidebar({
   onClose: () => void
 }) {
   const pathname = usePathname()
+  const navRef = useRef<HTMLElement>(null)
+  const pillRef = useRef<HTMLSpanElement>(null)
+
+  // Slide the dark pill behind the current page's link.
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    const pill = pillRef.current
+    const active = nav?.querySelector<HTMLElement>("[aria-current=page]")
+    if (!nav || !pill) return
+    if (!active) return void nav.removeAttribute("data-pill")
+    const first = !nav.hasAttribute("data-pill")
+    if (first) pill.style.transition = "none"
+    pill.style.height = `${active.offsetHeight}px`
+    pill.style.transform = `translateY(${active.offsetTop}px)`
+    nav.setAttribute("data-pill", "")
+    if (first) requestAnimationFrame(() => (pill.style.transition = ""))
+  }, [pathname])
 
   return (
     <aside id="dashboard-menu" className="kd-side" aria-label="Menu dashboard">
@@ -61,7 +79,8 @@ export function DashboardSidebar({
         </button>
       </div>
 
-      <nav className="kd-nav" aria-label="Dashboard">
+      <nav ref={navRef} className="kd-nav" aria-label="Dashboard">
+        <span ref={pillRef} className="kd-pill" aria-hidden="true" />
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
             <p className="kd-grp">{group.label}</p>

@@ -2,6 +2,7 @@
 
 import type { YieldOutlook } from "@/lib/pricing/types"
 import { formatCurrency } from "@/lib/utils"
+import { CountUp } from "@/components/dashboard/count-up"
 
 const idr = (n: number) => formatCurrency(n, "IDR")
 
@@ -14,14 +15,14 @@ export function YieldSummary({ outlook }: { outlook: YieldOutlook }) {
     <dl className="kd-panel kd-kpis money">
       <div className="kd-kpi">
         <dt>Rata-rata pendapatan per bulan</dt>
-        <dd className="kd-v">{a ? idr(a.avgMonthlyIdr) : "Belum ada"}</dd>
+        <dd className="kd-v"><CountUp value={a ? idr(a.avgMonthlyIdr) : "Belum ada"} /></dd>
         <dd className="kd-m">
           {a ? `${a.runRateMonths.length} bulan terakhir dari Airbnb` : "Laporan Airbnb belum ditambahkan"}
         </dd>
       </div>
       <div className="kd-kpi">
         <dt>Sudah pasti masuk</dt>
-        <dd className="kd-v">{a ? idr(a.lockedUpcomingIdr) : "Belum ada"}</dd>
+        <dd className="kd-v"><CountUp value={a ? idr(a.lockedUpcomingIdr) : "Belum ada"} /></dd>
         <dd className="kd-m">
           {!a
             ? "Laporan Airbnb belum ditambahkan"
@@ -32,14 +33,14 @@ export function YieldSummary({ outlook }: { outlook: YieldOutlook }) {
       </div>
       <div className="kd-kpi">
         <dt>Kalender {outlook.horizonDays} hari</dt>
-        <dd className="kd-v">{outlook.bookedNights} malam</dd>
+        <dd className="kd-v"><CountUp value={`${outlook.bookedNights} malam`} /></dd>
         <dd className="kd-m">terisi · {outlook.openNights} kosong</dd>
       </div>
       <div className="kd-kpi dark">
         <dt>Perkiraan tambahan dari harga pintar</dt>
         {hasLift ? (
           <>
-            <dd className="kd-v">+{idr(outlook.yieldLiftIdr ?? 0)}</dd>
+            <dd className="kd-v"><CountUp value={`+${idr(outlook.yieldLiftIdr ?? 0)}`} /></dd>
             <dd className="kd-m">
               +{(outlook.yieldLiftPercent ?? 0).toLocaleString("id-ID")}% dari {outlook.openNights} malam kosong, bila terisi seperti biasa
             </dd>
