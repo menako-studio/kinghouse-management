@@ -1,287 +1,184 @@
 "use client"
 
-import { useState } from "react"
-import { createPortal } from "react-dom"
-import { useMounted } from "@/lib/hooks/use-mounted"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import {
-  ExternalLink,
-  Search,
-  Star,
-  Users,
-  Bed,
-  MapPin,
-  Sparkles,
-  Copy,
-  Check,
-  Calendar,
-  HelpCircle,
-  X,
-} from "lucide-react"
+import { ArrowUpRight, Check, Copy, X } from "lucide-react"
+import { useMounted } from "@/lib/hooks/use-mounted"
 import { CURATED_VILLAS } from "@/lib/data"
-import { ChannelBadge } from "@/components/dashboard/channel-badge"
 import { formatCurrency } from "@/lib/utils"
 
 export default function DashboardPropertiesPage() {
   const mounted = useMounted()
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null)
-  const [selectedGuideVilla, setSelectedGuideVilla] = useState<string | null>(null)
+  const [guideOpen, setGuideOpen] = useState(false)
+  const dialogRef = useRef<HTMLDivElement>(null)
 
-  const handleCopyIcal = (slug: string) => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://www.kinghousemanagement.com"
-    const url = `${origin}/api/ical/${slug}`
-    navigator.clipboard.writeText(url)
-    setCopiedSlug(slug)
-    setTimeout(() => setCopiedSlug(null), 2500)
+  const icalUrl = (slug: string) =>
+    `${mounted ? window.location.origin : "https://www.kinghousemanagement.com"}/api/ical/${slug}`
+
+  const handleCopyIcal = async (slug: string) => {
+    try {
+      await navigator.clipboard.writeText(icalUrl(slug))
+      setCopiedSlug(slug)
+      setTimeout(() => setCopiedSlug(null), 2500)
+    } catch {
+      // Clipboard blocked: the read-only field below still lets the user select and copy by hand.
+    }
   }
 
+  useEffect(() => {
+    if (!guideOpen) return
+    dialogRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setGuideOpen(false)
+    document.addEventListener("keydown", onKey)
+    return () => document.removeEventListener("keydown", onKey)
+  }, [guideOpen])
+
   return (
-    <div className="space-y-8 animate-sana-fade-in">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
+    <div className="kd-page">
+      <div className="kd-ph">
         <div>
-          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-ink bg-canvas px-3 py-1 rounded-full border border-border-subtle mb-3">
-            <Sparkles className="h-3.5 w-3.5 text-brand-gold" />
-            <span>DAFTAR UNIT & KALENDER OTA</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
-            Daftar Properti & Sinkronisasi Kalender
-          </h1>
-          <p className="text-sm text-mute mt-1 font-light leading-relaxed">
-            Daftar unit properti aktif, pengaturan tarif dasar, dan link kalender otomatis ke Airbnb / OTA.
+          <h1>Daftar properti</h1>
+          <p>
+            {CURATED_VILLAS.length} unit aktif. Tempel tautan iCal tiap villa ke Airbnb supaya tanggal yang sudah
+            dipesan tidak bisa dipesan dua kali.
           </p>
         </div>
-        <div className="text-xs text-mute bg-white border border-border-subtle px-4 py-2 rounded-2xl shadow-xs self-start sm:self-auto flex items-center space-x-2">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span><strong className="text-ink font-semibold">4 Unit</strong> Terhubung Aktif</span>
+        <div className="kd-ph-a">
+          <button type="button" className="kd-btn kd-btn-line" onClick={() => setGuideOpen(true)}>
+            Cara menghubungkan ke Airbnb
+          </button>
         </div>
       </div>
 
-      {/* Property Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="kd-vgrid">
         {CURATED_VILLAS.map((villa) => (
-          <div
-            key={villa.id}
-            className="rounded-3xl border border-border-subtle bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_-8px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-          >
-            <div>
-              {/* Image & Badges */}
-              <div className="relative aspect-[16/9] overflow-hidden">
-                <Image src={villa.heroImage} alt={villa.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider bg-black/60 text-white backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-                    {villa.area}
-                  </span>
-                  <span className="text-[11px] font-semibold bg-white/95 text-ink backdrop-blur-md px-3 py-1 rounded-full shadow-xs">
-                    {villa.architecturalStyle}
-                  </span>
-                </div>
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white">
-                  <div>
-                    <p className="text-[11px] text-white/75 uppercase tracking-wider font-semibold">Tarif Dasar / Malam</p>
-                    <p className="text-2xl font-bold text-white tracking-tight">
-                      {villa.priceOnRequest ? "Belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
-                    </p>
-                  </div>
-                  {villa.rating > 0 ? (
-                    <div className="flex items-center space-x-1.5 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold border border-white/10">
-                      <Star className="h-3.5 w-3.5 fill-brand-gold text-brand-gold" />
-                      <span>{villa.rating.toFixed(2)}</span>
-                      <span className="text-white/70 font-normal">({villa.reviewsCount} ulasan)</span>
-                    </div>
-                  ) : (
-                    <span className="text-xs bg-emerald-600/90 backdrop-blur-md px-3 py-1 rounded-full font-medium text-white">
-                      Listing Baru
-                    </span>
-                  )}
-                </div>
+          <article key={villa.id} className="kd-vc">
+            <div className="kd-vc-img">
+              <Image src={villa.heroImage} alt="" fill sizes="(max-width: 1023px) 100vw, 400px" />
+            </div>
+            <div className="kd-vc-b">
+              <div>
+                <h3>{villa.name}</h3>
+                <p className="loc">{villa.location}</p>
               </div>
-
-              {/* Content */}
-              <div className="p-6 space-y-4">
-                <div>
-                  <h3 className="text-xl text-ink font-semibold leading-snug line-clamp-1">
-                    {villa.name}
-                  </h3>
-                  <div className="flex items-center space-x-1.5 text-xs text-mute mt-1">
-                    <MapPin className="h-3.5 w-3.5 flex-shrink-0 text-brand-gold" />
-                    <span>{villa.location}</span>
-                  </div>
-                </div>
-
-                <p className="text-xs text-mute leading-relaxed line-clamp-2 font-light">
-                  {villa.editorialDescription.lead}
-                </p>
-
-                {/* Specs */}
-                <div className="flex items-center space-x-4 text-xs text-mute pt-3 border-t border-canvas">
-                  <span className="flex items-center space-x-1.5">
-                    <Users className="h-3.5 w-3.5 text-brand-gold" />
-                    <span>{villa.capacity.guests} Tamu</span>
+              <p className="kd-facts">
+                <span>{villa.capacity.guests} tamu</span>
+                <span>{villa.capacity.bedrooms} kamar tidur</span>
+                <span>{villa.capacity.beds} kasur</span>
+              </p>
+              <div className="kd-vc-p">
+                <b>
+                  {villa.priceOnRequest ? "Tarif belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
+                  {!villa.priceOnRequest && <small> / malam</small>}
+                </b>
+                {villa.rating > 0 ? (
+                  <span className="kd-stars">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.8Z" />
+                    </svg>
+                    {villa.rating.toFixed(2).replace(".", ",")} <span>({villa.reviewsCount} ulasan)</span>
                   </span>
-                  <span>&bull;</span>
-                  <span className="flex items-center space-x-1.5">
-                    <Bed className="h-3.5 w-3.5 text-brand-gold" />
-                    <span>{villa.capacity.bedrooms} Kamar Tidur</span>
-                  </span>
-                  <span>&bull;</span>
-                  <span>{villa.capacity.beds} Kasur</span>
-                </div>
-
-                {/* iCal Feed URL for Non-Tech Operators */}
-                <div className="pt-2 p-3.5 rounded-2xl bg-canvas border border-border-subtle space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold uppercase tracking-wider text-ink flex items-center space-x-1">
-                      <Calendar className="h-3 w-3 text-brand-gold" />
-                      <span>URL Kalender iCal (Airbnb Sync)</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedGuideVilla(villa.name)}
-                      className="text-bronze hover:text-ink font-semibold flex items-center space-x-0.5 cursor-pointer"
-                    >
-                      <HelpCircle className="h-3 w-3" />
-                      <span>Panduan Sync</span>
-                    </button>
-                  </div>
-
-                  <div className="flex items-center space-x-2">
-                    <input
-                      type="text"
-                      readOnly
-                      aria-label={`Tautan iCal ${villa.name}`}
-                      value={`/api/ical/${villa.slug}`}
-                      className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-border-subtle text-xs font-mono text-[#555]"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => handleCopyIcal(villa.slug)}
-                      className="px-3 py-1.5 rounded-xl bg-ink text-white hover:bg-[#2B2A30] text-xs font-semibold transition-all flex items-center space-x-1 cursor-pointer flex-shrink-0"
-                    >
-                      {copiedSlug === villa.slug ? (
-                        <>
-                          <Check className="h-3 w-3 text-emerald-400" />
-                          <span>Disalin!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" />
-                          <span>Salin Link</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Channel Status */}
-                <div className="pt-1">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-mute mb-2">
-                    Status Konektivitas Saluran OTA
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    <ChannelBadge channel="airbnb" status="connected" />
-                    <ChannelBadge channel="booking" status="coming_soon" />
-                    <ChannelBadge channel="agoda" status="coming_soon" />
-                  </div>
+                ) : (
+                  <span className="kd-tag">Listing baru</span>
+                )}
+              </div>
+              <div className="kd-ical">
+                <span className="kd-fld">
+                  <span className="lb">Tautan kalender iCal</span>
+                </span>
+                <div className="kd-ical-r">
+                  <input
+                    type="text"
+                    readOnly
+                    aria-label={`Tautan iCal ${villa.name}`}
+                    value={icalUrl(villa.slug).replace(/^https?:\/\//, "")}
+                    onFocus={(e) => e.currentTarget.select()}
+                    className="kd-inp ro"
+                  />
+                  <button
+                    type="button"
+                    className="kd-btn kd-btn-line kd-btn-s"
+                    onClick={() => handleCopyIcal(villa.slug)}
+                  >
+                    {copiedSlug === villa.slug ? (
+                      <Check className="kd-i" aria-hidden="true" />
+                    ) : (
+                      <Copy className="kd-i" aria-hidden="true" />
+                    )}
+                    <span aria-live="polite">{copiedSlug === villa.slug ? "Disalin" : "Salin"}</span>
+                  </button>
                 </div>
               </div>
             </div>
-
-            {/* Actions */}
-            <div className="p-6 pt-0 flex items-center justify-between gap-3">
-              <Link
-                href="/dashboard/seo"
-                className="flex-1 inline-flex items-center justify-center space-x-2 bg-ink text-white py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs"
-              >
-                <Search className="h-3.5 w-3.5 text-brand-gold" />
-                <span>Kelola SEO & Kata Kunci</span>
-              </Link>
+            <div className="kd-vc-f">
               {villa.airbnbUrl && (
-                <a
-                  href={villa.airbnbUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-1.5 border border-border-subtle text-ink px-4 py-2.5 rounded-2xl text-xs font-semibold hover:bg-canvas hover:border-[#DAD5CC] transition-all shadow-xs"
-                >
-                  <span>Lihat di Airbnb</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-mute" />
+                <a className="kd-lnk" href={villa.airbnbUrl} target="_blank" rel="noopener noreferrer">
+                  Lihat di Airbnb
+                  <ArrowUpRight aria-hidden="true" />
+                  <span className="sr-only"> (tab baru)</span>
                 </a>
               )}
+              <Link className="kd-lnk" href="/dashboard/seo">
+                Atur tampilan Google<span className="sr-only"> untuk {villa.name}</span>
+              </Link>
             </div>
-          </div>
+          </article>
         ))}
       </div>
 
-      {/* iCal Guide Modal for Non-Tech Staff */}
-      {mounted && selectedGuideVilla && createPortal(
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-border-subtle max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 border-b border-border-subtle">
+      {guideOpen && (
+        <div className="kd-dlg" onClick={(e) => e.target === e.currentTarget && setGuideOpen(false)}>
+          <div
+            ref={dialogRef}
+            tabIndex={-1}
+            className="kd-dlg-c"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="guide-title"
+          >
+            <header>
               <div>
-                <h3 className="text-2xl text-ink font-semibold">Panduan Sinkronisasi Kalender</h3>
-                <p className="text-xs text-mute mt-0.5">{selectedGuideVilla}</p>
+                <h2 id="guide-title">Menghubungkan kalender ke Airbnb</h2>
+                <p>Sekali atur per villa, setelah itu berjalan sendiri.</p>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedGuideVilla(null)}
-                className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
-              >
-                <X className="h-4 w-4" />
+              <button type="button" className="kd-ib" onClick={() => setGuideOpen(false)} aria-label="Tutup panduan">
+                <X className="kd-i" aria-hidden="true" />
+              </button>
+            </header>
+            <div className="kd-dlg-b">
+              <ol className="kd-steps">
+                <li>
+                  <span className="kd-tag">1</span>
+                  <span>
+                    Salin tautan iCal villa dari halaman ini.
+                    <em>Tombol Salin ada di kartu tiap villa.</em>
+                  </span>
+                </li>
+                <li>
+                  <span className="kd-tag">2</span>
+                  <span>
+                    Di Airbnb, buka Kalender, pilih listing, lalu Ketersediaan dan Hubungkan kalender lain.
+                    <em>Tempel tautan tadi dan beri nama &quot;Kinghouse&quot;.</em>
+                  </span>
+                </li>
+                <li>
+                  <span className="kd-tag">3</span>
+                  <span>
+                    Airbnb memperbarui tanggal setiap beberapa jam.
+                    <em>Booking WhatsApp yang dicatat di Kalender booking ikut menutup tanggal di Airbnb.</em>
+                  </span>
+                </li>
+              </ol>
+            </div>
+            <div className="kd-dlg-f">
+              <button type="button" className="kd-btn kd-btn-dark" onClick={() => setGuideOpen(false)}>
+                Mengerti
               </button>
             </div>
-
-            <div className="space-y-4 pt-4 text-xs text-[#555] leading-relaxed">
-              <p className="font-medium text-ink">
-                Ikuti 3 langkah mudah ini untuk menghubungkan kalender Kinghouse ke akun Airbnb Anda agar tidak terjadi double-booking:
-              </p>
-
-              <div className="space-y-3">
-                <div className="p-3.5 rounded-2xl bg-canvas border border-border-subtle flex items-start space-x-3">
-                  <span className="h-6 w-6 rounded-full bg-ink text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                    1
-                  </span>
-                  <div>
-                    <strong className="text-ink block">Salin Link iCal</strong>
-                    <span>Klik tombol &quot;Salin Link&quot; di kartu properti di atas.</span>
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-canvas border border-border-subtle flex items-start space-x-3">
-                  <span className="h-6 w-6 rounded-full bg-ink text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                    2
-                  </span>
-                  <div>
-                    <strong className="text-ink block">Buka Pengaturan Kalender di Airbnb</strong>
-                    <span>Masuk ke Akun Host Airbnb &rarr; Buka Listing &rarr; Pilih Menu <strong>&quot;Pricing and availability&quot;</strong> &rarr; Pilih <strong>&quot;Calendar sync&quot;</strong> &rarr; Klik <strong>&quot;Import Calendar&quot;</strong>.</span>
-                  </div>
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-canvas border border-border-subtle flex items-start space-x-3">
-                  <span className="h-6 w-6 rounded-full bg-ink text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                    3
-                  </span>
-                  <div>
-                    <strong className="text-ink block">Paste Link & Simpan</strong>
-                    <span>Tempelkan URL link iCal yang tadi disalin, beri nama &quot;Kinghouse Direct Sync&quot;, lalu klik <strong>Import Calendar</strong>. Selesai!</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-2 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setSelectedGuideVilla(null)}
-                  className="px-6 py-2.5 rounded-2xl bg-ink text-white font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
-                >
-                  Saya Mengerti
-                </button>
-              </div>
-            </div>
           </div>
-        </div>,
-        document.body
+        </div>
       )}
     </div>
   )

@@ -1,1714 +1,1099 @@
 "use client"
 
-import { useState, useEffect, useMemo, useRef } from "react"
-import { createPortal } from "react-dom"
-import Link from "next/link"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
-import {
-  CalendarClock,
-  Plus,
-  Search,
-  Eye,
-  Edit3,
-  Sparkles,
-  BookOpen,
-  CheckCircle,
-  Clock,
-  Trash2,
-  X,
-  Check,
-  ImageIcon,
-  RefreshCw,
-  ExternalLink,
-  Heading,
-  Bold,
-  Italic,
-  List,
-  Quote,
-  Undo,
-  AlertCircle,
-  BarChart2,
-  CheckCircle2,
-} from "lucide-react"
-import { BLOG_POSTS, CURATED_VILLAS } from "@/lib/data"
+import Link from "next/link"
+import { AlertCircle, ArrowLeft, ArrowUpRight, CheckCircle2, Eye, Pencil, Plus, RotateCcw, Search, Trash2, X } from "lucide-react"
+import { CURATED_VILLAS } from "@/lib/data"
 import { BlogPost } from "@/lib/types"
-
 import { useNotifications } from "@/components/dashboard/notification-context"
 import { Select } from "@/components/ui/select"
 import { DatePicker, todayIso } from "@/components/ui/date-picker"
 import { DEFAULT_PUBLISH_TIME_WIB, formatPublishWib, isScheduled, isoToWib, wibToIso } from "@/lib/blog/schedule"
 
-export interface DashboardArticle {
-  id: string
-  title: string
-  slug: string
-  category: string
-  author: {
-    name: string
-    role: string
-    avatar: string
-  }
-  date: string
-  status: "Published" | "Draft" | "Archived"
-  views: string
-  seoScore: number
-  excerpt: string
-  content: string
-  heroImage: string
-  tags: string[]
-  seoKeywords: string[]
-  readTime: number
+type Status = "Published" | "Draft" | "Archived"
+type Article = BlogPost & { status: Status }
+type Filter = "all" | "live" | "scheduled" | "draft" | "trash"
+
+/** Category slugs as stored on each post, with the labels the dashboard shows. */
+const CATEGORIES: Record<string, string> = {
+  "owner-tips": "Tips pemilik",
+  "airbnb-seo": "SEO Airbnb",
+  "revenue-management": "Strategi pendapatan",
+  "jabodetabek-guide": "Panduan Jabodetabek",
+  "guest-experience": "Pengalaman tamu",
 }
-
-const STORAGE_KEY = "kinghouse_cms_blog_articles_v5"
-
-/** Dashboard category labels → slugs used by the public blog filters. */
-const CATEGORY_SLUGS: Record<string, string> = {
+/** Older rows stored the English label instead of the slug. */
+const LEGACY_CATEGORY: Record<string, string> = {
   "Owner Tips": "owner-tips",
-  "Revenue Management": "revenue-management",
   "Airbnb SEO": "airbnb-seo",
-  "Guest Experience": "guest-experience",
+  "Revenue Management": "revenue-management",
   "Jabodetabek Guide": "jabodetabek-guide",
+  "Guest Experience": "guest-experience",
 }
+
+const PHOTOS = [
+  {
+    url: "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg",
+    name: "Kolam dan taman Versatile House",
+    alt: "Kolam renang dan taman luas villa di Jagakarsa, Jakarta Selatan",
+  },
+  {
+    url: "/properties/versatile-house/events/evening-garden-party-banquet.jpg",
+    name: "Acara malam di taman Versatile House",
+    alt: "Meja makan panjang untuk acara keluarga di taman Versatile House",
+  },
+  {
+    url: "/properties/versatile-house/new/VersatileHouse_03_Master_Bedroom.jpg",
+    name: "Kamar utama Versatile House",
+    alt: "Kamar tidur utama Versatile House di Jagakarsa",
+  },
+  {
+    url: "/properties/versatile-house/new/VersatileHouse_02_Living_Hall.jpg",
+    name: "Ruang keluarga Versatile House",
+    alt: "Ruang keluarga lapang Versatile House",
+  },
+  {
+    url: "/properties/sky-house/SkyHouse_IKEA_KamarUtama_Wide.jpeg",
+    name: "Kamar Sky House",
+    alt: "Kamar tidur bergaya hotel di Sky House Tangerang",
+  },
+  {
+    url: "/properties/sky-house/SkyHouse_IKEA_Dapur.webp",
+    name: "Dapur Sky House",
+    alt: "Dapur modern apartemen Sky House Tangerang",
+  },
+  {
+    url: "/properties/skyline-luxury/SkylineLuxury_OrangeCounty_KamarUtama.webp",
+    name: "Kamar Skyline Luxury",
+    alt: "Kamar utama Skyline Luxury di Orange County, Cikarang",
+  },
+  {
+    url: "/properties/santorini-private-pool/santorini-01-pool-hero.webp",
+    name: "Kolam Santorini",
+    alt: "Kolam renang pribadi villa Santorini di Bandung",
+  },
+]
 
 /** Publish-time choices (WIB), every 30 minutes. */
 const PUBLISH_TIMES = Array.from({ length: 48 }, (_, i) => `${String(Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`)
+const PAGE_SIZE = 10
+const SITE_HOST = "kinghousemanagement.com"
 
-const CATEGORY_OPTIONS = [
-  "Owner Tips",
-  "Revenue Management",
-  "Airbnb SEO",
-  "Guest Experience",
-  "Jabodetabek Guide",
-  "Wedding & Events",
-]
-
-const IMAGE_PRESETS = [
-  {
-    name: "Versatile House Garden Pool (Jagakarsa)",
-    url: "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg",
-    altSuggestion: "Kolam renang dan taman luas private villa Jagakarsa Jakarta Selatan",
-  },
-  {
-    name: "Versatile House Master Bedroom (Jagakarsa)",
-    url: "/properties/versatile-house/VersatileHouse_KamarUtama.webp",
-    altSuggestion: "Kamar tidur utama King bed Versatile House Jagakarsa",
-  },
-  {
-    name: "Sky House Hotel-Style Bed (Pinang Tangerang)",
-    url: "/properties/sky-house/SkyHouse_IKEA_KamarUtama_Wide.jpeg",
-    altSuggestion: "Kamar tidur hotel-style Sky House Tangerang dekat IKEA",
-  },
-  {
-    name: "Sky House Modern Kitchen (Pinang Tangerang)",
-    url: "/properties/sky-house/SkyHouse_IKEA_Dapur.webp",
-    altSuggestion: "Dapur bersih modern studio apartment Sky House Tangerang",
-  },
-  {
-    name: "Skyline Luxury Living Lounge (Cikarang)",
-    url: "/properties/skyline-luxury/SkylineLuxury_OrangeCounty_KamarUtama.webp",
-    altSuggestion: "Executive master suite Skyline Luxury Orange County Cikarang",
-  },
-  {
-    name: "Bright & Airy Apartment (Palmerah)",
-    url: "/properties/bright-airy/BrightAiry_Apartment_Kamar_Wide.webp",
-    altSuggestion: "Apartemen modern minimalis Palmerah Jakarta Barat dekat stasiun",
-  },
-]
-
-// Initialize default articles from SSOT
-const INITIAL_DASHBOARD_ARTICLES: DashboardArticle[] = BLOG_POSTS.map((post, idx) => ({
-  id: post.id,
-  title: post.title,
-  slug: post.slug,
-  category:
-    post.category === "owner-tips"
-      ? "Owner Tips"
-      : post.category === "revenue-management"
-      ? "Revenue Management"
-      : post.category === "airbnb-seo"
-      ? "Airbnb SEO"
-      : post.category === "guest-experience"
-      ? "Guest Experience"
-      : "Jabodetabek Guide",
-  author: post.author,
-  date: post.publishedAt,
-  status: idx === 4 ? "Draft" : "Published",
-  views: idx === 0 ? "2,420" : idx === 1 ? "1,850" : idx === 2 ? "3,100" : idx === 3 ? "1,240" : "120",
-  seoScore: idx === 0 ? 98 : idx === 1 ? 95 : idx === 2 ? 100 : idx === 3 ? 92 : 88,
-  excerpt: post.excerpt,
-  content: post.content,
-  heroImage: post.heroImage,
-  tags: post.tags,
-  seoKeywords: post.seoKeywords,
-  readTime: post.readTime,
-}))
-
-function slugify(text: string): string {
-  return text
+const slugify = (text: string) =>
+  text
     .toLowerCase()
     .trim()
-    .replace(/[^\w\s-]/g, "")
+    .replace(/[^a-z0-9\s-]/g, "")
     .replace(/[\s_-]+/g, "-")
     .replace(/^-+|-+$/g, "")
+    .slice(0, 120)
+
+const wordCount = (text: string) => text.trim().split(/\s+/).filter(Boolean).length
+const clip = (text: string, n: number) => (text.length > n ? `${text.slice(0, n - 1).trimEnd()}…` : text)
+const fmtDay = (iso: string) =>
+  new Date(iso).toLocaleDateString("id-ID", {
+    timeZone: "Asia/Jakarta",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  })
+
+/** Six basic on-page checks; shared by the list column and the editor panel. */
+function seoChecks(title: string, excerpt: string, content: string, keyword: string) {
+  const kw = keyword.toLowerCase().trim()
+  const hasKw = kw.length > 2
+  const headings = content.split("\n").filter((l) => /^#{2,3} /.test(l)).length
+  const photos = [...content.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)].filter((m) => m[1].trim()).length
+  const villaSlug = content.match(/\]\(\/villas\/([a-z0-9-]+)/)?.[1]
+  const villa = villaSlug ? CURATED_VILLAS.find((v) => v.slug === villaSlug) : undefined
+  const words = wordCount(content)
+  return [
+    {
+      ok: hasKw && title.toLowerCase().includes(kw),
+      label: "Kata kunci ada di judul",
+      note: hasKw ? keyword : "Isi kata kunci utama dulu",
+    },
+    {
+      ok: hasKw && excerpt.toLowerCase().includes(kw),
+      label: "Kata kunci ada di ringkasan",
+      note: "",
+    },
+    { ok: headings > 0, label: "Ada subjudul", note: `${headings} subjudul` },
+    {
+      ok: photos > 0,
+      label: "Ada foto dengan teks alternatif",
+      note: `${photos} foto`,
+    },
+    {
+      ok: Boolean(villaSlug),
+      label: "Ada tautan ke villa",
+      note: villa ? villa.area : villaSlug ? villaSlug : "Belum ada",
+    },
+    { ok: words >= 300, label: "Minimal 300 kata", note: `${words} kata` },
+  ]
+}
+const passed = (a: Article) => seoChecks(a.title, a.excerpt, a.content, a.seoKeywords[0] ?? "").filter((c) => c.ok).length
+
+function lengthHint(len: number, min: number, max: number) {
+  if (len === 0) return { text: "Wajib diisi", ok: false }
+  if (len < min) return { text: `${len} karakter · terlalu pendek`, ok: false }
+  if (len > max) return { text: `${len} karakter · terlalu panjang`, ok: false }
+  return { text: `${len} karakter · pas`, ok: true }
+}
+
+function toArticle(p: BlogPost): Article {
+  return {
+    ...p,
+    category: LEGACY_CATEGORY[p.category] ?? p.category,
+    status: p.status ?? "Published",
+    tags: Array.isArray(p.tags) ? p.tags : [],
+    seoKeywords: Array.isArray(p.seoKeywords) ? p.seoKeywords : [],
+    excerpt: p.excerpt ?? "",
+    content: p.content ?? "",
+  }
+}
+
+const isLiveNow = (a: Article) => a.status === "Published" && !isScheduled(a)
+
+interface Draft {
+  id: string | null
+  slug: string
+  title: string
+  keyword: string
+  otherKeywords: string[]
+  category: string
+  excerpt: string
+  content: string
+  heroImage: string
+  status: Exclude<Status, "Archived">
+  date: string
+  time: string
+  author?: BlogPost["author"]
+}
+
+const emptyDraft = (): Draft => ({
+  id: null,
+  slug: "",
+  title: "",
+  keyword: "",
+  otherKeywords: [],
+  category: "owner-tips",
+  excerpt: "",
+  content: "",
+  heroImage: PHOTOS[0].url,
+  status: "Draft",
+  date: todayIso(),
+  time: DEFAULT_PUBLISH_TIME_WIB,
+})
+
+function Dialog({
+  id,
+  title,
+  sub,
+  onClose,
+  children,
+  footer,
+}: {
+  id: string
+  title: string
+  sub?: string
+  onClose: () => void
+  children: React.ReactNode
+  footer: React.ReactNode
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const closeRef = useRef(onClose)
+  useEffect(() => {
+    closeRef.current = onClose
+  })
+  useEffect(() => {
+    ref.current?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current()
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [])
+  return (
+    <div className="kd-dlg" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div ref={ref} tabIndex={-1} className="kd-dlg-c" role="dialog" aria-modal="true" aria-labelledby={id}>
+        <header>
+          <div>
+            <h2 id={id}>{title}</h2>
+            {sub && <p>{sub}</p>}
+          </div>
+          <button type="button" className="kd-ib" onClick={onClose} aria-label="Tutup">
+            <X className="kd-i" aria-hidden="true" />
+          </button>
+        </header>
+        <div className="kd-dlg-b">{children}</div>
+        <div className="kd-dlg-f">{footer}</div>
+      </div>
+    </div>
+  )
 }
 
 export default function DashboardBlogPage() {
   const { addAlert, showToast } = useNotifications()
 
-  const [articles, setArticles] = useState<DashboardArticle[]>(INITIAL_DASHBOARD_ARTICLES)
-  const [isHydrated, setIsHydrated] = useState(false)
-  const [mounted, setMounted] = useState(false)
-  const [searchQuery, setSearchQuery] = useState("")
-  const [statusFilter, setStatusFilter] = useState<"all" | "Published" | "Scheduled" | "Draft" | "Archived">("all")
-  const [categoryFilter, setCategoryFilter] = useState<string>("all")
+  const [articles, setArticles] = useState<Article[]>([])
+  const [loadState, setLoadState] = useState<"loading" | "ok" | "error">("loading")
+  const [filter, setFilter] = useState<Filter>("all")
+  const [search, setSearch] = useState("")
+  const [category, setCategory] = useState("all")
+  const [visible, setVisible] = useState(PAGE_SIZE)
+  const [confirm, setConfirm] = useState<{
+    article: Article
+    permanent: boolean
+  } | null>(null)
 
-  // Modal states
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [modalMode, setModalMode] = useState<"create" | "edit">("create")
-  const [editingArticleId, setEditingArticleId] = useState<string | null>(null)
-  const [deleteConfirmArticle, setDeleteConfirmArticle] = useState<{ id: string; title: string; permanent: boolean } | null>(null)
-  const [activeTab, setActiveTab] = useState<"form" | "seo" | "preview">("form")
+  const [draft, setDraft] = useState<Draft | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [lastSaved, setLastSaved] = useState<string | null>(null)
+  const [photoOpen, setPhotoOpen] = useState(false)
+  const [villaOpen, setVillaOpen] = useState(false)
+  const [photo, setPhoto] = useState(PHOTOS[0].url)
+  const [photoUrl, setPhotoUrl] = useState("")
+  const [photoAlt, setPhotoAlt] = useState(PHOTOS[0].alt)
+  const contentRef = useRef<HTMLTextAreaElement>(null)
 
-  // Form states
-  const [formTitle, setFormTitle] = useState("")
-  const [formSlug, setFormSlug] = useState("")
-  const [formCategory, setFormCategory] = useState("Owner Tips")
-  const [formAuthorName, setFormAuthorName] = useState("Kinghouse Editorial")
-  const [formAuthorRole, setFormAuthorRole] = useState("Hospitality Asset Manager")
-  const [formExcerpt, setFormExcerpt] = useState("")
-  const [formContent, setFormContent] = useState("")
-  const [formHeroImage, setFormHeroImage] = useState(IMAGE_PRESETS[0].url)
-  const [formFocusKeyword, setFormFocusKeyword] = useState("sewa villa jagakarsa")
-  const [formKeywords, setFormKeywords] = useState("sewa villa jabodetabek, airbnb superhost, tips properti")
-  const [formStatus, setFormStatus] = useState<"Published" | "Draft" | "Archived">("Published")
-  const [formReadTime, setFormReadTime] = useState(5)
-  // Publish date & time in Jakarta time. A future value schedules the article.
-  const [formPublishDate, setFormPublishDate] = useState(todayIso())
-  const [formPublishTime, setFormPublishTime] = useState(DEFAULT_PUBLISH_TIME_WIB)
-
-  // In-Content Image Inserter Modal Sub-State
-  const [isImagePickerOpen, setIsImagePickerOpen] = useState(false)
-  const [selectedPresetImage, setSelectedPresetImage] = useState(IMAGE_PRESETS[0].url)
-  const [customImageUrl, setCustomImageUrl] = useState("")
-  const [imageAltText, setImageAltText] = useState(IMAGE_PRESETS[0].altSuggestion)
-  const [imagePickerTab, setImagePickerTab] = useState<"presets" | "custom">("presets")
-
-  const contentTextareaRef = useRef<HTMLTextAreaElement>(null)
-
-  // Mount flag for Portal
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true)
-  }, [])
-
-  // Fetch articles from API
-  const fetchArticlesFromApi = async () => {
+  const load = useCallback(async () => {
+    setLoadState("loading")
     try {
       const res = await fetch("/api/blog?status=all")
       const data = await res.json()
-      if (data.success && Array.isArray(data.posts) && data.posts.length > 0) {
-        const mapped: DashboardArticle[] = data.posts.map((p: BlogPost, idx: number) => ({
-          id: p.id || `post-${idx}`,
-          title: p.title,
-          slug: p.slug,
-          category:
-            p.category === "owner-tips" || p.category === "Owner Tips"
-              ? "Owner Tips"
-              : p.category === "revenue-management" || p.category === "Revenue Management"
-              ? "Revenue Management"
-              : p.category === "airbnb-seo" || p.category === "Airbnb SEO"
-              ? "Airbnb SEO"
-              : p.category === "guest-experience" || p.category === "Guest Experience"
-              ? "Guest Experience"
-              : "Jabodetabek Guide",
-          author: p.author || {
-            name: "Kinghouse Editorial",
-            role: "Hospitality Asset Manager",
-            avatar: "/properties/versatile-house/VersatileHouse_Exterior_PoolAndGarden.webp",
-          },
-          date: p.publishedAt || new Date().toISOString().split("T")[0],
-          status: p.status || (idx === 4 ? "Draft" : "Published"),
-          views: "—",
-          seoScore: p.seoScore || (p.featured ? 95 : 85),
-          excerpt: p.excerpt || "",
-          content: p.content || "",
-          heroImage: p.heroImage || IMAGE_PRESETS[0].url,
-          tags: Array.isArray(p.tags) ? p.tags : [],
-          seoKeywords: Array.isArray(p.seoKeywords) ? p.seoKeywords : [],
-          readTime: p.readTime || 4,
-        }))
-        setArticles(mapped)
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(mapped))
-        } catch {}
-      }
-    } catch (err) {
-      console.warn("Failed to fetch articles from API, using cached state:", err)
+      if (!res.ok || !data.success || !Array.isArray(data.posts)) throw new Error(data.error)
+      setArticles(data.posts.map(toArticle))
+      setLoadState("ok")
+    } catch {
+      setLoadState("error")
     }
-  }
-
-  // Load initial from localStorage + API
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          // eslint-disable-next-line react-hooks/set-state-in-effect
-          setArticles(parsed)
-        }
-      }
-    } catch {}
-    setIsHydrated(true)
-    fetchArticlesFromApi()
   }, [])
 
-  // Sync to localStorage
   useEffect(() => {
-    if (isHydrated) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(articles))
-      } catch {}
-    }
-  }, [articles, isHydrated])
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    load()
+  }, [load])
 
-  // Handle ESC key to close modal
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (isImagePickerOpen) setIsImagePickerOpen(false)
-        else if (isModalOpen) setIsModalOpen(false)
-        if (deleteConfirmArticle) setDeleteConfirmArticle(null)
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [isModalOpen, isImagePickerOpen, deleteConfirmArticle])
-
-  // Real-Time SEO Analyzer (Rank Math Style)
-  const seoChecklist = useMemo(() => {
-    const kw = formFocusKeyword.toLowerCase().trim()
-    const titleLower = formTitle.toLowerCase()
-    const excerptLower = formExcerpt.toLowerCase()
-    const contentLower = formContent.toLowerCase()
-
-    const hasTitleKw = kw.length > 2 && titleLower.includes(kw)
-    const titleLengthOk = formTitle.length >= 35 && formTitle.length <= 70
-    const hasExcerptKw = kw.length > 2 && (excerptLower.includes(kw) || contentLower.slice(0, 300).includes(kw))
-    const excerptLengthOk = formExcerpt.length >= 70 && formExcerpt.length <= 180
-    const wordCount = formContent.trim().split(/\s+/).filter(Boolean).length
-    const wordCountOk = wordCount >= 300
-    const hasH2 = formContent.includes("## ")
-    const hasH3 = formContent.includes("### ")
-    const hasImage = formContent.includes("![") && formContent.includes("](")
-    const hasInternalLink = formContent.includes("](/villas") || formContent.includes("](/locations") || formContent.includes("](https://wa.me")
-
-    let score = 30
-    if (hasTitleKw) score += 15
-    if (titleLengthOk) score += 10
-    if (hasExcerptKw) score += 10
-    if (excerptLengthOk) score += 5
-    if (wordCountOk) score += 10
-    if (hasH2) score += 8
-    if (hasH3) score += 4
-    if (hasImage) score += 4
-    if (hasInternalLink) score += 4
-
+  const counts = useMemo(() => {
+    const active = articles.filter((a) => a.status !== "Archived")
     return {
-      score: Math.min(100, score),
-      wordCount,
-      hasTitleKw,
-      titleLengthOk,
-      hasExcerptKw,
-      excerptLengthOk,
-      wordCountOk,
-      hasH2,
-      hasH3,
-      hasImage,
-      hasInternalLink,
+      active: active.length,
+      live: active.filter(isLiveNow).length,
+      scheduled: active.filter((a) => isScheduled(a)).length,
+      draft: active.filter((a) => a.status === "Draft").length,
+      trash: articles.length - active.length,
     }
-  }, [formTitle, formExcerpt, formContent, formFocusKeyword])
+  }, [articles])
 
-  // Formatting Toolbar Action Helper
-  const insertMarkdownSyntax = (prefix: string, suffix = "") => {
-    const textarea = contentTextareaRef.current
-    if (!textarea) return
+  const filtered = useMemo(() => {
+    const q = search.toLowerCase().trim()
+    return articles.filter((a) => {
+      const inStatus =
+        filter === "all"
+          ? a.status !== "Archived"
+          : filter === "live"
+            ? isLiveNow(a)
+            : filter === "scheduled"
+              ? isScheduled(a)
+              : filter === "draft"
+                ? a.status === "Draft"
+                : a.status === "Archived"
+      const inCategory = category === "all" || a.category === category
+      const inSearch = !q || a.title.toLowerCase().includes(q) || a.seoKeywords.some((k) => k.toLowerCase().includes(q))
+      return inStatus && inCategory && inSearch
+    })
+  }, [articles, filter, category, search])
 
-    const start = textarea.selectionStart
-    const end = textarea.selectionEnd
-    const selectedText = formContent.substring(start, end) || "Teks Contoh"
-    const replacement = `${prefix}${selectedText}${suffix}`
+  // ---------- list actions ----------
 
-    const newContent = formContent.substring(0, start) + replacement + formContent.substring(end)
-    setFormContent(newContent)
-
-    setTimeout(() => {
-      textarea.focus()
-      textarea.setSelectionRange(start + prefix.length, start + prefix.length + selectedText.length)
-    }, 50)
-  }
-
-  // Insert Internal Villa Link Helper
-  const insertVillaLink = (villaSlug: string, villaName: string) => {
-    const linkText = `[Lihat detail ${villaName}](/villas/${villaSlug})`
-    insertMarkdownSyntax(`\n\n> 🏡 **Rekomendasi Kinghouse**: `, `${linkText}\n\n`)
-    showToast("Internal Link Disisipkan!", `Tautan ke ${villaName} ditambahkan untuk meningkatkan SEO Topical Authority.`, "info")
-  }
-
-  // Handle In-Content Image Insertion
-  const handleInsertImageToContent = () => {
-    const targetUrl = imagePickerTab === "presets" ? selectedPresetImage : customImageUrl.trim()
-    if (!targetUrl) return
-
-    const alt = imageAltText.trim() || formTitle || "Visual Kinghouse Hospitality"
-    const markdownImage = `\n\n![${alt}](${targetUrl})\n\n`
-
-    const textarea = contentTextareaRef.current
-    if (textarea) {
-      const start = textarea.selectionStart
-      const end = textarea.selectionEnd
-      const newContent = formContent.substring(0, start) + markdownImage + formContent.substring(end)
-      setFormContent(newContent)
-    } else {
-      setFormContent((prev) => prev + markdownImage)
+  async function send(url: string, init: RequestInit, failTitle: string) {
+    try {
+      const res = await fetch(url, init)
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.success !== false) return data
+      showToast(failTitle, data.error || "Coba lagi sebentar lagi.", "error")
+    } catch {
+      showToast(failTitle, "Koneksi terputus. Coba lagi.", "error")
     }
-
-    setIsImagePickerOpen(false)
-    setCustomImageUrl("")
-    showToast("Foto & Alt-Text Disisipkan!", "Gambar berhasil ditambahkan ke dalam artikel dengan tag SEO lengkap.", "success")
+    return null
   }
 
-  // Open Create Modal
-  const handleOpenCreateModal = () => {
-    setModalMode("create")
-    setEditingArticleId(null)
-    setFormTitle("")
-    setFormSlug("")
-    setFormCategory("Owner Tips")
-    setFormAuthorName("Kinghouse Editorial")
-    setFormAuthorRole("Hospitality Asset Manager")
-    setFormExcerpt("")
-    setFormFocusKeyword("sewa villa jagakarsa")
-    setFormContent(
-      "## Mengapa Pasar Hospitality di Jabodetabek Terus Bertumbuh\n\nPermintaan sewa villa keluarga dan staycation di area Jabodetabek mengalami lonjakan signifikan sepanjang tahun 2026.\n\n![Kolam renang dan taman luas private villa Jagakarsa](/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg)\n\n### 3 Faktor Utama Pendorong Okupansi Tinggi\n\n- **Kualitas Fasilitas & Kebersihan Hotel**: Tamu modern mendambakan standar linen dan AC prima.\n- **Konektivitas OTA 2-Arah**: Kalender sinkron tanpa double-booking.\n- **Topical SEO & Google Map Presence**: Listing yang mudah ditemukan di Google Organik.\n\n> 🏡 **Rekomendasi Kinghouse**: [Lihat detail Versatile House Jagakarsa](/villas/versatile-house-jagakarsa) untuk inspirasi tata kelola aset premium."
+  async function moveToTrash(a: Article) {
+    setConfirm(null)
+    if (!(await send(`/api/blog?id=${encodeURIComponent(a.id)}`, { method: "DELETE" }, "Gagal memindahkan ke sampah"))) return
+    setArticles((list) => list.map((x) => (x.id === a.id ? { ...x, status: "Archived" } : x)))
+    showToast("Artikel dipindahkan ke sampah", "Halaman artikel tidak tampil lagi. Anda bisa memulihkannya dari Sampah.", "info")
+  }
+
+  async function deleteForever(a: Article) {
+    setConfirm(null)
+    if (!(await send(`/api/blog?id=${encodeURIComponent(a.id)}&permanent=true`, { method: "DELETE" }, "Gagal menghapus artikel"))) return
+    setArticles((list) => list.filter((x) => x.id !== a.id))
+    showToast("Artikel dihapus permanen", clip(a.title, 60), "info")
+  }
+
+  async function restore(a: Article) {
+    const ok = await send(
+      "/api/blog",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "restore", id: a.id, slug: a.slug }),
+      },
+      "Gagal memulihkan artikel",
     )
-    setFormHeroImage(IMAGE_PRESETS[0].url)
-    setFormKeywords("sewa villa jagakarsa, airbnb superhost, tips properti, yield manajemen")
-    setFormStatus("Published")
-    setFormReadTime(4)
-    setFormPublishDate(todayIso())
-    setFormPublishTime(DEFAULT_PUBLISH_TIME_WIB)
-    setActiveTab("form")
-    setIsModalOpen(true)
+    if (!ok) return
+    setArticles((list) => list.map((x) => (x.id === a.id ? { ...x, status: "Draft" } : x)))
+    showToast("Artikel dipulihkan", "Statusnya sekarang draf.", "success")
   }
 
-  // Open Edit Modal
-  const handleOpenEditModal = (article: DashboardArticle) => {
-    setModalMode("edit")
-    setEditingArticleId(article.id)
-    setFormTitle(article.title)
-    setFormSlug(article.slug)
-    setFormCategory(article.category)
-    setFormAuthorName(article.author.name)
-    setFormAuthorRole(article.author.role)
-    setFormExcerpt(article.excerpt)
-    setFormContent(article.content)
-    setFormHeroImage(article.heroImage || IMAGE_PRESETS[0].url)
-    setFormFocusKeyword(article.seoKeywords?.[0] || article.tags?.[0] || "sewa villa")
-    setFormKeywords(article.seoKeywords ? article.seoKeywords.join(", ") : "")
-    setFormStatus(article.status)
-    setFormReadTime(article.readTime || 5)
-    const publish = isoToWib(article.date)
-    setFormPublishDate(publish.date)
-    setFormPublishTime(publish.time)
-    setActiveTab("form")
-    setIsModalOpen(true)
+  // ---------- editor ----------
+
+  function openEditor(a?: Article) {
+    setLastSaved(null)
+    if (!a) return setDraft(emptyDraft())
+    const publish = isoToWib(a.publishedAt)
+    setDraft({
+      id: a.id,
+      slug: a.slug,
+      title: a.title,
+      keyword: a.seoKeywords[0] ?? "",
+      otherKeywords: a.seoKeywords.slice(1),
+      category: a.category,
+      excerpt: a.excerpt,
+      content: a.content,
+      heroImage: a.heroImage || PHOTOS[0].url,
+      status: a.status === "Draft" ? "Draft" : "Published",
+      date: publish.date,
+      time: publish.time,
+      author: a.author,
+    })
   }
 
-  // Handle Save (Create / Update)
-  const handleSaveArticle = async (e: React.FormEvent) => {
+  const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft((d) => (d ? { ...d, [key]: value } : d))
+
+  function insertAtCursor(text: string) {
+    const ta = contentRef.current
+    setDraft((d) => {
+      if (!d) return d
+      const start = ta?.selectionStart ?? d.content.length
+      const end = ta?.selectionEnd ?? d.content.length
+      return {
+        ...d,
+        content: d.content.slice(0, start) + text + d.content.slice(end),
+      }
+    })
+  }
+
+  function wrap(prefix: string, suffix = "") {
+    const ta = contentRef.current
+    if (!ta || !draft) return
+    const { selectionStart: s, selectionEnd: e } = ta
+    const picked = draft.content.slice(s, e) || "teks"
+    set("content", draft.content.slice(0, s) + prefix + picked + suffix + draft.content.slice(e))
+    requestAnimationFrame(() => {
+      ta.focus()
+      ta.setSelectionRange(s + prefix.length, s + prefix.length + picked.length)
+    })
+  }
+
+  function insertPhoto() {
+    const url = photoUrl.trim() || photo
+    const okUrl = (url.startsWith("/") && !url.startsWith("//")) || url.startsWith("https://images.unsplash.com/")
+    if (!okUrl) return showToast("Alamat foto tidak bisa dipakai", "Pakai foto dari situs ini (/...) atau images.unsplash.com.", "error")
+    insertAtCursor(`\n\n![${photoAlt.trim() || draft?.title || "Foto Kinghouse"}](${url})\n\n`)
+    setPhotoOpen(false)
+    setPhotoUrl("")
+  }
+
+  function insertVilla(slug: string, name: string) {
+    insertAtCursor(`\n\n> **Rekomendasi Kinghouse**: [Lihat detail ${name}](/villas/${slug})\n\n`)
+    setVillaOpen(false)
+  }
+
+  async function save(e: React.FormEvent) {
     e.preventDefault()
-
-    const rawKeywords = formKeywords
-      .split(",")
-      .map((k) => k.trim())
-      .filter((k) => k.length > 0)
-
-    if (formFocusKeyword && !rawKeywords.includes(formFocusKeyword)) {
-      rawKeywords.unshift(formFocusKeyword)
+    if (!draft || saving) return
+    if (!draft.title.trim() || !draft.content.trim()) {
+      showToast("Belum bisa disimpan", "Judul dan isi artikel wajib diisi.", "error")
+      return
     }
-
-    const finalSlug = formSlug || slugify(formTitle) || `artikel-${Date.now()}`
-
+    const isNew = !draft.id
+    const id = draft.id ?? `blog-${Date.now()}`
+    const slug = draft.slug || slugify(draft.title) || `artikel-${Date.now()}`
+    const keyword = draft.keyword.trim()
+    const checks = seoChecks(draft.title, draft.excerpt, draft.content, keyword)
     const payload = {
-      title: formTitle,
-      slug: finalSlug,
-      category: CATEGORY_SLUGS[formCategory] ?? formCategory,
-      excerpt: formExcerpt || formContent.slice(0, 140) + "...",
-      content: formContent,
-      heroImage: formHeroImage,
-      authorName: formAuthorName || "Kinghouse Editorial",
-      authorRole: formAuthorRole || "Hospitality Asset Manager",
-      tags: [formCategory.toLowerCase().replace(/\s+/g, "-")],
-      seoKeywords: rawKeywords,
-      seoScore: seoChecklist.score,
-      readTime: formReadTime || 4,
-      status: formStatus,
-      publishedAt: wibToIso(formPublishDate, formPublishTime),
+      id,
+      slug,
+      title: draft.title.trim(),
+      category: draft.category,
+      excerpt: draft.excerpt,
+      content: draft.content,
+      heroImage: draft.heroImage,
+      authorName: draft.author?.name || "Kinghouse Editorial",
+      authorRole: draft.author?.role || "Hospitality Asset Manager",
+      tags: [draft.category],
+      seoKeywords: [keyword, ...draft.otherKeywords.filter((k) => k !== keyword)].filter(Boolean).slice(0, 20),
+      seoScore: Math.round((checks.filter((c) => c.ok).length / 6) * 100),
+      readTime: Math.min(120, Math.max(1, Math.ceil(wordCount(draft.content) / 200))),
+      status: draft.status,
+      publishedAt: wibToIso(draft.date, draft.time),
     }
-    const scheduled = formStatus === "Published" && isScheduled({ publishedAt: payload.publishedAt, status: formStatus })
 
-    if (modalMode === "create") {
-      const newArticle: DashboardArticle = {
-        id: `blog-${Date.now()}`,
+    setSaving(true)
+    const data = await send(
+      "/api/blog",
+      {
+        method: isNew ? "POST" : "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      },
+      "Artikel gagal disimpan",
+    )
+    setSaving(false)
+    if (!data) return
+
+    const saved = toArticle(
+      data.post ?? {
         ...payload,
-        category: formCategory,
         author: {
           name: payload.authorName,
           role: payload.authorRole,
-          avatar: "/properties/versatile-house/VersatileHouse_Exterior_PoolAndGarden.webp",
+          avatar: draft.author?.avatar ?? "",
         },
-        date: payload.publishedAt,
-        views: "—",
-      }
+        featured: false,
+      },
+    )
+    setArticles((list) => (isNew ? [saved, ...list] : list.map((a) => (a.id === saved.id ? saved : a))))
+    setDraft((d) => (d ? { ...d, id: saved.id, slug: saved.slug } : d))
+    setLastSaved(
+      new Date().toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Asia/Jakarta",
+      }),
+    )
 
-      setArticles([newArticle, ...articles])
-      setIsModalOpen(false)
-
-      try {
-        await fetch("/api/blog", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, id: newArticle.id }),
-        })
-      } catch (err) {
-        console.warn("API Create Error:", err)
-      }
-
+    const scheduled = isScheduled(saved)
+    const title = scheduled ? "Artikel dijadwalkan" : saved.status === "Draft" ? "Draf disimpan" : "Artikel disimpan"
+    const message = scheduled
+      ? `Tayang otomatis ${formatPublishWib(saved.publishedAt)}.`
+      : saved.status === "Draft"
+        ? "Belum tampil di blog."
+        : "Sudah tampil di blog."
+    showToast(title, message, "success")
+    if (isNew)
       addAlert({
-        title: `Artikel Diterbitkan: "${newArticle.title.slice(0, 35)}..."`,
-        message: scheduled
-          ? `Terjadwal tayang ${formatPublishWib(payload.publishedAt)}. SEO Score: ${newArticle.seoScore}/100.`
-          : `SEO Score: ${newArticle.seoScore}/100. Langsung tayang di /blog.`,
+        title: `${title}: ${clip(saved.title, 40)}`,
+        message,
         category: "blog",
-        actionUrl: `/dashboard/blog`,
+        actionUrl: "/dashboard/blog",
       })
+  }
 
-      showToast(
-        scheduled ? "Artikel Dijadwalkan" : "Artikel Berhasil Dibuat!",
-        scheduled
-          ? `Tayang otomatis ${formatPublishWib(payload.publishedAt)}.`
-          : `Status: ${newArticle.status}. SEO Score: ${newArticle.seoScore}/100.`,
-        "success"
-      )
-    } else if (modalMode === "edit" && editingArticleId) {
-      setArticles(
-        articles.map((art) => {
-          if (art.id === editingArticleId) {
-            return {
-              ...art,
-              title: formTitle,
-              slug: finalSlug,
-              category: formCategory,
-              author: {
-                ...art.author,
-                name: formAuthorName,
-                role: formAuthorRole,
-              },
-              excerpt: formExcerpt,
-              content: formContent,
-              heroImage: formHeroImage,
-              status: formStatus,
-              date: payload.publishedAt,
-              seoKeywords: rawKeywords,
-              seoScore: seoChecklist.score,
-              readTime: formReadTime,
+  // ---------- render: editor ----------
+
+  if (draft) {
+    const checks = seoChecks(draft.title, draft.excerpt, draft.content, draft.keyword)
+    const ok = checks.filter((c) => c.ok).length
+    const titleHint = lengthHint(draft.title.trim().length, 40, 65)
+    const excerptHint = lengthHint(draft.excerpt.trim().length, 120, 165)
+    const slug = draft.slug || slugify(draft.title)
+    const publishIso = wibToIso(draft.date, draft.time)
+    const scheduled = draft.status === "Published" && isScheduled({ status: "Published", publishedAt: publishIso })
+    const savedArticle = draft.id ? articles.find((a) => a.id === draft.id) : undefined
+    const covers = PHOTOS.some((p) => p.url === draft.heroImage)
+      ? PHOTOS
+      : [{ url: draft.heroImage, name: "Sampul sekarang", alt: "" }, ...PHOTOS.slice(0, 7)]
+    const statusTag = scheduled ? (
+      <span className="kd-tag warn">Terjadwal</span>
+    ) : draft.status === "Published" ? (
+      <span className="kd-tag ok">Terbit</span>
+    ) : (
+      <span className="kd-tag">Draf</span>
+    )
+
+    return (
+      <form className="kd-page" onSubmit={save}>
+        <button type="button" className="kd-back" onClick={() => setDraft(null)}>
+          <ArrowLeft className="kd-i" aria-hidden="true" />
+          Artikel blog
+        </button>
+        <div className="kd-ph">
+          <div>
+            <h1>{draft.id ? "Ubah artikel" : "Tulis artikel"}</h1>
+            <p>
+              {lastSaved
+                ? `Terakhir disimpan hari ini, ${lastSaved.replace(":", ".")}`
+                : !draft.id
+                  ? "Belum disimpan"
+                  : draft.status === "Draft"
+                    ? "Draf, belum tampil di blog"
+                    : `Tayang ${formatPublishWib(publishIso)}`}
+            </p>
+          </div>
+          <div className="kd-ph-a">
+            {savedArticle && isLiveNow(savedArticle) && (
+              <a className="kd-btn kd-btn-line" href={`/blog/${savedArticle.slug}`} target="_blank" rel="noopener noreferrer">
+                Pratinjau
+                <ArrowUpRight className="kd-i" aria-hidden="true" />
+                <span className="sr-only">(tab baru)</span>
+              </a>
+            )}
+            <button type="submit" className="kd-btn kd-btn-dark" disabled={saving}>
+              {saving ? "Menyimpan…" : "Simpan"}
+            </button>
+          </div>
+        </div>
+
+        <div className="kd-ed">
+          <div className="kd-panel kd-pb kd-stack">
+            <div className="kd-fld">
+              <div className="kd-fld-h">
+                <label htmlFor="blog-title">Judul</label>
+                <span id="blog-title-hint" className={`kd-hint ${titleHint.ok ? "ok" : "warn"}`}>
+                  {titleHint.text}
+                </span>
+              </div>
+              <input
+                id="blog-title"
+                className="kd-inp"
+                value={draft.title}
+                onChange={(e) => set("title", e.target.value)}
+                aria-describedby="blog-title-hint"
+                required
+                maxLength={200}
+              />
+            </div>
+
+            <div className="kd-grid2">
+              <div className="kd-fld">
+                <label htmlFor="blog-kw">Kata kunci utama</label>
+                <input
+                  id="blog-kw"
+                  className="kd-inp"
+                  value={draft.keyword}
+                  onChange={(e) => set("keyword", e.target.value)}
+                  placeholder="Misalnya: sewa villa jagakarsa"
+                  maxLength={40}
+                />
+              </div>
+              <div className="kd-fld">
+                <label htmlFor="blog-cat">Kategori</label>
+                <Select id="blog-cat" className="kd-inp" value={draft.category} onValueChange={(v) => set("category", v)}>
+                  {Object.entries(CATEGORIES).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            </div>
+
+            <div className="kd-fld">
+              <label htmlFor="blog-slug">Alamat artikel</label>
+              <input id="blog-slug" className="kd-inp ro" readOnly value={`${SITE_HOST}/blog/${slug}`} />
+            </div>
+
+            <div className="kd-fld">
+              <div className="kd-fld-h">
+                <label htmlFor="blog-excerpt">Ringkasan</label>
+                <span id="blog-excerpt-hint" className={`kd-hint ${excerptHint.ok ? "ok" : "warn"}`}>
+                  {excerptHint.text}
+                </span>
+              </div>
+              <textarea
+                id="blog-excerpt"
+                className="kd-inp"
+                value={draft.excerpt}
+                onChange={(e) => set("excerpt", e.target.value)}
+                aria-describedby="blog-excerpt-hint"
+                maxLength={500}
+              />
+            </div>
+
+            <div className="kd-fld">
+              <label htmlFor="blog-body">Isi artikel</label>
+              <div className="kd-mdt" role="toolbar" aria-label="Format teks">
+                <button type="button" onClick={() => wrap("## ")}>
+                  Subjudul
+                </button>
+                <button type="button" onClick={() => wrap("### ")}>
+                  Sub-subjudul
+                </button>
+                <button type="button" onClick={() => wrap("**", "**")}>
+                  <b>Tebal</b>
+                </button>
+                <button type="button" onClick={() => wrap("*", "*")}>
+                  <i>Miring</i>
+                </button>
+                <button type="button" onClick={() => wrap("- ")}>
+                  Daftar
+                </button>
+                <button type="button" onClick={() => wrap("> ")}>
+                  Kutipan
+                </button>
+                <button type="button" onClick={() => setPhotoOpen(true)}>
+                  Sisipkan foto
+                </button>
+                <button type="button" onClick={() => setVillaOpen(true)}>
+                  Tautkan villa
+                </button>
+              </div>
+              <textarea
+                id="blog-body"
+                ref={contentRef}
+                className="kd-inp"
+                value={draft.content}
+                onChange={(e) => set("content", e.target.value)}
+                placeholder="Tulis dengan format Markdown. ## untuk subjudul, - untuk daftar."
+                required
+              />
+            </div>
+
+            <div className="kd-fld">
+              <span className="lb" id="blog-cover">
+                Foto sampul
+              </span>
+              <div className="kd-covers" role="group" aria-labelledby="blog-cover">
+                {covers.map((p) => (
+                  <button
+                    key={p.url}
+                    type="button"
+                    aria-pressed={draft.heroImage === p.url}
+                    aria-label={`Sampul: ${p.name}`}
+                    onClick={() => set("heroImage", p.url)}
+                  >
+                    <Image src={p.url} alt="" fill sizes="160px" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <aside className="kd-ed-side">
+            <section className="kd-panel" aria-labelledby="h-pub">
+              <header>
+                <h2 id="h-pub">Terbitkan</h2>
+                {statusTag}
+              </header>
+              <div className="kd-pb kd-stack">
+                <div className="kd-fld">
+                  <label htmlFor="blog-status">Status</label>
+                  <Select
+                    id="blog-status"
+                    className="kd-inp"
+                    value={draft.status}
+                    onValueChange={(v) => set("status", v as Draft["status"])}
+                  >
+                    <option value="Published">Terbit</option>
+                    <option value="Draft">Draf</option>
+                  </Select>
+                </div>
+                <div className="kd-grid2">
+                  <div className="kd-fld">
+                    <label htmlFor="blog-date">Tanggal tayang</label>
+                    <DatePicker id="blog-date" className="kd-inp" value={draft.date} onValueChange={(v) => set("date", v)} />
+                  </div>
+                  <div className="kd-fld">
+                    <label htmlFor="blog-time">Jam (WIB)</label>
+                    <Select id="blog-time" className="kd-inp" value={draft.time} onValueChange={(v) => set("time", v)}>
+                      {PUBLISH_TIMES.map((t) => (
+                        <option key={t} value={t}>
+                          {t.replace(":", ".")}
+                        </option>
+                      ))}
+                    </Select>
+                  </div>
+                </div>
+                <p className="kd-sub">
+                  {scheduled
+                    ? `Akan tayang otomatis ${formatPublishWib(publishIso)}.`
+                    : "Pilih tanggal yang akan datang untuk menjadwalkan."}
+                </p>
+              </div>
+            </section>
+
+            <section className="kd-panel" aria-labelledby="h-seo">
+              <header>
+                <h2 id="h-seo">Pemeriksaan SEO</h2>
+              </header>
+              <div className="kd-pb kd-stack">
+                <div className="kd-ring">
+                  <b>
+                    {ok} <small>dari 6</small>
+                  </b>
+                  <span className="kd-sub">
+                    {ok === 6 ? "Semua cek lolos." : `${6 - ok} cek belum lolos.`} Ini cek dasar di halaman, bukan jaminan peringkat Google.
+                  </span>
+                </div>
+                <ul className="kd-ck">
+                  {checks.map((c) => (
+                    <li key={c.label} className={c.ok ? "y" : "n"}>
+                      {c.ok ? <CheckCircle2 aria-hidden="true" /> : <AlertCircle aria-hidden="true" />}
+                      <span>
+                        <span className="sr-only">{c.ok ? "Lolos: " : "Belum lolos: "}</span>
+                        {c.label}
+                        {c.note && <em>{c.note}</em>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div>
+                  <p className="kd-sub" style={{ marginBottom: 8 }}>
+                    Tampilan di Google
+                  </p>
+                  <div className="kd-serp">
+                    <p className="u">{SITE_HOST} › blog</p>
+                    <p className="h">{clip(draft.title || "Judul artikel", 62)}</p>
+                    <p className="d">{clip(draft.excerpt || "Ringkasan artikel muncul di sini.", 160)}</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        {photoOpen && (
+          <Dialog
+            id="dlg-photo"
+            title="Sisipkan foto"
+            sub="Teks alternatif membantu Google dan pembaca layar memahami foto."
+            onClose={() => setPhotoOpen(false)}
+            footer={
+              <>
+                <button type="button" className="kd-btn kd-btn-line" onClick={() => setPhotoOpen(false)}>
+                  Batal
+                </button>
+                <button type="button" className="kd-btn kd-btn-dark" onClick={insertPhoto}>
+                  Sisipkan
+                </button>
+              </>
             }
-          }
-          return art
-        })
-      )
-      setIsModalOpen(false)
+          >
+            <div className="kd-covers" role="group" aria-label="Pilih foto">
+              {PHOTOS.map((p) => (
+                <button
+                  key={p.url}
+                  type="button"
+                  aria-pressed={!photoUrl && photo === p.url}
+                  aria-label={p.name}
+                  onClick={() => {
+                    setPhoto(p.url)
+                    setPhotoUrl("")
+                    setPhotoAlt(p.alt)
+                  }}
+                >
+                  <Image src={p.url} alt="" fill sizes="140px" />
+                </button>
+              ))}
+            </div>
+            <div className="kd-fld">
+              <label htmlFor="photo-url">
+                Atau alamat foto lain <small>(boleh kosong)</small>
+              </label>
+              <input
+                id="photo-url"
+                className="kd-inp"
+                value={photoUrl}
+                onChange={(e) => setPhotoUrl(e.target.value)}
+                placeholder="/properties/... atau https://images.unsplash.com/..."
+              />
+            </div>
+            <div className="kd-fld">
+              <label htmlFor="photo-alt">Teks alternatif</label>
+              <input id="photo-alt" className="kd-inp" value={photoAlt} onChange={(e) => setPhotoAlt(e.target.value)} />
+            </div>
+          </Dialog>
+        )}
 
-      try {
-        await fetch("/api/blog", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, id: editingArticleId }),
-        })
-      } catch (err) {
-        console.warn("API Update Error:", err)
-      }
-
-      addAlert({
-        title: `Artikel Diperbarui: "${formTitle.slice(0, 35)}..."`,
-        message: `SEO Score: ${seoChecklist.score}/100. Data tersinkronisasi ke API.`,
-        category: "blog",
-        actionUrl: `/dashboard/blog`,
-      })
-
-      showToast("Perubahan Disimpan!", "Artikel dan metadata SEO berhasil diperbarui.", "success")
-    }
-  }
-
-  // Soft Delete (Archive)
-  const handleSoftDelete = async (article: DashboardArticle) => {
-    setArticles(articles.map((a) => (a.id === article.id ? { ...a, status: "Archived" } : a)))
-    setDeleteConfirmArticle(null)
-
-    try {
-      await fetch(`/api/blog?id=${encodeURIComponent(article.id)}`, {
-        method: "DELETE", // default is soft delete to Archived
-      })
-    } catch (err) {
-      console.warn("API Soft Delete Error:", err)
-    }
-
-    addAlert({
-      title: `Artikel Dipindahkan ke Sampah: "${article.title.slice(0, 30)}..."`,
-      message: `Artikel diarsipkan (Soft Delete). Peringkat Google tetap aman dari broken link 404.`,
-      category: "blog",
-    })
-
-    showToast("Artikel Dipindahkan ke Sampah", `Status: Archived. Anda bisa memulihkannya kapan saja di tab Sampah.`, "info")
-  }
-
-  // Permanent Delete
-  const handlePermanentDelete = async (id: string) => {
-    const target = articles.find((a) => a.id === id)
-    setArticles(articles.filter((a) => a.id !== id))
-    setDeleteConfirmArticle(null)
-
-    try {
-      await fetch(`/api/blog?id=${encodeURIComponent(id)}&permanent=true`, {
-        method: "DELETE",
-      })
-    } catch (err) {
-      console.warn("API Permanent Delete Error:", err)
-    }
-
-    if (target) {
-      showToast("Artikel Dihapus Permanen", `Artikel #${target.id} telah dihapus dari database.`, "info")
-    }
-  }
-
-  // Restore Article
-  const handleRestoreArticle = async (article: DashboardArticle) => {
-    setArticles(articles.map((a) => (a.id === article.id ? { ...a, status: "Draft" } : a)))
-
-    try {
-      await fetch("/api/blog", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "restore", id: article.id, slug: article.slug }),
-      })
-    } catch (err) {
-      console.warn("API Restore Error:", err)
-    }
-
-    addAlert({
-      title: `Artikel Dipulihkan: "${article.title.slice(0, 30)}..."`,
-      message: `Status artikel dikembalikan menjadi Draft.`,
-      category: "blog",
-    })
-
-    showToast("Artikel Berhasil Dipulihkan!", `Status sekarang: Draft. Siap diedit dan dipublikasikan.`, "success")
-  }
-
-  // 1-Click Status Toggle
-  const handleToggleStatus = async (article: DashboardArticle) => {
-    const nextStatus: "Published" | "Draft" = article.status === "Published" ? "Draft" : "Published"
-    setArticles(articles.map((a) => (a.id === article.id ? { ...a, status: nextStatus } : a)))
-
-    try {
-      await fetch("/api/blog", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: article.id, slug: article.slug, status: nextStatus }),
-      })
-    } catch (err) {
-      console.warn("API Toggle Status Error:", err)
-    }
-
-    showToast(
-      nextStatus === "Published" ? "Artikel Dipublikasikan! ✓" : "Artikel Diubah Jadi Draft",
-      `Status artikel sekarang: ${nextStatus}. Frontend /blog otomatis tersinkronisasi.`,
-      nextStatus === "Published" ? "success" : "info"
+        {villaOpen && (
+          <Dialog
+            id="dlg-villa"
+            title="Tautkan villa"
+            sub="Tautan ke halaman villa membantu pembaca memesan dan menguatkan SEO."
+            onClose={() => setVillaOpen(false)}
+            footer={
+              <button type="button" className="kd-btn kd-btn-line" onClick={() => setVillaOpen(false)}>
+                Batal
+              </button>
+            }
+          >
+            <div className="kd-vl" style={{ border: "1px solid var(--line)", borderRadius: 16 }}>
+              {CURATED_VILLAS.map((v) => (
+                <button key={v.slug} type="button" onClick={() => insertVilla(v.slug, v.name)}>
+                  <Image src={v.heroImage} alt="" width={44} height={44} />
+                  <span style={{ minWidth: 0 }}>
+                    <b>{v.name}</b>
+                    <em>{v.location}</em>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </Dialog>
+        )}
+      </form>
     )
   }
 
-  // Filtered articles
-  const filteredArticles = useMemo(() => {
-    return articles.filter((art) => {
-      const matchesSearch =
-        art.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        art.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        art.seoKeywords.some((k) => k.toLowerCase().includes(searchQuery.toLowerCase()))
+  // ---------- render: list ----------
 
-      const matchesStatus =
-        statusFilter === "all"
-          ? art.status !== "Archived" // by default "all" excludes Trash
-          : statusFilter === "Scheduled"
-          ? art.status === "Published" && isScheduled({ status: art.status, publishedAt: art.date })
-          : statusFilter === "Published"
-          ? art.status === "Published" && !isScheduled({ status: art.status, publishedAt: art.date })
-          : art.status === statusFilter
-
-      const matchesCategory = categoryFilter === "all" || art.category === categoryFilter
-
-      return matchesSearch && matchesStatus && matchesCategory
-    })
-  }, [articles, searchQuery, statusFilter, categoryFilter])
-
-  // KPIs
-  const publishedCount = articles.filter((a) => a.status === "Published" && !isScheduled({ status: a.status, publishedAt: a.date })).length
-  const draftCount = articles.filter((a) => a.status === "Draft").length
-  const archivedCount = articles.filter((a) => a.status === "Archived").length
-  const scheduledCount = articles.filter((a) => isScheduled({ status: a.status, publishedAt: a.date })).length
-  const activeArticles = articles.filter((a) => a.status !== "Archived")
-  const avgSeo =
-    activeArticles.length > 0
-      ? (activeArticles.reduce((sum, a) => sum + (a.seoScore || 85), 0) / activeArticles.length).toFixed(1)
-      : "0"
+  const shown = filtered.slice(0, visible)
+  const subtitle = [
+    `${counts.active} artikel`,
+    `${counts.live} terbit`,
+    counts.scheduled ? `${counts.scheduled} terjadwal` : "",
+    counts.draft ? `${counts.draft} draf` : "",
+  ]
+    .filter(Boolean)
+    .join(" · ")
+  const FILTERS: [Filter, string][] = [
+    ["all", "Semua"],
+    ["live", "Terbit"],
+    ["scheduled", "Terjadwal"],
+    ["draft", "Draf"],
+    ["trash", `Sampah${counts.trash ? ` (${counts.trash})` : ""}`],
+  ]
 
   return (
-    <div className="space-y-8 animate-sana-fade-in">
-      {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border-subtle pb-6">
+    <div className="kd-page">
+      <div className="kd-ph">
         <div>
-          <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-wider text-ink bg-canvas px-3 py-1 rounded-full border border-border-subtle mb-3">
-            <BookOpen className="h-3.5 w-3.5 text-brand-gold" />
-            <span>ARTIKEL &amp; BLOG EDUKASI</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl text-ink font-semibold tracking-tight">
-            Kelola Artikel Blog
-          </h1>
-          <p className="text-sm text-mute mt-1 font-light leading-relaxed">
-            Tulis, edit, dan publikasikan artikel panduan sewa villa untuk menarik calon tamu dari pencarian Google.
-          </p>
+          <h1>Artikel blog</h1>
+          <p>{loadState === "ok" ? subtitle : "Tulis dan jadwalkan artikel untuk calon tamu dan pemilik."}</p>
         </div>
-
-        <div className="flex items-center space-x-3 self-start sm:self-auto">
-          <button
-            type="button"
-            onClick={fetchArticlesFromApi}
-            className="p-2.5 rounded-2xl bg-canvas border border-border-subtle text-mute hover:text-ink hover:bg-[#EAE7E0] transition-colors cursor-pointer"
-            title="Refresh data dari database"
-          >
-            <RefreshCw className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={handleOpenCreateModal}
-            className="inline-flex items-center space-x-2 bg-ink text-white px-5 py-2.5 rounded-2xl text-xs font-semibold hover:bg-[#2B2A30] transition-all shadow-xs cursor-pointer"
-          >
-            <Plus className="h-4 w-4 text-brand-gold" />
-            <span>Buat Artikel Baru</span>
+        <div className="kd-ph-a">
+          <Link className="kd-btn kd-btn-line kd-hide-m" href="/blog" target="_blank" rel="noopener noreferrer">
+            Lihat blog
+            <ArrowUpRight className="kd-i" aria-hidden="true" />
+            <span className="sr-only">(tab baru)</span>
+          </Link>
+          <button type="button" className="kd-btn kd-btn-dark" onClick={() => openEditor()}>
+            <Plus className="kd-i" aria-hidden="true" />
+            Tulis artikel
           </button>
         </div>
       </div>
 
-      {/* Dynamic Stats Summary */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-5">
-        <div className="p-6 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
-          <span className="text-xs font-semibold text-mute uppercase tracking-wider">
-            Total Artikel Aktif
-          </span>
-          <p className="text-3xl font-bold text-ink tracking-tight">{activeArticles.length}</p>
-          <span className="inline-block text-[11px] font-semibold text-mute bg-canvas px-2 py-0.5 rounded-full border border-border-subtle">
-            {publishedCount} Terbit &bull; {scheduledCount} Terjadwal &bull; {draftCount} Draft
-          </span>
-        </div>
-
-        <div className="p-6 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
-          <span className="text-xs font-semibold text-mute uppercase tracking-wider">
-            Artikel Tayang (Live)
-          </span>
-          <p className="text-3xl font-bold text-emerald-700 tracking-tight">{publishedCount} Live</p>
-          <span className="inline-block text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-            Terindeks di Google &amp; Halaman Blog
-          </span>
-        </div>
-
-        <div className="p-6 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
-          <span className="text-xs font-semibold text-mute uppercase tracking-wider">
-            Rata-Rata Skor SEO
-          </span>
-          <p className="text-3xl font-bold text-ink tracking-tight">{avgSeo} / 100</p>
-          <span className="inline-block text-[11px] font-semibold text-bronze bg-canvas px-2 py-0.5 rounded-full border border-border-subtle">
-            Standar Kualitas Google
-          </span>
-        </div>
-
-        <div className="p-6 rounded-3xl bg-white border border-border-subtle shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)] space-y-1 hover:-translate-y-0.5 transition-transform">
-          <span className="text-xs font-semibold text-mute uppercase tracking-wider">
-            Arsip &amp; Sampah
-          </span>
-          <p className="text-3xl font-bold text-mute tracking-tight">{archivedCount}</p>
-          <span className="inline-block text-[11px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
-            Dapat dipulihkan kapan saja
-          </span>
-        </div>
-      </div>
-
-      {/* Filter & Search Bar */}
-      <div className="rounded-3xl border border-border-subtle bg-white p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
-        <div className="relative flex-1 max-w-md">
-          <Search className="h-3.5 w-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-mute" />
-          <input
-            type="text"
-            placeholder="Cari judul artikel, topik, atau kata kunci SEO..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 rounded-2xl bg-canvas border border-border-subtle text-xs focus:outline-none focus:border-brand-gold transition-all"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Status Tabs (Including Soft-Delete Trash) */}
-          <div className="flex items-center space-x-1 bg-canvas p-1 rounded-2xl border border-border-subtle">
-            {[
-              { key: "all", label: "Semua" },
-              { key: "Published", label: "Published" },
-              { key: "Scheduled", label: `Terjadwal (${scheduledCount})` },
-              { key: "Draft", label: "Draft" },
-              { key: "Archived", label: `Sampah (${archivedCount})` },
-            ].map((st) => (
+      <div className="kd-tool">
+        <div className="kd-tool-l">
+          <div className="kd-seg" role="group" aria-label="Status">
+            {FILTERS.map(([key, label]) => (
               <button
-                key={st.key}
+                key={key}
                 type="button"
-                onClick={() => setStatusFilter(st.key as "all" | "Published" | "Scheduled" | "Draft" | "Archived")}
-                className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  statusFilter === st.key
-                    ? "bg-ink text-white shadow-xs"
-                    : "text-mute hover:text-ink"
-                }`}
+                aria-pressed={filter === key}
+                onClick={() => {
+                  setFilter(key)
+                  setVisible(PAGE_SIZE)
+                }}
               >
-                {st.label}
-
+                {label}
               </button>
             ))}
           </div>
-
-          {/* Category Dropdown */}
-          <Select
-            aria-label="Filter kategori"
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-2xl bg-canvas border border-border-subtle text-xs font-medium text-ink focus:outline-none focus:border-brand-gold cursor-pointer"
-          >
-            <option value="all">Semua Kategori</option>
-            {CATEGORY_OPTIONS.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </Select>
-
-          <Link
-            href="/blog"
-            target="_blank"
-            className="inline-flex items-center space-x-1 text-xs font-semibold text-ink hover:text-bronze px-3 py-1.5 rounded-2xl hover:bg-canvas transition-colors"
-          >
-            <span>Public Blog</span>
-            <ExternalLink className="h-3 w-3" />
-          </Link>
+        </div>
+        <div className="kd-tool-r" style={{ flex: 1, justifyContent: "flex-end" }}>
+          <label className="kd-search">
+            <Search className="kd-i" aria-hidden="true" />
+            <span className="sr-only">Cari artikel</span>
+            <input
+              type="search"
+              placeholder="Cari judul atau kata kunci"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value)
+                setVisible(PAGE_SIZE)
+              }}
+            />
+          </label>
+          <div style={{ minWidth: 210 }}>
+            <Select
+              aria-label="Filter kategori"
+              className="kd-inp"
+              value={category}
+              onValueChange={(v) => {
+                setCategory(v)
+                setVisible(PAGE_SIZE)
+              }}
+            >
+              <option value="all">Semua kategori</option>
+              {Object.entries(CATEGORIES).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </Select>
+          </div>
         </div>
       </div>
 
-      {/* Article Table */}
-      <div className="rounded-3xl border border-border-subtle bg-white overflow-hidden shadow-[0_4px_20px_-2px_rgba(0,0,0,0.03)]">
-        <div className="p-6 sm:p-8 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-white via-white to-canvas">
-          <div>
-            <h3 className="text-xl text-ink font-semibold">
-              Daftar Artikel {statusFilter === "Archived" ? "Sampah (Archived)" : "Aktif"} ({filteredArticles.length})
-            </h3>
-            <p className="text-xs text-mute mt-0.5">
-              {statusFilter === "Archived"
-                ? "Artikel yang dihapus tersimpan di sini agar Google tidak mengalami broken link 404. Anda dapat memulihkannya kapan saja."
-                : "Klik judul untuk preview, tombol edit untuk mengubah konten, atau tombol status untuk switch draft/publish."}
-            </p>
-          </div>
-        </div>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+      <section className="kd-panel" aria-label="Daftar artikel">
+        {loadState === "loading" ? (
+          <p className="kd-empty" role="status">
+            Memuat artikel…
+          </p>
+        ) : loadState === "error" ? (
+          <p className="kd-empty" role="alert">
+            Artikel gagal dimuat.{" "}
+            <button type="button" className="kd-lnk" onClick={load}>
+              Coba lagi
+            </button>
+          </p>
+        ) : shown.length === 0 ? (
+          <p className="kd-empty" role="status">
+            {filter === "trash"
+              ? "Sampah kosong."
+              : search || category !== "all"
+                ? "Tidak ada artikel yang cocok."
+                : "Belum ada artikel di sini."}
+          </p>
+        ) : (
+          <table className="kd-tbl">
             <thead>
-              <tr className="border-b border-border-subtle bg-[#FAFAF8] text-[11px] font-bold uppercase tracking-wider text-mute">
-                <th className="py-4 px-6">Judul & Kategori</th>
-                <th className="py-4 px-6">Status Publikasi</th>
-                <th className="py-4 px-6">SEO Score</th>
-                <th className="py-4 px-6">Tanggal Rilis</th>
-                <th className="py-4 px-6">Estimasi Pembaca</th>
-                <th className="py-4 px-6 text-right">Aksi Manajemen</th>
+              <tr>
+                <th scope="col">Artikel</th>
+                <th scope="col">Status</th>
+                <th scope="col">Cek SEO</th>
+                <th scope="col">Tayang</th>
+                <th scope="col" className="r">
+                  <span className="sr-only">Aksi</span>
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-canvas text-xs">
-              {filteredArticles.length > 0 ? (
-                filteredArticles.map((article) => (
-                  <tr key={article.id} className="hover:bg-[#FAFAF8]/90 transition-colors group">
-                    <td className="py-4 px-6 max-w-sm">
-                      <div className="flex items-center space-x-3">
-                        <div className="relative h-10 w-14 rounded-xl overflow-hidden flex-shrink-0 bg-canvas border border-border-subtle">
-                          <Image src={article.heroImage || IMAGE_PRESETS[0].url} alt={article.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="font-semibold text-ink line-clamp-1 group-hover:text-bronze transition-colors">
-                            {article.title}
-                          </p>
-                          <div className="flex items-center space-x-2 text-xs text-mute mt-0.5">
-                            <span className="font-medium text-bronze">{article.category}</span>
-                            <span>&bull;</span>
-                            <span className="font-mono text-[11px]">/blog/{article.slug}</span>
-                          </div>
+            <tbody>
+              {shown.map((a) => {
+                const score = passed(a)
+                const scheduled = isScheduled(a)
+                return (
+                  <tr key={a.id}>
+                    <td>
+                      <div className="kd-pn">
+                        {a.heroImage && <Image src={a.heroImage} alt="" width={56} height={42} />}
+                        <div style={{ minWidth: 0 }}>
+                          <strong style={{ maxWidth: 440 }} title={a.title}>
+                            {a.title}
+                          </strong>
+                          <em>
+                            {CATEGORIES[a.category] ?? a.category} · {clip(`/blog/${a.slug}`, 40)}
+                          </em>
                         </div>
                       </div>
                     </td>
-
-                    <td className="py-4 px-6">
-                      {article.status === "Archived" ? (
-                        <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-[11px] font-bold bg-gray-100 text-gray-700 border border-gray-300">
-                          <span>Archived (Trash)</span>
-                        </span>
+                    <td data-l="Status">
+                      {a.status === "Archived" ? (
+                        <span className="kd-tag">Sampah</span>
+                      ) : a.status === "Draft" ? (
+                        <span className="kd-tag">Draf</span>
+                      ) : scheduled ? (
+                        <span className="kd-tag warn">Terjadwal</span>
                       ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleToggleStatus(article)}
-                          title="Klik untuk mengubah status Publikasi"
-                          className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
-                            article.status === "Published" && isScheduled({ status: article.status, publishedAt: article.date })
-                              ? "bg-[#EFE2CE] text-[#6B4B2A] border-brand-sandstone hover:bg-[#E8D8BF]"
-                              : article.status === "Published"
-                              ? "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
-                              : "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100"
-                          }`}
-                        >
-                          {article.status === "Published" && isScheduled({ status: article.status, publishedAt: article.date }) ? (
-                            <>
-                              <CalendarClock className="h-3 w-3 text-[#6B4B2A]" />
-                              <span>Terjadwal · {formatPublishWib(article.date)}</span>
-                            </>
-                          ) : article.status === "Published" ? (
-                            <>
-                              <CheckCircle className="h-3 w-3 text-emerald-700" />
-                              <span>Published</span>
-                            </>
-                          ) : (
-                            <>
-                              <Clock className="h-3 w-3 text-amber-700" />
-                              <span>Draft</span>
-                            </>
-                          )}
-                        </button>
+                        <span className="kd-tag ok">Terbit</span>
                       )}
                     </td>
-
-                    <td className="py-4 px-6">
-                      <div className="flex items-center space-x-1.5 font-mono font-semibold text-ink">
-                        <Sparkles className={`h-3.5 w-3.5 ${article.seoScore >= 90 ? "text-brand-gold" : "text-amber-700"}`} />
-                        <span>{article.seoScore || 85}/100</span>
-                      </div>
+                    <td data-l="Cek SEO">
+                      <span className={`kd-score${score < 6 ? " mid" : ""}`}>
+                        <i aria-hidden="true">
+                          <b
+                            style={{
+                              width: `${Math.round((score / 6) * 100)}%`,
+                            }}
+                          />
+                        </i>
+                        {score} dari 6
+                      </span>
                     </td>
-
-                    <td className="py-4 px-6 text-mute whitespace-nowrap">{formatPublishWib(article.date)}</td>
-
-                    <td className="py-4 px-6 font-semibold text-ink">
-                      {article.views} reads
+                    <td data-l="Tayang" className="kd-num" style={{ whiteSpace: "nowrap" }}>
+                      {scheduled ? formatPublishWib(a.publishedAt) : fmtDay(a.publishedAt)}
                     </td>
-
-                    <td className="py-4 px-6 text-right">
-                      <div className="inline-flex items-center space-x-1.5">
-                        {article.status === "Archived" ? (
+                    <td className="r">
+                      <span className="kd-rowact">
+                        {a.status === "Archived" ? (
                           <>
-                            <button
-                              type="button"
-                              onClick={() => handleRestoreArticle(article)}
-                              className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-semibold text-xs transition-colors cursor-pointer border border-emerald-200"
-                              title="Pulihkan Artikel ke Draft"
-                            >
-                              <Undo className="h-3.5 w-3.5" />
-                              <span>Pulihkan</span>
+                            <button type="button" className="kd-ib" onClick={() => restore(a)} aria-label={`Pulihkan ${a.title}`}>
+                              <RotateCcw className="kd-i" aria-hidden="true" />
                             </button>
                             <button
                               type="button"
-                              onClick={() => setDeleteConfirmArticle({ id: article.id, title: article.title, permanent: true })}
-                              className="p-1.5 rounded-xl text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                              title="Hapus Permanen dari Database"
+                              className="kd-ib"
+                              onClick={() => setConfirm({ article: a, permanent: true })}
+                              aria-label={`Hapus permanen ${a.title}`}
                             >
-                              <Trash2 className="h-4 w-4" />
+                              <Trash2 className="kd-i" aria-hidden="true" />
                             </button>
                           </>
                         ) : (
                           <>
-                            <button
-                              type="button"
-                              onClick={() => handleOpenEditModal(article)}
-                              className="p-2 rounded-xl text-mute hover:text-ink hover:bg-canvas transition-colors cursor-pointer"
-                              title="Edit Artikel & SEO"
-                            >
-                              <Edit3 className="h-4 w-4" />
+                            <button type="button" className="kd-ib" onClick={() => openEditor(a)} aria-label={`Ubah ${a.title}`}>
+                              <Pencil className="kd-i" aria-hidden="true" />
                             </button>
-
-                            <Link
-                              href={`/blog/${article.slug}`}
-                              target="_blank"
-                              className="p-2 rounded-xl text-mute hover:text-ink hover:bg-canvas transition-colors"
-                              title="Lihat Pratinjau Public"
-                            >
-                              <Eye className="h-4 w-4" />
-                            </Link>
-
+                            {isLiveNow(a) && (
+                              <a
+                                className="kd-ib"
+                                href={`/blog/${a.slug}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Lihat ${a.title} di blog (tab baru)`}
+                              >
+                                <Eye className="kd-i" aria-hidden="true" />
+                              </a>
+                            )}
                             <button
                               type="button"
-                              onClick={() => setDeleteConfirmArticle({ id: article.id, title: article.title, permanent: false })}
-                              className="p-2 rounded-xl text-rose-500 hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
-                              title="Pindahkan ke Sampah (Soft Delete)"
+                              className="kd-ib"
+                              onClick={() => setConfirm({ article: a, permanent: false })}
+                              aria-label={`Pindahkan ${a.title} ke sampah`}
                             >
-                              <Trash2 className="h-4 w-4" />
+                              <Trash2 className="kd-i" aria-hidden="true" />
                             </button>
                           </>
                         )}
-                      </div>
+                      </span>
                     </td>
                   </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan={6} className="py-12 text-center text-xs text-mute space-y-2">
-                    <p className="font-semibold text-ink">Tidak ada artikel yang cocok dengan filter ini.</p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchQuery("")
-                        setStatusFilter("all")
-                        setCategoryFilter("all")
-                      }}
-                      className="text-bronze hover:underline font-semibold cursor-pointer"
-                    >
-                      Reset Filter Pencarian
-                    </button>
-                  </td>
-                </tr>
-              )}
+                )
+              })}
             </tbody>
           </table>
-        </div>
-      </div>
-
-      {/* PORTAL: MAIN CREATE & EDIT MODAL WITH RICH TOOLBAR & SEO CHECKLIST */}
-      {mounted &&
-        isModalOpen &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setIsModalOpen(false)
-            }}
-          >
-            <div className="bg-white rounded-3xl max-w-4xl w-full flex flex-col shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-border-subtle max-h-[92vh] overflow-hidden">
-              {/* Modal Header (Fixed) */}
-              <div className="p-6 pb-4 border-b border-border-subtle flex items-center justify-between flex-shrink-0 bg-white">
-                <div>
-                  <h3 className="text-2xl text-ink font-semibold">
-                    {modalMode === "create" ? "Buat Artikel Blog & SEO Baru" : "Edit Konten & SEO Artikel"}
-                  </h3>
-                  <p className="text-xs text-mute mt-0.5">
-                    Editor ramah pengguna dengan live visual alt-tag inserter dan SEO scorecard untuk ranking 1 Google.
-                  </p>
-                </div>
-                <div className="flex items-center space-x-3">
-                  {/* Live SEO Score Badge */}
-                  <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-canvas border border-border-subtle font-mono text-xs font-bold text-ink">
-                    <Sparkles className="h-3.5 w-3.5 text-brand-gold" />
-                    <span>SEO {seoChecklist.score}/100</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsModalOpen(false)}
-                    className="h-9 w-9 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer flex-shrink-0"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Tab Selector */}
-              <div className="flex items-center space-x-2 px-6 pt-3 border-b border-canvas bg-white flex-shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("form")}
-                  className={`px-4 py-2 border-b-2 text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === "form"
-                      ? "border-ink text-ink"
-                      : "border-transparent text-mute hover:text-ink"
-                  }`}
-                >
-                  📝 Form & Markdown Editor
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("seo")}
-                  className={`px-4 py-2 border-b-2 text-xs font-semibold transition-all cursor-pointer flex items-center space-x-1.5 ${
-                    activeTab === "seo"
-                      ? "border-ink text-ink"
-                      : "border-transparent text-mute hover:text-ink"
-                  }`}
-                >
-                  <BarChart2 className="h-3.5 w-3.5 text-brand-gold" />
-                  <span>🎯 Live SEO Inspector ({seoChecklist.score}/100)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("preview")}
-                  className={`px-4 py-2 border-b-2 text-xs font-semibold transition-all cursor-pointer ${
-                    activeTab === "preview"
-                      ? "border-ink text-ink"
-                      : "border-transparent text-mute hover:text-ink"
-                  }`}
-                >
-                  👁️ Pratinjau Tampilan Live
-                </button>
-              </div>
-
-              {/* Modal Body (Scrollable) */}
-              <div className="p-6 sm:p-8 overflow-y-auto flex-1 bg-white">
-                {activeTab === "form" ? (
-                  <form id="article-form" onSubmit={handleSaveArticle} className="space-y-5 text-xs">
-                    {/* Title & Slug */}
-                    <div className="space-y-3">
-                      <div>
-                        <div className="flex items-center justify-between mb-1.5">
-                          <label className="font-semibold text-[#555] uppercase tracking-wider">
-                            Judul Artikel (Headline H1) *
-                          </label>
-                          <span className={`text-xs font-mono ${seoChecklist.titleLengthOk ? "text-emerald-700 font-bold" : "text-amber-700"}`}>
-                            {formTitle.length} karakter (Rekomendasi: 40-60)
-                          </span>
-                        </div>
-                        <input
-                          type="text"
-                          required
-                          placeholder="Contoh: Cara Meningkatkan Okupansi Villa di Jagakarsa: Panduan Lengkap 2026"
-                          value={formTitle}
-                          onChange={(e) => {
-                            setFormTitle(e.target.value)
-                            if (modalMode === "create") {
-                              setFormSlug(slugify(e.target.value))
-                            }
-                          }}
-                          className="w-full px-4 py-3 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold text-sm shadow-xs"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div>
-                          <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1.5">
-                            Target Keyword Utama (Focus SEO) *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            placeholder="sewa villa jagakarsa"
-                            value={formFocusKeyword}
-                            onChange={(e) => setFormFocusKeyword(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1.5">
-                            URL Slug
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            placeholder="cara-meningkatkan-okupansi-villa"
-                            value={formSlug}
-                            onChange={(e) => setFormSlug(slugify(e.target.value))}
-                            className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-mono text-xs text-[#555] focus:outline-none focus:border-brand-gold"
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1.5">
-                            Kategori Artikel
-                          </label>
-                          <Select
-                            value={formCategory}
-                            onChange={(e) => setFormCategory(e.target.value)}
-                            className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                          >
-                            {CATEGORY_OPTIONS.map((cat) => (
-                              <option key={cat} value={cat}>
-                                {cat}
-                              </option>
-                            ))}
-                          </Select>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Excerpt */}
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <label className="font-semibold text-[#555] uppercase tracking-wider">
-                          Ringkasan Singkat (Lead / Meta Description Google) *
-                        </label>
-                        <span className={`text-xs font-mono ${seoChecklist.excerptLengthOk ? "text-emerald-700 font-bold" : "text-amber-700"}`}>
-                          {formExcerpt.length} karakter (Rekomendasi: 120-160)
-                        </span>
-                      </div>
-                      <textarea
-                        rows={2}
-                        required
-                        placeholder="Tulis 1-2 kalimat ringkasan yang menarik minat pembaca dan mengandung target keyword untuk cuplikan Google SERP..."
-                        value={formExcerpt}
-                        onChange={(e) => setFormExcerpt(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold leading-relaxed resize-none"
-                      />
-                    </div>
-
-                    {/* Markdown Toolbar & In-Content Media */}
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <label className="font-semibold text-[#555] uppercase tracking-wider">
-                          Isi Konten Artikel (Markdown) *
-                        </label>
-                        <span className="text-xs text-mute font-mono">
-                          {seoChecklist.wordCount} kata &bull; Est. {Math.max(1, Math.ceil(seoChecklist.wordCount / 200))} menit baca
-                        </span>
-                      </div>
-
-                      {/* FORMATTING TOOLBAR */}
-                      <div className="flex flex-wrap items-center gap-1.5 p-2 bg-canvas border border-border-subtle rounded-2xl">
-                        <button
-                          type="button"
-                          onClick={() => insertMarkdownSyntax("## ")}
-                          className="px-2.5 py-1 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] font-bold text-xs flex items-center space-x-1 cursor-pointer"
-                          title="Tambahkan Subheading H2"
-                        >
-                          <Heading className="h-3.5 w-3.5 text-brand-gold" />
-                          <span>H2</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => insertMarkdownSyntax("### ")}
-                          className="px-2.5 py-1 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] font-bold text-xs flex items-center space-x-1 cursor-pointer"
-                          title="Tambahkan Subheading H3"
-                        >
-                          <Heading className="h-3 w-3 text-brand-gold" />
-                          <span>H3</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => insertMarkdownSyntax("**", "**")}
-                          className="p-1.5 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] cursor-pointer"
-                          title="Teks Tebal (Bold)"
-                        >
-                          <Bold className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => insertMarkdownSyntax("*", "*")}
-                          className="p-1.5 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] cursor-pointer"
-                          title="Teks Miring (Italic)"
-                        >
-                          <Italic className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => insertMarkdownSyntax("- ")}
-                          className="p-1.5 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] cursor-pointer"
-                          title="Daftar Poin (List)"
-                        >
-                          <List className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => insertMarkdownSyntax("> ")}
-                          className="p-1.5 rounded-xl bg-white border border-border-subtle text-ink hover:bg-[#EAE7E0] cursor-pointer"
-                          title="Kutipan (Blockquote)"
-                        >
-                          <Quote className="h-3.5 w-3.5" />
-                        </button>
-
-                        <div className="h-4 w-px bg-[#D5CFC3] mx-1" />
-
-                        {/* IN-CONTENT IMAGE INSERTER BUTTON */}
-                        <button
-                          type="button"
-                          onClick={() => setIsImagePickerOpen(true)}
-                          className="px-3 py-1 rounded-xl bg-ink text-white hover:bg-[#2B2A30] font-semibold text-xs flex items-center space-x-1.5 cursor-pointer shadow-xs"
-                          title="Sisipkan foto berkualitas tinggi dengan Alt Tag SEO ke artikel"
-                        >
-                          <ImageIcon className="h-3.5 w-3.5 text-brand-gold" />
-                          <span>+ Sisipkan Foto (Alt SEO)</span>
-                        </button>
-
-                        {/* INTERNAL LINK PRESET SELECTOR */}
-                        <Select
-                          onChange={(e) => {
-                            if (e.target.value) {
-                              const villa = CURATED_VILLAS.find((v) => v.slug === e.target.value)
-                              if (villa) insertVillaLink(villa.slug, villa.name)
-                              e.target.value = ""
-                            }
-                          }}
-                          className="px-2.5 py-1 rounded-xl bg-white border border-border-subtle text-xs font-medium text-ink cursor-pointer"
-                        >
-                          <option value="">🔗 Sisipkan Link Villa...</option>
-                          {CURATED_VILLAS.map((v) => (
-                            <option key={v.slug} value={v.slug}>
-                              {v.name} ({v.area})
-                            </option>
-                          ))}
-                        </Select>
-                      </div>
-
-                      <textarea
-                        ref={contentTextareaRef}
-                        rows={10}
-                        required
-                        placeholder="Tulis isi artikel secara lengkap di sini. Gunakan tombol toolbar di atas untuk menyisipkan subjudul, gambar, atau link..."
-                        value={formContent}
-                        onChange={(e) => setFormContent(e.target.value)}
-                        className="w-full px-4 py-3 rounded-2xl bg-canvas border border-border-subtle font-mono text-xs text-ink focus:outline-none focus:border-brand-gold leading-relaxed resize-y"
-                      />
-                    </div>
-
-                    {/* Cover Hero Image & Preset Picker */}
-                    <div>
-                      <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1.5">
-                        Gambar Sampul Utama (Hero Cover)
-                      </label>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        {IMAGE_PRESETS.slice(0, 4).map((preset) => (
-                          <div
-                            key={preset.name}
-                            onClick={() => setFormHeroImage(preset.url)}
-                            className={`relative aspect-[16/10] rounded-2xl overflow-hidden cursor-pointer border-2 transition-all ${
-                              formHeroImage === preset.url
-                                ? "border-brand-gold ring-2 ring-brand-gold/20 scale-[1.02]"
-                                : "border-transparent opacity-75 hover:opacity-100"
-                            }`}
-                          >
-                            <Image src={preset.url} alt={preset.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-2 flex items-end">
-                              <span className="text-[11px] text-white font-medium line-clamp-1">{preset.name}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Status & Read Time */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-canvas">
-                      <div>
-                        <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1.5">
-                          Status Publikasi
-                        </label>
-                        <Select
-                          value={formStatus}
-                          onChange={(e) => setFormStatus(e.target.value as "Published" | "Draft" | "Archived")}
-                          className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-semibold text-ink focus:outline-none focus:border-brand-gold"
-                        >
-                          <option value="Published">Published (Tayang di Web & Terindeks)</option>
-                          <option value="Draft">Draft (Disimpan Internal)</option>
-                          <option value="Archived">Archived (Sampah / Soft Delete)</option>
-                        </Select>
-                      </div>
-
-                      {/* Scheduled publishing */}
-                      <div className="sm:col-span-2 rounded-2xl border border-border-subtle bg-canvas p-4 space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-semibold text-[#555] uppercase tracking-wider">Jadwal Tayang (WIB)</span>
-                          {formStatus === "Published" &&
-                            isScheduled({ status: formStatus, publishedAt: wibToIso(formPublishDate, formPublishTime) }) && (
-                              <span className="rounded-full bg-[#EFE2CE] px-3 py-1 text-xs font-semibold text-[#6B4B2A]">
-                                Terjadwal · {formatPublishWib(wibToIso(formPublishDate, formPublishTime))}
-                              </span>
-                            )}
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <DatePicker
-                            value={formPublishDate}
-                            onValueChange={(v) => setFormPublishDate(v || todayIso())}
-                            required
-                            aria-label="Tanggal tayang"
-                            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-border-subtle font-medium text-ink"
-                          />
-                          <Select
-                            value={formPublishTime}
-                            onValueChange={setFormPublishTime}
-                            aria-label="Jam tayang"
-                            className="w-full px-4 py-2.5 rounded-2xl bg-white border border-border-subtle font-medium text-ink"
-                          >
-                            {PUBLISH_TIMES.map((time) => (
-                              <option key={time} value={time}>
-                                {time} WIB
-                              </option>
-                            ))}
-                          </Select>
-                        </div>
-                        <p className="text-xs leading-relaxed text-mute">
-                          Pilih tanggal ke depan untuk menjadwalkan: artikel tetap tersembunyi (tidak muncul di /blog,
-                          sitemap, dan URL-nya 404) lalu tayang otomatis pada waktu tersebut. Status harus Published.
-                        </p>
-                      </div>
-
-                      <div>
-                        <label className="block font-semibold text-[#555] uppercase tracking-wider mb-1.5">
-                          Kata Kunci Tambahan (Pisahkan Koma)
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="sewa villa jagakarsa, airbnb jakarta, tips properti"
-                          value={formKeywords}
-                          onChange={(e) => setFormKeywords(e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                        />
-                      </div>
-                    </div>
-                  </form>
-                ) : activeTab === "seo" ? (
-                  /* LIVE SEO INSPECTOR & SCORECARD TAB */
-                  <div className="space-y-6 animate-sana-fade-in text-xs">
-                    {/* Meter Gauge Card */}
-                    <div className="p-6 rounded-3xl bg-canvas border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-mute">
-                          TOTAL SEO QUALITY SCORE
-                        </span>
-                        <div className="flex items-baseline space-x-2 mt-1">
-                          <span className="text-4xl font-bold text-ink font-mono">{seoChecklist.score}</span>
-                          <span className="text-sm text-mute">/ 100</span>
-                        </div>
-                        <p className="text-xs text-mute mt-1">
-                          {seoChecklist.score >= 90
-                            ? "🌟 Luar Biasa! Artikel ini memenuhi seluruh standar optimasi mesin pencari Google & Rank #1 Ready."
-                            : seoChecklist.score >= 70
-                            ? "👍 Kualitas Baik. Lengkapi beberapa checklist di bawah untuk skor maksimal."
-                            : "⚠️ Perlu Peningkatan. Ikuti panduan di checklist untuk meningkatkan potensi traffic organik."}
-                        </p>
-                      </div>
-
-                      {/* Google SERP Preview Card */}
-                      <div className="p-4 rounded-2xl bg-white border border-border-subtle max-w-sm w-full space-y-1 shadow-xs">
-                        <div className="flex items-center space-x-1.5 text-xs text-mute">
-                          <span className="h-3.5 w-3.5 rounded-full bg-ink text-white flex items-center justify-center text-[11px] font-bold">K</span>
-                          <span className="truncate">https://www.kinghousemanagement.com/blog/{formSlug || "artikel"}</span>
-                        </div>
-                        <p className="font-semibold text-blue-700 text-sm hover:underline line-clamp-1">
-                          {formTitle || "Judul Artikel Kinghouse"}
-                        </p>
-                        <p className="text-xs text-[#555] line-clamp-2 leading-relaxed">
-                          {formExcerpt || "Ringkasan artikel Anda akan muncul di sini sebagai cuplikan hasil pencarian Google..."}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Checklist Grid */}
-                    <div className="space-y-3">
-                      <h4 className="font-bold uppercase tracking-wider text-ink">
-                        Daftar Periksa Optimasi Mesin Pencari (SEO Checklist)
-                      </h4>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasTitleKw ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900"}`}>
-                          {seoChecklist.hasTitleKw ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />}
-                          <div>
-                            <strong className="block font-semibold">Focus Keyword di Judul H1</strong>
-                            <span className="text-xs opacity-85">Keyword &quot;{formFocusKeyword}&quot; harus ada di headline utama.</span>
-                          </div>
-                        </div>
-
-                        <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasExcerptKw ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900"}`}>
-                          {seoChecklist.hasExcerptKw ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-rose-600 shrink-0" />}
-                          <div>
-                            <strong className="block font-semibold">Keyword di Paragraf Pembuka / Excerpt</strong>
-                            <span className="text-xs opacity-85">Muncul di lead teks atau 100 kata pertama.</span>
-                          </div>
-                        </div>
-
-                        <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasH2 ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"}`}>
-                          {seoChecklist.hasH2 ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-700 shrink-0" />}
-                          <div>
-                            <strong className="block font-semibold">Struktur Subheading (H2 / H3)</strong>
-                            <span className="text-xs opacity-85">Gunakan tombol H2 pada toolbar untuk membagi topik.</span>
-                          </div>
-                        </div>
-
-                        <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasImage ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"}`}>
-                          {seoChecklist.hasImage ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-700 shrink-0" />}
-                          <div>
-                            <strong className="block font-semibold">Gambar In-Content dengan Alt Tag</strong>
-                            <span className="text-xs opacity-85">Gunakan tombol &quot;+ Sisipkan Foto&quot; di toolbar.</span>
-                          </div>
-                        </div>
-
-                        <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.hasInternalLink ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"}`}>
-                          {seoChecklist.hasInternalLink ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-700 shrink-0" />}
-                          <div>
-                            <strong className="block font-semibold">Tautan Internal (Internal Link)</strong>
-                            <span className="text-xs opacity-85">Tautkan ke salah satu listing properti Kinghouse.</span>
-                          </div>
-                        </div>
-
-                        <div className={`p-4 rounded-2xl border flex items-start space-x-3 ${seoChecklist.wordCountOk ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-amber-50 border-amber-200 text-amber-900"}`}>
-                          {seoChecklist.wordCountOk ? <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" /> : <AlertCircle className="h-5 w-5 text-amber-700 shrink-0" />}
-                          <div>
-                            <strong className="block font-semibold">Kedalaman Konten ({seoChecklist.wordCount} Kata)</strong>
-                            <span className="text-xs opacity-85">Minimal 300 kata untuk otoritas mesin pencari.</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  /* LIVE CARD PREVIEW TAB */
-                  <div className="space-y-6 animate-sana-fade-in">
-                    <div className="max-w-md mx-auto rounded-3xl overflow-hidden border border-border-subtle bg-white shadow-lg space-y-4 p-4">
-                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-canvas">
-                        <Image src={formHeroImage} alt={formTitle || "Cover"} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
-                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold uppercase tracking-wider text-ink">
-                          {formCategory}
-                        </span>
-                      </div>
-                      <div className="space-y-2">
-                        <h3 className="text-lg font-serif text-ink font-normal leading-snug">
-                          {formTitle || "Judul Artikel Akan Muncul Di Sini"}
-                        </h3>
-                        <p className="text-xs text-mute line-clamp-2 leading-relaxed">
-                          {formExcerpt || "Ringkasan artikel akan tampil di kartu pratinjau publik..."}
-                        </p>
-                        <div className="flex items-center justify-between text-xs text-mute pt-2 border-t border-canvas">
-                          <span>{formAuthorName}</span>
-                          <span>{formReadTime} min read</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Modal Footer (Sticky) */}
-              <div className="p-4 sm:p-6 border-t border-border-subtle flex items-center justify-between flex-shrink-0 bg-canvas">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-white text-xs font-semibold transition-all cursor-pointer"
-                >
-                  Batal
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSaveArticle}
-                  className="inline-flex items-center space-x-2 px-7 py-2.5 rounded-2xl bg-ink text-white hover:bg-[#2B2A30] text-xs font-semibold transition-all shadow-xs cursor-pointer"
-                >
-                  <Check className="h-4 w-4 text-brand-gold" />
-                  <span>{modalMode === "create" ? "Simpan & Publikasikan" : "Simpan Pembaruan"}</span>
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
         )}
-
-      {/* SUB-MODAL: IN-CONTENT IMAGE INSERTER WITH ALT TAG SEO */}
-      {mounted &&
-        isImagePickerOpen &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[10000] bg-black/70 backdrop-blur-md flex items-center justify-center p-4"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setIsImagePickerOpen(false)
-            }}
-          >
-            <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-border-subtle space-y-5 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
-                <div className="flex items-center space-x-2">
-                  <div className="h-8 w-8 rounded-xl bg-canvas flex items-center justify-center text-bronze">
-                    <ImageIcon className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-ink">Sisipkan Foto ke Artikel</h3>
-                    <p className="text-xs text-mute">Pilih foto properti beresolusi tinggi dan tentukan Alt-Text untuk Google Image SEO.</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsImagePickerOpen(false)}
-                  className="h-8 w-8 rounded-full bg-canvas flex items-center justify-center text-mute hover:text-ink transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* Tab Selector */}
-              <div className="flex items-center space-x-2 border-b border-canvas pb-2 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setImagePickerTab("presets")}
-                  className={`px-3 py-1.5 rounded-xl font-semibold transition-all cursor-pointer ${
-                    imagePickerTab === "presets" ? "bg-ink text-white" : "bg-canvas text-mute hover:text-ink"
-                  }`}
-                >
-                  📸 Galeri Properti Terverifikasi
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setImagePickerTab("custom")}
-                  className={`px-3 py-1.5 rounded-xl font-semibold transition-all cursor-pointer ${
-                    imagePickerTab === "custom" ? "bg-ink text-white" : "bg-canvas text-mute hover:text-ink"
-                  }`}
-                >
-                  🌐 Custom Image URL
-                </button>
-              </div>
-
-              {/* Body */}
-              {imagePickerTab === "presets" ? (
-                <div className="space-y-3 text-xs">
-                  <span className="font-semibold text-[#555] block uppercase tracking-wider">
-                    Pilih Foto Villa / Apartemen:
-                  </span>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {IMAGE_PRESETS.map((preset) => (
-                      <div
-                        key={preset.name}
-                        onClick={() => {
-                          setSelectedPresetImage(preset.url)
-                          setImageAltText(preset.altSuggestion)
-                        }}
-                        className={`relative aspect-[16/10] rounded-xl overflow-hidden cursor-pointer border-2 transition-all ${
-                          selectedPresetImage === preset.url
-                            ? "border-brand-gold ring-2 ring-brand-gold/20 scale-[1.02]"
-                            : "border-border-subtle opacity-75 hover:opacity-100"
-                        }`}
-                      >
-                        <Image src={preset.url} alt={preset.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-1.5 flex items-end">
-                          <span className="text-[11px] text-white font-medium line-clamp-1">{preset.name}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-2 text-xs">
-                  <label className="font-semibold text-[#555] uppercase tracking-wider block">
-                    URL Gambar Eksternal / Supabase:
-                  </label>
-                  <input
-                    type="url"
-                    placeholder="https://example.com/foto-villa-kolam-renang.webp"
-                    value={customImageUrl}
-                    onChange={(e) => setCustomImageUrl(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-mono text-xs text-ink focus:outline-none focus:border-brand-gold"
-                  />
-                </div>
-              )}
-
-              {/* Alt Text Input (Mandatory for Google SEO) */}
-              <div className="space-y-1.5 text-xs pt-2 border-t border-canvas">
-                <div className="flex items-center justify-between">
-                  <label className="font-semibold text-[#555] uppercase tracking-wider">
-                    Image Alt-Text (Deskripsi Kata Kunci SEO) *
-                  </label>
-                  <span className="text-[11px] text-bronze font-semibold">Wajib untuk Google Image Index</span>
-                </div>
-                <input
-                  type="text"
-                  required
-                  placeholder="Contoh: Kolam renang private dan taman luas villa Jagakarsa"
-                  value={imageAltText}
-                  onChange={(e) => setImageAltText(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-2xl bg-canvas border border-border-subtle font-medium text-ink focus:outline-none focus:border-brand-gold"
-                />
-              </div>
-
-              {/* Action */}
-              <div className="flex items-center justify-end space-x-3 pt-3 border-t border-border-subtle">
-                <button
-                  type="button"
-                  onClick={() => setIsImagePickerOpen(false)}
-                  className="px-4 py-2 rounded-2xl border border-border-subtle text-mute hover:text-ink text-xs font-semibold cursor-pointer"
-                >
-                  Batal
-                </button>
-                <button
-                  type="button"
-                  onClick={handleInsertImageToContent}
-                  className="px-6 py-2 rounded-2xl bg-ink text-white hover:bg-[#2B2A30] text-xs font-semibold transition-all shadow-xs cursor-pointer"
-                >
-                  Sisipkan ke Teks Artikel
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
+        {filtered.length > visible && (
+          <div className="kd-ch-f">
+            <button type="button" className="kd-lnk" onClick={() => setVisible((n) => n + PAGE_SIZE)}>
+              Tampilkan {Math.min(PAGE_SIZE, filtered.length - visible)} artikel lagi
+            </button>
+          </div>
         )}
+      </section>
 
-      {/* CONFIRMATION MODAL: SOFT DELETE VS PERMANENT PURGE */}
-      {mounted &&
-        deleteConfirmArticle &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[10000] bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setDeleteConfirmArticle(null)
-            }}
-          >
-            <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-rose-100 space-y-4">
-              <div className="h-12 w-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
-                <Trash2 className="h-6 w-6" />
-              </div>
-
-              <div className="text-center space-y-1.5">
-                <h3 className="text-xl text-ink font-semibold">
-                  {deleteConfirmArticle.permanent ? "Hapus Artikel Permanen?" : "Pindahkan ke Sampah?"}
-                </h3>
-                <p className="text-xs text-mute leading-relaxed">
-                  {deleteConfirmArticle.permanent ? (
-                    <>
-                      Artikel <strong className="text-ink">&quot;{deleteConfirmArticle.title}&quot;</strong> akan dihapus permanen dari database Supabase dan tidak dapat dikembalikan.
-                    </>
-                  ) : (
-                    <>
-                      Artikel <strong className="text-ink">&quot;{deleteConfirmArticle.title}&quot;</strong> akan diarsipkan (Soft Delete). Peringkat Google tetap terlindungi dan artikel dapat dipulihkan kapan saja.
-                    </>
-                  )}
-                </p>
-              </div>
-
-              <div className="pt-3 flex items-center justify-center space-x-3">
-                <button
-                  type="button"
-                  onClick={() => setDeleteConfirmArticle(null)}
-                  className="flex-1 py-2.5 rounded-2xl border border-border-subtle text-mute hover:text-ink hover:bg-canvas text-xs font-semibold transition-all cursor-pointer"
-                >
-                  Batal
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (deleteConfirmArticle.permanent) {
-                      handlePermanentDelete(deleteConfirmArticle.id)
-                    } else {
-                      const art = articles.find((a) => a.id === deleteConfirmArticle.id)
-                      if (art) handleSoftDelete(art)
-                    }
-                  }}
-                  className="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-all shadow-xs cursor-pointer"
-                >
-                  {deleteConfirmArticle.permanent ? "Hapus Permanen" : "Pindahkan ke Sampah"}
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+      {confirm && (
+        <Dialog
+          id="dlg-del"
+          title={confirm.permanent ? "Hapus artikel permanen?" : "Pindahkan ke sampah?"}
+          sub={clip(confirm.article.title, 80)}
+          onClose={() => setConfirm(null)}
+          footer={
+            <>
+              <button type="button" className="kd-btn kd-btn-line" onClick={() => setConfirm(null)}>
+                Batal
+              </button>
+              <button
+                type="button"
+                className="kd-btn kd-btn-dark"
+                onClick={() => (confirm.permanent ? deleteForever(confirm.article) : moveToTrash(confirm.article))}
+              >
+                {confirm.permanent ? "Hapus permanen" : "Pindahkan"}
+              </button>
+            </>
+          }
+        >
+          <p className="kd-sub">
+            {confirm.permanent
+              ? "Artikel dihapus dari database dan tidak bisa dipulihkan. Tautan ke artikel ini akan menampilkan halaman tidak ditemukan."
+              : "Artikel tidak tampil lagi di blog. Anda bisa memulihkannya kapan saja dari Sampah."}
+          </p>
+        </Dialog>
+      )}
     </div>
   )
 }

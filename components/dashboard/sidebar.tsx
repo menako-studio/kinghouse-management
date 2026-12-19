@@ -1,9 +1,8 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import {
   LayoutGrid,
   CalendarDays,
@@ -14,10 +13,10 @@ import {
   BarChart3,
   Settings,
   ArrowUpRight,
-  LogOut,
   X,
 } from "lucide-react"
 import { AdminUser } from "@/lib/auth"
+import { LogoutButton } from "@/components/dashboard/logout-button"
 
 const NAV_GROUPS = [
   {
@@ -49,21 +48,7 @@ export function DashboardSidebar({
   adminUser?: AdminUser | null
   onClose: () => void
 }) {
-  const [isLoggingOut, setIsLoggingOut] = useState(false)
   const pathname = usePathname()
-  const router = useRouter()
-
-  const handleLogout = async () => {
-    if (isLoggingOut) return
-    setIsLoggingOut(true)
-    try {
-      await fetch("/api/auth/logout", { method: "POST" })
-      router.push("/login")
-      router.refresh()
-    } catch {
-      router.push("/login")
-    }
-  }
 
   return (
     <aside id="dashboard-menu" className="kd-side" aria-label="Menu dashboard">
@@ -109,10 +94,7 @@ export function DashboardSidebar({
             </span>
           </Link>
         )}
-        <button type="button" onClick={handleLogout} disabled={isLoggingOut} className="kd-it">
-          <LogOut className="kd-i" aria-hidden="true" />
-          <span>{isLoggingOut ? "Sedang keluar..." : "Keluar"}</span>
-        </button>
+        <LogoutButton className="kd-it" />
       </div>
     </aside>
   )
