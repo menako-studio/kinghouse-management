@@ -174,14 +174,14 @@ export function PropertyRevenueCalculator() {
 
   return (
     <section ref={sectionRef} id="calculator" className="scroll-mt-20 bg-brand-charcoal py-24 text-white lg:py-[7.5rem]">
-      <div className="mx-auto grid max-w-[1240px] items-start gap-12 px-5 sm:px-12 lg:grid-cols-[5fr_6fr] lg:gap-[5.5rem]">
+      <div className="mx-auto grid max-w-[1240px] items-start gap-12 px-5 grid-cols-[minmax(0,1fr)] sm:px-12 lg:grid-cols-[5fr_6fr] lg:gap-[5.5rem]">
         <Reveal>
           <SectionHeading className="mb-6">{tc("What could your property earn?")}</SectionHeading>
           <p className="mb-10 max-w-[62ch] text-white/80">
             {tc("Enter the basics and see a monthly estimate after our fee. It is a projection, and we confirm the real rate after seeing the property.")}
           </p>
 
-          <div className="grid gap-6">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
             <div>
               <span className="mb-2 block text-sm font-semibold text-white/85">{t("f.fee.calcType")}</span>
               <div className="grid grid-cols-2 rounded-xl border border-white/30 bg-white/[0.08] p-[3px]" role="group" aria-label={t("f.fee.calcType")}>

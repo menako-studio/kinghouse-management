@@ -251,55 +251,57 @@ export default async function DashboardOverviewPage() {
             Lihat semua
           </Link>
         </header>
-        <table className="kd-tbl">
-          <thead>
-            <tr>
-              <th scope="col">Properti</th>
-              <th scope="col">Tarif per malam</th>
-              <th scope="col">Kapasitas</th>
-              <th scope="col">Rating Airbnb</th>
-              <th scope="col" className="r">
-                <span className="sr-only">Aksi</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {CURATED_VILLAS.map((villa) => (
-              <tr key={villa.id}>
-                <td>
-                  <div className="kd-pn">
-                    <Image src={villa.heroImage} alt="" width={56} height={42} sizes="56px" />
-                    <div style={{ minWidth: 0 }}>
-                      <strong>{villa.name}</strong>
-                      <em>{villa.location}</em>
-                    </div>
-                  </div>
-                </td>
-                <td data-l="Tarif per malam" className="kd-num" style={{ fontWeight: 600 }}>
-                  {villa.priceOnRequest ? "Belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
-                </td>
-                <td data-l="Kapasitas">{villa.capacity.guests} tamu</td>
-                <td data-l="Rating">
-                  {villa.rating > 0 ? (
-                    <span className="kd-stars">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.8Z" />
-                      </svg>
-                      {villa.rating.toFixed(2).replace(".", ",")} <span>({villa.reviewsCount} ulasan)</span>
-                    </span>
-                  ) : (
-                    <span className="kd-tag">Listing baru</span>
-                  )}
-                </td>
-                <td className="r">
-                  <Link href="/dashboard/properties" className="kd-lnk">
-                    Kelola<span className="sr-only"> {villa.name}</span>
-                  </Link>
-                </td>
+        <div className="kd-tw">
+          <table className="kd-tbl">
+            <thead>
+              <tr>
+                <th scope="col">Properti</th>
+                <th scope="col">Tarif per malam</th>
+                <th scope="col">Kapasitas</th>
+                <th scope="col">Rating Airbnb</th>
+                <th scope="col" className="r">
+                  <span className="sr-only">Aksi</span>
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {CURATED_VILLAS.map((villa) => (
+                <tr key={villa.id}>
+                  <td>
+                    <div className="kd-pn">
+                      <Image src={villa.heroImage} alt="" width={56} height={42} sizes="56px" />
+                      <div style={{ minWidth: 0 }}>
+                        <strong>{villa.name}</strong>
+                        <em>{villa.location}</em>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-l="Tarif per malam" className="kd-num" style={{ fontWeight: 600 }}>
+                    {villa.priceOnRequest ? "Belum ditentukan" : formatCurrency(villa.price.idr, "IDR")}
+                  </td>
+                  <td data-l="Kapasitas">{villa.capacity.guests} tamu</td>
+                  <td data-l="Rating">
+                    {villa.rating > 0 ? (
+                      <span className="kd-stars">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.8Z" />
+                        </svg>
+                        {villa.rating.toFixed(2).replace(".", ",")} <span>({villa.reviewsCount} ulasan)</span>
+                      </span>
+                    ) : (
+                      <span className="kd-tag">Listing baru</span>
+                    )}
+                  </td>
+                  <td className="r">
+                    <Link href="/dashboard/properties" className="kd-lnk">
+                      Kelola<span className="sr-only"> {villa.name}</span>
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   )

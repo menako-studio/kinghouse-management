@@ -34,7 +34,7 @@ export function LinkArrow({
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
-        "group/la inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b border-current pb-[3px] text-[0.9375rem] font-semibold",
+        "group/la inline-flex min-h-11 max-w-full items-center gap-2 sm:whitespace-nowrap border-b border-current pb-[3px] text-[0.9375rem] font-semibold",
         className
       )}
     >

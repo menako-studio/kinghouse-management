@@ -24,47 +24,49 @@ export function TieredPricingTable() {
             {tc("Our fee is a share of rental revenue, with no fixed monthly cost.")}
           </p>
 
-          <table className="w-full border-collapse text-base sm:text-[1.0625rem]">
-            <caption className="sr-only">{tc("What each level includes")}</caption>
-            <thead>
-              <tr>
-                <th scope="col" className="w-1/2 p-0 sm:w-[46%]">
-                  <span className="sr-only">{tc("Feature")}</span>
-                </th>
-                <th scope="col" className="px-2 pb-5 align-bottom font-serif text-2xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:text-[2.125rem]">
-                  {coHosting.name}
-                  <small className="mt-2.5 block font-sans text-sm font-semibold text-brand-brass">{tc("On request")}</small>
-                </th>
-                <th
-                  scope="col"
-                  className="rounded-t-[22px] bg-brand-brass-tint px-2 pb-5 pt-5 align-bottom font-serif text-2xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:pt-7 sm:text-[2.125rem]"
-                >
-                  {full.name}
-                  <small className="mt-2.5 block font-sans text-sm font-semibold text-brand-brass">
-                    {tc("{min}–{max}% villas · {apt}% apartments", { min: villaMinPercent, max: villaMaxPercent, apt: apartmentPercent })}
-                  </small>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {full.features.map((feature, i) => {
-                const last = i === full.features.length - 1
-                return (
-                  <tr key={feature.title}>
-                    <th scope="row" className="border-b border-border-subtle px-1 py-4 text-left align-top font-normal sm:px-5">
-                      {tc(feature.title)}
-                    </th>
-                    <td className="border-b border-border-subtle px-2 py-4 text-center align-top">
-                      <Mark yes={coHosting.features[i]?.included ?? false} label={tc("Included")} no={tc("Not included")} />
-                    </td>
-                    <td className={cn("border-b border-border-subtle bg-brand-brass-tint px-2 py-4 text-center align-top", last && "rounded-b-[22px] border-b-0")}>
-                      <Mark yes={feature.included} label={tc("Included")} no={tc("Not included")} />
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-base sm:text-[1.0625rem]">
+              <caption className="sr-only">{tc("What each level includes")}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="w-1/2 p-0 sm:w-[46%]">
+                    <span className="sr-only">{tc("Feature")}</span>
+                  </th>
+                  <th scope="col" className="px-2 pb-5 align-bottom font-serif text-2xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:text-[2.125rem]">
+                    {coHosting.name}
+                    <small className="mt-2.5 block font-sans text-sm font-semibold text-brand-brass">{tc("On request")}</small>
+                  </th>
+                  <th
+                    scope="col"
+                    className="rounded-t-[22px] bg-brand-brass-tint px-2 pb-5 pt-5 align-bottom font-serif text-2xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:pt-7 sm:text-[2.125rem]"
+                  >
+                    {full.name}
+                    <small className="mt-2.5 block font-sans text-sm font-semibold text-brand-brass">
+                      {tc("{min}–{max}% villas · {apt}% apartments", { min: villaMinPercent, max: villaMaxPercent, apt: apartmentPercent })}
+                    </small>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {full.features.map((feature, i) => {
+                  const last = i === full.features.length - 1
+                  return (
+                    <tr key={feature.title}>
+                      <th scope="row" className="border-b border-border-subtle px-1 py-4 text-left align-top font-normal sm:px-5">
+                        {tc(feature.title)}
+                      </th>
+                      <td className="border-b border-border-subtle px-2 py-4 text-center align-top">
+                        <Mark yes={coHosting.features[i]?.included ?? false} label={tc("Included")} no={tc("Not included")} />
+                      </td>
+                      <td className={cn("border-b border-border-subtle bg-brand-brass-tint px-2 py-4 text-center align-top", last && "rounded-b-[22px] border-b-0")}>
+                        <Mark yes={feature.included} label={tc("Included")} no={tc("Not included")} />
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
           <p className="mt-7 text-[0.9375rem] text-brand-warm-stone">
             {tc("Villas and homes with {beds}+ bedrooms: {min}–{max}%, agreed per property. Apartments: {apt}%. Housekeeping on demand is quoted per visit.", {
               beds: villaMinBedrooms,

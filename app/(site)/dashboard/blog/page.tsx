@@ -906,112 +906,114 @@ export default function DashboardBlogPage() {
                 : "Belum ada artikel di sini."}
           </p>
         ) : (
-          <table className="kd-tbl">
-            <thead>
-              <tr>
-                <th scope="col">Artikel</th>
-                <th scope="col">Status</th>
-                <th scope="col">Cek SEO</th>
-                <th scope="col">Tayang</th>
-                <th scope="col" className="r">
-                  <span className="sr-only">Aksi</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {shown.map((a) => {
-                const score = passed(a)
-                const scheduled = isScheduled(a)
-                return (
-                  <tr key={a.id}>
-                    <td>
-                      <div className="kd-pn">
-                        {a.heroImage && <Image src={a.heroImage} alt="" width={56} height={42} />}
-                        <div style={{ minWidth: 0 }}>
-                          <strong style={{ maxWidth: 440 }} title={a.title}>
-                            {a.title}
-                          </strong>
-                          <em>
-                            {CATEGORIES[a.category] ?? a.category} · {clip(`/blog/${a.slug}`, 40)}
-                          </em>
+          <div className="kd-tw">
+            <table className="kd-tbl">
+              <thead>
+                <tr>
+                  <th scope="col">Artikel</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Cek SEO</th>
+                  <th scope="col">Tayang</th>
+                  <th scope="col" className="r">
+                    <span className="sr-only">Aksi</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((a) => {
+                  const score = passed(a)
+                  const scheduled = isScheduled(a)
+                  return (
+                    <tr key={a.id}>
+                      <td>
+                        <div className="kd-pn">
+                          {a.heroImage && <Image src={a.heroImage} alt="" width={56} height={42} />}
+                          <div style={{ minWidth: 0 }}>
+                            <strong style={{ maxWidth: 440 }} title={a.title}>
+                              {a.title}
+                            </strong>
+                            <em>
+                              {CATEGORIES[a.category] ?? a.category} · {clip(`/blog/${a.slug}`, 40)}
+                            </em>
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td data-l="Status">
-                      {a.status === "Archived" ? (
-                        <span className="kd-tag">Sampah</span>
-                      ) : a.status === "Draft" ? (
-                        <span className="kd-tag">Draf</span>
-                      ) : scheduled ? (
-                        <span className="kd-tag warn">Terjadwal</span>
-                      ) : (
-                        <span className="kd-tag ok">Terbit</span>
-                      )}
-                    </td>
-                    <td data-l="Cek SEO">
-                      <span className={`kd-score${score < 6 ? " mid" : ""}`}>
-                        <i aria-hidden="true">
-                          <b
-                            style={{
-                              width: `${Math.round((score / 6) * 100)}%`,
-                            }}
-                          />
-                        </i>
-                        {score} dari 6
-                      </span>
-                    </td>
-                    <td data-l="Tayang" className="kd-num" style={{ whiteSpace: "nowrap" }}>
-                      {scheduled ? formatPublishWib(a.publishedAt) : fmtDay(a.publishedAt)}
-                    </td>
-                    <td className="r">
-                      <span className="kd-rowact">
+                      </td>
+                      <td data-l="Status">
                         {a.status === "Archived" ? (
-                          <>
-                            <button type="button" className="kd-ib" onClick={() => restore(a)} aria-label={`Pulihkan ${a.title}`}>
-                              <RotateCcw className="kd-i" aria-hidden="true" />
-                            </button>
-                            <button
-                              type="button"
-                              className="kd-ib"
-                              onClick={() => setConfirm({ article: a, permanent: true })}
-                              aria-label={`Hapus permanen ${a.title}`}
-                            >
-                              <Trash2 className="kd-i" aria-hidden="true" />
-                            </button>
-                          </>
+                          <span className="kd-tag">Sampah</span>
+                        ) : a.status === "Draft" ? (
+                          <span className="kd-tag">Draf</span>
+                        ) : scheduled ? (
+                          <span className="kd-tag warn">Terjadwal</span>
                         ) : (
-                          <>
-                            <button type="button" className="kd-ib" onClick={() => openEditor(a)} aria-label={`Ubah ${a.title}`}>
-                              <Pencil className="kd-i" aria-hidden="true" />
-                            </button>
-                            {isLiveNow(a) && (
-                              <a
-                                className="kd-ib"
-                                href={`/blog/${a.slug}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`Lihat ${a.title} di blog (tab baru)`}
-                              >
-                                <Eye className="kd-i" aria-hidden="true" />
-                              </a>
-                            )}
-                            <button
-                              type="button"
-                              className="kd-ib"
-                              onClick={() => setConfirm({ article: a, permanent: false })}
-                              aria-label={`Pindahkan ${a.title} ke sampah`}
-                            >
-                              <Trash2 className="kd-i" aria-hidden="true" />
-                            </button>
-                          </>
+                          <span className="kd-tag ok">Terbit</span>
                         )}
-                      </span>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td data-l="Cek SEO">
+                        <span className={`kd-score${score < 6 ? " mid" : ""}`}>
+                          <i aria-hidden="true">
+                            <b
+                              style={{
+                                width: `${Math.round((score / 6) * 100)}%`,
+                              }}
+                            />
+                          </i>
+                          {score} dari 6
+                        </span>
+                      </td>
+                      <td data-l="Tayang" className="kd-num" style={{ whiteSpace: "nowrap" }}>
+                        {scheduled ? formatPublishWib(a.publishedAt) : fmtDay(a.publishedAt)}
+                      </td>
+                      <td className="r">
+                        <span className="kd-rowact">
+                          {a.status === "Archived" ? (
+                            <>
+                              <button type="button" className="kd-ib" onClick={() => restore(a)} aria-label={`Pulihkan ${a.title}`}>
+                                <RotateCcw className="kd-i" aria-hidden="true" />
+                              </button>
+                              <button
+                                type="button"
+                                className="kd-ib"
+                                onClick={() => setConfirm({ article: a, permanent: true })}
+                                aria-label={`Hapus permanen ${a.title}`}
+                              >
+                                <Trash2 className="kd-i" aria-hidden="true" />
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button type="button" className="kd-ib" onClick={() => openEditor(a)} aria-label={`Ubah ${a.title}`}>
+                                <Pencil className="kd-i" aria-hidden="true" />
+                              </button>
+                              {isLiveNow(a) && (
+                                <a
+                                  className="kd-ib"
+                                  href={`/blog/${a.slug}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={`Lihat ${a.title} di blog (tab baru)`}
+                                >
+                                  <Eye className="kd-i" aria-hidden="true" />
+                                </a>
+                              )}
+                              <button
+                                type="button"
+                                className="kd-ib"
+                                onClick={() => setConfirm({ article: a, permanent: false })}
+                                aria-label={`Pindahkan ${a.title} ke sampah`}
+                              >
+                                <Trash2 className="kd-i" aria-hidden="true" />
+                              </button>
+                            </>
+                          )}
+                        </span>
+                      </td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
         {filtered.length > visible && (
           <div className="kd-ch-f">

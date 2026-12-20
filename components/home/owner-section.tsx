@@ -36,7 +36,7 @@ export function OwnerSection({ locale }: { locale: SiteLocale }) {
 
   return (
     <section id="owners" className="bg-brand-charcoal pt-[15rem] pb-24 text-white lg:pt-36 lg:pb-32">
-      <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-12 lg:grid-cols-[5fr_7fr] lg:gap-[5.5rem]">
+      <div className="mx-auto grid max-w-[1240px] gap-12 px-5 grid-cols-[minmax(0,1fr)] sm:px-12 lg:grid-cols-[5fr_7fr] lg:gap-[5.5rem]">
         <Reveal>
           <SectionHeading className="mb-7">{tx("Hand over as much of the work as you like.")}</SectionHeading>
           <p className="max-w-[62ch] text-white/80">
@@ -66,7 +66,7 @@ export function OwnerSection({ locale }: { locale: SiteLocale }) {
               <NextLink
                 key={level.title}
                 href={to("/owner-services#layanan")}
-                className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 border-b border-white/[0.18] py-8 sm:grid-cols-[1fr_auto_auto] lg:py-9"
+                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-3 border-b border-white/[0.18] py-8 sm:grid-cols-[minmax(0,1fr)_auto_auto] lg:py-9"
               >
                 <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3">
                   <h3 className="mb-2 font-serif text-[2rem] font-medium leading-none sm:text-[2.375rem]">{tx(level.title)}</h3>
