@@ -114,7 +114,7 @@
 .kd-mo{display:flex;align-items:center;gap:4px}.kd-mo b{font-size:17px;font-weight:600;min-width:160px;text-align:center}
 .kd-mo .kd-ib{border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:50%}
 .kd-pw{position:relative}
-.kd-gwrap{overflow-x:auto}
+.kd-gwrap{position:relative;overflow-x:auto}
 .kd-g{display:grid;grid-template-columns:220px repeat(var(--days),minmax(28px,1fr));min-width:calc(220px + var(--days)*28px)}
 .kd-gh{grid-row:1;text-align:center;font-size:14px;line-height:1.2;padding:8px 0;color:var(--stone);background:var(--bone)}
 .kd-gh b{display:block;font-weight:600;color:var(--charcoal)}
@@ -215,7 +215,7 @@ textarea.kd-inp{padding:12px 14px;min-height:96px;resize:vertical;line-height:1.
 .kd-steps li em{display:block;font-style:normal;font-size:14px;color:var(--stone)}
 
 /* harga */
-.kd-vpick{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.kd-vpick{position:relative;max-width:100%;display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .kd-vp{display:flex;align-items:center;gap:10px;flex:none;min-height:56px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left}
 .kd-vp img{width:44px;height:44px;border-radius:10px;object-fit:cover}
 .kd-vp b{display:block;font-size:14px;font-weight:600;line-height:1.25;white-space:nowrap}.kd-vp em{font-style:normal;font-size:14px;color:var(--stone);font-variant-numeric:tabular-nums}
@@ -476,3 +476,5 @@ button.kd-pd:hover{box-shadow:inset 0 0 0 2px var(--gold)}
 }
 .kd-toasts svg.kd-i{width:18px;height:18px}
 .kd-np-l{list-style:none;margin:0;padding:0}
+.kd-tw{position:relative;overflow-x:auto}
+@media (min-width:1024px) and (max-width:1279px){.kd-kpi .kd-v{font-size:clamp(20px,2.2vw,30px)}}

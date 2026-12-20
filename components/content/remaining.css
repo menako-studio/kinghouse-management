@@ -213,3 +213,4 @@
 @media (max-width:700px){.rm-bar .vl-wrap{gap:10px}}
 
 .rm-park{margin:18px 0 0;color:var(--vl-stone)}.rm-park b{color:var(--vl-charcoal)}
+@media (max-width:380px){.rm-bar .vl-wrap{flex-wrap:wrap;gap:6px 10px;padding-block:8px}}

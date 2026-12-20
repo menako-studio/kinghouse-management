@@ -91,7 +91,7 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
 
   return (
     <section id="owner-form" className="scroll-mt-24 bg-brand-charcoal py-24 text-white lg:py-[7.5rem]">
-      <div className="mx-auto grid max-w-[1240px] items-start gap-12 px-5 sm:px-12 lg:grid-cols-[5fr_6fr] lg:gap-[5.5rem]">
+      <div className="mx-auto grid max-w-[1240px] items-start gap-12 px-5 grid-cols-[minmax(0,1fr)] sm:px-12 lg:grid-cols-[5fr_6fr] lg:gap-[5.5rem]">
         <Reveal>
           <h2 className="mb-[1.375rem] font-serif text-[2.75rem] font-medium leading-none tracking-tight text-balance sm:text-6xl lg:text-[clamp(2.875rem,5vw,4.75rem)]">
             {tc("Get a free")} <em className="font-normal text-brand-gold-light">{tc("proposal.")}</em>

@@ -52,39 +52,41 @@ export default function SeoManagerPage() {
             Buka Artikel blog
           </Link>
         </header>
-        <table className="kd-tbl">
-          <thead>
-            <tr>
-              <th scope="col">Artikel</th>
-              <th scope="col">Kategori</th>
-              <th scope="col">Kata kunci utama</th>
-            </tr>
-          </thead>
-          <tbody>
-            {BLOG_POSTS.map((post) => (
-              <tr key={post.id}>
-                <td>
-                  <div className="kd-pn">
-                    <div style={{ minWidth: 0 }}>
-                      <strong style={{ maxWidth: 520 }}>{post.title}</strong>
-                      <em>/blog/{post.slug}</em>
-                    </div>
-                  </div>
-                </td>
-                <td data-l="Kategori">{CATEGORY_ID[post.category] ?? post.category}</td>
-                <td data-l="Kata kunci">
-                  <span style={{ display: "inline-flex", flexWrap: "wrap", gap: 6 }}>
-                    {post.seoKeywords.slice(0, 2).map((kw) => (
-                      <span key={kw} className="kd-tag">
-                        {kw}
-                      </span>
-                    ))}
-                  </span>
-                </td>
+        <div className="kd-tw">
+          <table className="kd-tbl">
+            <thead>
+              <tr>
+                <th scope="col">Artikel</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Kata kunci utama</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {BLOG_POSTS.map((post) => (
+                <tr key={post.id}>
+                  <td>
+                    <div className="kd-pn">
+                      <div style={{ minWidth: 0 }}>
+                        <strong style={{ maxWidth: 520 }}>{post.title}</strong>
+                        <em>/blog/{post.slug}</em>
+                      </div>
+                    </div>
+                  </td>
+                  <td data-l="Kategori">{CATEGORY_ID[post.category] ?? post.category}</td>
+                  <td data-l="Kata kunci">
+                    <span style={{ display: "inline-flex", flexWrap: "wrap", gap: 6 }}>
+                      {post.seoKeywords.slice(0, 2).map((kw) => (
+                        <span key={kw} className="kd-tag">
+                          {kw}
+                        </span>
+                      ))}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   )
