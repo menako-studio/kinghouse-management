@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS public.reservations (
     net_owner_payout_idr BIGINT NOT NULL DEFAULT 0,
     status TEXT NOT NULL DEFAULT 'Confirmed',
     notes TEXT,
+    amount_recorded BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

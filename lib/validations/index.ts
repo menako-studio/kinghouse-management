@@ -40,6 +40,16 @@ export const ReservationSchema = z.object({
   path: ["checkOut"],
 })
 
+export const ReservationAmountSchema = z.object({
+  id: z.string().min(1, "ID reservasi wajib diisi"),
+  grossPayoutIdr: z.number().positive("Total sewa harus lebih dari Rp 0"),
+  cleaningFeeIdr: z.number().nonnegative("Biaya kebersihan tidak boleh negatif").default(0),
+  feeTier: z.enum(["standard", "premium"]).default("standard"),
+}).refine((d) => d.cleaningFeeIdr <= d.grossPayoutIdr, {
+  message: "Biaya kebersihan tidak boleh melebihi total sewa",
+  path: ["cleaningFeeIdr"],
+})
+
 export const ExpenseSchema = z.object({
   propertyId: z.string().min(1, "Properti wajib dipilih"),
   propertyName: z.string().min(1, "Nama properti wajib diisi"),

@@ -6,6 +6,7 @@ import { X } from "lucide-react"
 import { Reservation } from "@/lib/erp/types"
 import { CURATED_VILLAS } from "@/lib/data"
 import { formatCurrency } from "@/lib/utils"
+import { hasRecordedAmount } from "@/lib/erp/calculations"
 
 const DAY_MS = 86_400_000
 const WEEKDAY = ["M", "S", "S", "R", "K", "J", "S"] // Minggu..Sabtu
@@ -48,9 +49,12 @@ interface Props {
   reservations: Reservation[]
   year: number
   month: number
+  onEditAmount?: (r: Reservation) => void
 }
 
-export function BookingsGanttChart({ reservations, year, month }: Props) {
+const money = (r: Reservation, v: number) => (hasRecordedAmount(r) ? formatCurrency(v, "IDR") : "Belum diisi")
+
+export function BookingsGanttChart({ reservations, year, month, onEditAmount }: Props) {
   const [today] = useState(jakartaToday)
   const [selected, setSelected] = useState<{ res: Reservation; x: number; y: number } | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -190,14 +194,25 @@ export function BookingsGanttChart({ reservations, year, month }: Props) {
                   <dt>Saluran</dt>
                   <dd>{channelLabel(sel.channel)}</dd>
                   <dt>Pendapatan bruto</dt>
-                  <dd>{formatCurrency(sel.grossPayoutIdr, "IDR")}</dd>
-                  <dt>Komisi {sel.managementFeePercent}%</dt>
-                  <dd>{formatCurrency(sel.managementFeeIdr, "IDR")}</dd>
+                  <dd>{money(sel, sel.grossPayoutIdr)}</dd>
+                  {hasRecordedAmount(sel) && (
+                    <>
+                      <dt>Komisi {sel.managementFeePercent}%</dt>
+                      <dd>{formatCurrency(sel.managementFeeIdr, "IDR")}</dd>
+                    </>
+                  )}
                 </dl>
-                <div className="kd-own">
-                  <span>Bagi hasil pemilik</span>
-                  <span className="kd-num">{formatCurrency(sel.netOwnerPayoutIdr, "IDR")}</span>
-                </div>
+                {hasRecordedAmount(sel) && (
+                  <div className="kd-own">
+                    <span>Bagi hasil pemilik</span>
+                    <span className="kd-num">{formatCurrency(sel.netOwnerPayoutIdr, "IDR")}</span>
+                  </div>
+                )}
+                {onEditAmount && (
+                  <button type="button" className="kd-btn kd-btn-line kd-btn-s" onClick={() => onEditAmount(sel)}>
+                    {hasRecordedAmount(sel) ? "Ubah nominal" : "Isi nominal"}
+                  </button>
+                )}
               </>
             )}
           </div>
@@ -234,7 +249,7 @@ export function BookingsGanttChart({ reservations, year, month }: Props) {
             <div key={r.id} className="kd-agc">
               <div className="t">
                 <span>{shortName(r.propertyName)}</span>
-                <span className="kd-num">{formatCurrency(r.grossPayoutIdr, "IDR")}</span>
+                <span className="kd-num">{money(r, r.grossPayoutIdr)}</span>
               </div>
               <div className="s">
                 <span>

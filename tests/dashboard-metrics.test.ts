@@ -103,7 +103,30 @@ describe("iCal sync error reporting", () => {
     expect(r.success).toBe(true)
     expect(r.importedCount).toBe(1)
     expect(r.reservations[0].nights).toBe(3)
-    expect(r.reservations[0].grossPayoutIdr).toBeGreaterThan(0)
+    // iCal has dates only: no invented amounts.
+    expect(r.reservations[0].grossPayoutIdr).toBe(0)
+    expect(r.reservations[0].amountRecorded).toBe(false)
     expect(getReservationsStore()).toHaveLength(1)
+  })
+
+  it("keeps amounts staff entered when the feed is synced again", async () => {
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "BEGIN:VEVENT",
+      "DTSTART;VALUE=DATE:20261110",
+      "DTEND;VALUE=DATE:20261113",
+      "UID:abc-1@airbnb.com",
+      "SUMMARY:Reserved",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n")
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(ics, { status: 200 })))
+    const url = "https://www.airbnb.com/calendar/ical/1.ics"
+    const first = await syncPropertyIcal("versatile-house-jagakarsa", url)
+    setReservationsStore([{ ...first.reservations[0], grossPayoutIdr: 5_000_000, netOwnerPayoutIdr: 4_000_000, amountRecorded: true }])
+    await syncPropertyIcal("versatile-house-jagakarsa", url)
+    const [kept] = getReservationsStore()
+    expect(kept.grossPayoutIdr).toBe(5_000_000)
+    expect(kept.amountRecorded).toBe(true)
   })
 })

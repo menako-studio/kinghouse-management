@@ -1,10 +1,9 @@
 import { parseIcalString } from "./parser"
 import { Reservation, ChannelType } from "@/lib/erp/types"
-import { calculateReservationPayout } from "@/lib/erp/calculations"
 import { CURATED_VILLAS } from "@/lib/data"
 import { getVillaIcalFeedConfig } from "./feeds"
 import { getSupabaseServerClient } from "@/lib/supabase/server"
-import { upsertReservationsToStore } from "@/lib/erp/store"
+import { getReservationsStore, upsertReservationsToStore } from "@/lib/erp/store"
 
 const ICAL_FETCH_TIMEOUT_MS = 8000
 
@@ -152,11 +151,6 @@ export async function syncPropertyIcal(
       const diffTime = Math.abs(checkOutDate.getTime() - checkInDate.getTime())
       const nights = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)))
 
-      const estimatedNightlyRate = villa.price.idr
-      const grossPayoutIdr = estimatedNightlyRate * nights
-      const cleaningFeeIdr = villa.price.cleaningFeeIdr
-      const payout = calculateReservationPayout(grossPayoutIdr, cleaningFeeIdr, "standard")
-
       const isBlocked = evt.summary.toLowerCase().includes("not available")
       const guestName = isBlocked
         ? "Airbnb (Dates Blocked)"
@@ -191,12 +185,14 @@ export async function syncPropertyIcal(
         checkOut: evt.dtEnd,
         nights,
         guests: 2,
-        grossPayoutIdr,
-        cleaningFeeIdr,
+        // iCal has no money data: amounts stay 0 until staff enter them (PATCH /api/erp/reservations).
+        grossPayoutIdr: 0,
+        cleaningFeeIdr: 0,
         feeTier: "standard",
-        managementFeePercent: payout.managementFeePercent,
-        managementFeeIdr: payout.managementFeeIdr,
-        netOwnerPayoutIdr: payout.netOwnerPayoutIdr,
+        managementFeePercent: 15,
+        managementFeeIdr: 0,
+        netOwnerPayoutIdr: 0,
+        amountRecorded: false,
         status: isBlocked ? "Blocked" : "Confirmed",
         notes: notesArr.join(" | "),
         createdAt: new Date().toISOString(),
@@ -206,7 +202,25 @@ export async function syncPropertyIcal(
     // Keep the runtime in-memory store in sync first, so a Supabase outage or
     // permission error never throws away bookings that were fetched successfully.
     if (newReservations.length > 0) {
-      upsertReservationsToStore(newReservations)
+      // Re-syncing must not wipe amounts staff already entered.
+      const existing = new Map(getReservationsStore().map((r) => [r.id, r]))
+      upsertReservationsToStore(
+        newReservations.map((r) => {
+          const prev = existing.get(r.id)
+          return prev?.amountRecorded
+            ? {
+                ...r,
+                grossPayoutIdr: prev.grossPayoutIdr,
+                cleaningFeeIdr: prev.cleaningFeeIdr,
+                feeTier: prev.feeTier,
+                managementFeePercent: prev.managementFeePercent,
+                managementFeeIdr: prev.managementFeeIdr,
+                netOwnerPayoutIdr: prev.netOwnerPayoutIdr,
+                amountRecorded: true,
+              }
+            : r
+        })
+      )
     }
 
     // Persist to Supabase if configured (needs SUPABASE_SERVICE_ROLE_KEY: the
@@ -227,12 +241,7 @@ export async function syncPropertyIcal(
         check_out: r.checkOut,
         nights: r.nights,
         guests: r.guests,
-        gross_payout_idr: r.grossPayoutIdr,
-        cleaning_fee_idr: r.cleaningFeeIdr,
-        fee_tier: r.feeTier,
-        management_fee_percent: r.managementFeePercent,
-        management_fee_idr: r.managementFeeIdr,
-        net_owner_payout_idr: r.netOwnerPayoutIdr,
+        // Money columns are left out on purpose: an upsert then keeps staff-entered amounts.
         status: r.status,
         notes: r.notes,
         created_at: r.createdAt,

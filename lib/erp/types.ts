@@ -25,6 +25,8 @@ export interface Reservation {
   netOwnerPayoutIdr: number
   status: ReservationStatus
   notes?: string
+  /** True once staff typed the amounts. iCal-synced rows start false with all amounts 0. */
+  amountRecorded?: boolean
   createdAt: string
 }
 

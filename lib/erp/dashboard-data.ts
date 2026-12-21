@@ -1,4 +1,5 @@
 import { Reservation } from "./types"
+import { hasRecordedAmount } from "./calculations"
 import { getReservationsStore } from "./store"
 import { getSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase/server"
 import { syncAllConfiguredProperties, getLastIcalSyncSummary, IcalSyncSummary } from "@/lib/ical/sync"
@@ -27,6 +28,7 @@ export function mapReservationRow(row: any): Reservation {
     managementFeePercent: Number(row.management_fee_percent),
     managementFeeIdr: Number(row.management_fee_idr),
     netOwnerPayoutIdr: Number(row.net_owner_payout_idr),
+    amountRecorded: row.amount_recorded ?? undefined,
     status: row.status,
     notes: row.notes || undefined,
     createdAt: row.created_at,
@@ -153,7 +155,7 @@ export function computeDashboardMetrics(
 
   return {
     confirmedCount: bookings.length,
-    grossRevenueIdr: bookings.reduce((sum, r) => sum + (r.grossPayoutIdr || 0), 0),
+    grossRevenueIdr: bookings.filter(hasRecordedAmount).reduce((sum, r) => sum + (r.grossPayoutIdr || 0), 0),
     totalGuests: bookings.reduce((sum, r) => sum + (r.guests || 0), 0),
     windowNightsBooked,
     windowAvailableNights,
