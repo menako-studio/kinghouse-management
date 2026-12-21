@@ -32,7 +32,8 @@ export function BentoGallery({ images, propertyName }: BentoGalleryProps) {
                 alt=""
                 fill
                 sizes={i === 0 ? "(max-width: 1023px) 100vw, 600px" : "(max-width: 1023px) 50vw, 300px"}
-                priority={i === 0}
+                preload={i === 0}
+                fetchPriority={i === 0 ? "high" : "auto"}
               />
             </button>
           )
