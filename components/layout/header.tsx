@@ -6,7 +6,7 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { stripLocale } from "@/lib/i18n/site"
 import { useState, useEffect, useRef } from "react"
-import { ArrowRight, Check, ChevronDown, Globe, Menu, MessageCircle, X } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, Globe, LogIn, Menu, MessageCircle, X } from "lucide-react"
 import {
   useLocalization,
   SUPPORTED_CURRENCIES,
@@ -279,6 +279,10 @@ export function Header() {
             </span>
             <ChevronDown aria-hidden="true" />
           </button>
+          <Link href="/login" className="kh-hd-login" aria-label={t("khStaffLogin")} title={t("khStaffLogin")} onClick={closeAll}>
+            <LogIn aria-hidden="true" />
+            <span>{t("khStaffLogin")}</span>
+          </Link>
           <Link href={localizeHref("/contact")} className="kh-btn kh-btn-dark kh-hd-cta" onClick={closeAll}>
             <Sent>{t("enquire")}</Sent>
           </Link>
@@ -458,6 +462,10 @@ export function Header() {
               <MessageCircle aria-hidden="true" />
               {t("waChooserTitle")}
             </button>
+            <Link href="/login" className="kh-dr-login" onClick={closeAll}>
+              <LogIn aria-hidden="true" />
+              {t("khStaffLogin")}
+            </Link>
           </div>
         </div>
       )}
