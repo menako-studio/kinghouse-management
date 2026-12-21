@@ -24,7 +24,7 @@ export function TieredPricingTable() {
             {tc("Our fee is a share of rental revenue, with no fixed monthly cost.")}
           </p>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" role="region" aria-label={tc("What each level includes")} tabIndex={0}>
             <table className="w-full border-collapse text-base sm:text-[1.0625rem]">
               <caption className="sr-only">{tc("What each level includes")}</caption>
               <thead>

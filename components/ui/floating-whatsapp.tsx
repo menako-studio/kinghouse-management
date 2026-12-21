@@ -74,7 +74,7 @@ export function FloatingWhatsApp() {
               </span>
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
             </div>
-            <p className="text-xs text-[#666666] font-light">
+            <p className="text-xs text-[#555555] font-light">
               {t("conciergeResponseTime")}
             </p>
           </div>

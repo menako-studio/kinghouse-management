@@ -52,7 +52,7 @@ export default function SeoManagerPage() {
             Buka Artikel blog
           </Link>
         </header>
-        <div className="kd-tw">
+        <div className="kd-tw" role="region" aria-label="Tabel SEO artikel" tabIndex={0}>
           <table className="kd-tbl">
             <thead>
               <tr>

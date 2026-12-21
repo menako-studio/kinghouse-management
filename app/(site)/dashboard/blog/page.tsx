@@ -906,7 +906,7 @@ export default function DashboardBlogPage() {
                 : "Belum ada artikel di sini."}
           </p>
         ) : (
-          <div className="kd-tw">
+          <div className="kd-tw" role="region" aria-label="Tabel artikel" tabIndex={0}>
             <table className="kd-tbl">
               <thead>
                 <tr>

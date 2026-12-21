@@ -26,6 +26,7 @@
 .drp-n:active:not(:disabled){transform:scale(.92)}
 .drp-n:disabled{opacity:.3;cursor:not-allowed}
 .drp-w,.drp-g{display:grid;grid-template-columns:repeat(7,1fr)}
+.drp-r{display:contents}
 .drp-w span{padding:6px 0;text-align:center;font-size:.875rem;font-weight:600;color:#5C5347}
 .drp-g{row-gap:2px}
 .drp-g.fwd{animation:drp-fwd .35s cubic-bezier(.16,1,.3,1)}

@@ -203,15 +203,15 @@ export function DateRangePicker({
         <div className="drp-two">
           <div className="drp-fld">
             <span className="drp-k" id={`${reactId}-s`}>{startLabel ?? (isId ? "Check-in" : "Check-in")}</span>
-            <button type="button" {...triggerProps} aria-labelledby={`${reactId}-s`} className="drp-btn">
-              <span>{s ? long(s) : addDate}</span>
+            <button type="button" {...triggerProps} aria-labelledby={`${reactId}-s ${reactId}-sv`} className="drp-btn">
+              <span id={`${reactId}-sv`}>{s ? long(s) : addDate}</span>
               <Calendar aria-hidden="true" />
             </button>
           </div>
           <div className="drp-fld">
             <span className="drp-k" id={`${reactId}-e`}>{endLabel ?? (isId ? "Check-out" : "Check-out")}</span>
-            <button type="button" {...triggerProps} aria-labelledby={`${reactId}-e`} className="drp-btn">
-              <span>{e ? long(e) : addDate}</span>
+            <button type="button" {...triggerProps} aria-labelledby={`${reactId}-e ${reactId}-ev`} className="drp-btn">
+              <span id={`${reactId}-ev`}>{e ? long(e) : addDate}</span>
               <Calendar aria-hidden="true" />
             </button>
           </div>
@@ -275,7 +275,9 @@ export function DateRangePicker({
               ))}
             </div>
             <div key={monthId + monthStart.getTime()} role="grid" aria-labelledby={monthId} onKeyDown={onGridKey} className={cn("drp-g", dir)}>
-              {days.map((d) => {
+              {Array.from({ length: 6 }, (_, wk) => wk).filter((wk) => days.slice(wk * 7, wk * 7 + 7).some((d) => d.getMonth() === monthStart.getMonth())).map((wk) => (
+                <div key={wk} role="row" className="drp-r">
+              {days.slice(wk * 7, wk * 7 + 7).map((d) => {
                 const iso = toIso(d)
                 const inMonth = d.getMonth() === monthStart.getMonth()
                 const off = disabledDay(d)
@@ -301,6 +303,8 @@ export function DateRangePicker({
                   <i key={iso} aria-hidden="true" />
                 )
               })}
+                </div>
+              ))}
             </div>
 
             <div className="drp-f">
