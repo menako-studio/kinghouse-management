@@ -251,7 +251,7 @@ export default async function DashboardOverviewPage() {
             Lihat semua
           </Link>
         </header>
-        <div className="kd-tw">
+        <div className="kd-tw" role="region" aria-label="Tabel properti" tabIndex={0}>
           <table className="kd-tbl">
             <thead>
               <tr>

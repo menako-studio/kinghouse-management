@@ -60,7 +60,7 @@ export default function DashboardPropertiesPage() {
             </div>
             <div className="kd-vc-b">
               <div>
-                <h3>{villa.name}</h3>
+                <h2>{villa.name}</h2>
                 <p className="loc">{villa.location}</p>
               </div>
               <p className="kd-facts">

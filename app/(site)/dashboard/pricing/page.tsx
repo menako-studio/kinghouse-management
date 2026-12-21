@@ -447,7 +447,7 @@ export default function DynamicPricingPage() {
                     type="button"
                     className={cls}
                     onClick={() => openDay(r)}
-                    aria-label={`${n} ${monthName(iso, "long")}, ${idr(r.recommendedPriceIdr)}${r.isBooked ? ", sudah dipesan" : ""}${manual ? ", harga manual" : ""}`}
+                    aria-label={`${n} ${monthName(iso, "long")}, ${idr(r.recommendedPriceIdr)}${r.isBooked ? ", terisi" : ""}${manual ? ", harga manual" : ""}`}
                   >
                     <span className="n">{n}</span>
                     {r.isBooked ? (
