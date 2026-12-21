@@ -32,12 +32,15 @@ export function DashboardShell({ adminUser, children }: { adminUser: AdminUser; 
   }, [menuOpen])
 
   return (
-    <div className="kd-root cms-dashboard-root font-sans" data-menu={menuOpen ? "open" : "closed"}>
+    <div lang="id" className="kd-root cms-dashboard-root font-sans" data-menu={menuOpen ? "open" : "closed"}>
+      <a href="#kd-main" className="skip-link">
+        Langsung ke konten
+      </a>
       <DashboardSidebar adminUser={adminUser} onClose={() => setMenuOpen(false)} />
       <div className="kd-bd" aria-hidden="true" onClick={() => setMenuOpen(false)} />
       <div className="kd-main">
         <DashboardHeader menuOpen={menuOpen} onMenu={() => setMenuOpen(true)} />
-        <main className="kd-content">{children}</main>
+        <main id="kd-main" tabIndex={-1} className="kd-content">{children}</main>
       </div>
     </div>
   )
