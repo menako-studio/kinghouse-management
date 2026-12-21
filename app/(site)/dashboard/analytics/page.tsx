@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useId, useState } from "react"
+import Link from "next/link"
 import { Download, Plus, Printer, Trash2, X } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
 import { Reservation, ExpenseRecord, ExpenseCategory } from "@/lib/erp/types"
@@ -196,7 +197,7 @@ export default function DashboardAnalyticsPage() {
       <div className="kd-ph">
         <div>
           <h1>Statistik dan laporan</h1>
-          <p>Pendapatan, biaya operasional dan bagi hasil, dihitung hanya dari nominal yang dicatat staf. Reservasi dari iCal belum punya nominal sehingga tidak dihitung.</p>
+          <p>Pendapatan, biaya operasional dan bagi hasil, dihitung hanya dari nominal yang dicatat staf. Booking dari Airbnb/Agoda lewat iCal belum punya nominal: isi nominalnya di Kalender booking. Untuk booking transfer langsung, pakai Catat pendapatan.</p>
         </div>
         <div className="kd-ph-a">
           <button
@@ -208,6 +209,9 @@ export default function DashboardAnalyticsPage() {
           >
             <Printer className="kd-i" aria-hidden="true" /> Cetak laporan pemilik
           </button>
+          <Link href="/dashboard/bookings?tambah=1" className="kd-btn kd-btn-line">
+            <Plus className="kd-i" aria-hidden="true" /> Catat pendapatan
+          </Link>
           <button type="button" className="kd-btn kd-btn-dark" onClick={openForm}>
             <Plus className="kd-i" aria-hidden="true" /> Catat biaya
           </button>
@@ -246,7 +250,14 @@ export default function DashboardAnalyticsPage() {
           <dd className="kd-v"><CountUp value={rp(gross)} /></dd>
           <dd className="kd-m">
             {recorded.length} reservasi dicatat · {nights} malam
-            {icalOnly > 0 && ` · ${icalOnly} dari iCal tanpa nominal`}
+            {icalOnly > 0 && (
+              <>
+                {" · "}
+                <Link href="/dashboard/bookings" className="kd-lnk">
+                  Isi nominal {icalOnly} reservasi iCal
+                </Link>
+              </>
+            )}
           </dd>
         </div>
         <div className="kd-kpi">

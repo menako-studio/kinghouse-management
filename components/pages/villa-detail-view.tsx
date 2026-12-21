@@ -17,6 +17,7 @@ import { PropertyViewTracker } from "@/components/villas/property-view-tracker"
 import { contentTranslator } from "@/lib/i18n/content"
 import { idPageMetadata, localeAlternates, localizePath, type SiteLocale } from "@/lib/i18n/site"
 import { serializeJsonLd } from "@/lib/security/json-ld"
+import { getVillaSeoOverride } from "@/lib/seo/villa-seo"
 import "@/components/villas/villa-catalog.css"
 import "@/components/villas/villa-detail.css"
 
@@ -59,9 +60,14 @@ const ID_SEO: Record<string, { title: string; description: string }> = {
   },
 }
 
-export function villaMetadata(slug: string, locale: SiteLocale): Metadata {
-  const villa = CURATED_VILLAS.find((v) => v.slug === slug)
-  if (!villa) return { title: "Property Not Found | Kinghouse Management" }
+export async function villaMetadata(slug: string, locale: SiteLocale): Promise<Metadata> {
+  const base = CURATED_VILLAS.find((v) => v.slug === slug)
+  if (!base) return { title: "Property Not Found | Kinghouse Management" }
+  // Titles saved from the dashboard (Status Google) win over lib/data.
+  const saved = await getVillaSeoOverride(slug)
+  const villa = saved
+    ? { ...base, seoMeta: { ...base.seoMeta, ...saved } }
+    : base
   const path = `/locations/${villa.areaSlug}/villas/${villa.slug}`
   const image = villa.seoMeta?.ogImage ?? villa.heroImage
   const images = [{ url: image, width: 1200, height: 800, alt: villa.name }]
