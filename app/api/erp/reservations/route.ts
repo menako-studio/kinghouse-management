@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { ReservationSchema } from "@/lib/validations"
+import { ReservationSchema, ReservationAmountSchema } from "@/lib/validations"
 import { calculateReservationPayout } from "@/lib/erp/calculations"
 import { Reservation } from "@/lib/erp/types"
 import { getSupabaseServerClient } from "@/lib/supabase/server"
@@ -30,6 +30,7 @@ function mapRowToReservation(row: any): Reservation {
     guests: Number(row.guests),
     grossPayoutIdr: Number(row.gross_payout_idr),
     cleaningFeeIdr: Number(row.cleaning_fee_idr),
+    amountRecorded: row.amount_recorded ?? undefined,
     feeTier: row.fee_tier,
     managementFeePercent: Number(row.management_fee_percent),
     managementFeeIdr: Number(row.management_fee_idr),
@@ -157,6 +158,7 @@ export async function POST(request: NextRequest) {
       netOwnerPayoutIdr: payoutCalculations.netOwnerPayoutIdr,
       status: data.status,
       notes: data.notes,
+      amountRecorded: true,
       createdAt: new Date().toISOString(),
     }
 
@@ -185,6 +187,7 @@ export async function POST(request: NextRequest) {
           net_owner_payout_idr: newReservation.netOwnerPayoutIdr,
           status: newReservation.status,
           notes: newReservation.notes || null,
+          amount_recorded: true,
           created_at: newReservation.createdAt,
         })
 
@@ -217,6 +220,69 @@ export async function POST(request: NextRequest) {
       { error: "Gagal memproses data reservasi." },
       { status: 500 }
     )
+  }
+}
+
+/** Staff enter the real amounts for a reservation (typically an iCal one, which has none). */
+export async function PATCH(request: NextRequest) {
+  try {
+    const admin = await verifyAdminRequest(request)
+    if (!admin) {
+      return NextResponse.json({ error: "Akses ditolak: Diperlukan sesi admin Kinghouse." }, { status: 401 })
+    }
+
+    const parsed = ReservationAmountSchema.safeParse(await request.json().catch(() => ({})))
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.issues[0]?.message || "Data nominal tidak valid." }, { status: 400 })
+    }
+    const { id, grossPayoutIdr, cleaningFeeIdr, feeTier } = parsed.data
+    const payout = calculateReservationPayout(grossPayoutIdr, cleaningFeeIdr, feeTier)
+
+    const supabase = getSupabaseServerClient()
+    if (supabase) {
+      const { data, error } = await supabase
+        .from("reservations")
+        .update({
+          gross_payout_idr: grossPayoutIdr,
+          cleaning_fee_idr: cleaningFeeIdr,
+          fee_tier: feeTier,
+          management_fee_percent: payout.managementFeePercent,
+          management_fee_idr: payout.managementFeeIdr,
+          net_owner_payout_idr: payout.netOwnerPayoutIdr,
+          amount_recorded: true,
+        })
+        .eq("id", id)
+        .select("*")
+      if (error) {
+        console.error("Supabase reservation amount update failed:", error)
+        return NextResponse.json({ error: "Database gagal menyimpan nominal. Tidak ada yang berubah, coba lagi." }, { status: 502 })
+      }
+      if (!data?.length) {
+        return NextResponse.json({ error: "Reservasi tidak ditemukan." }, { status: 404 })
+      }
+      const reservation = mapRowToReservation(data[0])
+      upsertReservationsToStore([reservation])
+      return NextResponse.json({ success: true, reservation })
+    }
+
+    const current = getReservationsStore().find((r) => r.id === id)
+    if (!current) {
+      return NextResponse.json({ error: "Reservasi tidak ditemukan." }, { status: 404 })
+    }
+    const reservation: Reservation = {
+      ...current,
+      grossPayoutIdr,
+      cleaningFeeIdr,
+      feeTier,
+      managementFeePercent: payout.managementFeePercent,
+      managementFeeIdr: payout.managementFeeIdr,
+      netOwnerPayoutIdr: payout.netOwnerPayoutIdr,
+      amountRecorded: true,
+    }
+    upsertReservationsToStore([reservation])
+    return NextResponse.json({ success: true, reservation })
+  } catch {
+    return NextResponse.json({ error: "Gagal menyimpan nominal." }, { status: 500 })
   }
 }
 

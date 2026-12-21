@@ -6,6 +6,14 @@ export function isCountedBooking(r: { status: string }): boolean {
 }
 
 /**
+ * iCal sync only carries dates, so its reservations have no amounts until staff enter them.
+ * Rows without the flag (older data) count as recorded unless they came from sync.
+ */
+export function hasRecordedAmount(r: { id: string; amountRecorded?: boolean }): boolean {
+  return r.amountRecorded ?? !r.id.startsWith("SYNC-")
+}
+
+/**
  * Calculates management fee and net owner payout for a single reservation.
  * Standard tier = 15%, Premium tier = 20%
  * Cleaning fee is credited 100% to operations (exempt from owner commission split)

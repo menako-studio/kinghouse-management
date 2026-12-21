@@ -1,10 +1,10 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { CheckCircle2, ChevronLeft, ChevronRight, Plus, Download, Search, RefreshCw, Trash2 } from "lucide-react"
+import { CheckCircle2, ChevronLeft, ChevronRight, Plus, Download, Search, RefreshCw, Trash2, Pencil } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
 import { Reservation, ChannelType, FeeTier } from "@/lib/erp/types"
-import { calculateReservationPayout } from "@/lib/erp/calculations"
+import { calculateReservationPayout, hasRecordedAmount } from "@/lib/erp/calculations"
 import { exportReservationsToCsv, downloadCsvFile } from "@/lib/erp/export"
 import { formatCurrency } from "@/lib/utils"
 import { useNotifications } from "@/components/dashboard/notification-context"
@@ -58,6 +58,12 @@ export default function DashboardBookingsPage() {
   })
   const [isSyncModalOpen, setIsSyncModalOpen] = useState(false)
   const [deleteConfirmRes, setDeleteConfirmRes] = useState<Reservation | null>(null)
+  const [amountRes, setAmountRes] = useState<Reservation | null>(null)
+  const [amtGross, setAmtGross] = useState(0)
+  const [amtClean, setAmtClean] = useState(0)
+  const [amtTier, setAmtTier] = useState<FeeTier>("standard")
+  const [amtError, setAmtError] = useState<string | null>(null)
+  const [amtBusy, setAmtBusy] = useState(false)
   const [syncStatus, setSyncStatus] = useState<string>("Up to date")
   const [isSyncing, setIsSyncing] = useState(false)
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null)
@@ -92,11 +98,11 @@ export default function DashboardBookingsPage() {
   const [formGuestName, setFormGuestName] = useState("")
   const [formGuestPhone, setFormGuestPhone] = useState("")
   const [formChannel, setFormChannel] = useState<ChannelType>("Direct WhatsApp")
-  const [formCheckIn, setFormCheckIn] = useState("2026-09-01")
-  const [formCheckOut, setFormCheckOut] = useState("2026-09-03")
+  const [formCheckIn, setFormCheckIn] = useState(jakartaToday)
+  const [formCheckOut, setFormCheckOut] = useState(() => new Date(Date.parse(`${jakartaToday()}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10))
   const [formGuests, setFormGuests] = useState(2)
-  const [formGrossPayout, setFormGrossPayout] = useState(1500000)
-  const [formCleaningFee, setFormCleaningFee] = useState(150000)
+  const [formGrossPayout, setFormGrossPayout] = useState(0)
+  const [formCleaningFee, setFormCleaningFee] = useState(0)
   const [formFeeTier, setFormFeeTier] = useState<FeeTier>("standard")
   const [formNotes, setFormNotes] = useState("")
 
@@ -178,6 +184,39 @@ export default function DashboardBookingsPage() {
     setFormGuestName("")
     setFormGuestPhone("")
     setFormNotes("")
+  }
+
+  const openAmount = (r: Reservation) => {
+    setAmountRes(r)
+    setAmtGross(hasRecordedAmount(r) ? r.grossPayoutIdr : 0)
+    setAmtClean(hasRecordedAmount(r) ? r.cleaningFeeIdr : 0)
+    setAmtTier(r.feeTier)
+    setAmtError(null)
+  }
+
+  const amtCalc = calculateReservationPayout(amtGross, amtClean, amtTier)
+
+  const handleSaveAmount = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!amountRes) return
+    setAmtBusy(true)
+    setAmtError(null)
+    try {
+      const res = await fetch("/api/erp/reservations", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: amountRes.id, grossPayoutIdr: amtGross, cleaningFeeIdr: amtClean, feeTier: amtTier }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || "Nominal gagal disimpan. Coba lagi.")
+      setReservations((list) => list.map((r) => (r.id === amountRes.id ? data.reservation : r)))
+      setAmountRes(null)
+      showToast("Nominal tersimpan", `${amountRes.guestName} · ${formatCurrency(amtGross, "IDR")}`, "success")
+    } catch (err) {
+      setAmtError(err instanceof Error ? err.message : "Nominal gagal disimpan. Coba lagi.")
+    } finally {
+      setAmtBusy(false)
+    }
   }
 
   const handleDeleteBooking = async (id: string) => {
@@ -403,7 +442,7 @@ export default function DashboardBookingsPage() {
       </p>
 
       {viewMode === "gantt" ? (
-        <BookingsGanttChart reservations={filteredReservations} year={viewMonth.year} month={viewMonth.month} />
+        <BookingsGanttChart reservations={filteredReservations} year={viewMonth.year} month={viewMonth.month} onEditAmount={openAmount} />
       ) : (
         <section className="kd-panel" aria-labelledby="h-res">
           <header>
@@ -446,15 +485,29 @@ export default function DashboardBookingsPage() {
                     </td>
                     <td data-l="Saluran">{channelLabel(res.channel)}</td>
                     <td data-l="Pendapatan bruto" className="kd-num">
-                      {blocked ? "–" : formatCurrency(res.grossPayoutIdr, "IDR")}
+                      {blocked ? "–" : hasRecordedAmount(res) ? formatCurrency(res.grossPayoutIdr, "IDR") : (
+                        <button type="button" className="kd-lnk" onClick={() => openAmount(res)}>
+                          Isi nominal
+                        </button>
+                      )}
                     </td>
                     <td data-l="Bagi hasil pemilik" className="kd-num" style={{ fontWeight: 600 }}>
-                      {blocked ? "–" : formatCurrency(res.netOwnerPayoutIdr, "IDR")}
+                      {blocked || !hasRecordedAmount(res) ? "–" : formatCurrency(res.netOwnerPayoutIdr, "IDR")}
                     </td>
                     <td data-l="Status">
                       <span className={`kd-tag ${blocked ? "" : "ok"}`}>{STATUS_LABEL[res.status] ?? res.status}</span>
                     </td>
                     <td className="r">
+                      {!blocked && hasRecordedAmount(res) && (
+                        <button
+                          type="button"
+                          onClick={() => openAmount(res)}
+                          className="kd-ib"
+                          aria-label={`Ubah nominal reservasi ${res.id}`}
+                        >
+                          <Pencil className="kd-i" aria-hidden="true" />
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => setDeleteConfirmRes(res)}
@@ -613,6 +666,7 @@ export default function DashboardBookingsPage() {
                   id="add-gross"
                   className="kd-inp kd-num"
                   required
+                  placeholder="Rp 0"
                   inputMode="numeric"
                   autoComplete="off"
                   value={rpInput(formGrossPayout)}
@@ -671,6 +725,69 @@ export default function DashboardBookingsPage() {
                 onChange={(e) => setFormNotes(e.target.value)}
               />
             </div>
+          </form>
+        </Dialog>
+      )}
+
+      {amountRes && (
+        <Dialog
+          id="dlg-amt"
+          title="Isi nominal reservasi"
+          sub={`${amountRes.guestName} · ${amountRes.propertyName} · ${amountRes.nights} malam`}
+          onClose={() => setAmountRes(null)}
+          footer={
+            <>
+              <button type="button" className="kd-btn kd-btn-line" onClick={() => setAmountRes(null)}>
+                Batal
+              </button>
+              <button type="submit" form="f-amt" className="kd-btn kd-btn-dark" disabled={amtBusy}>
+                Simpan nominal
+              </button>
+            </>
+          }
+        >
+          <form id="f-amt" onSubmit={handleSaveAmount} className="kd-stack">
+            <div className="kd-grid3">
+              <div className="kd-fld">
+                <label htmlFor="amt-gross">Total sewa yang diterima</label>
+                <input
+                  id="amt-gross"
+                  className="kd-inp kd-num"
+                  required
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={rpInput(amtGross)}
+                  onChange={(e) => setAmtGross(Number(digits(e.target.value)))}
+                />
+              </div>
+              <div className="kd-fld">
+                <label htmlFor="amt-clean">Biaya kebersihan</label>
+                <input
+                  id="amt-clean"
+                  className="kd-inp kd-num"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  value={rpInput(amtClean)}
+                  onChange={(e) => setAmtClean(Number(digits(e.target.value)))}
+                />
+              </div>
+              <div className="kd-fld">
+                <label htmlFor="amt-tier">Paket fee</label>
+                <Select id="amt-tier" className="kd-inp" value={amtTier} onValueChange={(v) => setAmtTier(v as FeeTier)}>
+                  <option value="standard">Standard 15%</option>
+                  <option value="premium">Premium 20%</option>
+                </Select>
+              </div>
+            </div>
+            <div className="kd-slim">
+              <dl className="kd-fac">
+                <dt>Komisi Kinghouse ({amtCalc.managementFeePercent}%)</dt>
+                <dd>− {formatCurrency(amtCalc.managementFeeIdr, "IDR")}</dd>
+                <dt className="tot">Bagian pemilik</dt>
+                <dd className="tot">{formatCurrency(amtCalc.netOwnerPayoutIdr, "IDR")}</dd>
+              </dl>
+            </div>
+            {amtError && <p className="kd-note warn" role="alert">{amtError}</p>}
           </form>
         </Dialog>
       )}

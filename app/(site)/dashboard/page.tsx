@@ -6,6 +6,7 @@ import { SyncNowButton } from "@/components/dashboard/sync-now-button"
 import { CountUp } from "@/components/dashboard/count-up"
 import type { Reservation } from "@/lib/erp/types"
 import { formatCurrency } from "@/lib/utils"
+import { hasRecordedAmount } from "@/lib/erp/calculations"
 import { loadDashboardReservations, computeDashboardMetrics } from "@/lib/erp/dashboard-data"
 
 export const dynamic = "force-dynamic"
@@ -103,7 +104,7 @@ export default async function DashboardOverviewPage() {
         <div className="kd-kpi">
           <dt>Pendapatan terkonfirmasi</dt>
           <dd className="kd-v"><CountUp value={displayRevenue} /></dd>
-          <dd className="kd-m">{metrics.confirmedCount} booking · estimasi bruto</dd>
+          <dd className="kd-m">{metrics.confirmedCount} booking · hanya nominal yang dicatat staf</dd>
         </div>
         <div className="kd-kpi">
           <dt>Okupansi 30 hari ke depan</dt>
@@ -211,7 +212,7 @@ export default async function DashboardOverviewPage() {
                       </em>
                     </span>
                     <span className="kd-amt">
-                      {formatCurrency(r.grossPayoutIdr, "IDR")}
+                      {hasRecordedAmount(r) ? formatCurrency(r.grossPayoutIdr, "IDR") : "Belum diisi"}
                       <em>sampai {fmtDate(r.checkOut)}</em>
                     </span>
                   </Link>

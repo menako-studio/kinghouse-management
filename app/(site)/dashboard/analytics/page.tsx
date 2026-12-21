@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react"
 import { Download, Plus, Printer, Trash2, X } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
 import { Reservation, ExpenseRecord, ExpenseCategory } from "@/lib/erp/types"
-import { generateOwnerStatement, isCountedBooking } from "@/lib/erp/calculations"
+import { generateOwnerStatement, hasRecordedAmount, isCountedBooking } from "@/lib/erp/calculations"
 import { exportExpensesToCsv, downloadCsvFile, printOwnerStatement } from "@/lib/erp/export"
 import { formatCurrency } from "@/lib/utils"
 import { useNotifications } from "@/components/dashboard/notification-context"
@@ -94,9 +94,12 @@ export default function DashboardAnalyticsPage() {
   const activeReservations = reservations.filter(isCountedBooking).filter(matches)
   const activeExpenses = expenses.filter(matches)
 
-  const gross = activeReservations.reduce((s, r) => s + r.grossPayoutIdr, 0)
-  const fees = activeReservations.reduce((s, r) => s + r.cleaningFeeIdr + r.managementFeeIdr, 0)
-  const nights = activeReservations.reduce((s, r) => s + r.nights, 0)
+  // Only reservations whose amounts were entered by staff count as money; iCal ones are date-only.
+  const recorded = activeReservations.filter(hasRecordedAmount)
+  const icalOnly = activeReservations.length - recorded.length
+  const gross = recorded.reduce((s, r) => s + r.grossPayoutIdr, 0)
+  const fees = recorded.reduce((s, r) => s + r.cleaningFeeIdr + r.managementFeeIdr, 0)
+  const nights = recorded.reduce((s, r) => s + r.nights, 0)
   const totalExpenses = activeExpenses.reduce((s, e) => s + e.amountIdr, 0)
   const net = gross - fees - totalExpenses
 
@@ -180,7 +183,7 @@ export default function DashboardAnalyticsPage() {
         villa.area,
         "Pemilik Properti Mitra",
         new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric", timeZone: "Asia/Jakarta" }),
-        activeReservations,
+        recorded,
         activeExpenses,
         "standard",
         30
@@ -193,7 +196,7 @@ export default function DashboardAnalyticsPage() {
       <div className="kd-ph">
         <div>
           <h1>Statistik dan laporan</h1>
-          <p>Pendapatan, biaya operasional dan bagi hasil, dihitung dari reservasi yang tercatat.</p>
+          <p>Pendapatan, biaya operasional dan bagi hasil, dihitung hanya dari nominal yang dicatat staf. Reservasi dari iCal belum punya nominal sehingga tidak dihitung.</p>
         </div>
         <div className="kd-ph-a">
           <button
@@ -242,13 +245,14 @@ export default function DashboardAnalyticsPage() {
           <dt>Pendapatan bruto</dt>
           <dd className="kd-v"><CountUp value={rp(gross)} /></dd>
           <dd className="kd-m">
-            {activeReservations.length} reservasi · {nights} malam
+            {recorded.length} reservasi dicatat · {nights} malam
+            {icalOnly > 0 && ` · ${icalOnly} dari iCal tanpa nominal`}
           </dd>
         </div>
         <div className="kd-kpi">
           <dt>Komisi dan kebersihan</dt>
           <dd className="kd-v"><CountUp value={rp(fees)} /></dd>
-          <dd className="kd-m">Komisi Kinghouse dan biaya bersih-bersih</dd>
+          <dd className="kd-m">Sesuai tarif dan biaya bersih yang dicatat per reservasi</dd>
         </div>
         <div className="kd-kpi">
           <dt>Biaya operasional</dt>
