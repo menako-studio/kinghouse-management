@@ -97,4 +97,11 @@ describe("editorial calendar visibility", () => {
       expect(p.metaDescription!.length).toBeLessThanOrEqual(160)
     }
   })
+
+  it("keeps every description short enough to reach Google uncut", () => {
+    // The article page cuts descriptions at 155 characters, mid-word.
+    for (const p of [...BLOG_POSTS, ...SCHEDULED_POSTS]) {
+      expect((p.metaDescription || "").length, p.slug).toBeLessThanOrEqual(155)
+    }
+  })
 })

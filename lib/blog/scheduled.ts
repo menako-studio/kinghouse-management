@@ -42,7 +42,7 @@ export const SCHEDULED_POSTS: BlogPost[] = [
     ],
     seoTitle: "Checklist Airbnb Libur Natal & Tahun Baru | Kinghouse",
     metaDescription:
-      "9 persiapan wajib bagi pemilik Airbnb sebelum libur Natal & Tahun Baru: harga, minimum menginap, kebersihan, dan aturan rumah. Mulai dari pertengahan November.",
+      "9 persiapan wajib bagi pemilik Airbnb sebelum libur Natal & Tahun Baru: harga, minimum menginap, kebersihan, dan aturan rumah. Mulai pertengahan November.",
     readTime: 6,
     featured: true,
     language: "id",
@@ -394,7 +394,7 @@ Lihat dulu [properti yang kami kelola](/villas), gunakan [kalkulator pendapatan]
     ],
     seoTitle: "Cara Menghitung Net Yield Properti Sewa Harian",
     metaDescription:
-      "Rumus net yield properti sewa harian, contoh hitungan apartemen, dan cara menghitung titik impas fee pengelola. Panduan praktis untuk investor di Jabodetabek.",
+      "Rumus net yield properti sewa harian, contoh hitungan apartemen, dan cara menghitung titik impas fee pengelola. Panduan untuk investor di Jabodetabek.",
     readTime: 6,
     featured: false,
     language: "id",
@@ -713,7 +713,7 @@ Sebelum membeli unit baru, hitung dulu hasil bersihnya dengan [rumus net yield](
     ],
     seoTitle: "Laporan Bulanan Pengelola: 6 Metrik untuk Pemilik",
     metaDescription:
-      "Cara membaca laporan bulanan pengelola properti sewa harian: okupansi, ADR, RevPAR, lead time, pembatalan, dan skor ulasan, lengkap dengan rumus dan contoh.",
+      "Cara membaca laporan bulanan pengelola properti sewa harian: okupansi, ADR, RevPAR, lead time, pembatalan, dan skor ulasan, dengan rumus dan contoh.",
     readTime: 5,
     featured: false,
     language: "id",
