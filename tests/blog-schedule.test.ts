@@ -50,12 +50,12 @@ describe("editorial calendar visibility", () => {
     expect(slugs).not.toContain("persiapan-airbnb-libur-natal-tahun-baru")
     expect(await getBlogPostBySlug(first.slug)).not.toBeNull()
 
-    vi.setSystemTime(new Date("2026-12-18T00:00:01Z")) // 07:00:01 WIB, last scheduled article
+    vi.setSystemTime(new Date("2027-01-13T00:00:01Z")) // 07:00:01 WIB, last scheduled article
     const all = (await getBlogPosts()).map((p) => p.slug)
     for (const p of SCHEDULED_POSTS) expect(all).toContain(p.slug)
   })
 
-  it("spreads the campaign over 16 Nov – 18 Dec with unique slugs and internal links that exist", () => {
+  it("spreads the calendar over 16 Nov – 13 Jan with unique slugs and internal links that exist", () => {
     const dates = SCHEDULED_POSTS.map((p) => publishInstant(p.publishedAt).toISOString().slice(0, 10)).sort()
     expect(dates).toEqual([
       "2026-11-16",
@@ -68,6 +68,10 @@ describe("editorial calendar visibility", () => {
       "2026-12-09",
       "2026-12-14",
       "2026-12-18",
+      "2026-12-28",
+      "2027-01-04",
+      "2027-01-08",
+      "2027-01-13",
     ])
     expect(new Set(SCHEDULED_POSTS.map((p) => p.slug)).size).toBe(SCHEDULED_POSTS.length)
     const routes = new Set([
