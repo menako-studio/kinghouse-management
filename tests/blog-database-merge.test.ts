@@ -58,3 +58,31 @@ describe("blog list with a partly filled database", () => {
     expect(posts.filter((p) => p.slug === DRAFT).map((p) => p.status)).toEqual(["Draft"])
   })
 })
+
+describe("archiving an article that has no database row yet", () => {
+  afterEach(() => {
+    vi.doUnmock("@/lib/supabase/server")
+    vi.resetModules()
+  })
+
+  it("creates the row first, so the archive survives a restart", async () => {
+    const calls: unknown[][] = []
+    vi.doMock("@/lib/supabase/server", () => ({
+      getSupabaseServerClient: () => ({
+        from: () => ({
+          upsert: async (record: { slug: string }, options: unknown) => (calls.push(["upsert", record.slug, options]), { error: null }),
+          update: (patch: unknown) => ({ or: async () => (calls.push(["update", patch]), { error: null }) }),
+        }),
+      }),
+    }))
+    vi.resetModules()
+    const { deleteBlogPost } = await import("@/lib/blog/service")
+
+    await deleteBlogPost(CODE_ONLY)
+
+    expect(calls).toEqual([
+      ["upsert", CODE_ONLY, { onConflict: "slug", ignoreDuplicates: true }],
+      ["update", { status: "Archived" }],
+    ])
+  })
+})

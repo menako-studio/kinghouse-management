@@ -198,13 +198,8 @@ export async function getBlogPostBySlug(
   return visible(found)
 }
 
-/**
- * Create or save a blog post
- */
-export async function saveBlogPost(post: BlogPost, status: "Published" | "Draft" | "Archived" = "Published", seoScore = 85) {
-  const supabase = getSupabaseServerClient()
-
-  const dbRecord = {
+function toRow(post: BlogPost, status: string, seoScore: number) {
+  return {
     id: post.id,
     slug: post.slug,
     title: post.title,
@@ -222,6 +217,15 @@ export async function saveBlogPost(post: BlogPost, status: "Published" | "Draft"
     meta_title: post.title,
     meta_description: post.excerpt,
   }
+}
+
+/**
+ * Create or save a blog post
+ */
+export async function saveBlogPost(post: BlogPost, status: "Published" | "Draft" | "Archived" = "Published", seoScore = 85) {
+  const supabase = getSupabaseServerClient()
+
+  const dbRecord = toRow(post, status, seoScore)
 
   if (supabase) {
     try {
@@ -271,6 +275,15 @@ export async function deleteBlogPost(idOrSlug: string, permanent = false): Promi
     // Soft delete: set status to Archived
     if (supabase) {
       try {
+        // A code article has no row until it is saved: without one the update below changes nothing.
+        const code = CODE_POSTS.find((p) => p.id === idOrSlug || p.slug === idOrSlug)
+        if (code) {
+          const { error } = await supabase
+            .from("blog_posts")
+            .upsert(toRow(code, "Published", 85), { onConflict: "slug", ignoreDuplicates: true })
+          if (error) throw error
+        }
+
         const { error } = await supabase
           .from("blog_posts")
           .update({ status: "Archived" })
