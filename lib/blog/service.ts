@@ -5,24 +5,26 @@ import { isLive } from "@/lib/blog/schedule"
 import { getSupabaseServerClient } from "@/lib/supabase/server"
 import { isSafeIdentifier } from "@/lib/validations"
 
-// In-memory runtime store initialized with verified seed articles and the
-// editorial calendar (scheduled posts go live on their own publish time).
-let runtimeBlogPosts: (BlogPost & { status?: string })[] = [
-  ...SCHEDULED_POSTS.map((post) => ({ ...post, status: "Published" as const })),
-  ...BLOG_POSTS.map((post) => ({ ...post, status: "Published" as const })),
-]
+// Articles that ship in code: the seed set and the editorial calendar (scheduled
+// posts go live on their own publish time).
+const CODE_POSTS: (BlogPost & { status?: string })[] = [...SCHEDULED_POSTS, ...BLOG_POSTS].map((post) => ({
+  ...post,
+  status: "Published" as const,
+}))
+
+// Runtime store used when there is no database.
+let runtimeBlogPosts = [...CODE_POSTS]
 
 type StoredPost = BlogPost & { status?: string; seoScore?: number }
 
 /**
- * Editorial-calendar posts live in code (lib/blog/scheduled.ts) so they ship with
- * a deploy. When Supabase is the source, add any that are not in the database
- * yet; a database row with the same slug (e.g. edited in the dashboard) wins.
+ * The database only holds articles saved from the dashboard. Add every code
+ * article that has no row yet; a row with the same slug wins, whatever its status.
  */
-function withEditorialCalendar(posts: StoredPost[]): StoredPost[] {
-  const slugs = new Set(posts.map((p) => p.slug))
-  const missing = SCHEDULED_POSTS.filter((p) => !slugs.has(p.slug)).map((p) => ({ ...p, status: "Published" as const }))
-  return [...missing, ...posts].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1))
+function withCodePosts(rows: StoredPost[]): StoredPost[] {
+  const slugs = new Set(rows.map((p) => p.slug))
+  const missing = CODE_POSTS.filter((p) => !slugs.has(p.slug))
+  return [...missing, ...rows].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1))
 }
 
 /** Public pages only ever see live posts: Published and past their publish time. */
@@ -81,22 +83,8 @@ export async function getBlogPosts(options?: BlogFilterOptions): Promise<(BlogPo
 
   if (supabase) {
     try {
-      let query = supabase.from("blog_posts").select("*").order("published_at", { ascending: false })
-
-      if (options?.category && options.category !== "All" && options.category !== "all") {
-        query = query.ilike("category", options.category)
-      }
-
-      if (options?.status && options.status !== "all") {
-        query = query.eq("status", options.status)
-      } else if (!options?.status) {
-        // Default public fetch excludes Archived (soft deleted)
-        query = query.neq("status", "Archived")
-      }
-
-      if (options?.slug) {
-        query = query.eq("slug", options.slug)
-      }
+      // No filters here: a row left out of the query would let its code article through.
+      const query = supabase.from("blog_posts").select("*").order("published_at", { ascending: false })
 
       const timeoutPromise = new Promise<{ data: null; error: Error }>((resolve) =>
         setTimeout(() => resolve({ data: null, error: new Error("Supabase fetch timeout") }), 1500)
@@ -108,8 +96,7 @@ export async function getBlogPosts(options?: BlogFilterOptions): Promise<(BlogPo
       }
 
       if (!error && data && data.length > 0) {
-        // Same filters again in JS: calendar posts merged in did not go through the query.
-        let results: StoredPost[] = withEditorialCalendar(data.map(mapRowToBlogPost)).filter((p) => {
+        let results: StoredPost[] = withCodePosts(data.map(mapRowToBlogPost)).filter((p) => {
           const status = p.status || "Published"
           if (options?.slug && p.slug !== options.slug) return false
           if (options?.category && !["all", "All"].includes(options.category) && p.category.toLowerCase() !== options.category.toLowerCase()) return false
