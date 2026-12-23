@@ -65,6 +65,6 @@ describe("Structured data and crawlable URLs", () => {
     const article = read("app/(site)/blog/[slug]/page.tsx")
     expect(article).not.toMatch(/force-dynamic|revalidate = 0\b/)
     expect(read("app/(site)/blog/page.tsx")).toMatch(/content: ""/)
-    expect(read("app/api/blog/route.ts")).toMatch(/revalidatePath\("\/blog\/\[slug\]", "page"\)/)
+    expect(read("app/api/blog/route.ts")).toMatch(/revalidatePath\("\/\(site\)\/blog\/\[slug\]", "page"\)/)
   })
 })

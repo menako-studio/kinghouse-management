@@ -86,3 +86,67 @@ describe("archiving an article that has no database row yet", () => {
     ])
   })
 })
+
+describe("permanent delete", () => {
+  afterEach(() => {
+    vi.doUnmock("@/lib/supabase/server")
+    vi.doUnmock("next/cache")
+    vi.resetModules()
+  })
+
+  const spyDb = (rows: ReturnType<typeof row>[] = []) => {
+    const calls: unknown[][] = []
+    const query = { order: () => query, then: (resolve: (v: unknown) => unknown) => resolve({ data: rows, error: null }) }
+    vi.doMock("@/lib/supabase/server", () => ({
+      getSupabaseServerClient: () => ({
+        from: () => ({
+          select: () => query,
+          upsert: async () => (calls.push(["upsert"]), { error: null }),
+          update: (patch: unknown) => ({ or: async () => (calls.push(["update", patch]), { error: null }) }),
+          delete: () => ({ or: async () => (calls.push(["delete"]), { error: null }) }),
+        }),
+      }),
+    }))
+    vi.resetModules()
+    return calls
+  }
+
+  // Dropping the row of a code article would publish the code copy again.
+  it("keeps a hidden row for a code article", async () => {
+    const calls = spyDb()
+    const { deleteBlogPost } = await import("@/lib/blog/service")
+    await deleteBlogPost(CODE_ONLY, true)
+    expect(calls).toEqual([["upsert"], ["update", { status: "Deleted" }]])
+  })
+
+  it("still removes the row of an article that only exists in the database", async () => {
+    const calls = spyDb()
+    const { deleteBlogPost } = await import("@/lib/blog/service")
+    await deleteBlogPost("written-in-dashboard", true)
+    expect(calls).toEqual([["delete"]])
+  })
+
+  it("leaves a deleted article out of every list", async () => {
+    spyDb([row(CODE_ONLY, "Deleted")])
+    const { getBlogPosts } = await import("@/lib/blog/service")
+    for (const options of [{}, { status: "all" as const, visibility: "admin" as const }]) {
+      expect((await getBlogPosts(options)).map((p) => p.slug)).not.toContain(CODE_ONLY)
+    }
+  })
+
+  it("refreshes the article and event pages after a change", async () => {
+    const revalidatePath = vi.fn()
+    vi.doMock("next/cache", () => ({ revalidatePath }))
+    spyDb()
+    const { DELETE } = await import("@/app/api/blog/route")
+    const { SESSION_COOKIE_NAME, signAdminSessionToken } = await import("@/lib/auth")
+    const token = await signAdminSessionToken({ id: "admin-test", email: "info@kinghousemanagement.com", name: "Test", role: "admin" })
+    const { NextRequest } = await import("next/server")
+
+    await DELETE(new NextRequest(`http://localhost/api/blog?slug=${CODE_ONLY}`, { method: "DELETE", headers: { cookie: `${SESSION_COOKIE_NAME}=${token}` } }))
+
+    expect(revalidatePath.mock.calls).toEqual(
+      expect.arrayContaining([["/(site)/blog/[slug]", "page"], ["/(site)/events/[slug]", "page"], ["/id/events/[slug]", "page"]])
+    )
+  })
+})

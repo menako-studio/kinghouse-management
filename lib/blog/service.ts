@@ -24,7 +24,8 @@ type StoredPost = BlogPost & { status?: string; seoScore?: number }
 function withCodePosts(rows: StoredPost[]): StoredPost[] {
   const slugs = new Set(rows.map((p) => p.slug))
   const missing = CODE_POSTS.filter((p) => !slugs.has(p.slug))
-  return [...missing, ...rows].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1))
+  // "Deleted" marks a permanently deleted code article; nobody lists it.
+  return [...missing, ...rows.filter((p) => (p.status as string) !== "Deleted")].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1))
 }
 
 /** Public pages only ever see live posts: Published and past their publish time. */
@@ -257,43 +258,38 @@ export async function deleteBlogPost(idOrSlug: string, permanent = false): Promi
   if (!isSafeIdentifier(idOrSlug)) return false
   const supabase = getSupabaseServerClient()
 
-  if (permanent) {
-    if (supabase) {
-      try {
-        const { error } = await supabase
-          .from("blog_posts")
-          .delete()
-          .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`)
+  const code = CODE_POSTS.find((p) => p.id === idOrSlug || p.slug === idOrSlug)
+
+  if (supabase) {
+    const match = `id.eq.${idOrSlug},slug.eq.${idOrSlug}`
+    try {
+      if (permanent && !code) {
+        const { error } = await supabase.from("blog_posts").delete().or(match)
         if (error) throw error
-      } catch (err) {
-        console.error("Supabase permanent delete failed:", err)
-        throw new Error("Blog article could not be deleted from the database")
-      }
-    }
-    runtimeBlogPosts = runtimeBlogPosts.filter((p) => p.id !== idOrSlug && p.slug !== idOrSlug)
-  } else {
-    // Soft delete: set status to Archived
-    if (supabase) {
-      try {
-        // A code article has no row until it is saved: without one the update below changes nothing.
-        const code = CODE_POSTS.find((p) => p.id === idOrSlug || p.slug === idOrSlug)
+      } else {
+        // A code article has no row until it is saved, and dropping its row would publish
+        // the code copy again: keep a row and mark it instead.
         if (code) {
           const { error } = await supabase
             .from("blog_posts")
             .upsert(toRow(code, "Published", 85), { onConflict: "slug", ignoreDuplicates: true })
           if (error) throw error
         }
-
         const { error } = await supabase
           .from("blog_posts")
-          .update({ status: "Archived" })
-          .or(`id.eq.${idOrSlug},slug.eq.${idOrSlug}`)
+          .update({ status: permanent ? "Deleted" : "Archived" })
+          .or(match)
         if (error) throw error
-      } catch (err) {
-        console.error("Supabase soft delete failed:", err)
-        throw new Error("Blog article could not be archived in the database")
       }
+    } catch (err) {
+      console.error("Supabase blog delete failed:", err)
+      throw new Error(permanent ? "Blog article could not be deleted from the database" : "Blog article could not be archived in the database")
     }
+  }
+
+  if (permanent) {
+    runtimeBlogPosts = runtimeBlogPosts.filter((p) => p.id !== idOrSlug && p.slug !== idOrSlug)
+  } else {
     const target = runtimeBlogPosts.find((p) => p.id === idOrSlug || p.slug === idOrSlug)
     if (target) {
       target.status = "Archived"
