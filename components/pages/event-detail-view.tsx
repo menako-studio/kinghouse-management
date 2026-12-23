@@ -9,6 +9,7 @@ import { whatsappBase } from "@/lib/funnel/whatsapp"
 import { contentTranslator } from "@/lib/i18n/content"
 import { idPageMetadata, localeAlternates, localizePath, type SiteLocale } from "@/lib/i18n/site"
 import { serializeJsonLd } from "@/lib/security/json-ld"
+import { eventReading } from "@/lib/blog/event-reading"
 import { EventCard } from "@/components/events/event-card"
 import { EventBooking, EventGallery } from "@/components/events/event-detail-parts"
 import "@/components/villas/villa-catalog.css"
@@ -53,7 +54,7 @@ export function eventDetailMetadata(slug: string, locale: SiteLocale): Metadata 
 const PACKAGE_BADGE: Record<string, string> = { "half-day": "Half day package", "full-day": "Full day package", "full-board": "Full board package" }
 
 /** /events/[slug] and /id/events/[slug] share this view. */
-export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLocale }) {
+export async function EventDetailView({ slug, locale }: { slug: string; locale: SiteLocale }) {
   const tx = contentTranslator(locale)
   const event = VILLA_EVENTS.find((e) => e.slug === slug)
 
@@ -63,6 +64,7 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
 
   const property = CURATED_VILLAS.find((v) => v.id === event.propertyId)
   const others = VILLA_EVENTS.filter((e) => e.id !== event.id).slice(0, 2)
+  const reading = await eventReading(event.slug)
 
   // Venue packages have no fixed date, so they are a Service (schema.org Event requires startDate)
   const eventSchema = {
@@ -197,6 +199,22 @@ export function EventDetailView({ slug, locale }: { slug: string; locale: SiteLo
                     </Link>
                   </div>
                 </div>
+              </section>
+            )}
+
+            {reading.length > 0 && (
+              <section className="ev-sec">
+                <h2>{tx("Read before you book.")}</h2>
+                <ul className="ev-read">
+                  {reading.map((post) => (
+                    <li key={post.slug}>
+                      <Link href={`/blog/${post.slug}`} lang={post.language ?? "id"}>
+                        {post.title}
+                        <ArrowRight aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </section>
             )}
 
