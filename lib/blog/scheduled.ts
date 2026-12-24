@@ -777,7 +777,7 @@ Jika pengelola Anda hanya mengirim total pendapatan, minta rincian di atas. Daft
 
 Hitung hasil bersih properti Anda dengan [rumus net yield](/blog/cara-menghitung-net-yield-properti-sewa-harian), atau [hubungi kami](/management-inquiry) untuk melihat contoh laporan yang kami kirim kepada pemilik.
 
-Mencari pengelola yang melaporkan angka-angka ini? Lihat [layanan untuk pemilik properti](/owner-services).`,
+Mencari pengelola dengan laporan pendapatan dan okupansi bulanan? Lihat [layanan untuk pemilik properti](/owner-services).`,
   },
 
   // ── 10. Owners: preparing units for business travellers and expats ────────
@@ -1087,7 +1087,7 @@ Foto prewedding, shooting foto atau video produk, podcast, dan acara kecil. Sewa
 
 Lihat foto rumahnya di halaman [Versatile House](/locations/jagakarsa/villas/versatile-house-jagakarsa) dan pilihan acara lain di halaman [events](/events). Jika sekalian merencanakan akad, baca [panduan akad di rumah bertaman](/blog/akad-nikah-di-rumah-taman-jakarta-selatan).
 
-Punya rumah atau villa yang ingin disewakan untuk pemotretan atau menginap? Lihat [layanan untuk pemilik properti](/owner-services).`,
+Punya rumah atau villa yang ingin disewakan harian? Lihat [layanan untuk pemilik properti](/owner-services).`,
   },
 
   // ══ Owner series (30 Dec 2026 – 15 Jan 2027): villa owners looking for a co-host or full management ══
@@ -1217,7 +1217,7 @@ Kalau tidak ada waktu mengurusnya, itu pekerjaan yang bisa diserahkan. Lihat [la
     slug: "kerja-sama-bagi-hasil-pengelolaan-villa",
     title: "Kerja Sama Pengelolaan Villa: Bagi Hasil, Sewa Tahunan, atau Co-Host?",
     excerpt:
-      "Tiga bentuk kerja sama pengelolaan villa, siapa menanggung risiko di masing-masing, dan isi perjanjian yang wajib tertulis.",
+      "Tiga bentuk kerja sama pengelolaan villa, siapa menanggung risiko di masing-masing, dan isi perjanjian yang sebaiknya tertulis.",
     category: "owner-tips",
     publishedAt: "2027-01-11T07:00:00+07:00",
     author: AUTHOR,
@@ -1231,7 +1231,7 @@ Kalau tidak ada waktu mengurusnya, itu pekerjaan yang bisa diserahkan. Lihat [la
     ],
     seoTitle: "Kerja Sama Pengelolaan Villa: Sistem Bagi Hasil",
     metaDescription:
-      "Bagi hasil, sewa tahunan, atau co-host? Beda risiko tiap model kerja sama pengelolaan villa dan isi perjanjian yang wajib tertulis.",
+      "Bagi hasil, sewa tahunan, atau co-host? Beda risiko tiap model kerja sama pengelolaan villa dan isi perjanjian yang sebaiknya tertulis.",
     readTime: 4,
     featured: false,
     language: "id",
@@ -1243,9 +1243,9 @@ Kalau tidak ada waktu mengurusnya, itu pekerjaan yang bisa diserahkan. Lihat [la
 
 - **Sewa tahunan ke operator.** Anda menerima jumlah tetap. Risiko sepi ada di operator, kenaikan saat musim ramai juga menjadi milik operator, dan villa biasanya tidak bisa Anda pakai selama masa sewa.
 - **Bagi hasil.** Pengelola menerima persentase dari pendapatan sewa. Kalau tidak ada tamu, pengelola juga tidak dibayar. Anda tetap pemilik dan bisa memblokir tanggal untuk dipakai sendiri.
-- **Co-host.** Pengelola hanya mengurus sebagian pekerjaan, biasanya listing, harga, dan tamu. Kebersihan dan perbaikan tetap Anda urus.
+- **Co-host.** Pengelola hanya mengurus sebagian pekerjaan, biasanya listing, harga, dan tamu. Kebersihan dan perbaikan tetap Anda urus, dan risiko sepi tetap di Anda.
 
-## Yang wajib tertulis di perjanjian
+## Yang sebaiknya tertulis di perjanjian
 
 1. Dasar hitung bagi hasil: dari pendapatan kotor atau bersih, sebelum atau sesudah potongan platform
 2. Biaya di luar fee, seperti listrik, air, internet, dan perbaikan
@@ -1292,13 +1292,13 @@ Rincian angka ada di [biaya jasa kelola Airbnb](/blog/biaya-jasa-kelola-airbnb-j
 ## Tentukan dulu sebelum mencari pengelola
 
 - **Siapa yang pegang kunci di lokasi.** Penjaga atau tim kebersihan yang bisa datang cepat menentukan seberapa nyaman tamu.
-- **Kondisi rumah di udara dingin.** Cek air panas, atap, kelembapan, dan selimut.
+- **Kesiapan rumah untuk udara dingin.** Cek air panas, atap, kelembapan, dan selimut.
 - **Akses dan parkir.** Tulis apa adanya di listing: lebar jalan, tanjakan, dan jumlah mobil yang muat.
 - **Kapasitas jujur.** Bedakan tempat tidur asli dan kasur tambahan.
 
 ## Pilihan kerja sama
 
-Kinghouse menawarkan co-hosting dan full management untuk villa dan apartemen di Jabodetabek dan Bandung. Untuk villa di Bandung, pekerjaan di lokasi dan fee-nya kami bahas per properti, karena tergantung tim yang sudah Anda punya dan jarak villa.
+Kinghouse menawarkan co-hosting dan full management untuk villa dan apartemen di Jabodetabek dan Bandung. Fee full management untuk villa dengan 6 kamar atau lebih adalah 15–18% dari pendapatan sewa. Angka finalnya dan pekerjaan di lokasi disepakati per properti, tergantung tim yang sudah Anda punya dan jarak villa.
 
 Bacaan sebelum memutuskan: [co-hosting atau full management](/blog/co-hosting-atau-full-management) dan [bentuk kerja sama serta isi perjanjian](/blog/kerja-sama-bagi-hasil-pengelolaan-villa).
 
