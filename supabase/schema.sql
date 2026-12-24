@@ -157,3 +157,16 @@ INSERT INTO public.expenses (
 ('EXP-103', 'sky-house-bsd', 'sky-house-hotel-style-bed-ikea-5min', 'Sky House • Hotel-Style Bed + IKEA 5min', 'Guest Amenities', 'Restock Hotel Shampoo, Dental Kit, & Teh/Kopi Premium', 120000, '2026-08-20', 'Admin Operasional', 'Mitra Hotel Supplies'),
 ('EXP-104', 'cikarang-luxury', 'skyline-luxury-at-orange-county', 'Skyline Luxury at Orange County', 'Maintenance & Repairs', 'Servis Cuci AC Daikin Inverter & Cek Freon Kamar Utama', 200000, '2026-08-21', 'Teknisi AC', 'Sejuk Abadi Service')
 ON CONFLICT (id) DO NOTHING;
+-- Per-villa Google title/description edited from the dashboard (Status Google).
+-- Read and written only by the server (service role); RLS on with no policies.
+CREATE TABLE IF NOT EXISTS public.villa_seo (
+    slug TEXT PRIMARY KEY,
+    focus_keyword TEXT NOT NULL,
+    meta_title TEXT NOT NULL,
+    meta_description TEXT NOT NULL,
+    canonical_url TEXT,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE public.villa_seo ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.villa_seo FROM anon, authenticated;
+GRANT ALL ON public.villa_seo TO service_role;

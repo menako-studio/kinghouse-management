@@ -15,7 +15,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  return villaMetadata(slug, "id")
+  return await villaMetadata(slug, "id")
 }
 
 export default async function IdVillaDetailPage({ params }: PageProps) {
