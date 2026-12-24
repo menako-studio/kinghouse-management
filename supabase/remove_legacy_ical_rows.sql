@@ -2,6 +2,9 @@
 -- (SYNC-xxx-<number>). Those ids changed whenever a feed was reordered, which
 -- left duplicates and cancelled bookings behind. New ids are SYNC-villa-N-<feed>-<uid>.
 --
+-- Kept out of migrations/ on purpose: Supabase runs that folder on every merge to main,
+-- and this permanently deletes rows, so a person must preview and run it.
+--
 -- Run AFTER deploying the new sync AND pressing "Sinkronkan sekarang" once, so the current
 -- bookings already exist under their new ids. It deletes nothing until they do.
 -- Rows with an amount typed in by staff are never touched.

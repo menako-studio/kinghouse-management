@@ -99,9 +99,11 @@ describe("Dynamic Pricing Engine (AirDNA-Grade)", () => {
       expect(hasChristmas).toBe(true)
     })
 
-    it("detects holiday and holiday name on a specific date", async () => {
-      const holidays = await getIndonesianHolidays(2026)
-      const check = isDateHoliday("2026-12-25", holidays)
+    it("detects holiday and holiday name on a specific date", () => {
+      // Fixed list: the live API rewords holiday names without notice.
+      const check = isDateHoliday("2026-12-25", [
+        { date: "2026-12-25", localName: "Hari Raya Natal", name: "Christmas Day", countryCode: "ID", fixed: true, global: true },
+      ])
 
       expect(check.isHoliday).toBe(true)
       expect(check.holidayName).toContain("Natal")
