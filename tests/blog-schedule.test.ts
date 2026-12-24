@@ -50,12 +50,12 @@ describe("editorial calendar visibility", () => {
     expect(slugs).not.toContain("persiapan-airbnb-libur-natal-tahun-baru")
     expect(await getBlogPostBySlug(first.slug)).not.toBeNull()
 
-    vi.setSystemTime(new Date("2027-01-13T00:00:01Z")) // 07:00:01 WIB, last scheduled article
+    vi.setSystemTime(new Date("2027-01-15T00:00:01Z")) // 07:00:01 WIB, last scheduled article
     const all = (await getBlogPosts()).map((p) => p.slug)
     for (const p of SCHEDULED_POSTS) expect(all).toContain(p.slug)
   })
 
-  it("spreads the calendar over 16 Nov – 13 Jan with unique slugs and internal links that exist", () => {
+  it("spreads the calendar over 16 Nov – 15 Jan with unique slugs and internal links that exist", () => {
     const dates = SCHEDULED_POSTS.map((p) => publishInstant(p.publishedAt).toISOString().slice(0, 10)).sort()
     expect(dates).toEqual([
       "2026-11-16",
@@ -69,9 +69,13 @@ describe("editorial calendar visibility", () => {
       "2026-12-14",
       "2026-12-18",
       "2026-12-28",
+      "2026-12-30",
       "2027-01-04",
+      "2027-01-06",
       "2027-01-08",
+      "2027-01-11",
       "2027-01-13",
+      "2027-01-15",
     ])
     expect(new Set(SCHEDULED_POSTS.map((p) => p.slug)).size).toBe(SCHEDULED_POSTS.length)
     const routes = new Set([
@@ -96,6 +100,22 @@ describe("editorial calendar visibility", () => {
       expect(p.seoTitle!.length).toBeLessThanOrEqual(60)
       expect(p.metaDescription!.length).toBeLessThanOrEqual(160)
     }
+  })
+
+  it("links only to articles that are already live on the day it publishes", () => {
+    const posts = [...BLOG_POSTS, ...SCHEDULED_POSTS]
+    for (const p of SCHEDULED_POSTS) {
+      for (const [, slug] of p.content.matchAll(/\]\(\/blog\/([a-z0-9-]+)/g)) {
+        const target = posts.find((x) => x.slug === slug)!
+        expect(publishInstant(target.publishedAt) <= publishInstant(p.publishedAt), `${p.slug} → ${slug}`).toBe(true)
+      }
+    }
+  })
+
+  it("sends every article of the 28 Dec – 15 Jan batch to the owner page", () => {
+    const period = SCHEDULED_POSTS.filter((p) => publishInstant(p.publishedAt) >= new Date("2026-12-28"))
+    expect(period).toHaveLength(8)
+    for (const p of period) expect(p.content, p.slug).toContain("](/owner-services)")
   })
 
   it("keeps every description short enough to reach Google uncut", () => {

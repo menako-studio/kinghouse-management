@@ -12,7 +12,7 @@ export function shortJt(n: number): string {
 export function AirbnbEarningsChart({ data }: { data: AirbnbRunRate }) {
   const months = [...data.months].sort((a, b) => a.month.localeCompare(b.month))
   const max = Math.max(1, data.avgMonthlyIdr, ...months.map((p) => p.totalIdr))
-  const year = months[months.length - 1]?.month.slice(0, 4)
+  const year = [...new Set(months.map((p) => p.month.slice(0, 4)))].join("–")
   const cols = { gridTemplateColumns: `repeat(${months.length},minmax(0,1fr))` }
 
   return (

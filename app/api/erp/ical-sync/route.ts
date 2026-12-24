@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { syncPropertyIcal, syncAllConfiguredProperties } from "@/lib/ical/sync"
-import { getVillaIcalFeedConfig } from "@/lib/ical/feeds"
+import { getVillaIcalFeeds } from "@/lib/ical/feeds"
 import { CURATED_VILLAS } from "@/lib/data"
 import { ChannelType } from "@/lib/erp/types"
 import { verifyAdminRequest, isCronRequest } from "@/lib/auth-server"
@@ -92,8 +92,9 @@ export async function GET(request: NextRequest) {
       propertyName: v.name,
       outboundIcalUrl: `/api/ical/${v.slug}`,
       airbnbListingId: v.airbnbUrl?.split("/rooms/")[1] || null,
-      hasAirbnbIcalConfigured: !!getVillaIcalFeedConfig(v.slug).airbnb,
-      hasAgodaIcalConfigured: !!getVillaIcalFeedConfig(v.slug).agoda,
+      hasAirbnbIcalConfigured: getVillaIcalFeeds(v.slug).some((f) => f.channel === "Airbnb"),
+      hasBookingIcalConfigured: getVillaIcalFeeds(v.slug).some((f) => f.channel === "Booking.com"),
+      hasAgodaIcalConfigured: getVillaIcalFeeds(v.slug).some((f) => f.channel === "Agoda"),
     })),
   })
 }

@@ -51,6 +51,8 @@
 .cs-prose h2{font-size:clamp(34px,3.2vw,44px);margin:60px 0 18px;scroll-margin-top:24px}
 .cs-prose h3{font-size:28px;margin:36px 0 10px}
 .cs-prose ol,.cs-prose ul{margin:0 0 24px;padding-left:1.4em;color:#3f382f}
+.cs-prose ol{list-style:decimal}
+.cs-prose ul{list-style:disc}
 .cs-prose li{padding-left:.3em;margin-bottom:10px}
 .cs-prose li::marker{color:var(--vl-brass);font-weight:600}
 .cs-prose b{font-weight:600;color:var(--vl-charcoal)}

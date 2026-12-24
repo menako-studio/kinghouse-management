@@ -1,9 +1,10 @@
+import { createHash } from "node:crypto"
 import { parseIcalString } from "./parser"
 import { Reservation, ChannelType } from "@/lib/erp/types"
 import { CURATED_VILLAS } from "@/lib/data"
-import { getVillaIcalFeedConfig } from "./feeds"
+import { getVillaIcalFeeds } from "./feeds"
 import { getSupabaseServerClient } from "@/lib/supabase/server"
-import { getReservationsStore, upsertReservationsToStore } from "@/lib/erp/store"
+import { getReservationsStore, setReservationsStore, upsertReservationsToStore } from "@/lib/erp/store"
 
 const ICAL_FETCH_TIMEOUT_MS = 8000
 
@@ -64,7 +65,18 @@ export function validateSafeIcalUrl(urlStr: string): { valid: boolean; reason?: 
 }
 
 /**
- * Syncs external iCal feed for a specific property
+ * What to do with a stored row its feed no longer lists: guests cancelled or the
+ * host reopened the dates. Stays that already began are kept as history, because
+ * a feed may stop listing them.
+ */
+function missingRowAction(row: { checkIn: string; checkOut: string; status: string }, today: string): "cancel" | "delete" | null {
+  if (row.status === "Blocked") return row.checkOut > today ? "delete" : null
+  return row.status !== "Cancelled" && row.checkIn > today ? "cancel" : null
+}
+
+/**
+ * Syncs external iCal feed for a specific property. The feed is the truth for its
+ * own future dates: rows it stops listing are cancelled (bookings) or removed (blocks).
  */
 export async function syncPropertyIcal(
   propertySlug: string,
@@ -145,16 +157,29 @@ export async function syncPropertyIcal(
       (evt) => evt.status?.toUpperCase() !== "CANCELLED"
     )
 
-    const newReservations: Reservation[] = parsedEvents.map((evt, idx) => {
+    // Ids must not depend on the event's position: feeds reorder, and the same
+    // UID can appear in another listing's feed.
+    const feedKey =
+      getVillaIcalFeeds(villa.slug).find((f) => f.url === icalUrl)?.key ??
+      `url${createHash("sha256").update(icalUrl).digest("hex").slice(0, 8)}`
+    const idPrefix = `SYNC-${villa.id}-${feedKey}-`
+    const liveIds = new Set<string>()
+
+    const newReservations: Reservation[] = parsedEvents.map((evt) => {
       const checkInDate = new Date(evt.dtStart)
       const checkOutDate = new Date(evt.dtEnd)
       const diffTime = Math.abs(checkOutDate.getTime() - checkInDate.getTime())
       const nights = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)))
 
-      const isBlocked = evt.summary.toLowerCase().includes("not available")
+      // Hosts report that Booking.com labels guest stays "CLOSED - Not available" too, so
+      // only Airbnb's wording marks a host block: a missed guest is worse than a missed block.
+      const saysNotAvailable = evt.summary.toLowerCase().includes("not available")
+      const isBlocked = saysNotAvailable && channel === "Airbnb"
       const guestName = isBlocked
         ? "Airbnb (Dates Blocked)"
-        : evt.summary.replace(/^Reserved\s*-\s*/i, "").trim() || "Airbnb Guest"
+        : saysNotAvailable
+        ? `Tamu ${channel}`
+        : evt.summary.replace(/^Reserved\s*-\s*/i, "").trim() || `${channel} Guest`
 
       // Extract Airbnb confirmation code if available (e.g. details/HMYYBDR3RF)
       const codeMatch = evt.description?.match(/details\/([A-Z0-9]+)/i)
@@ -164,10 +189,10 @@ export async function syncPropertyIcal(
       const phoneMatch = evt.description?.match(/Phone Number[^:]*:\s*(\d+)/i)
       const phoneSuffix = phoneMatch ? `***${phoneMatch[1]}` : undefined
 
-      // Generate guaranteed unique ID across all parsed events
       const uidClean = evt.uid.replace(/[^a-zA-Z0-9]/g, "")
-      const uidSuffix = uidClean.length > 12 ? uidClean.slice(-12) : uidClean
-      const reservationId = `SYNC-${uidSuffix}-${idx + 1}`
+      let reservationId = `${idPrefix}${uidClean}`
+      if (liveIds.has(reservationId)) reservationId += `-${evt.dtStart}`
+      liveIds.add(reservationId)
 
       const notesArr: string[] = [`Auto-synced via ${channel} iCal.`]
       if (confirmationCode) notesArr.push(`Kode: ${confirmationCode}`)
@@ -223,11 +248,20 @@ export async function syncPropertyIcal(
       )
     }
 
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" })
+    setReservationsStore(
+      getReservationsStore().flatMap((r) => {
+        const action = r.id.startsWith(idPrefix) && !liveIds.has(r.id) ? missingRowAction(r, today) : null
+        if (action === "delete") return []
+        return action === "cancel" ? [{ ...r, status: "Cancelled" as const }] : [r]
+      })
+    )
+
     // Persist to Supabase if configured (needs SUPABASE_SERVICE_ROLE_KEY: the
     // anon role has no access to `reservations` since the RLS hardening migration).
     let warning: string | undefined
     const supabase = getSupabaseServerClient()
-    if (supabase && newReservations.length > 0) {
+    if (supabase) {
       const recordsToUpsert = newReservations.map((r) => ({
         id: r.id,
         property_id: r.propertyId,
@@ -248,10 +282,37 @@ export async function syncPropertyIcal(
       }))
 
       try {
-        const { error } = await supabase.from("reservations").upsert(recordsToUpsert, { onConflict: "id" })
-        if (error) warning = `Gagal menyimpan ke Supabase: ${error.message}`
+        const table = () => supabase.from("reservations")
+        if (recordsToUpsert.length > 0) {
+          const { error } = await table().upsert(recordsToUpsert, { onConflict: "id" })
+          if (error) throw error
+        }
+        const { data: stored, error: readError } = await table()
+          .select("id, check_in, check_out, status")
+          .like("id", `${idPrefix}%`)
+          .gt("check_out", today)
+        if (readError) throw readError
+        const missingIds = (action: "cancel" | "delete") =>
+          (stored ?? [])
+            .filter(
+              (r) =>
+                !liveIds.has(r.id) &&
+                missingRowAction({ checkIn: r.check_in, checkOut: r.check_out, status: r.status }, today) === action
+            )
+            .map((r) => r.id)
+        const cancelled = missingIds("cancel")
+        if (cancelled.length > 0) {
+          const { error } = await table().update({ status: "Cancelled" }).in("id", cancelled)
+          if (error) throw error
+        }
+        const unblocked = missingIds("delete")
+        if (unblocked.length > 0) {
+          const { error } = await table().delete().in("id", unblocked)
+          if (error) throw error
+        }
       } catch (err) {
-        warning = `Gagal menyimpan ke Supabase: ${err instanceof Error ? err.message : "unknown error"}`
+        // Supabase errors are plain objects with a message, not always Error instances.
+        warning = `Gagal menyimpan ke Supabase: ${(err as { message?: string } | null)?.message ?? "unknown error"}`
       }
       if (warning) console.warn(`[ical-sync] ${propertySlug}: ${warning}`)
     }
@@ -305,20 +366,13 @@ export function getLastIcalSyncSummary(): IcalSyncSummary | undefined {
 export async function syncAllConfiguredProperties(): Promise<IcalSyncSummary> {
   const jobs: Array<{ villaSlug: string; name: string; url: string; channel: ChannelType }> = []
   for (const villa of CURATED_VILLAS) {
-    const feeds = getVillaIcalFeedConfig(villa.slug)
-    if (feeds.airbnb) {
-      jobs.push({ villaSlug: villa.slug, name: villa.name, url: feeds.airbnb, channel: "Airbnb" })
-    }
-    if (feeds.airbnbEvent) {
+    for (const feed of getVillaIcalFeeds(villa.slug)) {
       jobs.push({
         villaSlug: villa.slug,
-        name: `${villa.name} (Event Listing)`,
-        url: feeds.airbnbEvent,
-        channel: "Airbnb",
+        name: feed.label ? `${villa.name} (${feed.label})` : villa.name,
+        url: feed.url,
+        channel: feed.channel,
       })
-    }
-    if (feeds.agoda) {
-      jobs.push({ villaSlug: villa.slug, name: villa.name, url: feeds.agoda, channel: "Agoda" })
     }
   }
 

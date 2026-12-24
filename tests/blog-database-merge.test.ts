@@ -146,7 +146,7 @@ describe("permanent delete", () => {
     await DELETE(new NextRequest(`http://localhost/api/blog?slug=${CODE_ONLY}`, { method: "DELETE", headers: { cookie: `${SESSION_COOKIE_NAME}=${token}` } }))
 
     expect(revalidatePath.mock.calls).toEqual(
-      expect.arrayContaining([["/(site)/blog/[slug]", "page"], ["/(site)/events/[slug]", "page"], ["/id/events/[slug]", "page"]])
+      expect.arrayContaining([["/(site)/blog/[slug]", "page"], ["/(site)/events/[slug]", "page"], ["/id/events/[slug]", "page"], ["/owner-services"], ["/id/owner-services"]])
     )
   })
 })

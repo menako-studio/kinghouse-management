@@ -155,23 +155,35 @@ export function calculateLeadTimeMultiplier(
   return 1 + farOutPremiumPercent / 100
 }
 
+/** Today's calendar date in Jakarta (Vercel runs in UTC, 7 hours behind). */
+function jakartaToday(): Date {
+  const [y, m, d] = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" }).split("-").map(Number)
+  return new Date(y, m - 1, d)
+}
+
 /**
- * Generates 60-day dynamic pricing recommendations and the revenue outlook
- * anchored to Airbnb payouts. `asOf` is the first day of the horizon.
+ * Generates 30-day dynamic pricing recommendations and the revenue outlook
+ * anchored to Airbnb payouts. `asOf` is the first day of the horizon (its
+ * year/month/day are used); by default today in Jakarta.
  */
 export async function generateDynamicPricing(
   propertySlug: string,
   strategy: PricingStrategy = "balanced",
-  horizonDays: number = 60,
-  asOf: Date = new Date()
+  horizonDays: number = 30,
+  asOf: Date = jakartaToday()
 ): Promise<DynamicPricingResponse> {
   const villa = CURATED_VILLAS.find((v) => v.slug === propertySlug || v.id === propertySlug) || CURATED_VILLAS[0]
   const submarket = SUBMARKET_BENCHMARKS[villa.slug] || SUBMARKET_BENCHMARKS["versatile-house-jagakarsa"]
   const rules = getPricingRules(villa.slug, strategy)
 
-  // Fetch actual Indonesian public holidays
-  const currentYear = asOf.getFullYear()
-  const holidays = await getIndonesianHolidays(currentYear)
+  // UTC midnight, so the date keys below never shift with the server's time zone.
+  const today = new Date(Date.UTC(asOf.getFullYear(), asOf.getMonth(), asOf.getDate()))
+  const lastDay = new Date(today)
+  lastDay.setUTCDate(today.getUTCDate() + horizonDays - 1)
+
+  // Fetch actual Indonesian public holidays, for both years when the horizon crosses New Year
+  const years = [...new Set([today.getUTCFullYear(), lastDay.getUTCFullYear()])]
+  const holidays = (await Promise.all(years.map((y) => getIndonesianHolidays(y)))).flat()
 
   // Fetch actual reservations from store
   const allReservations = getReservationsStore()
@@ -180,23 +192,27 @@ export async function generateDynamicPricing(
   )
 
   // Map of booked dates from real iCal
-  const bookedDatesMap = new Map<string, { channel: string; guestName: string }>()
+  const bookedDatesMap = new Map<string, { channel: string; isBlocked: boolean }>()
   propertyReservations.forEach((r) => {
     const start = new Date(r.checkIn)
     const end = new Date(r.checkOut)
     for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
       const dateKey = d.toISOString().split("T")[0]
-      bookedDatesMap.set(dateKey, { channel: r.channel, guestName: r.guestName })
+      const isBlocked = r.status === "Blocked"
+      // A guest stay wins over a block on the same night.
+      if (!isBlocked || !bookedDatesMap.has(dateKey)) bookedDatesMap.set(dateKey, { channel: r.channel, isBlocked })
     }
   })
 
-  // Calculate actual booking velocity / pacing
-  const totalBookedNights = bookedDatesMap.size
-  const pacingFactor = totalBookedNights > 20 ? 1.15 : totalBookedNights > 10 ? 1.08 : 1.0
+  // Demand: the share of the horizon guests have booked. Host blocks and nights
+  // outside the horizon say nothing about how fast these nights sell.
+  const firstKey = today.toISOString().split("T")[0]
+  const lastKey = lastDay.toISOString().split("T")[0]
+  const guestNights = [...bookedDatesMap].filter(([date, b]) => !b.isBlocked && date >= firstKey && date <= lastKey).length
+  const guestShare = guestNights / horizonDays
+  const pacingFactor = guestShare > 2 / 3 ? 1.15 : guestShare > 1 / 3 ? 1.08 : 1.0
 
   const recommendations: DailyPriceRecommendation[] = []
-  const today = new Date(asOf)
-  today.setHours(0, 0, 0, 0)
 
   let bookedCount = 0
   let totalProjectedRev = 0
@@ -204,12 +220,12 @@ export async function generateDynamicPricing(
 
   for (let i = 0; i < horizonDays; i++) {
     const targetDate = new Date(today)
-    targetDate.setDate(today.getDate() + i)
+    targetDate.setUTCDate(today.getUTCDate() + i)
 
     const dateStr = targetDate.toISOString().split("T")[0]
-    const dayOfWeek = targetDate.getDay()
-    const month = targetDate.getMonth()
-    const dayNumber = targetDate.getDate()
+    const dayOfWeek = targetDate.getUTCDay()
+    const month = targetDate.getUTCMonth()
+    const dayNumber = targetDate.getUTCDate()
 
     // 1. Holiday detection
     const holidayInfo = isDateHoliday(dateStr, holidays)
@@ -278,6 +294,7 @@ export async function generateDynamicPricing(
       recommendedPriceIdr: finalPrice,
       overridePriceIdr: manualOverride?.overridePriceIdr,
       isBooked,
+      isBlocked: bookingInfo?.isBlocked,
       bookingChannel: bookingInfo?.channel,
       isHoliday: holidayInfo.isHoliday || holidayInfo.isLongWeekend,
       holidayName: holidayInfo.holidayName,
@@ -298,7 +315,7 @@ export async function generateDynamicPricing(
   // Sum of all recommended rates vs base rate, as if every night sold: kept for
   // the CSV/API, but the dashboard shows yieldOutlook, which starts from Airbnb payouts.
   const potentialRevenueLiftIdr = Math.max(0, totalProjectedRev - baselineRev)
-  const yieldOutlook = computeYieldOutlook(recommendations, getAirbnbEarnings(villa.slug), today)
+  const yieldOutlook = computeYieldOutlook(recommendations, getAirbnbEarnings(villa.slug), asOf)
 
   return {
     propertySlug: villa.slug,

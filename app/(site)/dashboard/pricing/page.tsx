@@ -129,7 +129,7 @@ export default function DynamicPricingPage() {
     setLoading(true)
     try {
       const res = await fetch(
-        `/api/erp/dynamic-pricing?propertySlug=${propertySlug}&strategy=${strat}&horizon=60${forceSync ? "&sync=true" : ""}`
+        `/api/erp/dynamic-pricing?propertySlug=${propertySlug}&strategy=${strat}&horizon=30${forceSync ? "&sync=true" : ""}`
       )
       const json = await res.json()
       if (json.success && json.data) {
@@ -260,7 +260,7 @@ export default function DynamicPricingPage() {
     showToast("CSV diunduh", filename, "success")
   }
 
-  // Month calendar (Sunday first) for the active month of the 60-day horizon.
+  // Month calendar (Sunday first) for the active month of the 30-day horizon.
   const monthKeys = [...new Set(recs.map((r) => r.date.slice(0, 7)))]
   const activeKey = monthKeys[Math.min(activeMonth, monthKeys.length - 1)]
   const recByDate = new Map(recs.map((r) => [r.date, r]))
@@ -282,7 +282,7 @@ export default function DynamicPricingPage() {
         <div>
           <h1>Harga dan promo</h1>
           <p>
-            Harga per malam yang disarankan untuk 60 hari ke depan. Klik tanggal untuk melihat alasannya atau mengatur
+            Harga per malam yang disarankan untuk 30 hari ke depan. Klik tanggal untuk melihat alasannya atau mengatur
             harga sendiri.
           </p>
         </div>
@@ -357,7 +357,7 @@ export default function DynamicPricingPage() {
               </header>
               <div className="kd-mkt">
                 <div>
-                  <p className="kd-sub">Permintaan 60 hari ke depan</p>
+                  <p className="kd-sub">Permintaan 30 hari ke depan</p>
                   <p className="big">
                     {pricingData.marketDemandScore}{" "}
                     <small>dari 100 · {DEMAND_LABELS_ID[pricingData.overallDemandLevel]}</small>
@@ -447,11 +447,11 @@ export default function DynamicPricingPage() {
                     type="button"
                     className={cls}
                     onClick={() => openDay(r)}
-                    aria-label={`${n} ${monthName(iso, "long")}, ${idr(r.recommendedPriceIdr)}${r.isBooked ? ", terisi" : ""}${manual ? ", harga manual" : ""}`}
+                    aria-label={`${n} ${monthName(iso, "long")}, ${idr(r.recommendedPriceIdr)}${r.isBlocked ? ", diblokir" : r.isBooked ? ", terisi" : ""}${manual ? ", harga manual" : ""}`}
                   >
                     <span className="n">{n}</span>
                     {r.isBooked ? (
-                      <span className="t">Terisi</span>
+                      <span className="t">{r.isBlocked ? "Tutup" : "Terisi"}</span>
                     ) : r.isHoliday ? (
                       <span className="t hol">Libur</span>
                     ) : null}
@@ -487,7 +487,7 @@ export default function DynamicPricingPage() {
       {dayRec && pricingData && (
         <Dialog
           title={`${dayRec.dayOfWeek}, ${dayRec.dayNumber} ${monthName(dayRec.date, "long")} ${dayRec.date.slice(0, 4)}`}
-          sub={`${pricingData.propertyName}${dayRec.isBooked ? ` · sudah dipesan lewat ${dayRec.bookingChannel || "Airbnb"}` : ""}`}
+          sub={`${pricingData.propertyName}${dayRec.isBlocked ? " · ditutup oleh host" : dayRec.isBooked ? ` · sudah dipesan lewat ${dayRec.bookingChannel || "Airbnb"}` : ""}`}
           onClose={() => setDayRec(null)}
         >
           <div className="kd-dlg-b">

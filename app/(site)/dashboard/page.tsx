@@ -8,6 +8,7 @@ import type { Reservation } from "@/lib/erp/types"
 import { formatCurrency } from "@/lib/utils"
 import { hasRecordedAmount } from "@/lib/erp/calculations"
 import { loadDashboardReservations, computeDashboardMetrics } from "@/lib/erp/dashboard-data"
+import { getVillaIcalFeeds } from "@/lib/ical/feeds"
 
 export const dynamic = "force-dynamic"
 
@@ -65,9 +66,10 @@ export default async function DashboardOverviewPage() {
     },
     { name: "WhatsApp (langsung)", state: "ok", detail: `${directBookings} booking` },
     ...["Booking.com", "Agoda"].map((name) => {
-      const feeds = channelFeeds(name)
-      if (feeds.length === 0) return { name, state: "off", detail: "Belum dihubungkan" }
-      const healthy = feeds.some((f) => !f.error)
+      const connected = CURATED_VILLAS.some((v) => getVillaIcalFeeds(v.slug).some((f) => f.channel === name))
+      if (!connected) return { name, state: "off", detail: "Belum dihubungkan" }
+      // No sync in this server instance yet means nothing has failed.
+      const healthy = channelFeeds(name).every((f) => !f.error)
       return { name, state: healthy ? "ok" : "err", detail: healthy ? "Tersambung" : "Gagal dibaca" }
     }),
   ]
@@ -153,7 +155,7 @@ export default async function DashboardOverviewPage() {
               </li>
             )}
             {!sync && reservations.length === 0 && <li>Sinkronisasi iCal belum berjalan.</li>}
-            {sync && sync.results.length === 0 && <li>Tidak ada URL iCal Airbnb/Agoda yang terkonfigurasi.</li>}
+            {sync && sync.results.length === 0 && <li>Tidak ada URL iCal Airbnb, Booking.com atau Agoda yang terkonfigurasi.</li>}
             {feedErrors.map((r, i) => (
               <li key={`err-${i}`}>
                 <span className="font-semibold">{r.propertyName}</span> ({r.channel}): {r.error}

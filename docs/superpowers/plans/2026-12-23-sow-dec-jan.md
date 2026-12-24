@@ -62,3 +62,14 @@ Out of scope: FAQ or other business copy, new pages, redesigns.
 
 - [ ] `npm test && npm run lint && npm run build`
 - [ ] Browser: event page EN and ID, 1440 and 390 wide; no console errors.
+
+## Addition (24 Dec): four owner articles, eight in total
+
+Aim: villa owners looking for a co-host or full manager. Each targets a search the existing owner articles do not.
+
+- 30 Dec `jasa-kelola-villa-jakarta-selatan`
+- 6 Jan `villa-sepi-tamu-cara-meningkatkan-okupansi`
+- 11 Jan `kerja-sama-bagi-hasil-pengelolaan-villa`
+- 15 Jan `jasa-kelola-villa-bandung`
+
+Also: all eight link to `/owner-services`; the owner page lists owner articles once live; no article links to one published later (test).

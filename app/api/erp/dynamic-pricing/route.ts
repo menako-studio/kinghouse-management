@@ -6,7 +6,7 @@ import {
   removePriceOverride,
   setPropertyRuleOverrides,
 } from "@/lib/pricing/store"
-import { getReservationsStore, upsertReservationsToStore } from "@/lib/erp/store"
+import { getReservationsStore, setReservationsStore } from "@/lib/erp/store"
 import { syncAllConfiguredProperties } from "@/lib/ical/sync"
 import { getSupabaseServerClient } from "@/lib/supabase/server"
 import { Reservation } from "@/lib/erp/types"
@@ -23,8 +23,8 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url)
     const propertySlug = searchParams.get("propertySlug") || "versatile-house-jagakarsa"
     const strategy = (searchParams.get("strategy") || "balanced") as PricingStrategy
-    const parsedHorizon = parseInt(searchParams.get("horizon") || "60", 10)
-    const horizon = Number.isFinite(parsedHorizon) ? Math.min(Math.max(parsedHorizon, 1), 365) : 60
+    const parsedHorizon = parseInt(searchParams.get("horizon") || "30", 10)
+    const horizon = Number.isFinite(parsedHorizon) ? Math.min(Math.max(parsedHorizon, 1), 365) : 30
     const forceSync = searchParams.get("sync") === "true"
 
     // 1. Sync from Supabase PostgreSQL if configured
@@ -57,7 +57,8 @@ export async function GET(request: NextRequest) {
             notes: row.notes || undefined,
             createdAt: row.created_at,
           }))
-          upsertReservationsToStore(mapped)
+          // Replace, not merge: rows removed from the database must leave memory too.
+          setReservationsStore(mapped)
         }
       } catch (err) {
         console.warn("Supabase query notice in dynamic pricing:", err)
