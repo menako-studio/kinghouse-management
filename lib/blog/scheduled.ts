@@ -5,7 +5,7 @@ import type { BlogPost } from "@/lib/types"
 // (see lib/blog/schedule.ts). Until then they are invisible on the site: not in
 // /blog, the sitemap or related posts, and their URL returns 404.
 //
-// Campaign: 16 November – 18 December 2026 at 07:00 WIB (the first four articles are
+// Calendar: 16 November 2026 – 13 January 2027 at 07:00 WIB (the first four articles are
 // owner/guest content; the last six are the B2B series for owners, investors and
 // corporate buyers).
 //
@@ -42,7 +42,7 @@ export const SCHEDULED_POSTS: BlogPost[] = [
     ],
     seoTitle: "Checklist Airbnb Libur Natal & Tahun Baru | Kinghouse",
     metaDescription:
-      "9 persiapan wajib bagi pemilik Airbnb sebelum libur Natal & Tahun Baru: harga, minimum menginap, kebersihan, dan aturan rumah. Mulai dari pertengahan November.",
+      "9 persiapan wajib bagi pemilik Airbnb sebelum libur Natal & Tahun Baru: harga, minimum menginap, kebersihan, dan aturan rumah. Mulai pertengahan November.",
     readTime: 6,
     featured: true,
     language: "id",
@@ -394,7 +394,7 @@ Lihat dulu [properti yang kami kelola](/villas), gunakan [kalkulator pendapatan]
     ],
     seoTitle: "Cara Menghitung Net Yield Properti Sewa Harian",
     metaDescription:
-      "Rumus net yield properti sewa harian, contoh hitungan apartemen, dan cara menghitung titik impas fee pengelola. Panduan praktis untuk investor di Jabodetabek.",
+      "Rumus net yield properti sewa harian, contoh hitungan apartemen, dan cara menghitung titik impas fee pengelola. Panduan untuk investor di Jabodetabek.",
     readTime: 6,
     featured: false,
     language: "id",
@@ -713,7 +713,7 @@ Sebelum membeli unit baru, hitung dulu hasil bersihnya dengan [rumus net yield](
     ],
     seoTitle: "Laporan Bulanan Pengelola: 6 Metrik untuk Pemilik",
     metaDescription:
-      "Cara membaca laporan bulanan pengelola properti sewa harian: okupansi, ADR, RevPAR, lead time, pembatalan, dan skor ulasan, lengkap dengan rumus dan contoh.",
+      "Cara membaca laporan bulanan pengelola properti sewa harian: okupansi, ADR, RevPAR, lead time, pembatalan, dan skor ulasan, dengan rumus dan contoh.",
     readTime: 5,
     featured: false,
     language: "id",
@@ -855,5 +855,233 @@ Menginap lebih lama menurunkan biaya pergantian tamu per malam, sehingga Anda bi
 ## Mulai dari lokasi yang tepat
 
 Baca [strategi memaksimalkan okupansi apartemen Cikarang](/blog/strategi-maksimalkan-okupansi-apartemen-cikarang) dan [potensi investasi Airbnb di Cikarang](/blog/cikarang-hidden-gem-investasi-airbnb) untuk konteks lokasinya. Anda juga bisa melihat contoh unit yang kami kelola, seperti [apartemen di Orange County Cikarang](/locations/cikarang/villas/skyline-luxury-orange-county-cikarang) dan [apartemen di Tangerang](/locations/tangerang/villas/sky-house-tangerang). Jika Anda ingin unit Anda dikelola untuk segmen ini, [kirim detail properti Anda](/management-inquiry).`,
+  },
+  // ══ Period 16 Dec 2026 – 16 Jan 2027: events, Bandung stays, owners ═══════
+  // Event figures come from VILLA_EVENTS, villa figures from CURATED_VILLAS,
+  // tiers from MANAGEMENT_TIERS / MANAGEMENT_FEES.
+
+  // ── 11. Akad nikah in a private garden ────────────────────────────────────
+  {
+    id: "blog-2026-12-28-akad-nikah-taman",
+    slug: "akad-nikah-di-rumah-taman-jakarta-selatan",
+    title: "Akad Nikah di Rumah Bertaman di Jakarta Selatan: Susunan Acara & Persiapan",
+    excerpt:
+      "Ingin akad yang hangat di taman, bukan di gedung? Ini susunan acara, daftar persiapan, dan hal yang perlu ditanyakan sebelum menyewa rumah untuk akad.",
+    category: "guest-experience",
+    publishedAt: "2026-12-28T07:00:00+07:00",
+    author: AUTHOR,
+    heroImage: "/properties/versatile-house/events/portfolio/ceremony-lawn-altar.jpg",
+    tags: ["Akad Nikah", "Garden Wedding", "Jagakarsa", "Jakarta Selatan"],
+    seoKeywords: [
+      "akad nikah di rumah jakarta selatan",
+      "sewa tempat akad nikah jakarta selatan",
+      "venue akad outdoor jakarta",
+      "akad nikah konsep taman",
+    ],
+    seoTitle: "Sewa Tempat Akad Nikah Bertaman di Jakarta Selatan",
+    metaDescription:
+      "Susunan acara dan persiapan akad nikah di rumah bertaman Jakarta Selatan, sampai 50 tamu duduk, dengan katering dan dekorasi pilihan Anda sendiri.",
+    readTime: 4,
+    featured: false,
+    language: "id",
+    content: `Banyak pasangan ingin akad yang tenang: keluarga dekat, taman yang hijau, dan waktu yang tidak diburu jadwal gedung. Rumah bertaman bisa menjadi pilihan, asalkan persiapannya jelas sejak awal.
+
+![Altar akad di halaman rumah bertaman di Jagakarsa](/properties/versatile-house/events/portfolio/ceremony-lawn-altar.jpg)
+
+## Susunan acara yang umum
+
+Sesuaikan dengan adat dan keluarga Anda. Urutan sederhananya:
+
+1. Persiapan dan rias pengantin di kamar
+2. Penyambutan keluarga mempelai pria
+3. Akad nikah
+4. Doa, sungkem, dan foto keluarga
+5. Makan bersama
+
+## Daftar persiapan
+
+- **Dokumen dan penghulu.** Tanyakan syarat akad di luar kantor KUA ke KUA setempat jauh sebelum hari acara.
+- **Jumlah tamu.** Tentukan daftar tamu dulu, karena ini menentukan tempat dan katering.
+- **Rencana hujan.** Siapkan tenda atau ruang dalam sebagai cadangan.
+- **Vendor.** Katering, dekorasi, rias, dan fotografi. Tanyakan apakah tempatnya mengenakan biaya tambahan untuk vendor dari luar.
+- **Parkir dan akses.** Kabari tetangga atau pengurus lingkungan bila perlu.
+- **Listrik dan suara.** Pastikan titik listrik cukup untuk pengeras suara dan lampu.
+
+## Kenapa jangan hanya sewa beberapa jam
+
+Persiapan, rias, dan bongkar pasang dekorasi biasanya jauh lebih lama daripada acaranya. Karena itu paket pernikahan di rumah kami di Jagakarsa hanya tersedia dalam bentuk full board: Anda mendapat seluruh properti, waktu persiapan yang fleksibel, dan menginap untuk keluarga.
+
+## Paket di Versatile House, Jagakarsa
+
+- Taman pribadi sekitar 500 m² dan kolam renang
+- Sampai 50 tamu duduk
+- Menginap untuk sampai 15 anggota keluarga
+- Ruang dalam ber-AC sebagai cadangan
+- Bebas membawa katering dan dekorator sendiri, tanpa biaya corkage
+- Mulai Rp 5.600.000 (hari kerja) dan Rp 6.600.000 (akhir pekan) untuk 20 tamu acara dan 15 tamu menginap
+
+Harga belum termasuk katering, dekorasi bunga, dan fotografi. Lihat rinciannya di halaman [garden wedding Jagakarsa](/events/garden-wedding-jagakarsa) dan foto rumahnya di halaman [Versatile House](/locations/jagakarsa/villas/versatile-house-jagakarsa). Untuk gambaran konsepnya, baca juga [venue garden wedding di Jakarta Selatan](/blog/venue-garden-wedding-intimate-jakarta-selatan).`,
+  },
+
+  // ── 12. Ciwidey group villas compared ─────────────────────────────────────
+  {
+    id: "blog-2027-01-04-villa-ciwidey",
+    slug: "villa-ciwidey-rombongan-keluarga-nature-atau-putih",
+    title: "Villa di Ciwidey untuk Rombongan: Pilih Villa Nature atau Villa Putih?",
+    excerpt:
+      "Dua villa rombongan di Ciwidey dengan kapasitas, kamar mandi, hiburan, dan harga yang berbeda. Bandingkan sebelum mengajak keluarga besar.",
+    category: "jabodetabek-guide",
+    publishedAt: "2027-01-04T07:00:00+07:00",
+    author: AUTHOR,
+    heroImage: "/properties/nature-ciwidey/nature-01-exterior-dusk.webp",
+    tags: ["Villa Ciwidey", "Villa Bandung", "Liburan Keluarga", "Villa Rombongan"],
+    seoKeywords: [
+      "villa ciwidey untuk rombongan",
+      "villa ciwidey kapasitas besar",
+      "villa keluarga bandung kolam renang",
+      "sewa villa ciwidey 15 orang",
+    ],
+    seoTitle: "Villa Ciwidey untuk Rombongan: Nature atau Putih?",
+    metaDescription:
+      "Perbandingan Villa Nature dan Villa Putih di Ciwidey: kapasitas 15 dan 12 tamu, kamar mandi, karaoke, biliar, dan harga per malam.",
+    readTime: 3,
+    featured: false,
+    language: "id",
+    content: `Liburan keluarga besar lebih enak kalau semua tidur di bawah satu atap. Di Ciwidey, Bandung, kami punya dua villa untuk rombongan. Bedanya ada di kapasitas, kamar mandi, dan hiburan.
+
+![Villa Nature Ciwidey saat senja dengan halaman parkir](/properties/nature-ciwidey/nature-01-exterior-dusk.webp)
+
+## Perbandingan singkat
+
+- **Kapasitas:** Nature 15 tamu, Putih 12 tamu. Keduanya bisa lebih dengan permintaan.
+- **Tempat tidur:** Nature 2 kamar dan satu lantai atas terbuka untuk tidur. Putih 2 kamar dengan tempat tidur tarik, plus kasur lantai di ruang keluarga.
+- **Kamar mandi:** Nature 4, Putih 2.
+- **Hiburan:** Nature punya karaoke dan meja biliar. Putih punya meja biliar.
+- **Kolam renang:** keduanya memakai kolam renang bersama, bukan kolam pribadi.
+- **Harga per malam:** Nature Rp 6.500.000, Putih Rp 5.500.000.
+
+## Pilih Villa Nature jika
+
+Rombongan Anda mendekati 15 orang, kamar mandi tidak boleh antre panjang, atau acara malamnya ingin karaoke. Lihat foto dan detail [Villa Nature Ciwidey](/locations/bandung/villas/villa-nature-ciwidey).
+
+## Pilih Villa Putih jika
+
+Rombongan Anda sekitar 12 orang dan ingin villa satu lantai yang menghadap kolam. Perhatikan parkirnya hanya untuk satu mobil di lokasi. Lihat [Villa Putih Ciwidey](/locations/bandung/villas/villa-putih-ciwidey).
+
+## Sebelum memesan
+
+- Check-in pukul 14.00 dan check-out pukul 12.00
+- Ketersediaan kedua villa dikonfirmasi lewat WhatsApp, jadi tanyakan tanggalnya dulu
+- Sebutkan jumlah orang dewasa dan anak sejak awal
+
+Kalau rombongannya kecil, sampai 7 orang, lihat [Santorini Private Pool di Bandung](/locations/bandung/villas/santorini-private-pool-bandung). Semua pilihan ada di halaman [villa](/villas).`,
+  },
+
+  // ── 13. Co-hosting vs full management (owner) ─────────────────────────────
+  {
+    id: "blog-2027-01-08-cohosting-full-management",
+    slug: "co-hosting-atau-full-management",
+    title: "Co-Hosting atau Full Management: Mana yang Cocok untuk Properti Anda?",
+    excerpt:
+      "Keduanya membantu mengelola listing Airbnb. Bedanya siapa yang mengurus kebersihan, perbaikan, dan check-in. Ini cara memilihnya.",
+    category: "owner-tips",
+    publishedAt: "2027-01-08T07:00:00+07:00",
+    author: AUTHOR,
+    heroImage: "/properties/versatile-house/new/VersatileHouse_02_Living_Hall.jpg",
+    tags: ["Co-Hosting", "Full Management", "Jasa Kelola Airbnb", "Pemilik Properti"],
+    seoKeywords: [
+      "co host airbnb jakarta",
+      "jasa co hosting airbnb",
+      "full management villa jakarta",
+      "beda co hosting dan full management",
+    ],
+    seoTitle: "Co-Hosting atau Full Management Airbnb di Jakarta?",
+    metaDescription:
+      "Beda co-hosting dan full management Kinghouse: siapa mengurus kebersihan, perbaikan, dan check-in, serta cara fee dihitung.",
+    readTime: 3,
+    featured: false,
+    language: "id",
+    content: `Saat mencari bantuan mengelola properti di Airbnb, dua istilah sering muncul: co-hosting dan full management. Perbedaannya bukan soal seberapa bagus, tetapi seberapa banyak pekerjaan yang ingin Anda pegang sendiri.
+
+![Ruang keluarga rumah yang disewakan harian di Jagakarsa](/properties/versatile-house/new/VersatileHouse_02_Living_Hall.jpg)
+
+## Yang sama di keduanya
+
+- Foto profesional dan penulisan listing
+- Optimasi judul, deskripsi, dan kata kunci di Airbnb
+- Pengaturan harga mengikuti permintaan
+- Komunikasi dengan tamu 24/7
+- Laporan pendapatan dan okupansi bulanan
+
+## Yang hanya ada di full management
+
+- Housekeeping dan linen untuk setiap tamu
+- Koordinasi perawatan dan perbaikan
+- Koordinasi check-in dan kunci
+- Layanan tamu selama menginap
+
+## Pilih co-hosting jika
+
+Anda sudah punya orang untuk bersih-bersih dan perbaikan, tinggal dekat properti, dan yang kurang hanya listing, harga, serta balasan ke tamu.
+
+## Pilih full management jika
+
+Anda tinggal jauh, tidak punya tim di lokasi, atau tidak ingin ditelepon saat keran bocor.
+
+## Soal biaya
+
+Fee co-hosting disesuaikan dengan properti dan lingkup pekerjaan. Untuk full management, villa dan rumah dengan 6 kamar atau lebih dikenai 15–18% dari pendapatan sewa, dan apartemen 23%. Cara hitungnya ada di artikel [biaya jasa kelola Airbnb di Jakarta](/blog/biaya-jasa-kelola-airbnb-jakarta).
+
+Masih ragu? Lihat [layanan untuk pemilik properti](/owner-services) atau [kirim detail properti Anda](/management-inquiry).`,
+  },
+
+  // ── 14. Photo, video and prewedding shoots ────────────────────────────────
+  {
+    id: "blog-2027-01-13-tempat-shooting-prewedding",
+    slug: "sewa-tempat-shooting-prewedding-jakarta-selatan",
+    title: "Sewa Rumah untuk Shooting dan Foto Prewedding di Jakarta Selatan",
+    excerpt:
+      "Satu rumah dengan beberapa latar: taman, kolam, ruang keluarga, dan ruang makan. Ini yang perlu disiapkan sebelum hari pemotretan.",
+    category: "guest-experience",
+    publishedAt: "2027-01-13T07:00:00+07:00",
+    author: AUTHOR,
+    heroImage: "/properties/versatile-house/new/VersatileHouse_06_Dining_Chandelier.jpg",
+    tags: ["Lokasi Shooting", "Prewedding", "Jagakarsa", "Jakarta Selatan"],
+    seoKeywords: [
+      "sewa tempat shooting jakarta selatan",
+      "lokasi prewedding jakarta selatan",
+      "sewa rumah untuk shooting",
+      "studio foto rumah jagakarsa",
+    ],
+    seoTitle: "Sewa Rumah untuk Shooting & Prewedding Jakarta Selatan",
+    metaDescription:
+      "Rumah bertaman dan berkolam di Jagakarsa untuk shooting, podcast, dan foto prewedding. Half day atau full day, tanyakan daftar harga event.",
+    readTime: 3,
+    featured: false,
+    language: "id",
+    content: `Pindah lokasi di tengah hari pemotretan memakan waktu. Rumah dengan beberapa sudut yang berbeda membuat tim bisa berganti latar tanpa berkemas.
+
+![Ruang makan dengan lampu gantung di Versatile House Jagakarsa](/properties/versatile-house/new/VersatileHouse_06_Dining_Chandelier.jpg)
+
+## Latar yang tersedia
+
+- Taman pribadi dan tepi kolam renang
+- Teras
+- Ruang keluarga
+- Ruang makan dengan lampu gantung
+
+## Untuk keperluan apa
+
+Foto prewedding, shooting foto atau video produk, podcast, dan acara kecil. Sewa bisa half day atau full day. Harganya ada di daftar harga event, yang bisa Anda minta ke tim kami.
+
+## Siapkan sebelum hari H
+
+- **Daftar adegan** beserta urutan jam, supaya cahaya alami terpakai dengan baik
+- **Jumlah kru dan kendaraan**
+- **Peralatan listrik** yang akan dipakai, terutama lampu besar
+- **Ruang ganti** untuk talent atau pengantin
+- **Rencana hujan** untuk adegan luar ruang
+
+Lihat foto rumahnya di halaman [Versatile House](/locations/jagakarsa/villas/versatile-house-jagakarsa) dan pilihan acara lain di halaman [events](/events). Jika sekalian merencanakan akad, baca [panduan akad di rumah bertaman](/blog/akad-nikah-di-rumah-taman-jakarta-selatan).`,
   },
 ]

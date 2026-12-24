@@ -197,6 +197,7 @@ export const eventsPage: Record<string, string> = {
     "Kami melayani pasangan internasional dan multikultural: bawa vendor sendiri tanpa corkage, 35 menit dari bandara, menginap untuk 15 anggota keluarga, dan penawaran dalam USD, EUR, AUD, SGD, atau IDR.",
   "Ask the international concierge": "Tanya concierge internasional",
   "Other events at the house.": "Acara lain di rumah ini.",
+  "Read before you book.": "Baca dulu sebelum memesan.",
   "Package": "Paket",
   "Half day package": "Paket setengah hari",
   "Full day package": "Paket satu hari penuh",
