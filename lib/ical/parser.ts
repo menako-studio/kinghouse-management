@@ -16,6 +16,7 @@ export function parseIcalString(icsText: string): ParsedIcalEvent[] {
   const lines = icsText
     .replace(/\r\n/g, "\n")
     .replace(/\r/g, "\n")
+    .replace(/\n[ \t]/g, "") // unfold long lines (RFC 5545, 3.1)
     .split("\n")
 
   const events: ParsedIcalEvent[] = []

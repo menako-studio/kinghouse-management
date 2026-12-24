@@ -1,6 +1,6 @@
 import { Villa } from "@/lib/types"
 import { parseIcalString } from "./parser"
-import { getVillaIcalFeedConfig } from "./feeds"
+import { getVillaIcalFeeds } from "./feeds"
 import type { DateRange } from "@/lib/funnel/availability"
 
 /** OTA calendars are re-read at most every 5 minutes (shared Next.js data cache). */
@@ -14,11 +14,6 @@ export interface LiveCalendarResult {
   feedCount: number
   /** True only when every configured feed was read successfully. */
   complete: boolean
-}
-
-export function getVillaIcalFeeds(villa: Villa): string[] {
-  const feeds = getVillaIcalFeedConfig(villa.slug)
-  return [feeds.airbnb, feeds.airbnbEvent, feeds.agoda].filter((u): u is string => Boolean(u))
 }
 
 async function fetchFeedRanges(url: string): Promise<DateRange[] | null> {
@@ -42,12 +37,12 @@ async function fetchFeedRanges(url: string): Promise<DateRange[] | null> {
 }
 
 /**
- * Reads the villa's Airbnb / Agoda iCal feeds at request time, so a booking
+ * Reads the villa's Airbnb / Booking.com / Agoda iCal feeds at request time, so a booking
  * made since the daily sync cron still shows as unavailable on the website.
  */
 export async function getLiveBookedRanges(villa: Villa): Promise<LiveCalendarResult> {
-  const feeds = getVillaIcalFeeds(villa)
-  const results = await Promise.all(feeds.map(fetchFeedRanges))
+  const feeds = getVillaIcalFeeds(villa.slug)
+  const results = await Promise.all(feeds.map((f) => fetchFeedRanges(f.url)))
   return {
     ranges: results.flatMap((r) => r ?? []),
     feedCount: feeds.length,
