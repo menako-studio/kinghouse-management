@@ -12,7 +12,27 @@ export const EVENT_READING: Record<string, string[]> = {
 }
 
 /** Live articles only, so a scheduled one never shows up as a 404 link. */
-export async function eventReading(eventSlug: string) {
+async function livePosts(slugs: readonly string[]) {
   const posts = await getBlogPosts()
-  return (EVENT_READING[eventSlug] ?? []).flatMap((slug) => posts.filter((p) => p.slug === slug))
+  return slugs.flatMap((slug) => posts.filter((p) => p.slug === slug))
+}
+
+export async function eventReading(eventSlug: string) {
+  return livePosts(EVENT_READING[eventSlug] ?? [])
+}
+
+/** Owner articles listed on the owner services page, most specific to hiring a manager first. */
+export const OWNER_READING = [
+  "jasa-kelola-villa-jakarta-selatan",
+  "jasa-kelola-villa-bandung",
+  "kerja-sama-bagi-hasil-pengelolaan-villa",
+  "co-hosting-atau-full-management",
+  "biaya-jasa-kelola-airbnb-jakarta",
+  "checklist-memilih-pengelola-properti-sewa-harian",
+  "villa-sepi-tamu-cara-meningkatkan-okupansi",
+  "laporan-bulanan-pengelola-metrik-pemilik-properti",
+] as const
+
+export async function ownerReading() {
+  return livePosts(OWNER_READING)
 }

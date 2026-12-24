@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   alternates: localeAlternates("/owner-services", "en"),
 }
 
+// Related articles appear on their publish date.
+export const revalidate = 3600
+
 export default function OwnerServicesPage() {
   return <OwnerServicesView locale="en" />
 }

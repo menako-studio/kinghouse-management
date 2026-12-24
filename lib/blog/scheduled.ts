@@ -5,12 +5,9 @@ import type { BlogPost } from "@/lib/types"
 // (see lib/blog/schedule.ts). Until then they are invisible on the site: not in
 // /blog, the sitemap or related posts, and their URL returns 404.
 //
-// Calendar: 16 November 2026 – 13 January 2027 at 07:00 WIB (the first four articles are
-// owner/guest content; the last six are the B2B series for owners, investors and
-// corporate buyers).
+// Calendar: 16 November 2026 – 15 January 2027 at 07:00 WIB. 16 Nov – 18 Dec: owner, guest
+// and B2B articles. 28 Dec – 15 Jan: eight articles, five of them for villa owners.
 //
-// First four: 16 Nov – 6 Dec at 07:00 WIB. The management-fee article
-// (villa-focused) was moved up to go first; the Nataru checklist follows the next day.
 // Prices and fees quoted below come from lib/data.ts and lib/constants.ts
 // (MANAGEMENT_FEES); update the articles if those change.
 
@@ -778,7 +775,9 @@ Jika pengelola Anda hanya mengirim total pendapatan, minta rincian di atas. Daft
 
 ## Mulai dari data Anda
 
-Hitung hasil bersih properti Anda dengan [rumus net yield](/blog/cara-menghitung-net-yield-properti-sewa-harian), atau [hubungi kami](/management-inquiry) untuk melihat contoh laporan yang kami kirim kepada pemilik.`,
+Hitung hasil bersih properti Anda dengan [rumus net yield](/blog/cara-menghitung-net-yield-properti-sewa-harian), atau [hubungi kami](/management-inquiry) untuk melihat contoh laporan yang kami kirim kepada pemilik.
+
+Mencari pengelola yang melaporkan angka-angka ini? Lihat [layanan untuk pemilik properti](/owner-services).`,
   },
 
   // ── 10. Owners: preparing units for business travellers and expats ────────
@@ -920,7 +919,9 @@ Persiapan, rias, dan bongkar pasang dekorasi biasanya jauh lebih lama daripada a
 - Bebas membawa katering dan dekorator sendiri, tanpa biaya corkage
 - Mulai Rp 5.600.000 (hari kerja) dan Rp 6.600.000 (akhir pekan) untuk 20 tamu acara dan 15 tamu menginap
 
-Harga belum termasuk katering, dekorasi bunga, dan fotografi. Lihat rinciannya di halaman [garden wedding Jagakarsa](/events/garden-wedding-jagakarsa) dan foto rumahnya di halaman [Versatile House](/locations/jagakarsa/villas/versatile-house-jagakarsa). Untuk gambaran konsepnya, baca juga [venue garden wedding di Jakarta Selatan](/blog/venue-garden-wedding-intimate-jakarta-selatan).`,
+Harga belum termasuk katering, dekorasi bunga, dan fotografi. Lihat rinciannya di halaman [garden wedding Jagakarsa](/events/garden-wedding-jagakarsa) dan foto rumahnya di halaman [Versatile House](/locations/jagakarsa/villas/versatile-house-jagakarsa). Untuk gambaran konsepnya, baca juga [venue garden wedding di Jakarta Selatan](/blog/venue-garden-wedding-intimate-jakarta-selatan).
+
+Punya rumah bertaman sendiri dan ingin menyewakannya? Lihat [layanan untuk pemilik properti](/owner-services).`,
   },
 
   // ── 12. Ciwidey group villas compared ─────────────────────────────────────
@@ -974,7 +975,9 @@ Rombongan Anda sekitar 12 orang dan ingin villa satu lantai yang menghadap kolam
 - Ketersediaan kedua villa dikonfirmasi lewat WhatsApp, jadi tanyakan tanggalnya dulu
 - Sebutkan jumlah orang dewasa dan anak sejak awal
 
-Kalau rombongannya kecil, sampai 7 orang, lihat [Santorini Private Pool di Bandung](/locations/bandung/villas/santorini-private-pool-bandung). Semua pilihan ada di halaman [villa](/villas).`,
+Kalau rombongannya kecil, sampai 7 orang, lihat [Santorini Private Pool di Bandung](/locations/bandung/villas/santorini-private-pool-bandung). Semua pilihan ada di halaman [villa](/villas).
+
+Punya villa di Ciwidey atau Bandung yang ingin disewakan? Lihat [layanan untuk pemilik properti](/owner-services).`,
   },
 
   // ── 13. Co-hosting vs full management (owner) ─────────────────────────────
@@ -1082,6 +1085,223 @@ Foto prewedding, shooting foto atau video produk, podcast, dan acara kecil. Sewa
 - **Ruang ganti** untuk talent atau pengantin
 - **Rencana hujan** untuk adegan luar ruang
 
-Lihat foto rumahnya di halaman [Versatile House](/locations/jagakarsa/villas/versatile-house-jagakarsa) dan pilihan acara lain di halaman [events](/events). Jika sekalian merencanakan akad, baca [panduan akad di rumah bertaman](/blog/akad-nikah-di-rumah-taman-jakarta-selatan).`,
+Lihat foto rumahnya di halaman [Versatile House](/locations/jagakarsa/villas/versatile-house-jagakarsa) dan pilihan acara lain di halaman [events](/events). Jika sekalian merencanakan akad, baca [panduan akad di rumah bertaman](/blog/akad-nikah-di-rumah-taman-jakarta-selatan).
+
+Punya rumah atau villa yang ingin disewakan untuk pemotretan atau menginap? Lihat [layanan untuk pemilik properti](/owner-services).`,
+  },
+
+  // ══ Owner series (30 Dec 2026 – 15 Jan 2027): villa owners looking for a co-host or full management ══
+  // Fees come from MANAGEMENT_FEES; levels and onboarding steps from the owner services page.
+
+  // ── 15. Service + location: South Jakarta ────────────────────────────────
+  {
+    id: "blog-2026-12-30-jasa-kelola-villa-jakarta-selatan",
+    slug: "jasa-kelola-villa-jakarta-selatan",
+    title: "Jasa Kelola Villa Jakarta Selatan: dari Rumah Jarang Dipakai ke Listing Aktif",
+    excerpt:
+      "Punya villa atau rumah bertaman di Jakarta Selatan yang lebih sering kosong? Ini pilihan kerja sama dan tahapan sampai listing tayang.",
+    category: "owner-tips",
+    publishedAt: "2026-12-30T07:00:00+07:00",
+    author: AUTHOR,
+    heroImage: "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg",
+    tags: ["Jasa Kelola Villa", "Jakarta Selatan", "Full Management", "Pemilik Properti"],
+    seoKeywords: [
+      "jasa kelola villa jakarta selatan",
+      "jasa pengelola villa jagakarsa",
+      "manajemen villa jakarta selatan",
+      "titip kelola villa jakarta",
+    ],
+    seoTitle: "Jasa Kelola Villa Jakarta Selatan untuk Pemilik",
+    metaDescription:
+      "Jasa kelola villa di Jakarta Selatan: pilihan co-hosting atau full management, tahapan sampai listing tayang, dan fee untuk pemilik.",
+    readTime: 4,
+    featured: false,
+    language: "id",
+    content: `Villa atau rumah bertaman di Jakarta Selatan sering hanya dipakai beberapa kali setahun, sementara biaya perawatannya jalan terus. Menyewakannya harian bisa menutup biaya itu, asal ada yang membalas tamu, mengatur harga, dan menyiapkan rumah di antara dua tamu.
+
+![Rumah dengan kolam renang dan taman yang dikelola di Jagakarsa](/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg)
+
+## Pilih seberapa banyak yang ingin diserahkan
+
+- **Housekeeping on demand:** kebersihan dan linen per kunjungan, tanpa kontrak. Listing dan tamu tetap Anda pegang.
+- **Co-hosting:** kami mengurus listing, harga, dan pesan tamu. Kebersihan dan perawatan tetap di tangan Anda.
+- **Full management:** semuanya kami jalankan, dari foto pertama sampai tamu check-out.
+
+## Tiga tahap sampai tayang
+
+1. **Cek properti dan hitung potensi.** Kami melihat kondisi properti, membandingkannya dengan listing di sekitar, lalu menunjukkan proyeksi harga dan pendapatan beserta saran perbaikan interior.
+2. **Foto dan persiapan tim.** Foto dan video listing dibuat, prosedur operasional disusun, dan akses smart lock serta Wi-Fi disiapkan.
+3. **Listing tayang.** Harga dinamis diaktifkan, tamu dibalas 24/7, dan laporan untuk pemilik dimulai dari bulan pertama.
+
+Dari awal sampai tayang di Airbnb biasanya sekitar dua minggu.
+
+## Berapa fee-nya?
+
+Full management memakai bagi hasil: 15–18% dari pendapatan sewa untuk villa dan rumah dengan 6 kamar atau lebih, dan 23% untuk apartemen. Fee co-hosting disesuaikan dengan properti. Contoh hitungannya ada di [biaya jasa kelola Airbnb di Jakarta](/blog/biaya-jasa-kelola-airbnb-jakarta).
+
+## Yang perlu Anda siapkan
+
+- Lokasi, jumlah kamar tidur dan kamar mandi, serta foto kondisi sekarang
+- Tanggal yang ingin Anda pakai sendiri
+- Aturan yang tidak boleh dilanggar tamu, termasuk soal acara dan jumlah orang
+
+Sebelum memilih pengelola mana pun, pakai [12 pertanyaan ini](/blog/checklist-memilih-pengelola-properti-sewa-harian). Kalau sudah siap, lihat [layanan untuk pemilik properti](/owner-services) atau [minta proposal gratis](/management-inquiry).`,
+  },
+
+  // ── 16. Pain point: an empty villa ───────────────────────────────────────
+  {
+    id: "blog-2027-01-06-villa-sepi-tamu",
+    slug: "villa-sepi-tamu-cara-meningkatkan-okupansi",
+    title: "Villa Sepi Tamu? 7 Hal yang Perlu Diperiksa Pemilik",
+    excerpt:
+      "Sebelum menurunkan harga, periksa foto, judul, harga hari kerja, minimum menginap, kecepatan balas, ulasan, dan kalender villa Anda.",
+    category: "owner-tips",
+    publishedAt: "2027-01-06T07:00:00+07:00",
+    author: AUTHOR,
+    heroImage: "/properties/versatile-house/new/VersatileHouse_08_Media_Lounge.jpg",
+    tags: ["Okupansi Villa", "Pemilik Properti", "Airbnb SEO", "Jasa Kelola Villa"],
+    seoKeywords: [
+      "villa sepi tamu",
+      "cara meningkatkan okupansi villa",
+      "villa airbnb tidak ada booking",
+      "cara agar villa ramai disewa",
+    ],
+    seoTitle: "Villa Sepi Tamu? 7 Hal yang Perlu Diperiksa",
+    metaDescription:
+      "Villa sepi tamu? Periksa foto, judul, harga, minimum menginap, kecepatan balas, ulasan, dan kalender sebelum menurunkan tarif.",
+    readTime: 3,
+    featured: false,
+    language: "id",
+    content: `Villa yang sepi belum tentu kemahalan. Sering kali calon tamu tidak pernah melihat listingnya, atau melihat lalu ragu. Periksa tujuh hal ini sebelum memotong harga.
+
+![Ruang santai villa yang disiapkan untuk tamu di Jagakarsa](/properties/versatile-house/new/VersatileHouse_08_Media_Lounge.jpg)
+
+## 1. Foto pertama
+
+Calon tamu memutuskan dari satu gambar. Pakai foto terang yang menunjukkan kelebihan utama, misalnya kolam atau taman, lalu lanjutkan dengan setiap kamar tidur.
+
+## 2. Judul dan deskripsi
+
+Tulis hal yang dicari tamu: jumlah kamar, lokasi, dan fasilitas. Panduannya ada di [tips SEO Airbnb](/blog/airbnb-seo-tips-halaman-1-pencarian).
+
+## 3. Harga hari kerja dan akhir pekan
+
+Satu harga sepanjang tahun membuat hari kerja terlalu mahal dan libur panjang terlalu murah.
+
+## 4. Minimum menginap
+
+Minimum dua atau tiga malam bisa menutup peluang tamu satu malam di hari kerja. Coba longgarkan di luar musim ramai.
+
+## 5. Kecepatan balas
+
+Tamu yang tidak dibalas akan memesan villa lain. Pastikan ada yang menjawab di malam hari dan akhir pekan.
+
+## 6. Ulasan dan kebersihan
+
+Baca tiga ulasan terakhir. Kalau keluhannya berulang, perbaiki itu dulu sebelum urusan promosi.
+
+## 7. Kalender
+
+Tanggal yang diblokir dan lupa dibuka adalah kamar kosong yang tidak terlihat.
+
+## Ukur, jangan menebak
+
+Catat okupansi, tarif rata-rata, dan jarak pemesanan tiap bulan. Penjelasannya ada di [6 metrik laporan bulanan](/blog/laporan-bulanan-pengelola-metrik-pemilik-properti).
+
+Kalau tidak ada waktu mengurusnya, itu pekerjaan yang bisa diserahkan. Lihat [layanan untuk pemilik properti](/owner-services) atau [kirim detail villa Anda](/management-inquiry).`,
+  },
+
+  // ── 17. Partnership models and agreement ─────────────────────────────────
+  {
+    id: "blog-2027-01-11-kerja-sama-bagi-hasil",
+    slug: "kerja-sama-bagi-hasil-pengelolaan-villa",
+    title: "Kerja Sama Pengelolaan Villa: Bagi Hasil, Sewa Tahunan, atau Co-Host?",
+    excerpt:
+      "Tiga bentuk kerja sama pengelolaan villa, siapa menanggung risiko di masing-masing, dan isi perjanjian yang wajib tertulis.",
+    category: "owner-tips",
+    publishedAt: "2027-01-11T07:00:00+07:00",
+    author: AUTHOR,
+    heroImage: "/properties/versatile-house/new/VersatileHouse_02_Living_Hall.jpg",
+    tags: ["Bagi Hasil Villa", "Kerja Sama Villa", "Co-Hosting", "Pemilik Properti"],
+    seoKeywords: [
+      "kerja sama pengelolaan villa",
+      "sistem bagi hasil villa",
+      "perjanjian kerjasama pengelolaan villa",
+      "bagi hasil sewa villa harian",
+    ],
+    seoTitle: "Kerja Sama Pengelolaan Villa: Sistem Bagi Hasil",
+    metaDescription:
+      "Bagi hasil, sewa tahunan, atau co-host? Beda risiko tiap model kerja sama pengelolaan villa dan isi perjanjian yang wajib tertulis.",
+    readTime: 4,
+    featured: false,
+    language: "id",
+    content: `Ada lebih dari satu cara menyerahkan villa ke pihak lain. Bedanya terutama soal siapa yang menanggung risiko saat tamu sepi, dan siapa yang memegang kendali.
+
+![Ruang keluarga villa yang disewakan harian](/properties/versatile-house/new/VersatileHouse_02_Living_Hall.jpg)
+
+## Tiga bentuk yang umum
+
+- **Sewa tahunan ke operator.** Anda menerima jumlah tetap. Risiko sepi ada di operator, kenaikan saat musim ramai juga menjadi milik operator, dan villa biasanya tidak bisa Anda pakai selama masa sewa.
+- **Bagi hasil.** Pengelola menerima persentase dari pendapatan sewa. Kalau tidak ada tamu, pengelola juga tidak dibayar. Anda tetap pemilik dan bisa memblokir tanggal untuk dipakai sendiri.
+- **Co-host.** Pengelola hanya mengurus sebagian pekerjaan, biasanya listing, harga, dan tamu. Kebersihan dan perbaikan tetap Anda urus.
+
+## Yang wajib tertulis di perjanjian
+
+1. Dasar hitung bagi hasil: dari pendapatan kotor atau bersih, sebelum atau sesudah potongan platform
+2. Biaya di luar fee, seperti listrik, air, internet, dan perbaikan
+3. Jadwal pembayaran dan bentuk laporan
+4. Batas biaya perbaikan yang boleh diputuskan tanpa persetujuan Anda
+5. Kepemilikan akun listing dan ulasan
+6. Lama kerja sama, cara mengakhirinya, dan nasib pemesanan yang sudah masuk
+
+## Bagaimana di Kinghouse
+
+Kami memakai bagi hasil, tanpa biaya tetap bulanan. Untuk full management, villa dan rumah dengan 6 kamar atau lebih dikenai 15–18% dan apartemen 23%. Persentase final dan dasar hitungnya ditulis di perjanjian sebelum mulai. Bedanya dengan co-hosting dijelaskan di [co-hosting atau full management](/blog/co-hosting-atau-full-management).
+
+Rincian angka ada di [biaya jasa kelola Airbnb](/blog/biaya-jasa-kelola-airbnb-jakarta). Untuk membahas villa Anda, lihat [layanan untuk pemilik properti](/owner-services) atau [minta proposal](/management-inquiry).`,
+  },
+
+  // ── 18. Service + location: Bandung and Ciwidey ──────────────────────────
+  {
+    id: "blog-2027-01-15-jasa-kelola-villa-bandung",
+    slug: "jasa-kelola-villa-bandung",
+    title: "Jasa Kelola Villa Bandung dan Ciwidey: Panduan untuk Pemilik",
+    excerpt:
+      "Punya villa di Bandung atau Ciwidey tetapi tinggal jauh? Ini yang perlu disiapkan dan pilihan kerja sama pengelolaannya.",
+    category: "owner-tips",
+    publishedAt: "2027-01-15T07:00:00+07:00",
+    author: AUTHOR,
+    heroImage: "/properties/nature-ciwidey/nature-02-facade-garden.webp",
+    tags: ["Jasa Kelola Villa", "Villa Bandung", "Villa Ciwidey", "Pemilik Properti"],
+    seoKeywords: [
+      "jasa kelola villa bandung",
+      "jasa pengelola villa ciwidey",
+      "titip sewa villa bandung",
+      "co host villa bandung",
+    ],
+    seoTitle: "Jasa Kelola Villa Bandung & Ciwidey untuk Pemilik",
+    metaDescription:
+      "Jasa kelola villa Bandung dan Ciwidey: yang perlu disiapkan pemilik yang tinggal jauh, serta pilihan co-hosting atau full management.",
+    readTime: 3,
+    featured: false,
+    language: "id",
+    content: `Banyak villa di Bandung dan Ciwidey dimiliki orang yang tinggal di kota lain. Villanya ramai saat libur panjang, lalu kosong dan sulit diawasi di hari biasa. Kami memasarkan villa di sana, termasuk [Villa Nature](/locations/bandung/villas/villa-nature-ciwidey) dan [Villa Putih](/locations/bandung/villas/villa-putih-ciwidey) di Ciwidey.
+
+![Tampak depan Villa Nature di Ciwidey dengan taman](/properties/nature-ciwidey/nature-02-facade-garden.webp)
+
+## Tentukan dulu sebelum mencari pengelola
+
+- **Siapa yang pegang kunci di lokasi.** Penjaga atau tim kebersihan yang bisa datang cepat menentukan seberapa nyaman tamu.
+- **Kondisi rumah di udara dingin.** Cek air panas, atap, kelembapan, dan selimut.
+- **Akses dan parkir.** Tulis apa adanya di listing: lebar jalan, tanjakan, dan jumlah mobil yang muat.
+- **Kapasitas jujur.** Bedakan tempat tidur asli dan kasur tambahan.
+
+## Pilihan kerja sama
+
+Kinghouse menawarkan co-hosting dan full management untuk villa dan apartemen di Jabodetabek dan Bandung. Untuk villa di Bandung, pekerjaan di lokasi dan fee-nya kami bahas per properti, karena tergantung tim yang sudah Anda punya dan jarak villa.
+
+Bacaan sebelum memutuskan: [co-hosting atau full management](/blog/co-hosting-atau-full-management) dan [bentuk kerja sama serta isi perjanjian](/blog/kerja-sama-bagi-hasil-pengelolaan-villa).
+
+Punya villa di Bandung atau Ciwidey? Lihat [layanan untuk pemilik properti](/owner-services) atau [kirim detail villa Anda](/management-inquiry).`,
   },
 ]

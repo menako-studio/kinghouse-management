@@ -163,6 +163,7 @@ export const owner: Record<string, string> = {
   "Included": "Termasuk",
   "Not included": "Tidak termasuk",
   "Villas and homes with {beds}+ bedrooms: {min}–{max}%, agreed per property. Apartments: {apt}%. Housekeeping on demand is quoted per visit.": "Villa dan rumah dengan {beds}+ kamar tidur: {min}–{max}%, disepakati per properti. Apartemen: {apt}%. Housekeeping sesuai permintaan dihitung per kunjungan.",
+  "Read before you hand over the keys.": "Baca dulu sebelum menyerahkan kunci.",
   "Live on Airbnb in about two weeks.": "Tayang di Airbnb dalam sekitar dua minggu.",
   "Day 1–3": "Hari 1–3",
   "Day 4–10": "Hari 4–10",

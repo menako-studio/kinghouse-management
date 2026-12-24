@@ -1,6 +1,9 @@
 import { OwnerCtaAnchor } from "@/components/analytics/tracked-anchor"
 import Image from "next/image"
+import Link from "@/components/ui/localized-link"
 import { ArrowRight } from "lucide-react"
+import { SectionHeading } from "@/components/home/home-ui"
+import { ownerReading } from "@/lib/blog/event-reading"
 import { PropertyRevenueCalculator } from "@/components/owner/property-revenue-calculator"
 import { TieredPricingTable } from "@/components/owner/tiered-pricing-table"
 import { PerformanceMetrics } from "@/components/owner/performance-metrics"
@@ -53,8 +56,9 @@ const ownerServicesSchema = {
 }
 
 /** /owner-services and /id/owner-services share this view. */
-export function OwnerServicesView({ locale }: { locale: SiteLocale }) {
+export async function OwnerServicesView({ locale }: { locale: SiteLocale }) {
   const tx = contentTranslator(locale)
+  const reading = await ownerReading()
   return (
     <main className="min-h-screen bg-brand-bone">
       <OwnerServiceProvider>
@@ -130,6 +134,26 @@ export function OwnerServicesView({ locale }: { locale: SiteLocale }) {
 
         {/* 8. Owner qualification form (pre-filled with the service chosen above) */}
         <OwnerLeadForm />
+
+        {reading.length > 0 && (
+          <section className="mx-auto max-w-[1240px] px-5 py-20 sm:px-12">
+            <SectionHeading className="mb-10">{tx("Read before you hand over the keys.")}</SectionHeading>
+            <ul className="grid gap-x-12 lg:grid-cols-2">
+              {reading.map((post) => (
+                <li key={post.slug} className="border-t border-border-subtle">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    lang={post.language ?? "id"}
+                    className="flex min-h-14 items-center justify-between gap-4 py-4 hover:underline"
+                  >
+                    {post.title}
+                    <ArrowRight className="h-[18px] w-[18px] shrink-0 text-brand-brass" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </OwnerServiceProvider>
     </main>
   )

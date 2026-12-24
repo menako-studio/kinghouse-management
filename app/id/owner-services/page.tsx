@@ -16,6 +16,9 @@ export const metadata = idPageMetadata({
   ],
 })
 
+// Related articles appear on their publish date.
+export const revalidate = 3600
+
 export default function IdOwnerServicesPage() {
   return <OwnerServicesView locale="id" />
 }

@@ -5,13 +5,15 @@ import { BlogPost } from "@/lib/types"
 import { verifyAdminRequest } from "@/lib/auth-server"
 import { isSafeIdentifier, BlogWriteSchema } from "@/lib/validations"
 
-/** Articles are cached (ISR), so a dashboard change must refresh the list, article pages and event pages. */
+/** Articles are cached (ISR), so a dashboard change must refresh the list, article, event and owner pages. */
 function refreshBlogPages() {
   revalidatePath("/blog")
   // With "page", the path is the file path, route groups included.
   revalidatePath("/(site)/blog/[slug]", "page")
   revalidatePath("/(site)/events/[slug]", "page")
   revalidatePath("/id/events/[slug]", "page")
+  revalidatePath("/owner-services")
+  revalidatePath("/id/owner-services")
 }
 
 /** Accepts `YYYY-MM-DD` or an ISO timestamp; a future value schedules the post. */
