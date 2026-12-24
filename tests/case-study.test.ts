@@ -3,16 +3,16 @@ import { summarizePayouts } from "@/lib/earnings/case-study"
 import { CASE_STUDIES } from "@/lib/marketing-data"
 
 describe("data-backed case studies", () => {
-  it("averages only paid months from the Airbnb export", () => {
+  it("averages only months Airbnb has fully paid, so the running month never drags or lifts it", () => {
     const s = summarizePayouts("versatile-house-jagakarsa")!
-    expect(s.months).toEqual(["2026-07", "2026-08", "2026-09", "2026-10"])
-    expect(s.averageIdr).toBe(Math.round((32195597 + 56158426 + 30074031 + 27914475) / 4))
+    expect(s.months).toEqual(["2026-08", "2026-09", "2026-10", "2026-11"])
+    expect(s.averageIdr).toBe(Math.round((56158426 + 30074031 + 27914475 + 14795981) / 4))
     expect(s.best).toEqual({ month: "2026-08", idr: 56158426 })
   })
 
   it("converts JPY payouts to rupiah", () => {
     const s = summarizePayouts("sky-house-tangerang")!
-    expect(s.best.idr).toBe(62680 * 105)
+    expect(s.best.idr).toBe(48864 * 105)
   })
 
   it("every case study has earnings data", () => {

@@ -1,4 +1,4 @@
-// 60-day revenue outlook for the pricing dashboard, anchored to exact Airbnb
+// 30-day revenue outlook for the pricing dashboard, anchored to exact Airbnb
 // payouts instead of assuming every night sells. Pure functions: the engine
 // passes in the calendar and the Airbnb export, tests pass fixed dates.
 
@@ -44,6 +44,8 @@ export function computeAirbnbRunRate(
   const locked = months.filter((p) => p.month > currentMonth && p.month <= horizonEndMonth)
   const lockedUpcomingIdr = locked.reduce((sum, p) => sum + p.upcomingIdr, 0)
 
+  const upcoming = months.filter((p) => p.month >= currentMonth && p.upcomingIdr > 0)
+
   return {
     currency: earnings.currency,
     fxRateIdr: earnings.currency === "JPY" ? JPY_TO_IDR : null,
@@ -55,6 +57,8 @@ export function computeAirbnbRunRate(
     baselineHorizonIdr,
     lockedMonths: locked.map((p) => p.label),
     lockedUpcomingIdr,
+    upcomingMonths: upcoming.map((p) => p.label),
+    upcomingTotalIdr: upcoming.reduce((sum, p) => sum + p.upcomingIdr, 0),
     remainingToSellIdr: Math.max(0, baselineHorizonIdr - lockedUpcomingIdr),
   }
 }
@@ -70,9 +74,12 @@ export function computeYieldOutlook(
     ? open.reduce((sum, r) => sum + (r.recommendedPriceIdr / r.basePriceIdr - 1), 0) / open.length
     : 0
 
+  const blockedNights = recommendations.filter((r) => r.isBlocked).length
+
   const outlook: YieldOutlook = {
     horizonDays,
-    bookedNights: horizonDays - open.length,
+    bookedNights: horizonDays - open.length - blockedNights,
+    blockedNights,
     openNights: open.length,
     priceUpliftPercent: Number((upliftFraction * 100).toFixed(1)),
     realizationFactor: YIELD_REALIZATION_FACTOR,

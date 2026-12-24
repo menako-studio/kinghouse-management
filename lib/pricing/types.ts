@@ -32,7 +32,8 @@ export interface DailyPriceRecommendation {
   basePriceIdr: number
   recommendedPriceIdr: number
   overridePriceIdr?: number
-  isBooked: boolean
+  isBooked: boolean // night is not for sale: a guest stay or a host block
+  isBlocked?: boolean // closed by the host, no guest
   bookingChannel?: string
   isHoliday: boolean
   holidayName?: string
@@ -71,7 +72,7 @@ export interface AirbnbMonthPoint {
   totalIdr: number
 }
 
-/** Exact Airbnb payout figures the 60-day outlook is anchored to. */
+/** Exact Airbnb payout figures the 30-day outlook is anchored to. */
 export interface AirbnbRunRate {
   currency: "IDR" | "JPY"
   fxRateIdr: number | null // set when the export is not in IDR
@@ -83,12 +84,15 @@ export interface AirbnbRunRate {
   baselineHorizonIdr: number // avgMonthlyIdr scaled to the horizon
   lockedMonths: string[] // labels of future months whose confirmed bookings count
   lockedUpcomingIdr: number // Airbnb "Upcoming" for months after the current one, inside the horizon
+  upcomingMonths: string[] // labels of the months in upcomingTotalIdr
+  upcomingTotalIdr: number // everything Airbnb still has to pay from this month on, as on its Upcoming page
   remainingToSellIdr: number // baseline still to be booked: max(0, baseline - locked)
 }
 
 export interface YieldOutlook {
   horizonDays: number
-  bookedNights: number
+  bookedNights: number // guest stays only
+  blockedNights: number // closed by the host
   openNights: number
   /** Average dynamic price vs base price on the open nights (can be negative). */
   priceUpliftPercent: number
@@ -115,7 +119,7 @@ export interface DynamicPricingResponse {
   projectedRevenueIdr: number
   /** projectedRevenueIdr minus base price x horizon nights. Not a forecast; see yieldOutlook. */
   potentialRevenueLiftIdr: number
-  /** 60-day revenue outlook anchored to exact Airbnb payouts. */
+  /** 30-day revenue outlook anchored to exact Airbnb payouts. */
   yieldOutlook: YieldOutlook
   recommendations: DailyPriceRecommendation[]
   provenance: DataSourceProvenance

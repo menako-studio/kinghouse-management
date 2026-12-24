@@ -115,7 +115,7 @@ describe("Dynamic Pricing Engine (AirDNA-Grade)", () => {
       expect(rules.maxPriceIdr).toBeGreaterThan(rules.minPriceIdr)
     })
 
-    it("generates 60-day recommendations strictly clamped within min and max prices", async () => {
+    it("generates 30-day recommendations strictly clamped within min and max prices", async () => {
       const result = await generateDynamicPricing("skyline-luxury-orange-county-cikarang", "balanced", 30)
 
       expect(result.recommendations.length).toBe(30)
@@ -141,7 +141,7 @@ describe("Dynamic Pricing Engine (AirDNA-Grade)", () => {
         updatedAt: new Date().toISOString(),
       })
 
-      const result = await generateDynamicPricing(propertySlug, "balanced", 60)
+      const result = await generateDynamicPricing(propertySlug, "balanced", 30)
       const targetRec = result.recommendations.find((r) => r.date === targetDate)
 
       if (targetRec) {
@@ -151,7 +151,7 @@ describe("Dynamic Pricing Engine (AirDNA-Grade)", () => {
 
       // Remove override and verify it resets
       removePriceOverride(propertySlug, targetDate)
-      const resetResult = await generateDynamicPricing(propertySlug, "balanced", 60)
+      const resetResult = await generateDynamicPricing(propertySlug, "balanced", 30)
       const resetRec = resetResult.recommendations.find((r) => r.date === targetDate)
 
       if (resetRec) {
