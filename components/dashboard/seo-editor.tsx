@@ -5,16 +5,18 @@ import Image from "next/image"
 import { CheckCircle2, AlertCircle, Info } from "lucide-react"
 import { CURATED_VILLAS } from "@/lib/data"
 import { Villa } from "@/lib/types"
+import type { VillaSeoOverride } from "@/lib/seo/villa-seo"
+import { useNotifications } from "@/components/dashboard/notification-context"
 
 const shortName = (name: string) => name.split(/ • | With /)[0]
 const villaPath = (v: Villa) => `/locations/${v.areaSlug}/villas/${v.slug}`
 
-function initial(v: Villa) {
+function initial(v: Villa, s?: VillaSeoOverride) {
   return {
-    focusKeyword: v.seoMeta?.focusKeyword ?? "",
-    metaTitle: v.seoMeta?.metaTitle ?? `${v.name} — ${v.area} | Kinghouse`,
-    metaDescription: v.seoMeta?.metaDescription ?? "",
-    canonicalUrl: `https://www.kinghousemanagement.com${villaPath(v)}`,
+    focusKeyword: s?.focusKeyword ?? v.seoMeta?.focusKeyword ?? "",
+    metaTitle: s?.metaTitle ?? v.seoMeta?.metaTitle ?? `${v.name} — ${v.area} | Kinghouse`,
+    metaDescription: s?.metaDescription ?? v.seoMeta?.metaDescription ?? "",
+    canonicalUrl: s?.canonicalUrl ?? `https://www.kinghousemanagement.com${villaPath(v)}`,
   }
 }
 
@@ -38,10 +40,14 @@ function runChecks(f: Fields) {
   ]
 }
 
-export function SeoEditor() {
+export function SeoEditor({ saved: initialSaved }: { saved: Record<string, VillaSeoOverride> }) {
   const uid = useId()
+  const { showToast } = useNotifications()
+  const [saved, setSaved] = useState(initialSaved)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [villa, setVilla] = useState<Villa>(CURATED_VILLAS[0])
-  const [fields, setFields] = useState<Fields>(() => initial(CURATED_VILLAS[0]))
+  const [fields, setFields] = useState<Fields>(() => initial(CURATED_VILLAS[0], initialSaved[CURATED_VILLAS[0].slug]))
   const set = (k: keyof Fields) => (e: { target: { value: string } }) => setFields((f) => ({ ...f, [k]: e.target.value }))
 
   const checks = runChecks(fields)
@@ -50,12 +56,32 @@ export function SeoEditor() {
   const okT = tLen >= TITLE[0] && tLen <= TITLE[1]
   const okD = dLen >= DESC[0] && dLen <= DESC[1]
 
+  const save = async () => {
+    setBusy(true)
+    setError(null)
+    try {
+      const res = await fetch("/api/erp/villa-seo", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: villa.slug, ...fields }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || "Gagal menyimpan. Coba lagi.")
+      setSaved((s) => ({ ...s, [villa.slug]: { slug: villa.slug, ...fields } }))
+      showToast("Tersimpan", `${shortName(villa.name)} akan tampil dengan judul baru di Google.`, "success")
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal menyimpan. Coba lagi.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <div className="kd-seo">
       <section className="kd-panel" aria-label="Pilih villa">
         <div className="kd-vl" role="group" aria-label="Villa">
           {CURATED_VILLAS.map((v) => {
-            const passed = runChecks(v.id === villa.id ? fields : initial(v)).filter((c) => c.passed).length
+            const passed = runChecks(v.id === villa.id ? fields : initial(v, saved[v.slug])).filter((c) => c.passed).length
             return (
               <button
                 key={v.id}
@@ -63,7 +89,8 @@ export function SeoEditor() {
                 aria-pressed={v.id === villa.id}
                 onClick={() => {
                   setVilla(v)
-                  setFields(initial(v))
+                  setFields(initial(v, saved[v.slug]))
+                  setError(null)
                 }}
               >
                 <Image src={v.heroImage} alt="" width={44} height={44} sizes="44px" />
@@ -88,8 +115,8 @@ export function SeoEditor() {
           <p className="kd-note">
             <Info className="kd-i" aria-hidden="true" />
             <span>
-              Ini alat periksa dan pratinjau. Perubahan belum tersimpan otomatis. Kirim teks yang sudah pas ke
-              developer untuk dipasang.
+              Ubah teks, cek pratinjau, lalu tekan Simpan. Halaman villa di website ikut diperbarui. Google butuh
+              beberapa hari sampai berminggu-minggu untuk menampilkan teks baru.
             </span>
           </p>
         </div>
@@ -152,6 +179,10 @@ export function SeoEditor() {
                 </li>
               ))}
             </ul>
+            {error && <p className="kd-note warn" role="alert">{error}</p>}
+            <button type="button" className="kd-btn kd-btn-dark" onClick={save} disabled={busy}>
+              {busy ? "Menyimpan…" : "Simpan"}
+            </button>
           </div>
         </div>
       </section>

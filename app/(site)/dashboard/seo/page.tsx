@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { SeoEditor } from "@/components/dashboard/seo-editor"
 import { BLOG_POSTS } from "@/lib/data"
+import { getVillaSeoOverrides } from "@/lib/seo/villa-seo"
 
 export const metadata: Metadata = {
   title: "Status Google — Kinghouse CMS",
@@ -18,13 +19,14 @@ const CATEGORY_ID: Record<string, string> = {
   "guest-experience": "Pengalaman tamu",
 }
 
-export default function SeoManagerPage() {
+export default async function SeoManagerPage() {
+  const saved = await getVillaSeoOverrides()
   return (
     <div className="kd-page">
       <div className="kd-ph">
         <div>
           <h1>Status Google</h1>
-          <p>Atur judul dan deskripsi yang muncul di hasil pencarian Google untuk tiap villa.</p>
+          <p>Atur judul dan deskripsi yang muncul di hasil pencarian Google untuk tiap villa, lalu simpan.</p>
         </div>
         <div className="kd-ph-a">
           <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="kd-btn kd-btn-line">
@@ -40,7 +42,7 @@ export default function SeoManagerPage() {
         </div>
       </div>
 
-      <SeoEditor />
+      <SeoEditor saved={saved} />
 
       <section className="kd-panel" aria-labelledby="h-kw">
         <header>
