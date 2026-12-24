@@ -28,6 +28,14 @@ const STATUS_LABEL: Record<string, string> = {
   Blocked: "Diblokir",
 }
 
+// OTAs whose calendars sync here, with the /api/erp/ical-sync flag that says a villa has a link.
+const OTAS = [
+  { channel: "Airbnb", flag: "hasAirbnbIcalConfigured" },
+  { channel: "Booking.com", flag: "hasBookingIcalConfigured" },
+  { channel: "Agoda", flag: "hasAgodaIcalConfigured" },
+] as const
+type OtaName = (typeof OTAS)[number]["channel"]
+
 const digits = (v: string) => v.replace(/\D/g, "")
 /** Text-input display of a rupiah amount: "Rp 4.500.000". */
 const rpInput = (n: number) => (n ? `Rp ${n.toLocaleString("id-ID")}` : "")
@@ -69,6 +77,9 @@ export default function DashboardBookingsPage() {
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null)
   const [inboundSyncUrl, setInboundSyncUrl] = useState("")
   const [syncVillaSlug, setSyncVillaSlug] = useState(CURATED_VILLAS[0].slug)
+  const [inboundChannel, setInboundChannel] = useState<OtaName>("Airbnb")
+  /** Villas connected per OTA; null until the server has answered. */
+  const [connected, setConnected] = useState<Record<OtaName, number> | null>(null)
 
   useEffect(() => {
     const loadReservations = async () => {
@@ -78,7 +89,7 @@ export default function DashboardBookingsPage() {
         if (data.success && Array.isArray(data.reservations) && data.reservations.length > 0) {
           setReservations(data.reservations)
         } else {
-          // Auto-sync real Airbnb iCal feeds if local store is empty
+          // Auto-sync the OTA iCal feeds if local store is empty
           await fetch("/api/erp/ical-sync?action=sync-all")
           res = await fetch("/api/erp/reservations")
           data = await res.json()
@@ -91,6 +102,15 @@ export default function DashboardBookingsPage() {
       }
     }
     loadReservations()
+
+    fetch("/api/erp/ical-sync")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then(({ activeFeeds }: { activeFeeds: Record<string, unknown>[] }) =>
+        setConnected(
+          Object.fromEntries(OTAS.map((o) => [o.channel, activeFeeds.filter((f) => f[o.flag]).length])) as Record<OtaName, number>
+        )
+      )
+      .catch((err) => console.warn("Failed to load calendar connections:", err))
   }, [])
 
   // Form State for Manual Booking
@@ -242,6 +262,9 @@ export default function DashboardBookingsPage() {
     }
   }
 
+  const connectedOtas = OTAS.filter((o) => connected?.[o.channel]).map((o) => o.channel)
+  const otaNames = connectedOtas.length > 0 ? new Intl.ListFormat("id-ID").format(connectedOtas) : "OTA"
+
   const handleForceSync = async () => {
     setIsSyncing(true)
     try {
@@ -255,15 +278,15 @@ export default function DashboardBookingsPage() {
       if (data.success && Array.isArray(data.reservations)) {
         setReservations(data.reservations)
       }
-      const failedFeeds: Array<{ propertyName: string; error?: string }> = Array.isArray(syncData.details)
+      const failedFeeds: Array<{ propertyName: string; channel: string; error?: string }> = Array.isArray(syncData.details)
         ? syncData.details.filter((d: { error?: string }) => d.error)
         : []
       if (!syncRes.ok || !syncData.success) {
         const reason = failedFeeds[0]
-          ? `${failedFeeds[0].propertyName}: ${failedFeeds[0].error}`
+          ? `${failedFeeds[0].propertyName} (${failedFeeds[0].channel}): ${failedFeeds[0].error}`
           : syncData.error || `HTTP ${syncRes.status}`
         setSyncStatus("Sinkronisasi gagal")
-        addAlert({ title: "Sinkronisasi Airbnb Gagal", message: reason, category: "sync" })
+        addAlert({ title: "Sinkronisasi kalender gagal", message: reason, category: "sync" })
         showToast("Sinkronisasi Gagal", reason, "error")
         return
       }
@@ -271,17 +294,17 @@ export default function DashboardBookingsPage() {
       if (failedFeeds.length > 0) {
         showToast(
           "Sebagian Feed Gagal",
-          failedFeeds.map((f) => `${f.propertyName}: ${f.error}`).join(" · "),
+          failedFeeds.map((f) => `${f.propertyName} (${f.channel}): ${f.error}`).join(" · "),
           "error"
         )
       }
-      setSyncStatus(`Baru saja disinkronkan langsung dari Airbnb${importedText}`)
+      setSyncStatus(`Baru saja disinkronkan dari ${otaNames}${importedText}`)
       addAlert({
-        title: "Sinkronisasi Airbnb Live Berhasil",
-        message: `Kalender unit Airbnb berhasil disinkronkan${importedText}.`,
+        title: "Sinkronisasi kalender berhasil",
+        message: `Jadwal dari ${otaNames} sudah diperbarui${importedText}.`,
         category: "sync",
       })
-      showToast("Sinkronisasi Live Sukses!", `Jadwal Airbnb & WhatsApp telah diperbarui${importedText}.`, "success")
+      showToast("Sinkronisasi Live Sukses!", `Jadwal dari ${otaNames} sudah diperbarui${importedText}.`, "success")
     } catch {
       showToast("Sinkronisasi Selesai", "Status kalender up to date.", "info")
     } finally {
@@ -301,7 +324,7 @@ export default function DashboardBookingsPage() {
         body: JSON.stringify({
           propertySlug: syncVillaSlug,
           icalUrl: inboundSyncUrl.trim(),
-          channel: "Airbnb",
+          channel: inboundChannel,
         }),
       })
 
@@ -347,12 +370,24 @@ export default function DashboardBookingsPage() {
     return matchesSearch && matchesChannel
   })
 
+  // An empty calendar does not say whether the OTA has no bookings or is not connected.
+  const selectedOta = OTAS.find((o) => o.channel === selectedChannel)?.channel
+  const channelIsEmpty = selectedChannel !== "all" && !reservations.some((r) => r.channel === selectedChannel)
+  const emptyNote = !channelIsEmpty
+    ? null
+    : !selectedOta
+      ? `Belum ada booking dari ${channelLabel(selectedChannel)}.`
+      : connected &&
+        (connected[selectedOta] > 0
+          ? `${selectedOta} tersambung di ${connected[selectedOta]} villa. Belum ada booking di kalendernya.`
+          : `${selectedOta} belum dihubungkan.`)
+
   return (
     <div className="kd-page">
       <div className="kd-ph">
         <div>
           <h1>Kalender booking</h1>
-          <p>Booking dari Airbnb dan WhatsApp, satu kalender.</p>
+          <p>Booking dari Airbnb, Booking.com, Agoda, dan WhatsApp dalam satu kalender.</p>
         </div>
         <div className="kd-ph-a">
           <button type="button" onClick={handleExportCsv} className="kd-btn kd-btn-line kd-hide-m">
@@ -411,7 +446,7 @@ export default function DashboardBookingsPage() {
         <div className="kd-tool-r" role="group" aria-label="Saluran">
           {[
             ["all", "Semua"],
-            ["Airbnb", "Airbnb"],
+            ...OTAS.map((o) => [o.channel, o.channel]),
             ["Direct WhatsApp", "WhatsApp"],
           ].map(([value, label]) => (
             <button
@@ -430,16 +465,18 @@ export default function DashboardBookingsPage() {
       <p className="kd-syncline">
         <span className={`kd-dot ${syncStatus === "Sinkronisasi gagal" ? "err" : ""}`} aria-hidden="true" />
         <span>
-          {syncStatus === "Up to date" ? "Kalender Airbnb tersinkron otomatis" : syncStatus}
+          {syncStatus === "Up to date" ? `Kalender ${otaNames} tersinkron otomatis` : syncStatus}
         </span>
         <button type="button" className="kd-lnk" onClick={handleForceSync} disabled={isSyncing}>
           <RefreshCw className={`kd-i ${isSyncing ? "animate-spin" : ""}`} aria-hidden="true" />
           {isSyncing ? "Menyinkronkan..." : "Sinkronkan sekarang"}
         </button>
         <button type="button" className="kd-lnk" onClick={() => setIsSyncModalOpen(true)}>
-          Impor URL Airbnb
+          Impor link kalender
         </button>
       </p>
+
+      {emptyNote && <p className="kd-note" role="status">{emptyNote}</p>}
 
       {viewMode === "gantt" ? (
         <BookingsGanttChart reservations={filteredReservations} year={viewMonth.year} month={viewMonth.month} onEditAmount={openAmount} />
@@ -528,7 +565,7 @@ export default function DashboardBookingsPage() {
       {isSyncModalOpen && (
         <Dialog
           id="dlg-ical"
-          title="Impor jadwal dari Airbnb"
+          title="Impor jadwal dari OTA"
           sub="Tanggal yang sudah dipesan di Airbnb, Agoda, atau Booking.com ikut terblokir di sini."
           onClose={() => setIsSyncModalOpen(false)}
           footer={
@@ -554,6 +591,16 @@ export default function DashboardBookingsPage() {
               </Select>
             </div>
             <div className="kd-fld">
+              <label htmlFor="ical-channel">Asal kalender</label>
+              <Select id="ical-channel" className="kd-inp" value={inboundChannel} onValueChange={(v) => setInboundChannel(v as OtaName)}>
+                {OTAS.map((o) => (
+                  <option key={o.channel} value={o.channel}>
+                    {o.channel}
+                  </option>
+                ))}
+              </Select>
+            </div>
+            <div className="kd-fld">
               <label htmlFor="ical-url">Link kalender (.ics)</label>
               <input
                 id="ical-url"
@@ -562,13 +609,15 @@ export default function DashboardBookingsPage() {
                 autoComplete="off"
                 className="kd-inp"
                 style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 14 }}
-                placeholder="https://www.airbnb.com/calendar/ical/1234567.ics?s=…"
+                placeholder="https://…"
                 value={inboundSyncUrl}
                 onChange={(e) => setInboundSyncUrl(e.target.value)}
               />
-              <p className="kd-hint">
-                Di Airbnb: Pricing and availability › Calendar sync › Export calendar, lalu salin link-nya.
-              </p>
+              {inboundChannel === "Airbnb" && (
+                <p className="kd-hint">
+                  Di Airbnb: Pricing and availability › Calendar sync › Export calendar, lalu salin link-nya.
+                </p>
+              )}
             </div>
           </form>
         </Dialog>

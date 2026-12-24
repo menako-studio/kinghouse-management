@@ -172,7 +172,7 @@ export function BookingsGanttChart({ reservations, year, month, onEditAmount }: 
             <button type="button" className="kd-x" onClick={() => setSelected(null)} aria-label="Tutup rincian">
               <X className="kd-i" aria-hidden="true" />
             </button>
-            <h3>{sel.status === "Blocked" ? "Diblokir dari Airbnb" : shortName(sel.propertyName)}</h3>
+            <h3>{sel.status === "Blocked" ? `Diblokir dari ${channelLabel(sel.channel)}` : shortName(sel.propertyName)}</h3>
             <p>
               {fmt(sel.checkIn, true)} → {fmt(sel.checkOut, true)}
             </p>
@@ -231,7 +231,7 @@ export function BookingsGanttChart({ reservations, year, month, onEditAmount }: 
               border: "1px solid #dcd4c2",
             }}
           />
-          Diblokir dari Airbnb
+          Tanggal diblokir
         </span>
         <span>
           <i style={{ width: 3, background: "var(--gold)" }} />
