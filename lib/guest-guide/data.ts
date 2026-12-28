@@ -315,13 +315,12 @@ export const GUEST_COMPENDIUMS: Record<string, GuestCompendium> = {
     access: {
       checkInTime: "15:00 WIB",
       checkOutTime: "12:00 WIB",
-      smartLockCodeOrPin: "Self check-in via Mailbox N0510 (Newport Building)",
+      // This page is public: never put the unit or mailbox number here.
+      smartLockCodeOrPin: "Self check-in: your unit number and key pickup details are sent via Airbnb / WhatsApp before arrival",
       accessInstructions: [
         "Welcome to Skyline Luxury at Orange County ✨",
-        "Self check-in: Head to Newport Building and ask security to show you the mailbox area.",
-        "Look for mailbox N0510 to retrieve your room key and access card.",
-        "The room is located on the 5th floor (Unit N0510).",
-        "Delivery: You can pick up packages at security in front of the lobby (Orange County – Unit N0510).",
+        "Not received them yet? Message our WhatsApp concierge.",
+        "Delivery: You can pick up packages at security in front of the lobby. Use your own unit number for the address.",
         "Facilities: Pool, gym, playground on Level 2 (Access card required).",
         "Trash: Dispose of garbage in the KWH room (nearby the lift).",
       ],
@@ -335,7 +334,7 @@ export const GUEST_COMPENDIUMS: Record<string, GuestCompendium> = {
       "Please keep the noise down and respect the neighbors 🙏.",
       "ELECTRICAL SAFETY SUGGESTION: For safety reasons and to prevent electrical overload, please do not use high-power appliances such as the electric stove, hair dryer, and electric kettle at the same time. We kindly ask that you use them one at a time to ensure a stable power supply and a comfortable stay.",
       "TRASH DISPOSAL: Dispose of garbage in the KWH room (nearby the lift).",
-      "DELIVERY SERVICE: Package deliveries can be picked up at security in front of the lobby (Unit N0510).",
+      "DELIVERY SERVICE: Package deliveries can be picked up at security in front of the lobby.",
     ],
     appliances: [
       {

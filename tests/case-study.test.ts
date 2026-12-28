@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { summarizePayouts } from "@/lib/earnings/case-study"
 import { CASE_STUDIES } from "@/lib/marketing-data"
+import { readFileSync } from "node:fs"
 
 describe("data-backed case studies", () => {
   it("averages only months Airbnb has fully paid, so the running month never drags or lifts it", () => {
@@ -17,5 +18,9 @@ describe("data-backed case studies", () => {
 
   it("every case study has earnings data", () => {
     for (const cs of CASE_STUDIES) expect(summarizePayouts(cs.propertySlug)).not.toBeNull()
+  })
+
+  it("keeps the monthly payout table out of the browser: the build fails if client code imports it", () => {
+    expect(readFileSync("lib/earnings/airbnb-monthly.ts", "utf8")).toMatch(/^import "server-only"$/m)
   })
 })

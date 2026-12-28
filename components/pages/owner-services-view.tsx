@@ -13,6 +13,8 @@ import { OwnerServiceCards } from "@/components/owner/owner-service-cards"
 import { OwnerLeadForm } from "@/components/owner/owner-lead-form"
 import { SITE_CONFIG, MANAGEMENT_FEES } from "@/lib/constants"
 import { AIRBNB_PROFILE } from "@/lib/home/airbnb-profile"
+import { CASE_STUDIES } from "@/lib/marketing-data"
+import { summarizePayouts } from "@/lib/earnings/case-study"
 import { contentTranslator } from "@/lib/i18n/content"
 import { type SiteLocale } from "@/lib/i18n/site"
 import { serializeJsonLd } from "@/lib/security/json-ld"
@@ -59,6 +61,10 @@ const ownerServicesSchema = {
 export async function OwnerServicesView({ locale }: { locale: SiteLocale }) {
   const tx = contentTranslator(locale)
   const reading = await ownerReading()
+  const studies = CASE_STUDIES.flatMap((cs) => {
+    const payouts = summarizePayouts(cs.propertySlug)
+    return payouts ? [{ cs, payouts }] : []
+  })
   return (
     <main className="min-h-screen bg-brand-bone">
       <OwnerServiceProvider>
@@ -127,7 +133,7 @@ export async function OwnerServicesView({ locale }: { locale: SiteLocale }) {
         <TieredPricingTable />
 
         {/* 6. Empirical Performance Proof (Before vs After Case Studies) */}
-        <PerformanceMetrics />
+        <PerformanceMetrics studies={studies} />
 
         {/* 7. 3-Step Rapid Onboarding Timeline */}
         <OnboardingTimeline locale={locale} />

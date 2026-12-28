@@ -1,3 +1,5 @@
+import "server-only"
+
 // Monthly host earnings copied exactly from Airbnb: Earnings → Performance →
 // Monthly earnings table, plus the Upcoming page for months in the next year.
 // The iCal feeds carry dates only, so this file is the CMS's only revenue source

@@ -7,6 +7,7 @@ import Image from "next/image"
 import { ArrowRight, Check, X } from "lucide-react"
 import "@/components/villas/villa-catalog.css"
 import "@/components/content/remaining.css"
+import { safeCallbackPath } from "@/lib/security/safe-callback"
 
 type Phase = "idle" | "loading" | "done"
 
@@ -19,11 +20,7 @@ function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   // Only same-site paths: "?callbackUrl=https://evil.example" must not turn login into an open redirect.
-  const requestedCallback = searchParams.get("callbackUrl") || ""
-  const callbackUrl =
-    requestedCallback.startsWith("/") && !requestedCallback.startsWith("//") && !requestedCallback.includes("\\")
-      ? requestedCallback
-      : "/dashboard"
+  const callbackUrl = safeCallbackPath(searchParams.get("callbackUrl"))
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")

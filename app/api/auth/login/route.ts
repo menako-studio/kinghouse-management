@@ -19,28 +19,19 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Permintaan ditolak." }, { status: 403 })
     }
 
-    // 1. Rate limit per IP (5 / minute) and for the whole account (30 / 10 minutes):
-    // there is one shared admin login, so a botnet spreading attempts over many IPs
-    // is stopped by the account-wide counter.
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1"
-    const rateLimit = await checkSharedRateLimit(`login:${ip}`, 5, 60 * 1000)
-    const accountLimit = rateLimit.success ? await checkSharedRateLimit("login:account", 30, 10 * 60 * 1000) : rateLimit
-
-    if (!rateLimit.success || !accountLimit.success) {
-      const wait = Math.max(rateLimit.resetInSeconds, accountLimit.success ? 0 : accountLimit.resetInSeconds)
-      return NextResponse.json(
+    const tooManyAttempts = (wait: number) =>
+      NextResponse.json(
         {
           error: `Terlalu banyak percobaan login gagal. Silakan coba lagi dalam ${wait} detik.`,
           retryAfter: wait,
         },
-        {
-          status: 429,
-          headers: {
-            "Retry-After": wait.toString(),
-          },
-        }
+        { status: 429, headers: { "Retry-After": wait.toString() } }
       )
-    }
+
+    // 1. Rate limit per IP (5 / minute)
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1"
+    const rateLimit = await checkSharedRateLimit(`login:${ip}`, 5, 60 * 1000)
+    if (!rateLimit.success) return tooManyAttempts(rateLimit.resetInSeconds)
 
     // 2. Validate input schema with Zod
     const body = await request.json().catch(() => ({}))
@@ -53,7 +44,16 @@ export async function POST(request: NextRequest) {
 
     const { email, password } = parseResult.data
 
-    // 3. Verify credentials
+    // 3. Rate limit for the one shared account (300 / 10 minutes), against a botnet spreading
+    // attempts over many IPs. Kept far above what a single IP can send (50), so an outsider
+    // cannot lock the admin out alone; the password (>= 12 chars) is what stops guessing.
+    const accountLimit = await checkSharedRateLimit("login:account", 300, 10 * 60 * 1000)
+    if (!accountLimit.success) {
+      console.warn("[auth] Account-wide login limit reached: attempts are coming from many IPs.")
+      return tooManyAttempts(accountLimit.resetInSeconds)
+    }
+
+    // 4. Verify credentials
     const adminUser = verifyAdminCredentials(email, password)
 
     if (!adminUser) {
@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // 4. Reset rate limit counter on successful login
+    // 5. Reset rate limit counter on successful login
     resetRateLimit(`login:${ip}`)
 
     const response = NextResponse.json({

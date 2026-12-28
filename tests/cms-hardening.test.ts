@@ -57,6 +57,29 @@ describe("login route", () => {
     expect(blocked.status).toBe(429)
     expect(Number(blocked.headers.get("retry-after"))).toBeGreaterThan(0)
   })
+
+  it("malformed requests from outside do not use up the shared account limit", async () => {
+    vi.resetModules()
+    for (let i = 0; i < 310; i++) {
+      const res = await login({ origin: "http://localhost", "x-forwarded-for": `198.18.${i >> 8}.${i & 255}` }, {})
+      expect(res.status).toBe(400)
+    }
+    expect((await login({ origin: "http://localhost", "x-forwarded-for": "203.0.113.4" })).status).toBe(401)
+  })
+
+  it("one outside IP cannot lock the admin out, but a distributed attack is still stopped and logged", async () => {
+    vi.resetModules()
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
+    const statuses: number[] = []
+    for (let i = 0; i < 301; i++) {
+      statuses.push((await login({ origin: "http://localhost", "x-forwarded-for": `198.19.${i >> 8}.${i & 255}` })).status)
+    }
+    // One IP gets at most 5 tries a minute, so 50 in the 10-minute window.
+    expect(statuses.slice(0, 50)).toEqual(Array(50).fill(401))
+    expect(statuses[300]).toBe(429)
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("[auth]"))
+    warn.mockRestore()
+  })
 })
 
 describe("database write failures are not reported as success", () => {

@@ -168,7 +168,7 @@ kinghouse-management/
   - **House Rules**: No smoking, No pets, Flush toilet, Switch off electricity points/AC when not in use, Keep room clean & hygienic, No noise pollution, Return items after use, Material damage charged, No eating/drinking on bed (stains subject to cleaning fee), Review request on checkout.
   - **Check-Out Guidelines**: Check-out 12:00 PM, turn off utilities, leave access card & key on table, lock doors & windows.
 - [x] **Skyline Luxury at Orange County Cikarang (`skyline-luxury-orange-county-cikarang`) Verified Guidelines**:
-  - **Access & Delivery**: Newport Building mailbox N0510, 5th floor unit, package delivery pickup at security lobby.
+  - **Access & Delivery**: Unit and mailbox number are sent privately before arrival (never in this public repo), package delivery pickup at security lobby.
   - **WiFi**: SSID `N0510` | Password `Kinghouse`.
   - **Facilities & Waste**: Level 2 pool/gym/playground, trash disposal in KWH room near lift.
   - **House Rules & Safety**: No smoking 🚭, No pets, No parties/commercial use, Do not rearrange furniture, Respect neighbors.
