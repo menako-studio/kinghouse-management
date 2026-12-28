@@ -83,6 +83,7 @@ export function EventLeadForm({ eventDate, onEventDateChange, defaultType = "wed
   // Checks the browser's own `required` cannot do (custom date picker, end after start); shown after a submit attempt.
   const [submitted, setSubmitted] = useState(false)
   const phoneError = phoneTouched && !isValidWhatsAppNumber(form.whatsapp) ? t("whatsappInvalid") : undefined
+  const nameError = submitted && form.name.trim().length < 2 ? tc("Enter your name.") : undefined
   const dateError = submitted && !eventDate ? tc("Choose the event date.") : undefined
   const endError = submitted && form.endTime <= form.startTime ? t("f.ef.endBeforeStart") : undefined
 
@@ -103,6 +104,7 @@ export function EventLeadForm({ eventDate, onEventDateChange, defaultType = "wed
     setSubmitted(true)
     // Field ids in page order, so focus lands on the first problem.
     const firstInvalid = [
+      form.name.trim().length < 2 && "event-name",
       !isValidWhatsAppNumber(form.whatsapp) && "event-wa",
       !eventDate && "event-date",
       form.endTime <= form.startTime && "event-end",
@@ -180,7 +182,7 @@ export function EventLeadForm({ eventDate, onEventDateChange, defaultType = "wed
         </Reveal>
 
         <Reveal delay={0.1}>
-          <form onSubmit={handleSubmit} className="ev-form" aria-label={tc("Event enquiry")}>
+          <form onSubmit={handleSubmit} noValidate className="ev-form" aria-label={tc("Event enquiry")}>
             <HoneypotField value={form.website} onChange={(v) => update("website", v)} />
 
             <fieldset>
@@ -197,7 +199,8 @@ export function EventLeadForm({ eventDate, onEventDateChange, defaultType = "wed
             <div className="ev-row">
               <label className="ev-f">
                 <span>{t("f.field.name")}</span>
-                <input type="text" id="event-name" required minLength={2} autoComplete="name" placeholder={tc("Full name")} value={form.name} onChange={(e) => update("name", e.target.value)} />
+                <input type="text" id="event-name" required minLength={2} aria-invalid={nameError ? true : undefined} aria-describedby={nameError ? "event-name-error" : undefined} autoComplete="name" placeholder={tc("Full name")} value={form.name} onChange={(e) => update("name", e.target.value)} />
+                {nameError && <p id="event-name-error" className="ev-err">{nameError}</p>}
               </label>
               <label className="ev-f">
                 <span>{t("f.field.whatsapp")}</span>

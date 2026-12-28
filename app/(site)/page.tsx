@@ -13,10 +13,10 @@ import { localeAlternates, type SiteLocale } from "@/lib/i18n/site"
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Airbnb Property Management & Private Villas in Jakarta & Bandung | Kinghouse",
+    absolute: "Airbnb Property Management & Villas in Jakarta | Kinghouse",
   },
   description:
-    "Kinghouse lists, hosts and cleans your villa or apartment on Airbnb in Jakarta and Bandung. Looking for a stay? Book private pool villas direct in Jagakarsa, Tangerang, Cikarang and Ciwidey.",
+    "Kinghouse lists, hosts and cleans your villa or apartment on Airbnb in Jakarta and Bandung. Looking for a stay? Book villas and apartments direct.",
   alternates: localeAlternates("/", "en"),
 }
 

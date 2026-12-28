@@ -6,7 +6,7 @@ import { LocalizationProvider } from "@/lib/context/localization-context"
 import { GoogleAnalytics } from "@/components/analytics/google-analytics"
 import { AnalyticsGate } from "@/components/analytics/analytics-gate"
 import { PageViewTracker } from "@/components/analytics/page-view-tracker"
-import { SITE_CONFIG } from "@/lib/constants"
+import { DEFAULT_OG_IMAGES, SITE_CONFIG } from "@/lib/constants"
 import { nightlyPriceRange, siteNightlyPriceRange } from "@/lib/seo/prices"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 
@@ -118,23 +118,14 @@ export const rootMetadata: Metadata = {
     alternateLocale: ["id_ID"],
     siteName: "Kinghouse Management",
     url: SITE_CONFIG.baseUrl,
-    images: [
-      {
-        url: `${SITE_CONFIG.baseUrl}/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Kinghouse Management — Curated Short-Stay Hospitality in Greater Jakarta",
-      },
-    ],
+    images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: "Kinghouse Management — Private Villas & Apartments in Greater Jakarta",
     description:
       "Book private villas and apartments in Greater Jakarta, or let Kinghouse run your property on Airbnb: housekeeping, co-hosting or full management.",
-    images: [
-      `${SITE_CONFIG.baseUrl}/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg`,
-    ],
+    images: DEFAULT_OG_IMAGES.map((i) => i.url),
   },
 }
 
@@ -155,11 +146,6 @@ const comprehensiveSchema = {
       url: SITE_CONFIG.baseUrl,
       description:
         "Kinghouse Management rents villas and apartments in Greater Jakarta (South Jakarta, Tangerang, West Jakarta, Cikarang) and Bandung (Ciwidey), and manages short-stay properties for their owners. Operated by PT Kreasi Usman Gosse.",
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${SITE_CONFIG.baseUrl}/villas?search={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
     },
     {
       "@type": "Organization",

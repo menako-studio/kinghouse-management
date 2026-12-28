@@ -17,6 +17,7 @@ import { PropertyViewTracker } from "@/components/villas/property-view-tracker"
 import { contentTranslator } from "@/lib/i18n/content"
 import { idPageMetadata, localeAlternates, localizePath, type SiteLocale } from "@/lib/i18n/site"
 import { serializeJsonLd } from "@/lib/security/json-ld"
+import { villaReading } from "@/lib/blog/event-reading"
 import { getVillaSeoOverride } from "@/lib/seo/villa-seo"
 import "@/components/villas/villa-catalog.css"
 import "@/components/villas/villa-detail.css"
@@ -39,17 +40,17 @@ const ID_SEO: Record<string, { title: string; description: string }> = {
       "Apartemen eksekutif dengan pemandangan kota di Orange County, Cikarang. Dekat Jababeka & EJIP, kolam onsen, gym. Sewa harian hingga bulanan.",
   },
   "santorini-private-pool-bandung": {
-    title: "Villa Private Pool Bandung Gaya Santorini, 3 Kamar | Kinghouse",
+    title: "Villa Private Pool Bandung Gaya Santorini | Kinghouse",
     description:
-      "Villa bergaya Santorini di Bandung dengan kolam mosaik, 3 kamar tidur, 2 gazebo, sarapan untuk 7 orang, dan alat BBQ gratis. All in Rp 4.000.000. Pesan langsung via WhatsApp.",
+      "Villa bergaya Santorini di Bandung: kolam mosaik, 3 kamar tidur, 2 gazebo, sarapan untuk 7 orang, dan alat BBQ gratis. All in Rp 4.000.000.",
   },
   "villa-nature-ciwidey": {
-    title: "Villa Ciwidey Kapasitas 15 Orang, Karaoke & Billiard | Kinghouse",
+    title: "Villa Ciwidey Kapasitas 15 Orang + Karaoke | Kinghouse",
     description:
-      "Villa rombongan di Ciwidey untuk 15+ tamu: 2 kamar tidur, 4 kamar mandi, karaoke, billiard, kolam renang bersama, dan dapur lengkap. Rp 6.500.000 per malam. Pesan via WhatsApp.",
+      "Villa rombongan di Ciwidey untuk 15+ tamu: 2 kamar tidur, 4 kamar mandi, karaoke, billiard, kolam renang bersama, dan dapur. Rp 6.500.000 per malam.",
   },
   "villa-putih-ciwidey": {
-    title: "Villa Putih Ciwidey Kapasitas 12 Orang, Kolam & Billiard | Kinghouse",
+    title: "Villa Putih Ciwidey 12 Orang, Kolam & Billiard | Kinghouse",
     description:
       "Villa depan kolam di Ciwidey untuk 12+ tamu: 2 kamar tidur, 2 kamar mandi, billiard, dapur, dan water heater. Rp 5.500.000 per malam. Pesan via WhatsApp.",
   },
@@ -70,7 +71,7 @@ export async function villaMetadata(slug: string, locale: SiteLocale): Promise<M
     : base
   const path = `/locations/${villa.areaSlug}/villas/${villa.slug}`
   const image = villa.seoMeta?.ogImage ?? villa.heroImage
-  const images = [{ url: image, width: 1200, height: 800, alt: villa.name }]
+  const images = [{ url: image, width: 1200, height: 630, alt: villa.name }]
   if (locale === "id" && ID_SEO[villa.slug]) {
     return idPageMetadata({ path, ...ID_SEO[villa.slug], images })
   }
@@ -102,7 +103,7 @@ export async function villaMetadata(slug: string, locale: SiteLocale): Promise<M
 }
 
 /** Villa detail page in both languages. */
-export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLocale }) {
+export async function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLocale }) {
   const tx = contentTranslator(locale)
   const href = (path: string) => `${SITE_CONFIG.baseUrl}${localizePath(path, locale)}`
   const villa = CURATED_VILLAS.find((v) => v.slug === slug)
@@ -110,6 +111,8 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
   if (!villa) {
     notFound()
   }
+
+  const reading = await villaReading(villa.slug)
 
   // BreadcrumbList JSON-LD
   const breadcrumbSchema = {
@@ -273,6 +276,22 @@ export function VillaDetailView({ slug, locale }: { slug: string; locale: SiteLo
               nearbySpots={villa.nearbySpots}
               locale={locale}
             />
+
+            {reading.length > 0 && (
+              <section className="vd-sec">
+                <h2>{tx("Read before you book.")}</h2>
+                <ul className="vd-read">
+                  {reading.map((post) => (
+                    <li key={post.slug}>
+                      <Link href={`/blog/${post.slug}`} lang={post.language ?? "id"}>
+                        {post.title}
+                        <ArrowRight aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
           <BookingSidebar villa={villa} />

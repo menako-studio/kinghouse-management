@@ -79,7 +79,6 @@ function VillaCard({ villa, index }: { villa: Villa; index: number }) {
             alt=""
             fill
             sizes="(max-width: 700px) 100vw, (max-width: 1240px) 45vw, 520px"
-            priority={index === 0}
           />
           <span className="vl-ov">
             {villa.priceOnRequest ? (

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     absolute: "Villas & Short-Stay Rentals in Jakarta & Bandung | Kinghouse",
   },
   description:
-    "Browse private villas with pool in Jagakarsa and Ciwidey (Bandung), transit apartments in Tangerang & Palmerah, and business suites in Cikarang. Best rate guarantee.",
+    "Browse private villas with pool in Jagakarsa and Ciwidey (Bandung), transit apartments in Tangerang & Palmerah, and business suites in Cikarang.",
   keywords: [
     "luxury villa rental jakarta",
     "short stay apartments jabodetabek",

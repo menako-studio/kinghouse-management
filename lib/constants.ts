@@ -72,7 +72,7 @@ export const MANAGEMENT_FEES = {
  */
 export const DEFAULT_OG_IMAGES = [
   {
-    url: `${SITE_CONFIG.baseUrl}/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg`,
+    url: `${SITE_CONFIG.baseUrl}/og/versatile-house-jagakarsa.jpg`,
     width: 1200,
     height: 630,
     alt: "Kinghouse Management — Curated Short-Stay Hospitality in Greater Jakarta",

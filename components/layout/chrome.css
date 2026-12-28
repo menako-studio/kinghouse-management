@@ -373,6 +373,10 @@
   cursor: pointer;
   transition: border-color 0.2s, background-color 0.2s;
 }
+/* "Русский" and "₽" in the closed menu made every page download two extra Inter files (100 KB). */
+.kh-pop:not([data-open="true"]) .kh-op {
+  font-family: system-ui, sans-serif;
+}
 .kh-op b {
   display: inline-block;
   min-width: 26px;
@@ -524,6 +528,11 @@
   display: flex;
   gap: 12px;
   margin: 0 0 14px;
+}
+/* 44px tap height without moving the lines apart */
+.kh-ft-v a {
+  margin-block: -10px;
+  padding-block: 10px;
 }
 .kh-ft-v svg {
   width: 16px;

@@ -47,7 +47,7 @@
 .vl-srch input{height:44px;min-width:0;flex:1;appearance:none;-webkit-appearance:none;border:0;border-radius:0;background:none;padding:0;font:500 1rem var(--font-sans-family),system-ui,sans-serif;color:var(--vl-charcoal);outline:0}
 .vl-srch input::placeholder{color:var(--vl-stone)}
 .vl-srch>svg{width:18px;height:18px;color:var(--vl-stone);transition:opacity .2s}
-.vl-srch-x{position:absolute;right:0;top:50%;display:grid;width:36px;height:36px;translate:0 -50%;scale:.6;place-items:center;border:0;border-radius:50%;background:var(--vl-warm);color:var(--vl-charcoal);opacity:0;pointer-events:none;cursor:pointer;transition:opacity .2s,scale .3s var(--vl-ease),background-color .2s}
+.vl-srch-x{position:absolute;right:0;top:50%;display:grid;width:44px;height:44px;translate:0 -50%;scale:.6;place-items:center;border:0;border-radius:50%;background:var(--vl-warm);color:var(--vl-charcoal);opacity:0;pointer-events:none;cursor:pointer;transition:opacity .2s,scale .3s var(--vl-ease),background-color .2s}
 .vl-srch-x svg{width:14px;height:14px}
 .vl-srch-x:hover{background:var(--vl-tint)}
 .vl-srch.has .vl-srch-x{opacity:1;scale:1;pointer-events:auto}
@@ -58,7 +58,7 @@
 .vl-mn{min-width:0}
 .vl-fbtn{display:none}
 .vl-crumb{margin:0 0 22px;font-size:.875rem;color:var(--vl-stone)}
-.vl-crumb a{display:inline-flex;min-height:24px;align-items:center}
+.vl-crumb a{display:inline-flex;min-height:44px;margin:-10px 0;align-items:center}
 @media (hover:hover){.vl-crumb a:hover{text-decoration:underline}}
 .vl-intro{margin:0 0 44px;max-width:64ch;font-size:1.125rem;color:var(--vl-stone)}
 .vl-fs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px}
@@ -191,6 +191,7 @@
 @media (max-width:700px){.vl-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   .vl-wrap{padding:0 20px}
+  .vl-lay{padding-top:28px}
   .vl-hero h1{padding-bottom:30px;font-size:2.375rem}
   .vl-intro{margin-bottom:32px;font-size:1.0625rem}
   .vl-fs{flex-direction:column;align-items:stretch}

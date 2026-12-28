@@ -177,8 +177,7 @@ export const CURATED_VILLAS: Villa[] = [
       metaDescription:
         "Spacious 5BR luxury villa in Jagakarsa for up to 12 guests with private garden & pool. Book via Airbnb, Agoda, or Direct WhatsApp with perks.",
       focusKeyword: "rumah sewa jagakarsa jakarta selatan",
-      ogImage:
-        "/properties/versatile-house/new/VersatileHouse_01_Pool_Hero.jpg",
+      ogImage: "/og/versatile-house-jagakarsa.jpg",
     },
   },
   {
@@ -279,8 +278,7 @@ export const CURATED_VILLAS: Villa[] = [
       metaDescription:
         "Boutique hotel-style room in Pinang, Tangerang, 5 min from IKEA Alam Sutera. Fast WiFi, AC, en-suite bathroom. Book on Airbnb or Direct.",
       focusKeyword: "sewa kamar tangerang dekat ikea alam sutera",
-      ogImage:
-        "/properties/sky-house/SkyHouse_IKEA_KamarUtama_Wide.jpeg",
+      ogImage: "/og/sky-house-tangerang.jpg",
     },
   },
 
@@ -383,8 +381,7 @@ export const CURATED_VILLAS: Villa[] = [
       metaDescription:
         "Executive apartment with skyline view in Orange County, Cikarang. Ideal for expat professionals near EJIP & Jababeka. Managed by Kinghouse.",
       focusKeyword: "apartemen orange county cikarang expat airbnb",
-      ogImage:
-        "/properties/skyline-luxury/SkylineLuxury_OrangeCounty_PemandanganView.jpeg",
+      ogImage: "/og/skyline-luxury-orange-county-cikarang.jpg",
     },
   },
   {
@@ -461,11 +458,11 @@ export const CURATED_VILLAS: Villa[] = [
     featured: false,
     architecturalStyle: "Santorini-Style Mediterranean",
     seoMeta: {
-      metaTitle: "Santorini Private Pool Villa Bandung — 3BR for 7 Guests | Kinghouse",
+      metaTitle: "Santorini Private Pool Villa Bandung, 3 Bedrooms | Kinghouse",
       metaDescription:
         "Santorini-style villa in Bandung with mosaic pool, 3 bedrooms, 2 gazebos, breakfast for 7 and free BBQ gear. All-in Rp 4.000.000. Book direct on WhatsApp.",
       focusKeyword: "villa private pool bandung",
-      ogImage: "/properties/santorini-private-pool/santorini-01-pool-hero.webp",
+      ogImage: "/og/santorini-private-pool-bandung.jpg",
     },
   },
   {
@@ -587,11 +584,11 @@ export const CURATED_VILLAS: Villa[] = [
     featured: false,
     architecturalStyle: "Highland Group Villa",
     seoMeta: {
-      metaTitle: "Villa Nature Ciwidey — Group Villa with Karaoke & Billiards | Kinghouse",
+      metaTitle: "Villa Nature Ciwidey: Group Villa with Karaoke | Kinghouse",
       metaDescription:
         "Group villa in Ciwidey for 15+ guests: 2 bedrooms, 4 bathrooms, karaoke, billiards, shared pool and full kitchen. Ask Kinghouse for rates on WhatsApp.",
       focusKeyword: "villa ciwidey kapasitas besar",
-      ogImage: "/properties/nature-ciwidey/nature-01-exterior-dusk.webp",
+      ogImage: "/og/villa-nature-ciwidey.jpg",
     },
   },
   {
@@ -722,11 +719,11 @@ export const CURATED_VILLAS: Villa[] = [
     featured: false,
     architecturalStyle: "Highland Pool Villa",
     seoMeta: {
-      metaTitle: "Villa Putih Ciwidey — Pool Villa for 12 Guests with Billiards | Kinghouse",
+      metaTitle: "Villa Putih Ciwidey: Pool Villa for 12 Guests | Kinghouse",
       metaDescription:
         "Pool-front villa in Ciwidey for 12+ guests: 2 bedrooms, 2 bathrooms, billiards, kitchen and water heater. From Rp 5.500.000 per night. Book on WhatsApp.",
       focusKeyword: "villa putih ciwidey",
-      ogImage: "/properties/putih-ciwidey/putih-01-pool-dusk.webp",
+      ogImage: "/og/villa-putih-ciwidey.jpg",
     },
   },
 ]

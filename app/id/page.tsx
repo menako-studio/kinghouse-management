@@ -3,9 +3,9 @@ import { idPageMetadata } from "@/lib/i18n/site"
 
 export const metadata = idPageMetadata({
   path: "/",
-  title: "Jasa Kelola Airbnb & Sewa Villa Privat di Jakarta & Bandung | Kinghouse",
+  title: "Jasa Kelola Airbnb & Sewa Villa Jakarta, Bandung | Kinghouse",
   description:
-    "Kinghouse memasarkan, mengelola, dan membersihkan villa atau apartemen Anda di Airbnb, di Jakarta dan Bandung. Mencari tempat menginap? Pesan villa private pool langsung di Jagakarsa, Tangerang, Cikarang, dan Ciwidey.",
+    "Kinghouse mengelola dan membersihkan villa atau apartemen Anda di Airbnb, di Jakarta dan Bandung. Mencari tempat menginap? Pesan villa langsung di sini.",
   keywords: [
     "sewa villa jakarta selatan",
     "villa private pool jakarta",
