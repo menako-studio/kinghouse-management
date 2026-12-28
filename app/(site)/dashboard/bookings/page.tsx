@@ -40,6 +40,8 @@ const digits = (v: string) => v.replace(/\D/g, "")
 /** Text-input display of a rupiah amount: "Rp 4.500.000". */
 const rpInput = (n: number) => (n ? `Rp ${n.toLocaleString("id-ID")}` : "")
 
+const LOAD_ERROR = "Data reservasi tidak bisa dimuat. Muat ulang halaman, atau masuk lagi bila sesi habis."
+
 export default function DashboardBookingsPage() {
   const { addAlert, showToast } = useNotifications()
   const [viewMode, setViewMode] = useState<"gantt" | "table">("gantt")
@@ -81,11 +83,14 @@ export default function DashboardBookingsPage() {
   /** Villas connected per OTA; null until the server has answered. */
   const [connected, setConnected] = useState<Record<OtaName, number> | null>(null)
 
+  const [loadError, setLoadError] = useState<string | null>(null)
+
   useEffect(() => {
     const loadReservations = async () => {
       try {
         let res = await fetch("/api/erp/reservations")
         let data = await res.json()
+        if (!res.ok) return setLoadError(LOAD_ERROR)
         if (data.success && Array.isArray(data.reservations) && data.reservations.length > 0) {
           setReservations(data.reservations)
         } else {
@@ -93,11 +98,13 @@ export default function DashboardBookingsPage() {
           await fetch("/api/erp/ical-sync?action=sync-all")
           res = await fetch("/api/erp/reservations")
           data = await res.json()
+          if (!res.ok) return setLoadError(LOAD_ERROR)
           if (data.success && Array.isArray(data.reservations)) {
             setReservations(data.reservations)
           }
         }
       } catch (err) {
+        setLoadError(LOAD_ERROR)
         console.warn("Failed to load reservations from API:", err)
       }
     }
@@ -275,6 +282,7 @@ export default function DashboardBookingsPage() {
       // 2. Refresh reservations from server
       const res = await fetch("/api/erp/reservations")
       const data = await res.json()
+      setLoadError(res.ok ? null : LOAD_ERROR)
       if (data.success && Array.isArray(data.reservations)) {
         setReservations(data.reservations)
       }
@@ -400,6 +408,8 @@ export default function DashboardBookingsPage() {
           </button>
         </div>
       </div>
+
+      {loadError && <p className="kd-note warn" role="alert">{loadError}</p>}
 
       {feedbackMsg && (
         <p className="kd-now" role="status" style={{ margin: 0 }}>

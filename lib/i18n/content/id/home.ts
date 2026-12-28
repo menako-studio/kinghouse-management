@@ -102,7 +102,6 @@ export const home: Record<string, string> = {
   "Breakfast included": "Termasuk sarapan",
   "Pool-front": "Tepat di tepi kolam",
   "2 bedrooms": "2 kamar tidur",
-  "12+ guests": "12+ tamu",
   "Private pool and tropical garden at Versatile House": "Kolam renang pribadi dan taman tropis di Versatile House",
   "/ night": "/ malam",
   "Mosaic pool at Santorini Private Pool, Bandung": "Kolam mosaik di Santorini Private Pool, Bandung",

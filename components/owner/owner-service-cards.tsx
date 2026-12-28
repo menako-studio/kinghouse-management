@@ -18,6 +18,9 @@ interface Level {
   featured?: boolean
 }
 
+// The same names as the choices in the form this button scrolls to.
+const SERVICE_LABEL = { "hk-on-demand": "f.svc.hk.name", "co-hosting": "f.svc.co.name", "full-management": "f.svc.full.name" } as const
+
 const LEVELS: Level[] = [
   {
     id: "hk-on-demand",
@@ -139,7 +142,7 @@ export function OwnerServiceCards() {
                       : "border-brand-charcoal text-brand-charcoal hover:bg-brand-charcoal hover:text-white"
                   )}
                 >
-                  {tc("Choose")}
+                  {tc("Choose {service}", { service: t(SERVICE_LABEL[lv.id]) })}
                   <ArrowRight
                     className="h-[18px] w-[18px] transition-transform duration-300 group-hover/b:translate-x-[3px]"
                     aria-hidden="true"

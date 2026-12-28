@@ -1,5 +1,8 @@
 # GA4 / GTM setup after the website-recommendations work
 
+GTM is off by default: the container has no tags. To use it again, set
+`NEXT_PUBLIC_GTM_ID` in Vercel and redeploy.
+
 The code half is in the repo. These steps must be done once in the Google UIs
 (they cannot be done from code). Verify each in **GA4 → Admin → DebugView**.
 
@@ -18,7 +21,9 @@ GTM (belt and braces):
 
 ## 2. page_view
 The site sends exactly one `page_view` per route (`PageViewTracker`, after the
-route title has updated). The GA4 config tag in GTM must NOT also send a
+route title has updated). GA4 adds a second one until this is off: Admin → Data
+streams → Enhanced measurement → Page views → *Page changes based on browser
+history events*. The GA4 config tag in GTM must NOT also send a
 page_view on the same load: in the GTM GA4 Configuration tag set
 *Send a page view event when this configuration loads* = off, **or** remove the
 gtag.js direct snippet. Run only one of the two. Check in DebugView that a

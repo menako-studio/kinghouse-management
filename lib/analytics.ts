@@ -6,9 +6,9 @@
 
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-TWXVH3RCP4"
-// GTM container is enabled by default so the dataLayer events (whatsapp_click etc.)
-// can be consumed in GTM. Override with NEXT_PUBLIC_GTM_ID (empty string disables it).
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-PH9N4N7H"
+// Off unless NEXT_PUBLIC_GTM_ID is set: the container has no tags, yet it adds ~320 KB
+// (gtm.js plus a second gtag.js). GA4 gets every event from gtag directly.
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? ""
 
 /**
  * Designated GA4 Key Events (conversions) — single source of truth.

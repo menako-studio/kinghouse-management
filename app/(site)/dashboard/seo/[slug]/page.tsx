@@ -215,7 +215,7 @@ export default async function VillaPerformancePage({ params }: { params: Promise
             <p>Halaman villa, halaman acara, dan artikel untuk tamu. Artikel untuk calon pemilik tidak dihitung di sini.</p>
           </div>
         </header>
-        <div className="kd-tw" role="region" aria-labelledby="h-pages" tabIndex={0}>
+        <div className="kd-tw" role="region" aria-label="Tabel halaman" tabIndex={0}>
           <table className="kd-tbl kd-perf">
             <thead>
               <tr>
@@ -266,7 +266,7 @@ export default async function VillaPerformancePage({ params }: { params: Promise
             {perf.queries.length === 0 ? (
               <p className="kd-empty">Belum ada kata pencarian yang dilaporkan Google.</p>
             ) : (
-              <div className="kd-tw" role="region" aria-labelledby="h-terms" tabIndex={0}>
+              <div className="kd-tw" role="region" aria-label="Tabel kata pencarian" tabIndex={0}>
                 <table className="kd-tbl kd-perf">
                   <thead>
                     <tr>

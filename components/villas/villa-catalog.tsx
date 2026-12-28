@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import Image from "next/image"
 import Link from "@/components/ui/localized-link"
 import { ArrowRight, Bath, Bed, ChevronRight, Ruler, Search, SlidersHorizontal, Star, Users, X } from "lucide-react"
@@ -15,12 +16,11 @@ import { Accordion } from "@/components/ui/accordion"
 import { Select } from "@/components/ui/select"
 import { DateRangePicker } from "@/components/ui/date-range-picker"
 import { trackSearchFilter } from "@/lib/analytics"
-import { parseVillaSearch } from "@/lib/villas/search"
+import { parseVillaSearch, VILLA_TYPES, villaSearchUrl, type VillaSort } from "@/lib/villas/search"
 import { addDays } from "@/lib/funnel/availability"
 import "./villa-catalog.css"
 
 const GUEST_OPTIONS = [2, 4, 6, 10, 20]
-type SortOption = "recommended" | "price-asc" | "price-desc" | "rating"
 
 export interface CatalogArea {
   slug: string
@@ -54,11 +54,9 @@ const TAGS: Record<string, string[]> = {
   "villa-3": ["Central Jakarta", "Modern Kitchen", "City Skyline", "Self Check-in"],
   "villa-4": ["Executive Suite", "Gym & Pool Access", "Japanese Mall 2min", "Smart Lock"],
   "villa-5": ["Pool", "Breakfast for 7", "2 Gazebos", "Free BBQ Gear"],
-  "villa-6": ["Karaoke", "Billiards", "Shared Pool", "15+ Guests"],
-  "villa-7": ["Pool View", "Billiards", "12+ Guests", "Water Heater"],
+  "villa-6": ["Karaoke", "Billiards", "Shared Pool", "Up to 15 guests"],
+  "villa-7": ["Pool View", "Billiards", "Up to 12 guests", "Water Heater"],
 }
-
-const isEventCapable = (v: Villa) => v.id === "villa-1" || v.capacity.bedrooms >= 4
 
 // Floor or land area is only known for the Jabodetabek properties; the Bandung villas show none.
 const AREA_SQM: Record<string, number> = { "villa-1": 500, "villa-4": 65, "villa-3": 48, "villa-2": 38 }
@@ -130,6 +128,13 @@ function VillaCard({ villa, index }: { villa: Villa; index: number }) {
   )
 }
 
+/** Reads the URL apart from the catalog, so the list itself stays statically rendered (crawlable). */
+function SearchReader({ onSearch }: { onSearch: (search: string) => void }) {
+  const search = useSearchParams().toString()
+  useEffect(() => onSearch(search), [search, onSearch])
+  return null
+}
+
 /**
  * The villa list: header photo, filter sidebar, cards, about + summary, other areas, real Airbnb reviews, FAQ.
  * /villas renders it for every stay; /locations/[area] passes `area` to scope it to one area.
@@ -144,22 +149,49 @@ export function VillaCatalog({ area, faqs }: { area?: CatalogArea; faqs?: { ques
   const [checkIn, setCheckIn] = useState("")
   const [checkOut, setCheckOut] = useState("")
   const [searchQuery, setSearchQuery] = useState("")
-  const [sortBy, setSortBy] = useState<SortOption>("recommended")
+  const [sortBy, setSortBy] = useState<VillaSort>("recommended")
   const [filtersOpen, setFiltersOpen] = useState(false)
   // Slugs booked on the chosen dates (null = no date or still checking).
   const [bookedSlugs, setBookedSlugs] = useState<Set<string> | null>(null)
 
-  // Read the search after hydration so the catalog stays statically rendered (crawlable).
+  // The last query string read or written here; null until the URL has been read once.
+  const syncedSearch = useRef<string | null>(null)
+
+  const applySearch = useCallback(
+    (raw: string) => {
+      if (raw === syncedSearch.current) return
+      syncedSearch.current = raw
+      const search = parseVillaSearch(raw)
+      setSelectedArea((!area && search.area) || "all")
+      setMinGuests(search.guests ?? 0)
+      setCheckIn(search.checkIn ?? "")
+      setCheckOut(search.checkOut ?? "")
+      setPropertyTypes(search.propertyTypes)
+      setSortBy(search.sort ?? "recommended")
+      setSearchQuery(search.query ?? "")
+    },
+    [area]
+  )
+
+  // Keep the filters in the URL, one write per pause in typing.
   useEffect(() => {
-    const search = parseVillaSearch(window.location.search)
-    /* eslint-disable react-hooks/set-state-in-effect -- one-time sync from the URL */
-    if (search.area && !area) setSelectedArea(search.area)
-    if (search.guests) setMinGuests(search.guests)
-    if (search.checkIn) setCheckIn(search.checkIn)
-    if (search.checkOut) setCheckOut(search.checkOut)
-    if (search.propertyTypes.length) setPropertyTypes(search.propertyTypes)
-    /* eslint-enable react-hooks/set-state-in-effect */
-  }, [area])
+    const timer = setTimeout(() => {
+      if (syncedSearch.current === null) return
+      const next = villaSearchUrl(window.location.search, {
+        area: selectedArea === "all" ? undefined : selectedArea,
+        guests: minGuests,
+        checkIn,
+        checkOut,
+        propertyTypes,
+        sort: sortBy === "recommended" ? undefined : sortBy,
+        query: searchQuery.trim(),
+      })
+      if (next === window.location.search) return
+      syncedSearch.current = next.slice(1)
+      window.history.replaceState(null, "", window.location.pathname + next)
+    }, 400)
+    return () => clearTimeout(timer)
+  }, [selectedArea, minGuests, checkIn, checkOut, propertyTypes, sortBy, searchQuery])
 
   // Hide villas booked on the chosen dates, using the same live calendar check as the villa page.
   useEffect(() => {
@@ -187,19 +219,13 @@ export function VillaCatalog({ area, faqs }: { area?: CatalogArea; faqs?: { ques
   }, [checkIn, checkOut, base])
 
   const typeOptions = useMemo(() => {
-    const match: Record<string, (v: Villa) => boolean> = {
-      events: isEventCapable,
-      "up-to-4": (v) => v.capacity.bedrooms <= 4,
-      "5-plus": (v) => v.capacity.bedrooms >= 5,
-      apartment: (v) => v.propertyType === "entire-apartment",
-    }
     const labels: Record<string, string> = {
       events: t("villaForEvents"),
       "up-to-4": t("villaUpTo4Label"),
       "5-plus": t("villa5PlusLabel"),
       apartment: t("entireApartmentLabel"),
     }
-    return Object.keys(match).map((id) => ({ id, label: labels[id], match: match[id], count: base.filter(match[id]).length }))
+    return Object.entries(VILLA_TYPES).map(([id, match]) => ({ id, label: labels[id], match, count: base.filter(match).length }))
   }, [base, t])
 
   const toggleType = (id: string) => {
@@ -300,6 +326,9 @@ export function VillaCatalog({ area, faqs }: { area?: CatalogArea; faqs?: { ques
 
   return (
     <main className="vl">
+      <Suspense fallback={null}>
+        <SearchReader onSearch={applySearch} />
+      </Suspense>
       {/* Header photo: one per page, never reused as another page's header */}
       <section className="vl-hero">
         <Image src={heroImage} alt="" fill sizes="100vw" className="vl-hero-img" loading="eager" fetchPriority="high" />
@@ -318,8 +347,8 @@ export function VillaCatalog({ area, faqs }: { area?: CatalogArea; faqs?: { ques
           <div className="vl-side-in">
             <h2 className="vl-fh">{t("filtersHeader")}</h2>
 
-            <p className="vl-k">{t("propertyTypeHeader")}</p>
-            {typeOptions.map((o) => (
+            {typeOptions.some((o) => o.count > 0) && <p className="vl-k">{t("propertyTypeHeader")}</p>}
+            {typeOptions.filter((o) => o.count > 0).map((o) => (
               <label key={o.id} className="vl-ck">
                 <input type="checkbox" checked={propertyTypes.includes(o.id)} onChange={() => toggleType(o.id)} />
                 <span className="vl-bx" aria-hidden="true" />
@@ -437,7 +466,7 @@ export function VillaCatalog({ area, faqs }: { area?: CatalogArea; faqs?: { ques
               <span className="vl-cnt" role="status">
                 {tc(filtered.length === 1 ? "{count} stay" : "{count} stays", { count: filtered.length })}
               </span>
-              <Select aria-label={t("sortByHeader")} value={sortBy} onChange={(e) => setSortBy(e.target.value as SortOption)} className="vl-sort">
+              <Select aria-label={t("sortByHeader")} value={sortBy} onChange={(e) => setSortBy(e.target.value as VillaSort)} className="vl-sort">
                 <option value="recommended">{tc("Recommended")}</option>
                 <option value="price-asc">{t("sortPriceLowHigh")}</option>
                 <option value="price-desc">{t("sortPriceHighLow")}</option>

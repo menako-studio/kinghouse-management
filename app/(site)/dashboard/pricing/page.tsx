@@ -447,9 +447,11 @@ export default function DynamicPricingPage() {
                     type="button"
                     className={cls}
                     onClick={() => openDay(r)}
-                    aria-label={`${n} ${monthName(iso, "long")}, ${idr(r.recommendedPriceIdr)}${r.isBlocked ? ", diblokir" : r.isBooked ? ", terisi" : ""}${manual ? ", harga manual" : ""}`}
                   >
-                    <span className="n">{n}</span>
+                    <span className="n">
+                      {n}
+                      <span className="sr-only"> {monthName(iso, "long")}</span>
+                    </span>
                     {r.isBooked ? (
                       <span className="t">{r.isBlocked ? "Tutup" : "Terisi"}</span>
                     ) : r.isHoliday ? (
@@ -548,7 +550,7 @@ export default function DynamicPricingPage() {
                   />
                 </div>
               </div>
-              <p className="kd-sub">Harga manual tetap dipakai sampai Anda mengembalikannya ke harga sistem.</p>
+              <p className="kd-sub">Harga manual hanya tersimpan sementara dan bisa kembali ke harga sistem saat situs diperbarui. Ubah juga harganya di Airbnb.</p>
             </div>
           </div>
           <div className="kd-dlg-f">
@@ -629,6 +631,7 @@ export default function DynamicPricingPage() {
                 onChange={(v) => setEditableRules({ ...editableRules, lastMinuteDiscountPercent: v })}
               />
             </div>
+            <p className="kd-sub">Batas harga hanya tersimpan sementara dan bisa kembali ke setelan awal saat situs diperbarui.</p>
           </div>
           <div className="kd-dlg-f">
             <button type="button" className="kd-btn kd-btn-line" onClick={() => setShowRules(false)}>

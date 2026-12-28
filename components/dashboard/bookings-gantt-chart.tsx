@@ -147,7 +147,7 @@ export function BookingsGanttChart({ reservations, year, month, onEditAmount }: 
                         type="button"
                         className={`kd-bk ${blocked ? "bl" : "ok"} ${pos.before ? "lft" : ""} ${pos.after ? "rgt" : ""} ${sel?.id === res.id ? "on" : ""}`}
                         style={{ gridColumn: `${pos.startDay + 1} / span ${pos.span}`, gridRow: row }}
-                        aria-label={`${shortName(villa.name)}, ${blocked ? "diblokir" : channelLabel(res.channel)}, ${fmt(res.checkIn, true)} sampai ${fmt(res.checkOut, true)}`}
+                        aria-label={`${shortName(villa.name)}, ${blocked ? "Diblokir" : `${channelLabel(res.channel)} · ${res.nights} malam`}, ${fmt(res.checkIn, true)} sampai ${fmt(res.checkOut, true)}`}
                         aria-haspopup="dialog"
                         onClick={(e) => openBar(res, e.currentTarget)}
                       >

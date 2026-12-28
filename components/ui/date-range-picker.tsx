@@ -221,10 +221,10 @@ export function DateRangePicker({
           type="button"
           {...triggerProps}
           aria-label={ariaLabel ? `${ariaLabel}: ${lineLabel}` : undefined}
-          aria-labelledby={ariaLabel ? undefined : labelledBy}
+          aria-labelledby={ariaLabel || !labelledBy ? undefined : `${labelledBy} ${reactId}-v`}
           className="drp-btn drp-line"
         >
-          <span className={cn(!s && "drp-empty")}>{lineLabel}</span>
+          <span id={`${reactId}-v`} className={cn(!s && "drp-empty")}>{lineLabel}</span>
           <Calendar aria-hidden="true" />
         </button>
       )}

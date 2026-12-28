@@ -71,7 +71,8 @@ export async function GET(request: NextRequest) {
 
       const { data, error } = await query
 
-      if (!error && data && data.length > 0) {
+      if (error) throw error
+      if (data && data.length > 0) {
         const mapped = data.map(mapRowToReservation)
         upsertReservationsToStore(mapped)
         return NextResponse.json({
@@ -82,7 +83,9 @@ export async function GET(request: NextRequest) {
         })
       }
     } catch (err) {
-      console.warn("Supabase query error, falling back to local store:", err)
+      // Database configured but unreadable: the memory store would show totals of Rp 0 as if they were real.
+      console.error("Supabase reservations query failed:", err)
+      return NextResponse.json({ error: "Data reservasi tidak bisa dimuat dari database. Coba lagi." }, { status: 502 })
     }
   }
 

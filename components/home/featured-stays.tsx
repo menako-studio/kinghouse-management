@@ -38,7 +38,7 @@ const FEATURED = [
     position: "50% 50%",
     alt: "Villa Putih pool at dusk, Ciwidey",
     location: "Ciwidey, Bandung",
-    tags: ["Pool-front", "Billiards", "2 bedrooms", "12+ guests"],
+    tags: ["Pool-front", "Billiards", "2 bedrooms", "Up to 12 guests"],
     perNight: "/ night",
   },
 ] as const

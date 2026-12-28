@@ -57,7 +57,8 @@ export async function GET(request: NextRequest) {
 
       const { data, error } = await query
 
-      if (!error && data) {
+      if (error) throw error
+      if (data) {
         const mapped = data.map(mapRowToExpense)
         const totalAmount = mapped.reduce((sum, e) => sum + e.amountIdr, 0)
         return NextResponse.json({
@@ -69,7 +70,9 @@ export async function GET(request: NextRequest) {
         })
       }
     } catch (err) {
-      console.warn("Supabase expenses query error, falling back:", err)
+      // Database configured but unreadable: the memory store would show totals of Rp 0 as if they were real.
+      console.error("Supabase expenses query failed:", err)
+      return NextResponse.json({ error: "Data biaya tidak bisa dimuat dari database. Coba lagi." }, { status: 502 })
     }
   }
 
