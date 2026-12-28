@@ -27,16 +27,32 @@ export function OwnerLead() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorKey, setErrorKey] = useState<LeadErrorKey | null>(null)
   const [phoneTouched, setPhoneTouched] = useState(false)
-  const phoneError = phoneTouched && !isValidWhatsAppNumber(form.whatsapp)
+  const [submitted, setSubmitted] = useState(false)
+  const errors = {
+    name: submitted && form.name.trim().length < 2 ? tc("Enter your name.") : null,
+    wa: phoneTouched && !isValidWhatsAppNumber(form.whatsapp) ? t("whatsappInvalid") : null,
+    location: submitted && form.location.trim().length < 2 ? tc("Enter the property's location.") : null,
+  }
+  const bad = (field: keyof typeof errors) => ({
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby": errors[field] ? `home-owner-${field}-error` : undefined,
+  })
 
   const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => setForm((prev) => ({ ...prev, [key]: value }))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorKey(null)
-    if (!isValidWhatsAppNumber(form.whatsapp)) {
-      setPhoneTouched(true)
-      document.getElementById("home-owner-wa")?.focus()
+    setPhoneTouched(true)
+    setSubmitted(true)
+    // Field ids in page order, so focus lands on the first problem.
+    const firstInvalid = [
+      form.name.trim().length < 2 && "home-owner-name",
+      !isValidWhatsAppNumber(form.whatsapp) && "home-owner-wa",
+      form.location.trim().length < 2 && "home-owner-location",
+    ].find(Boolean)
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus()
       return
     }
     setIsSubmitting(true)
@@ -76,10 +92,10 @@ export function OwnerLead() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="relative grid gap-3.5 sm:grid-cols-2">
+        <form onSubmit={handleSubmit} noValidate className="relative grid gap-3.5 sm:grid-cols-2">
           <HoneypotField value={form.website} onChange={(v) => update("website", v)} />
           <label className="sr-only" htmlFor="home-owner-name">{t("f.field.name")}</label>
-          <Input id="home-owner-name" required minLength={2} autoComplete="name" placeholder={t("f.field.name")} className={INPUT} value={form.name} onChange={(e) => update("name", e.target.value)} />
+          <Input id="home-owner-name" {...bad("name")} required minLength={2} autoComplete="name" placeholder={t("f.field.name")} className={INPUT} value={form.name} onChange={(e) => update("name", e.target.value)} />
           <label className="sr-only" htmlFor="home-owner-wa">{t("f.field.whatsapp")}</label>
           <Input
             id="home-owner-wa"
@@ -88,15 +104,14 @@ export function OwnerLead() {
             required
             autoComplete="tel"
             placeholder={t("f.field.whatsappPlaceholder")}
-            aria-invalid={phoneError ? true : undefined}
-            aria-describedby={phoneError ? "home-owner-wa-error" : undefined}
+            {...bad("wa")}
             onBlur={() => form.whatsapp && setPhoneTouched(true)}
             className={INPUT}
             value={form.whatsapp}
             onChange={(e) => update("whatsapp", e.target.value)}
           />
           <label className="sr-only" htmlFor="home-owner-location">{t("f.owner.location")}</label>
-          <Input id="home-owner-location" required minLength={2} autoComplete="address-level2" placeholder={t("f.owner.locationPlaceholder")} className={INPUT} value={form.location} onChange={(e) => update("location", e.target.value)} />
+          <Input id="home-owner-location" {...bad("location")} required minLength={2} autoComplete="address-level2" placeholder={t("f.owner.locationPlaceholder")} className={INPUT} value={form.location} onChange={(e) => update("location", e.target.value)} />
           <Select
             id="home-owner-type"
             aria-label={t("f.owner.propertyType")}
@@ -111,10 +126,13 @@ export function OwnerLead() {
             ))}
           </Select>
 
-          {phoneError && (
-            <p id="home-owner-wa-error" className="text-sm font-medium text-red-300 sm:col-span-2">
-              {t("whatsappInvalid")}
-            </p>
+          {(["name", "wa", "location"] as const).map(
+            (field) =>
+              errors[field] && (
+                <p key={field} id={`home-owner-${field}-error`} className="text-sm font-medium text-red-300 sm:col-span-2">
+                  {errors[field]}
+                </p>
+              )
           )}
 
           <div className="sm:col-span-2">

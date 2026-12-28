@@ -4,9 +4,9 @@ import { idPageMetadata } from "@/lib/i18n/site"
 
 export const metadata = idPageMetadata({
   path: "/villas",
-  title: "Sewa Villa & Apartemen Harian di Jakarta & Bandung | Kinghouse",
+  title: "Sewa Villa & Apartemen Harian Jakarta & Bandung | Kinghouse",
   description:
-    "Sewa villa pribadi dengan kolam renang di Jagakarsa, apartemen harian di Tangerang & Palmerah, dan suite bisnis di Cikarang, serta villa rombongan di Ciwidey, Bandung. Cocok untuk keluarga & acara.",
+    "Sewa villa dengan kolam renang pribadi di Jagakarsa, apartemen harian di Tangerang, Palmerah, dan Cikarang, serta villa rombongan di Ciwidey, Bandung.",
   keywords: [
     "sewa villa jakarta selatan",
     "villa private pool jakarta",

@@ -57,7 +57,7 @@ export function startingPrice(event: VillaEvent) {
 }
 
 /** One event on the list page and in "Other events at the house". */
-export function EventCard({ event, index = 0, priority = false }: { event: VillaEvent; index?: number; priority?: boolean }) {
+export function EventCard({ event, index = 0 }: { event: VillaEvent; index?: number }) {
   const { formatPrice, tc } = useLocalization()
   const meta: CardMeta = EVENT_CARD_META[event.slug] ?? {
     specs: [[Users, `Up to ${event.maxCapacity} guests`]],
@@ -77,7 +77,6 @@ export function EventCard({ event, index = 0, priority = false }: { event: Villa
           alt=""
           fill
           sizes={meta.wide ? "(max-width: 1180px) 100vw, 600px" : "(max-width: 700px) 100vw, (max-width: 1240px) 45vw, 520px"}
-          priority={priority}
         />
         <span className="vl-ov">
           <small>{tc("From")}</small>

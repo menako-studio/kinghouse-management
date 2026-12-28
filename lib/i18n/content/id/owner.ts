@@ -1,6 +1,7 @@
 // Owner Services page (/id/owner-services) and its sections.
 export const owner: Record<string, string> = {
   Results: "Hasil",
+  "Enter the property's location.": "Isi lokasi properti.",
   "Real numbers from properties we manage": "Angka nyata dari properti yang kami kelola",
   "Payouts exactly as reported by Airbnb, after Airbnb's host fee.": "Payout persis seperti laporan Airbnb, setelah potongan biaya host Airbnb.",
   "6-bedroom family home with pool and garden, listed for group stays and small events.":

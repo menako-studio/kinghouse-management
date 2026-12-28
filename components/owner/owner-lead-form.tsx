@@ -44,7 +44,10 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorKey, setErrorKey] = useState<LeadErrorKey | null>(null)
   const [phoneTouched, setPhoneTouched] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
   const phoneError = phoneTouched && !isValidWhatsAppNumber(form.whatsapp) ? t("whatsappInvalid") : undefined
+  const nameError = submitted && form.name.trim().length < 2 ? tc("Enter your name.") : undefined
+  const locationError = submitted && form.location.trim().length < 2 ? tc("Enter the property's location.") : undefined
 
   const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -52,9 +55,16 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setErrorKey(null)
-    if (!isValidWhatsAppNumber(form.whatsapp)) {
-      setPhoneTouched(true)
-      document.getElementById("owner-wa")?.focus()
+    setPhoneTouched(true)
+    setSubmitted(true)
+    // Field ids in page order, so focus lands on the first problem.
+    const firstInvalid = [
+      form.name.trim().length < 2 && "owner-name",
+      !isValidWhatsAppNumber(form.whatsapp) && "owner-wa",
+      form.location.trim().length < 2 && "owner-location",
+    ].find(Boolean)
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus()
       return
     }
     setIsSubmitting(true)
@@ -124,17 +134,20 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
         <Reveal delay={0.1}>
           <form
             onSubmit={handleSubmit}
+            noValidate
             className="relative grid gap-[1.375rem] rounded-[26px] bg-brand-bone p-6 text-brand-charcoal shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-10"
           >
             <h3 className="font-serif text-[1.875rem] font-medium leading-none sm:text-4xl">{tc("Your property")}</h3>
             <HoneypotField value={form.website} onChange={(v) => update("website", v)} />
 
             <div className="grid gap-[1.125rem] sm:grid-cols-2">
-              <Field label={t("f.field.name")} htmlFor="owner-name" required>
+              <Field label={t("f.field.name")} htmlFor="owner-name" required error={nameError}>
                 <Input
                   id="owner-name"
                   required
                   minLength={2}
+                  aria-invalid={nameError ? true : undefined}
+                  aria-describedby={nameError ? "owner-name-error" : undefined}
                   autoComplete="name"
                   className={light}
                   placeholder={tc("Your name")}
@@ -175,11 +188,13 @@ export function OwnerLeadForm({ source = "owner_page" }: { source?: "owner_page"
                   ))}
                 </Select>
               </Field>
-              <Field label={t("f.owner.location")} htmlFor="owner-location" required>
+              <Field label={t("f.owner.location")} htmlFor="owner-location" required error={locationError}>
                 <Input
                   id="owner-location"
                   required
                   minLength={2}
+                  aria-invalid={locationError ? true : undefined}
+                  aria-describedby={locationError ? "owner-location-error" : undefined}
                   autoComplete="address-level2"
                   className={light}
                   placeholder={t("f.owner.locationPlaceholder")}

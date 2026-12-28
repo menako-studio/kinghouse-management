@@ -4,7 +4,9 @@ import Image from "next/image"
 import Link from "@/components/ui/localized-link"
 import { ArrowRight } from "lucide-react"
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/blog/service"
+import { CURATED_VILLAS } from "@/lib/data"
 import { SITE_CONFIG } from "@/lib/constants"
+import { articleTargets } from "@/lib/seo/article-targets"
 import { formatInlineMarkdown } from "@/lib/blog/inline-markdown"
 import { serializeJsonLd } from "@/lib/security/json-ld"
 import { blogCategoryLabel } from "@/lib/blog/categories"
@@ -37,6 +39,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const pageTitle = post.seoTitle || (post.title.length > 48 ? `${post.title.slice(0, 48).trim()}... | Kinghouse` : `${post.title} | Kinghouse`)
   const metaDesc = (post.metaDescription || post.excerpt).slice(0, 155)
   const canonicalUrl = `${SITE_CONFIG.baseUrl}/blog/${post.slug}`
+  // Resized by next/image: the originals are too heavy for a WhatsApp preview.
+  const ogImage = `${SITE_CONFIG.baseUrl}/_next/image?url=${encodeURIComponent(post.heroImage)}&w=1200&q=75`
 
   return {
     title: {
@@ -54,13 +58,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale: post.language === "en" ? "en_US" : "id_ID",
       publishedTime: post.publishedAt,
       authors: [post.author.name],
-      images: [{ url: post.heroImage, width: 1600, height: 900, alt: post.title }],
+      images: [{ url: ogImage, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description: metaDesc,
-      images: [post.heroImage],
+      images: [ogImage],
     },
   }
 }
@@ -143,6 +147,9 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) {
     notFound()
   }
+
+  const targets = articleTargets(post).villas
+  const villas = CURATED_VILLAS.filter((v) => targets.includes(v.slug)).slice(0, 3)
 
   const relatedPosts = allPosts.filter(
     (p) => p.id !== post.id && (p.category === post.category || p.tags.some((t) => post.tags.includes(t)))
@@ -269,6 +276,15 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <li key={tag}>{tag}</li>
                 ))}
               </ul>
+            )}
+            {villas.length > 0 && (
+              <nav className="vl-chips" aria-label={post.language === "en" ? "Stays in this article" : "Penginapan dalam artikel ini"}>
+                {villas.map((v) => (
+                  <Link key={v.slug} href={`/locations/${v.areaSlug}/villas/${v.slug}`}>
+                    {v.name}
+                  </Link>
+                ))}
+              </nav>
             )}
           </article>
         </div>

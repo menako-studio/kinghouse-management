@@ -15,6 +15,22 @@ import { EventBooking, EventGallery } from "@/components/events/event-detail-par
 import "@/components/villas/villa-catalog.css"
 import "@/components/events/events.css"
 
+/** Search descriptions per event page; the on-page description is too long and was cut mid-word. */
+const DESCRIPTIONS: Record<string, Record<SiteLocale, string>> = {
+  "garden-wedding-jagakarsa": {
+    en: "Private 500 m² garden with a pool in Jagakarsa for weddings and akad nikah, up to 50 guests. Bring your own vendors with no corkage fee.",
+    id: "Taman pribadi 500 m² dengan kolam renang di Jagakarsa untuk pernikahan intim dan akad nikah, hingga 50 tamu. Bebas bawa vendor tanpa biaya corkage.",
+  },
+  "corporate-retreat-jagakarsa": {
+    en: "Offsite venue in Jagakarsa, South Jakarta: indoor meeting space, garden, pool and WiFi for up to 50 people, with overnight stays for up to 15.",
+    id: "Tempat offsite kantor di Jagakarsa: ruang meeting, taman, kolam renang, dan WiFi untuk hingga 50 orang. Bisa menginap hingga 15 orang.",
+  },
+  "birthday-celebration-jagakarsa": {
+    en: "Private house, pool and garden in Jagakarsa for birthdays, reunions and bridal showers, up to 50 guests. Bring your own vendors with no corkage fee.",
+    id: "Rumah, kolam renang, dan taman pribadi di Jagakarsa untuk ulang tahun, reuni keluarga, dan bridal shower, hingga 50 tamu. Tanpa biaya corkage.",
+  },
+}
+
 /** Indonesian search titles for the event package pages. */
 const ID_TITLES: Record<string, string> = {
   "garden-wedding-jagakarsa": "Venue Garden Wedding Jakarta Selatan (Jagakarsa) | Kinghouse",
@@ -26,8 +42,8 @@ export function eventDetailMetadata(slug: string, locale: SiteLocale): Metadata 
   const event = VILLA_EVENTS.find((e) => e.slug === slug)
   if (!event) return { title: "Event Not Found | Kinghouse Management" }
   const tx = contentTranslator(locale)
-  const images = [{ url: event.heroImage, width: 1200, height: 630, alt: tx(event.title) }]
-  const description = tx(event.description).slice(0, 155)
+  const images = [{ url: `/og/${event.slug}.jpg`, width: 1200, height: 630, alt: tx(event.title) }]
+  const description = DESCRIPTIONS[event.slug][locale]
   if (locale === "id") {
     return idPageMetadata({
       path: `/events/${event.slug}`,

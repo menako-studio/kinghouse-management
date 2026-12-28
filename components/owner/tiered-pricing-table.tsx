@@ -29,16 +29,16 @@ export function TieredPricingTable() {
               <caption className="sr-only">{tc("What each level includes")}</caption>
               <thead>
                 <tr>
-                  <th scope="col" className="w-1/2 p-0 sm:w-[46%]">
+                  <th scope="col" className="w-[38%] p-0 sm:w-[46%]">
                     <span className="sr-only">{tc("Feature")}</span>
                   </th>
-                  <th scope="col" className="px-2 pb-5 align-bottom font-serif text-2xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:text-[2.125rem]">
+                  <th scope="col" className="px-1.5 pb-5 align-bottom font-serif text-lg min-[380px]:text-xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:text-[2.125rem]">
                     {coHosting.name}
                     <small className="mt-2.5 block font-sans text-sm font-semibold text-brand-brass">{tc("On request")}</small>
                   </th>
                   <th
                     scope="col"
-                    className="rounded-t-[22px] bg-brand-brass-tint px-2 pb-5 pt-5 align-bottom font-serif text-2xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:pt-7 sm:text-[2.125rem]"
+                    className="rounded-t-[22px] bg-brand-brass-tint px-1.5 pb-5 pt-5 align-bottom font-serif text-lg min-[380px]:text-xl font-medium leading-[1.05] sm:px-5 sm:pb-7 sm:pt-7 sm:text-[2.125rem]"
                   >
                     {full.name}
                     <small className="mt-2.5 block font-sans text-sm font-semibold text-brand-brass">

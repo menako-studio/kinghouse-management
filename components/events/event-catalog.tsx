@@ -235,7 +235,7 @@ export function EventCatalog() {
           {filtered.length > 0 ? (
             <div className="vl-grid" key={gridKey}>
               {filtered.map((event, i) => (
-                <EventCard key={event.id} event={event} index={i} priority={i === 0} />
+                <EventCard key={event.id} event={event} index={i} />
               ))}
             </div>
           ) : (

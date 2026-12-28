@@ -17,6 +17,7 @@ import { stayTotalIdr } from "@/lib/pricing/stay-rates"
 import { buildWhatsAppUrl, stayWhatsAppMessage } from "@/lib/funnel/whatsapp"
 import { formatDateFor } from "@/lib/i18n/funnel/core"
 import { submitLead } from "@/lib/funnel/client"
+import { isValidWhatsAppNumber } from "@/lib/validations/phone"
 import { HoneypotField } from "@/components/funnel/form-fields"
 import { Select } from "@/components/ui/select"
 import { todayIso } from "@/components/ui/date-picker"
@@ -56,6 +57,9 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
   const [availability, setAvailability] = useState<AvailabilityState>({ status: "idle" })
   const [notify, setNotify] = useState({ name: "", whatsapp: "", website: "" })
   const [notifyState, setNotifyState] = useState<"idle" | "sending" | "sent" | "error">("idle")
+  const [notifyTried, setNotifyTried] = useState(false)
+  const notifyNameBad = notify.name.trim().length < 2
+  const notifyWaBad = !isValidWhatsAppNumber(notify.whatsapp)
 
   // Calculate nights & fees (IDR primary) from the selected dates
   const nights = checkIn && checkOut ? Math.max(0, nightsBetween(checkIn, checkOut)) : 0
@@ -127,6 +131,11 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
 
   const submitNotify = async (e: React.FormEvent) => {
     e.preventDefault()
+    setNotifyTried(true)
+    if (notifyNameBad || notifyWaBad) {
+      document.getElementById(notifyNameBad ? "notify-name" : "notify-wa")?.focus()
+      return
+    }
     setNotifyState("sending")
     const result = await submitLead(
       {
@@ -282,27 +291,35 @@ export function BookingSidebar({ villa }: BookingSidebarProps) {
             {notifyState === "sent" ? (
               <p className="vd-notify">{t("f.stay.notifySent")}</p>
             ) : (
-              <form onSubmit={submitNotify} className="vd-notify">
+              <form onSubmit={submitNotify} noValidate className="vd-notify">
                 <HoneypotField value={notify.website} onChange={(v) => setNotify((n) => ({ ...n, website: v }))} />
                 <p className="t">{t("f.stay.notifyTitle")}</p>
                 <input
+                  id="notify-name"
                   required
                   minLength={2}
+                  aria-invalid={notifyTried && notifyNameBad ? true : undefined}
+                  aria-describedby={notifyTried && notifyNameBad ? "notify-name-error" : undefined}
                   autoComplete="name"
                   placeholder={t("f.stay.notifyName")}
                   aria-label={t("f.stay.notifyName")}
                   value={notify.name}
                   onChange={(e) => setNotify((n) => ({ ...n, name: e.target.value }))}
                 />
+                {notifyTried && notifyNameBad && <p id="notify-name-error" className="vd-err">{tc("Enter your name.")}</p>}
                 <input
+                  id="notify-wa"
                   required
                   type="tel"
+                  aria-invalid={notifyTried && notifyWaBad ? true : undefined}
+                  aria-describedby={notifyTried && notifyWaBad ? "notify-wa-error" : undefined}
                   autoComplete="tel"
                   placeholder={t("f.field.whatsapp")}
                   aria-label={t("f.field.whatsapp")}
                   value={notify.whatsapp}
                   onChange={(e) => setNotify((n) => ({ ...n, whatsapp: e.target.value }))}
                 />
+                {notifyTried && notifyWaBad && <p id="notify-wa-error" className="vd-err">{t("whatsappInvalid")}</p>}
                 {notifyState === "error" && <p className="vd-err">{t("f.stay.notifyError")}</p>}
                 <button type="submit" disabled={notifyState === "sending"} className="vl-btn vl-btn-line">
                   {notifyState === "sending" ? t("f.sending") : t("f.stay.notifySubmit")}
