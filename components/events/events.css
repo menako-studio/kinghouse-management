@@ -11,7 +11,7 @@
 .ev-act .vl-btn{padding:14px 22px}
 .ev-act .vl-link{min-height:44px}
 .vl-card.ev-wide{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:stretch}
-.ev-wide .vl-ph{aspect-ratio:auto;height:100%;min-height:400px}
+.vl-card.ev-wide .vl-ph{aspect-ratio:auto;height:100%;min-height:400px}
 .ev-wide .vl-inf{display:flex;flex-direction:column;justify-content:center;padding-top:0}
 .vl-card.ev-wide h3{font-size:clamp(1.875rem,2.6vw,2.375rem)}
 .ev-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;margin-top:60px;border-radius:24px;background:var(--vl-tint);padding:34px 38px}
@@ -207,7 +207,7 @@
 
 @media (max-width:1180px){
   .vl-card.ev-wide{grid-template-columns:1fr;gap:0}
-  .ev-wide .vl-ph{height:auto;min-height:0;aspect-ratio:16/10}
+  .vl-card.ev-wide .vl-ph{height:auto;min-height:0;aspect-ratio:16/10}
   .ev-wide .vl-inf{padding-top:16px}
 }
 @media (max-width:1000px){

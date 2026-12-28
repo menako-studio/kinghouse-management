@@ -33,6 +33,12 @@ describe("Digital Guest Compendium & Upsell Engine", () => {
     expect(GUEST_COMPENDIUMS["skyline-luxury-orange-county-cikarang"].houseRules.some((r) => r.includes("ELECTRICAL SAFETY"))).toBe(true)
   })
 
+  it("never publishes which unit or mailbox holds the keys (/stay pages are public)", () => {
+    for (const [slug, { access, houseRules }] of Object.entries(GUEST_COMPENDIUMS)) {
+      expect(JSON.stringify([access, houseRules]), slug).not.toMatch(/(unit|mailbox|keybox|lantai|floor)\W*(no\.?\W*)?[A-Z]?\d{2,}|\d+(st|nd|rd|th) floor/i)
+    }
+  })
+
   it("calculates upsell order totals accurately", () => {
     const selected = [
       { serviceId: "late-checkout-2pm", quantity: 1 }, // 150,000

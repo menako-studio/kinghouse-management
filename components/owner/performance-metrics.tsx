@@ -1,8 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import { CASE_STUDIES } from "@/lib/marketing-data"
-import { summarizePayouts } from "@/lib/earnings/case-study"
+import type { CASE_STUDIES } from "@/lib/marketing-data"
+import type { PayoutSummary } from "@/lib/earnings/case-study"
 import { useLocalization } from "@/lib/context/localization-context"
 import { SectionHeading } from "@/components/home/home-ui"
 import { Reveal } from "@/components/home/reveal"
@@ -10,9 +10,10 @@ import { Reveal } from "@/components/home/reveal"
 /**
  * Owner proof section. Every money figure is computed from the Airbnb earnings
  * export (lib/earnings/airbnb-monthly.ts), so the page can never claim more than
- * Airbnb actually paid out.
+ * Airbnb actually paid out. The server view passes the summaries in: the month-by-month
+ * table is admin-only and must not ship to the browser.
  */
-export function PerformanceMetrics() {
+export function PerformanceMetrics({ studies }: { studies: { cs: (typeof CASE_STUDIES)[number]; payouts: PayoutSummary }[] }) {
   const { formatPrice, tc, language } = useLocalization()
   const locale = language === "ID" ? "id-ID" : "en-US"
   const monthLabel = (ym: string, withYear = true) =>
@@ -24,10 +25,6 @@ export function PerformanceMetrics() {
   const dateLabel = (d: string) =>
     new Date(`${d}T00:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
 
-  const studies = CASE_STUDIES.map((cs) => ({ cs, payouts: summarizePayouts(cs.propertySlug) })).filter(
-    (x): x is { cs: (typeof CASE_STUDIES)[number]; payouts: NonNullable<ReturnType<typeof summarizePayouts>> } =>
-      x.payouts !== null
-  )
   const exportedAt = studies[0]?.payouts.exportedAt
 
   return (
