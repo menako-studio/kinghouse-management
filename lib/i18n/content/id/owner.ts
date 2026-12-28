@@ -134,7 +134,7 @@ export const owner: Record<string, string> = {
   "Choose how much you hand over.": "Pilih seberapa banyak yang Anda serahkan.",
   "Three levels, one team on the ground. Change level later without a new contract.": "Tiga level, satu tim di lapangan. Ganti level kapan saja tanpa kontrak baru.",
   "Most chosen": "Paling dipilih",
-  "Choose": "Pilih",
+  "Choose {service}": "Pilih {service}",
   "Hotel-standard turnovers when you need them. Book per visit, no contract.": "Pembersihan standar hotel saat Anda butuh. Pesan per kunjungan, tanpa kontrak.",
   "Cleaning and fresh linen between guests": "Pembersihan dan linen bersih di antara tamu",
   "Restocking of toiletries and supplies": "Pengisian ulang perlengkapan mandi dan kebutuhan lain",

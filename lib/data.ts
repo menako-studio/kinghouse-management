@@ -586,7 +586,7 @@ export const CURATED_VILLAS: Villa[] = [
     seoMeta: {
       metaTitle: "Villa Nature Ciwidey: Group Villa with Karaoke | Kinghouse",
       metaDescription:
-        "Group villa in Ciwidey for 15+ guests: 2 bedrooms, 4 bathrooms, karaoke, billiards, shared pool and full kitchen. Ask Kinghouse for rates on WhatsApp.",
+        "Group villa in Ciwidey for up to 15 guests: 2 bedrooms, 4 bathrooms, karaoke, billiards, shared pool and full kitchen. Ask Kinghouse for rates on WhatsApp.",
       focusKeyword: "villa ciwidey kapasitas besar",
       ogImage: "/og/villa-nature-ciwidey.jpg",
     },
@@ -721,7 +721,7 @@ export const CURATED_VILLAS: Villa[] = [
     seoMeta: {
       metaTitle: "Villa Putih Ciwidey: Pool Villa for 12 Guests | Kinghouse",
       metaDescription:
-        "Pool-front villa in Ciwidey for 12+ guests: 2 bedrooms, 2 bathrooms, billiards, kitchen and water heater. From Rp 5.500.000 per night. Book on WhatsApp.",
+        "Pool-front villa in Ciwidey for up to 12 guests: 2 bedrooms, 2 bathrooms, billiards and a kitchen. From Rp 5.500.000 per night. Book on WhatsApp.",
       focusKeyword: "villa putih ciwidey",
       ogImage: "/og/villa-putih-ciwidey.jpg",
     },

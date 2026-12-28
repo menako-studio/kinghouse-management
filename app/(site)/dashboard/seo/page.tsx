@@ -45,7 +45,7 @@ function articleTraffic(post: BlogPost, data: SearchConsoleData) {
 function VillaPerformanceTable({ data, posts }: { data: SearchConsoleData | null; posts: BlogPost[] }) {
   const rows = CURATED_VILLAS.map((villa) => ({ villa, perf: villaPerformance(villa.slug, data, posts) }))
   return (
-    <div className="kd-panel kd-tw" role="region" aria-labelledby="h-perf" tabIndex={0}>
+    <div className="kd-panel kd-tw" role="region" aria-label="Tabel performa per villa" tabIndex={0}>
       <table className="kd-tbl kd-perf">
         <thead>
           <tr>

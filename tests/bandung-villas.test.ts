@@ -101,7 +101,7 @@ describe("Bandung villas", () => {
   })
 
   it("translates the new UI strings into Indonesian", () => {
-    for (const text of ["Contact for price", "Bandung (West Java)", "Karaoke", "Billiards", "15+ Guests"]) {
+    for (const text of ["Contact for price", "Bandung (West Java)", "Karaoke", "Billiards", "Up to 15 guests"]) {
       expect(ID_CONTENT[text], text).toBeTruthy()
     }
   })

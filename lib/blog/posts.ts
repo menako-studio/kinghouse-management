@@ -41,7 +41,7 @@ Airbnb memprioritaskan listing dengan response rate tinggi (>90%) dan response t
     publishedAt: "2026-07-15",
     author: AUTHOR_KINGHOUSE,
     heroImage:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85",
+      "/properties/versatile-house/new/gate.jpg",
     tags: ["jagakarsa", "airbnb", "tips owner", "jakarta selatan", "optimasi listing"],
     seoKeywords: [
       "airbnb jagakarsa",
@@ -84,7 +84,7 @@ Dengan harga sewa Airbnb Rp 400.000–700.000/malam dan occupancy 70-85% dari se
     publishedAt: "2026-07-28",
     author: AUTHOR_KINGHOUSE,
     heroImage:
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=85",
+      "/properties/skyline-luxury/SkylineLuxury_OrangeCounty_PemandanganView.jpeg",
     tags: ["cikarang", "investasi properti", "airbnb", "bekasi", "ekspat"],
     seoKeywords: [
       "airbnb cikarang",
@@ -180,7 +180,7 @@ Tangerang Kota lebih cocok untuk **investor value** yang mencari yield konsisten
     publishedAt: "2026-08-10",
     author: AUTHOR_KINGHOUSE,
     heroImage:
-      "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1600&q=85",
+      "/properties/sky-house/SkyHouse_IKEA_Dapur.webp",
     tags: ["tangerang", "bsd city", "investasi airbnb", "analisis pasar", "roi properti"],
     seoKeywords: [
       "airbnb tangerang",
